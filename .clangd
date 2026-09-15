@@ -5,6 +5,8 @@ CompileFlags:
     - --target=x86_64-pc-windows-msvc
     - /std:c++20
     - /EHsc
-    - /I C:\Users\dcush\OneDrive\Documents\Libraries2\SFML-2.6.1\include
+    # Fallback commands run from each source file's directory.
+    - /I../include
+    - /I../../include
     - -DENGINE_EXPORTS
     # any other /I or /D flags your build always needs
