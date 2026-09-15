@@ -4,14 +4,15 @@
 #include <SDL2/SDL_opengl.h>
 #include <cstdint>
 #include <string>
+#include "platform_events.h"
 #include <emscripten.h>
-
 
 
 typedef SDL_GLContext GL_Context_Handle;
 typedef SDL_Window* Window_Handle;
 
 
+typedef SDL_Event Event_Handle;
 
 #define entry_point int main(int argc, char* argv[])
 
@@ -34,10 +35,29 @@ void window_end(Window_Web* window);
 void window_destroy(Window_Web* window);
 
 
+struct Event_Web
+{
+	Event_Key keys[Event_Key_Type::KEY_AMOUNT];
+	Event_Handle event_handle;
+	int mouse_pos_x, mouse_pos_y; 
+	int mouse_delta_x, mouse_delta_y;
+};
+
+void event_initialize(Event_Web* event);
+int event_poll(Event_Web* event);
+bool event_window_dispatch(Event_Web* event, Event_State state);
+bool event_key_handle(Event_Web* event, Event_Key_Type type, Event_State state);
+int event_state_translate(Event_State state);
+int event_key_translate(Event_Key_Type key);
+bool event_mouse_movement(Event_Web* event);
+void event_end(Event_Web* event);
+
+
 
 struct Platform_Web
 {
 	Window_Web platform_window;
+	Event_Web platform_event;
 };
 
 

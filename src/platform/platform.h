@@ -11,7 +11,9 @@
 	#include "platform_web.h"
 	typedef Platform_Web Platform_Handle;
 	#define WEB_PLATFORM_ENABLED 1;
-	typedef em_callback_func Application_Loop_Callback_Func_Handle;
+	typedef void Application_Loop_Callback_Func_Handle; // return type, always void
+	typedef em_callback_func Platform_Web_Main_Loop_Fn;  // separate: for emscripten_set_main_loop
+
 #else
 
 #endif

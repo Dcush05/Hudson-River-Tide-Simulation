@@ -1,5 +1,4 @@
 #include "platform.h"
-#include "platform_win32.h"
 
 
 void platform_window_initialize(Platform* platform, Application_Loop_Callback loop_callback)
@@ -13,6 +12,8 @@ void platform_window_initialize(Platform* platform, Application_Loop_Callback lo
 	#elif __EMSCRIPTEN__
 		window_initialize_web(&platform->platform_handle.platform_window, "Hudson River Tide Simulation", SDL_WINDOW_SHOWN | SDL_WINDOW_OPENGL, SDL_WINDOWPOS_CENTERED, 
 						SDL_WINDOWPOS_CENTERED, WINDOW_WIDTH, WINDOW_HEIGHT, true);
+
+		event_initialize(&platform->platform_handle.platform_event);
 	#endif	
 
 
@@ -26,15 +27,18 @@ void platform_window_set_vsync(Platform* platform, bool enable_vsync)
 
 void platform_run_application_loop(Platform* platform)
 {
-	#ifdef _WIN32
+	#if defined(_WIN32) && !defined(__EMSCRIPTEN__)
 		while(platform->platform_handle.platform_window.is_window_open)
 		{
-			platform_start_window(platform);	
+			//platform_start_window(platform);	
 			platform->loop();
-			platform_end_window(platform);
+			//platform_end_window(platform);
 		}
-	#elif __EMSCRIPTEN__
-		emscripten_set_main_loop(platform->loop(), 0, 1);
+	
+	#elif defined(WEB_PLATFORM_ENABLED)
+
+	//	platform_start_window(platform);	
+		emscripten_set_main_loop(platform->loop, 0, 1);
 	#endif	
 	
 	
