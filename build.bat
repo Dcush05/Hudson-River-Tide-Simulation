@@ -38,7 +38,7 @@ echo.
 echo [1/2] Compiling native executable using Clang toolchain...
 if not exist "build\native" mkdir "build\native"
 
-clang++ %CXXFLAGS% src\*.cpp %PLATFORM_WIN32_SRC%  -o build\native\HudRiverTideSim.exe
+clang++ %CXXFLAGS% src\*.cpp  src\graphics\graphics.cpp %PLATFORM_WIN32_SRC%  -o build\native\HudRiverTideSim.exe
 if errorlevel 1 (
     echo [ERROR] Native build failed.
     exit /b 1
@@ -59,7 +59,7 @@ if errorlevel 1 (
 )
 
 if not exist "build\web" mkdir "build\web"
-em++ src\main.cpp %PLATFORM_WEB_SRC% -o build\web\index.html -s USE_SDL=2 -s MAX_WEBGL_VERSION=2 -s FULL_ES3=1 -s GL_ASSERTIONS=1 ^ -s ALLOW_MEMORY_GROWTH=1 -gsource-map -s SAFE_HEAP=1 -s ASSERTIONS=2 -s GROWABLE_ARRAYBUFFERS=0 
+em++ -Iinclude src\glad.cpp src\graphics\graphics.cpp src\main.cpp %PLATFORM_WEB_SRC% -o build\web\index.html -s USE_SDL=2 -s USE_WEBGL2=1 -s  MIN_WEBGL_VERSION=2  -s MAX_WEBGL_VERSION=2 -s FULL_ES3=1 -s GL_ASSERTIONS=1 ^ -s ALLOW_MEMORY_GROWTH=1 -gsource-map -s SAFE_HEAP=1 -s ASSERTIONS=2 -s GROWABLE_ARRAYBUFFERS=0 
 if errorlevel 1 (
     echo [ERROR] emcc compilation failed.
     exit /b 1

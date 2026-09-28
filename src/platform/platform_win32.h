@@ -45,6 +45,8 @@ struct Window_Win32
 
 void window_initialize_win32(Window_Win32* window, const char* window_name, uint32_t x, uint32_t y, uint32_t w, uint32_t h, bool enable_vsync, HINSTANCE instance);
 void window_set_vsync(Window_Win32* window, bool enable_vsync);
+uint32_t window_get_current_width(Window_Win32* window);
+uint32_t window_get_current_height(Window_Win32* window);
 void window_start(Window_Win32* window);
 void window_end(Window_Win32* window);
 void window_destroy(Window_Win32* window);

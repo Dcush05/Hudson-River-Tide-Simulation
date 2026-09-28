@@ -895,6 +895,154 @@ var warnOnce = text => {
   }
 };
 
+var UTF8Decoder = globalThis.TextDecoder && new TextDecoder;
+
+/**
+   * heapOrArray is either a regular array, or a JavaScript typed array view.
+   * @param {number} idx
+   * @param {number=} maxBytesToRead
+   * @param {boolean=} ignoreNul
+   * @return {number}
+   */ var findStringEnd = (heapOrArray, idx, maxBytesToRead, ignoreNul) => {
+  var maxIdx = idx + maxBytesToRead;
+  if (ignoreNul) return maxIdx;
+  // TextDecoder needs to know the byte length in advance, it doesn't stop on
+  // null terminator by itself.
+  // As a tiny code save trick, compare idx against maxIdx using a negation,
+  // so that maxBytesToRead=undefined/NaN means Infinity.
+  while (heapOrArray[idx] && !(idx >= maxIdx)) ++idx;
+  return idx;
+};
+
+/**
+   * Given a pointer 'idx' to a null-terminated UTF8-encoded string in the given
+   * array that contains uint8 values, returns a copy of that string as a
+   * Javascript String object.
+   * heapOrArray is either a regular array, or a JavaScript typed array view.
+   * @param {number=} idx
+   * @param {number=} maxBytesToRead
+   * @param {boolean=} ignoreNul - If true, the function will not stop on a NUL character.
+   * @return {string}
+   */ var UTF8ArrayToString = (heapOrArray, idx = 0, maxBytesToRead, ignoreNul) => {
+  var endPtr = findStringEnd(heapOrArray, idx, maxBytesToRead, ignoreNul);
+  // When using conditional TextDecoder, skip it for short strings as the overhead of the native call is not worth it.
+  if (endPtr - idx > 16 && heapOrArray.buffer && UTF8Decoder) {
+    return UTF8Decoder.decode(heapOrArray.subarray(idx, endPtr));
+  }
+  var str = "";
+  while (idx < endPtr) {
+    // For UTF8 byte structure, see:
+    // http://en.wikipedia.org/wiki/UTF-8#Description
+    // https://www.ietf.org/rfc/rfc2279.txt
+    // https://tools.ietf.org/html/rfc3629
+    var u0 = heapOrArray[idx++];
+    if (!(u0 & 128)) {
+      str += String.fromCharCode(u0);
+      continue;
+    }
+    var u1 = heapOrArray[idx++] & 63;
+    if ((u0 & 224) == 192) {
+      str += String.fromCharCode(((u0 & 31) << 6) | u1);
+      continue;
+    }
+    var u2 = heapOrArray[idx++] & 63;
+    if ((u0 & 240) == 224) {
+      u0 = ((u0 & 15) << 12) | (u1 << 6) | u2;
+    } else {
+      if ((u0 & 248) != 240) warnOnce(`Invalid UTF-8 leading byte ${ptrToString(u0)} encountered when deserializing a UTF-8 string in wasm memory to a JS string!`);
+      u0 = ((u0 & 7) << 18) | (u1 << 12) | (u2 << 6) | (heapOrArray[idx++] & 63);
+    }
+    if (u0 < 65536) {
+      str += String.fromCharCode(u0);
+    } else {
+      var ch = u0 - 65536;
+      str += String.fromCharCode(55296 | (ch >> 10), 56320 | (ch & 1023));
+    }
+  }
+  return str;
+};
+
+/**
+   * Given a pointer 'ptr' to a null-terminated UTF8-encoded string in the
+   * emscripten HEAP, returns a copy of that string as a Javascript String object.
+   *
+   * @param {number} ptr
+   * @param {number=} maxBytesToRead - An optional length that specifies the
+   *   maximum number of bytes to read. You can omit this parameter to scan the
+   *   string until the first 0 byte. If maxBytesToRead is passed, and the string
+   *   at [ptr, ptr+maxBytesToReadr[ contains a null byte in the middle, then the
+   *   string will cut short at that byte index.
+   * @param {boolean=} ignoreNul - If true, the function will not stop on a NUL character.
+   * @return {string}
+   */ var UTF8ToString = (ptr, maxBytesToRead, ignoreNul) => {
+  assert(typeof ptr == "number", `UTF8ToString expects a number (got ${typeof ptr})`);
+  return ptr ? UTF8ArrayToString(HEAPU8, ptr, maxBytesToRead, ignoreNul) : "";
+};
+
+var ___assert_fail = (condition, filename, line, func) => abort(`Assertion failed: ${UTF8ToString(condition)}, at: ` + [ filename ? UTF8ToString(filename) : "unknown filename", line, func ? UTF8ToString(func) : "unknown function" ]);
+
+class ExceptionInfo {
+  // excPtr - Thrown object pointer to wrap. Metadata pointer is calculated from it.
+  constructor(excPtr) {
+    this.excPtr = excPtr;
+    this.ptr = excPtr - 24;
+  }
+  set_type(type) {
+    HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((this.ptr) + (4)) >> 2), "storing")] = type;
+  }
+  get_type() {
+    return HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((this.ptr) + (4)) >> 2), "loading")];
+  }
+  set_destructor(destructor) {
+    HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((this.ptr) + (8)) >> 2), "storing")] = destructor;
+  }
+  get_destructor() {
+    return HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((this.ptr) + (8)) >> 2), "loading")];
+  }
+  set_caught(caught) {
+    caught = caught ? 1 : 0;
+    HEAP8[SAFE_HEAP_INDEX(HEAP8, (this.ptr) + (12), "storing")] = caught;
+    checkInt8(caught);
+  }
+  get_caught() {
+    return HEAP8[SAFE_HEAP_INDEX(HEAP8, (this.ptr) + (12), "loading")] != 0;
+  }
+  set_rethrown(rethrown) {
+    rethrown = rethrown ? 1 : 0;
+    HEAP8[SAFE_HEAP_INDEX(HEAP8, (this.ptr) + (13), "storing")] = rethrown;
+    checkInt8(rethrown);
+  }
+  get_rethrown() {
+    return HEAP8[SAFE_HEAP_INDEX(HEAP8, (this.ptr) + (13), "loading")] != 0;
+  }
+  // Initialize native structure fields. Should be called once after allocated.
+  init(type, destructor) {
+    this.set_adjusted_ptr(0);
+    this.set_type(type);
+    this.set_destructor(destructor);
+  }
+  set_adjusted_ptr(adjustedPtr) {
+    HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((this.ptr) + (16)) >> 2), "storing")] = adjustedPtr;
+  }
+  get_adjusted_ptr() {
+    return HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((this.ptr) + (16)) >> 2), "loading")];
+  }
+}
+
+var uncaughtExceptionCount = 0;
+
+var __Unwind_RaiseException = ex => {
+  assert(false, "Exception thrown, but exception catching is not enabled. Compile with -sNO_DISABLE_EXCEPTION_CATCHING or -sEXCEPTION_CATCHING_ALLOWED=[..] to catch.");
+};
+
+var ___cxa_throw = (ptr, type, destructor) => {
+  var info = new ExceptionInfo(ptr);
+  // Initialize ExceptionInfo content after it was allocated in __cxa_allocate_exception.
+  info.init(type, destructor);
+  uncaughtExceptionCount++;
+  __Unwind_RaiseException(ptr);
+};
+
 var ___handle_stack_overflow = requested => {
   var base = _emscripten_stack_get_base();
   var end = _emscripten_stack_get_end();
@@ -1031,73 +1179,6 @@ var PATH_FS = {
     outputParts = outputParts.concat(toParts.slice(samePartsLength));
     return outputParts.join("/");
   }
-};
-
-var UTF8Decoder = globalThis.TextDecoder && new TextDecoder;
-
-/**
-   * heapOrArray is either a regular array, or a JavaScript typed array view.
-   * @param {number} idx
-   * @param {number=} maxBytesToRead
-   * @param {boolean=} ignoreNul
-   * @return {number}
-   */ var findStringEnd = (heapOrArray, idx, maxBytesToRead, ignoreNul) => {
-  var maxIdx = idx + maxBytesToRead;
-  if (ignoreNul) return maxIdx;
-  // TextDecoder needs to know the byte length in advance, it doesn't stop on
-  // null terminator by itself.
-  // As a tiny code save trick, compare idx against maxIdx using a negation,
-  // so that maxBytesToRead=undefined/NaN means Infinity.
-  while (heapOrArray[idx] && !(idx >= maxIdx)) ++idx;
-  return idx;
-};
-
-/**
-   * Given a pointer 'idx' to a null-terminated UTF8-encoded string in the given
-   * array that contains uint8 values, returns a copy of that string as a
-   * Javascript String object.
-   * heapOrArray is either a regular array, or a JavaScript typed array view.
-   * @param {number=} idx
-   * @param {number=} maxBytesToRead
-   * @param {boolean=} ignoreNul - If true, the function will not stop on a NUL character.
-   * @return {string}
-   */ var UTF8ArrayToString = (heapOrArray, idx = 0, maxBytesToRead, ignoreNul) => {
-  var endPtr = findStringEnd(heapOrArray, idx, maxBytesToRead, ignoreNul);
-  // When using conditional TextDecoder, skip it for short strings as the overhead of the native call is not worth it.
-  if (endPtr - idx > 16 && heapOrArray.buffer && UTF8Decoder) {
-    return UTF8Decoder.decode(heapOrArray.subarray(idx, endPtr));
-  }
-  var str = "";
-  while (idx < endPtr) {
-    // For UTF8 byte structure, see:
-    // http://en.wikipedia.org/wiki/UTF-8#Description
-    // https://www.ietf.org/rfc/rfc2279.txt
-    // https://tools.ietf.org/html/rfc3629
-    var u0 = heapOrArray[idx++];
-    if (!(u0 & 128)) {
-      str += String.fromCharCode(u0);
-      continue;
-    }
-    var u1 = heapOrArray[idx++] & 63;
-    if ((u0 & 224) == 192) {
-      str += String.fromCharCode(((u0 & 31) << 6) | u1);
-      continue;
-    }
-    var u2 = heapOrArray[idx++] & 63;
-    if ((u0 & 240) == 224) {
-      u0 = ((u0 & 15) << 12) | (u1 << 6) | u2;
-    } else {
-      if ((u0 & 248) != 240) warnOnce(`Invalid UTF-8 leading byte ${ptrToString(u0)} encountered when deserializing a UTF-8 string in wasm memory to a JS string!`);
-      u0 = ((u0 & 7) << 18) | (u1 << 12) | (u2 << 6) | (heapOrArray[idx++] & 63);
-    }
-    if (u0 < 65536) {
-      str += String.fromCharCode(u0);
-    } else {
-      var ch = u0 - 65536;
-      str += String.fromCharCode(55296 | (ch >> 10), 56320 | (ch & 1023));
-    }
-  }
-  return str;
 };
 
 var FS_stdin_getChar_buffer = [];
@@ -1684,23 +1765,6 @@ var FS_getMode = (canRead, canWrite) => {
   if (canRead) mode |= 292 | 73;
   if (canWrite) mode |= 146;
   return mode;
-};
-
-/**
-   * Given a pointer 'ptr' to a null-terminated UTF8-encoded string in the
-   * emscripten HEAP, returns a copy of that string as a Javascript String object.
-   *
-   * @param {number} ptr
-   * @param {number=} maxBytesToRead - An optional length that specifies the
-   *   maximum number of bytes to read. You can omit this parameter to scan the
-   *   string until the first 0 byte. If maxBytesToRead is passed, and the string
-   *   at [ptr, ptr+maxBytesToReadr[ contains a null byte in the middle, then the
-   *   string will cut short at that byte index.
-   * @param {boolean=} ignoreNul - If true, the function will not stop on a NUL character.
-   * @return {string}
-   */ var UTF8ToString = (ptr, maxBytesToRead, ignoreNul) => {
-  assert(typeof ptr == "number", `UTF8ToString expects a number (got ${typeof ptr})`);
-  return ptr ? UTF8ArrayToString(HEAPU8, ptr, maxBytesToRead, ignoreNul) : "";
 };
 
 var strError = errno => UTF8ToString(_strerror(errno));
@@ -4270,7 +4334,7 @@ var Browser = {
       var contextAttributes = {
         antialias: false,
         alpha: false,
-        majorVersion: (typeof WebGL2RenderingContext != "undefined") ? 2 : 1
+        majorVersion: 2
       };
       if (webGLContextAttributes) {
         for (var attribute in webGLContextAttributes) {
@@ -4633,41 +4697,6 @@ var _eglChooseConfig = (display, attrib_list, configs, config_size, numConfigs) 
 
 var GLctx;
 
-var webgl_enable_ANGLE_instanced_arrays = ctx => {
-  // Extension available in WebGL 1 from Firefox 26 and Google Chrome 30 onwards. Core feature in WebGL 2.
-  var ext = ctx.getExtension("ANGLE_instanced_arrays");
-  // Because this extension is a core function in WebGL 2, assign the extension entry points in place of
-  // where the core functions will reside in WebGL 2. This way the calling code can call these without
-  // having to dynamically branch depending if running against WebGL 1 or WebGL 2.
-  if (ext) {
-    ctx["vertexAttribDivisor"] = (index, divisor) => ext["vertexAttribDivisorANGLE"](index, divisor);
-    ctx["drawArraysInstanced"] = (mode, first, count, primcount) => ext["drawArraysInstancedANGLE"](mode, first, count, primcount);
-    ctx["drawElementsInstanced"] = (mode, count, type, indices, primcount) => ext["drawElementsInstancedANGLE"](mode, count, type, indices, primcount);
-    return 1;
-  }
-};
-
-var webgl_enable_OES_vertex_array_object = ctx => {
-  // Extension available in WebGL 1 from Firefox 25 and WebKit 536.28/desktop Safari 6.0.3 onwards. Core feature in WebGL 2.
-  var ext = ctx.getExtension("OES_vertex_array_object");
-  if (ext) {
-    ctx["createVertexArray"] = () => ext["createVertexArrayOES"]();
-    ctx["deleteVertexArray"] = vao => ext["deleteVertexArrayOES"](vao);
-    ctx["bindVertexArray"] = vao => ext["bindVertexArrayOES"](vao);
-    ctx["isVertexArray"] = vao => ext["isVertexArrayOES"](vao);
-    return 1;
-  }
-};
-
-var webgl_enable_WEBGL_draw_buffers = ctx => {
-  // Extension available in WebGL 1 from Firefox 28 onwards. Core feature in WebGL 2.
-  var ext = ctx.getExtension("WEBGL_draw_buffers");
-  if (ext) {
-    ctx["drawBuffers"] = (n, bufs) => ext["drawBuffersWEBGL"](n, bufs);
-    return 1;
-  }
-};
-
 var webgl_enable_WEBGL_draw_instanced_base_vertex_base_instance = ctx => // Closure is expected to be allowed to minify the '.dibvbi' property, so not accessing it quoted.
 !!(ctx.dibvbi = ctx.getExtension("WEBGL_draw_instanced_base_vertex_base_instance"));
 
@@ -4685,8 +4714,7 @@ var webgl_enable_WEBGL_multi_draw = ctx => // Closure is expected to be allowed 
 var getEmscriptenSupportedExtensions = ctx => {
   // Restrict the list of advertised extensions to those that we actually
   // support.
-  var supportedExtensions = [ // WebGL 1 extensions
-  "ANGLE_instanced_arrays", "EXT_blend_minmax", "EXT_disjoint_timer_query", "EXT_frag_depth", "EXT_shader_texture_lod", "EXT_sRGB", "OES_element_index_uint", "OES_fbo_render_mipmap", "OES_standard_derivatives", "OES_texture_float", "OES_texture_half_float", "OES_texture_half_float_linear", "OES_vertex_array_object", "WEBGL_color_buffer_float", "WEBGL_depth_texture", "WEBGL_draw_buffers", // WebGL 2 extensions
+  var supportedExtensions = [ // WebGL 2 extensions
   "EXT_color_buffer_float", "EXT_conservative_depth", "EXT_disjoint_timer_query_webgl2", "EXT_texture_norm16", "NV_shader_noperspective_interpolation", "WEBGL_clip_cull_distance", // WebGL 1 and WebGL 2 extensions
   "EXT_clip_control", "EXT_color_buffer_half_float", "EXT_depth_clamp", "EXT_float_blend", "EXT_polygon_offset_clamp", "EXT_texture_compression_bptc", "EXT_texture_compression_rgtc", "EXT_texture_filter_anisotropic", "KHR_parallel_shader_compile", "OES_texture_float_linear", "WEBGL_blend_func_extended", "WEBGL_compressed_texture_astc", "WEBGL_compressed_texture_etc", "WEBGL_compressed_texture_etc1", "WEBGL_compressed_texture_s3tc", "WEBGL_compressed_texture_s3tc_srgb", "WEBGL_debug_renderer_info", "WEBGL_debug_shaders", "WEBGL_lose_context", "WEBGL_multi_draw", "WEBGL_polygon_mode" ];
   // .getSupportedExtensions() can return null if context is lost, so coerce to empty array.
@@ -4699,11 +4727,10 @@ var registerPreMainLoop = f => {
 };
 
 var webglBufferSubData = (target, offset, size, data, src = HEAPU8) => {
-  if (GL.currentContext.version >= 2) {
+  if (true) {
     size && GLctx.bufferSubData(target, offset, src, data, size);
     return;
   }
-  GLctx.bufferSubData(target, offset, src.subarray(data, data + size));
 };
 
 var GL = {
@@ -4931,7 +4958,7 @@ var GL = {
       break;
 
      default:
-      if (GL.currentContext.version >= 2) {
+      if (true) {
         if (dataType == 33640 || dataType == 36255) {
           sizeBytes = 4;
           break;
@@ -4975,7 +5002,7 @@ var GL = {
       }
       canvas.getContext = fixedGetContext;
     }
-    var ctx = (webGLContextAttributes.majorVersion > 1) ? canvas.getContext("webgl2", webGLContextAttributes) : canvas.getContext("webgl", webGLContextAttributes);
+    var ctx = canvas.getContext("webgl2", webGLContextAttributes);
     if (!ctx) return 0;
     var handle = GL.registerContext(ctx, webGLContextAttributes);
     return handle;
@@ -5051,11 +5078,6 @@ var GL = {
     webgl_enable_EXT_polygon_offset_clamp(GLctx);
     webgl_enable_EXT_clip_control(GLctx);
     webgl_enable_WEBGL_polygon_mode(GLctx);
-    // Extensions that are only available in WebGL 1 (the calls will be no-ops
-    // if called on a WebGL 2 context active)
-    webgl_enable_ANGLE_instanced_arrays(GLctx);
-    webgl_enable_OES_vertex_array_object(GLctx);
-    webgl_enable_WEBGL_draw_buffers(GLctx);
     // Extensions that are available from WebGL >= 2 (no-op if called on a WebGL 1 context active)
     webgl_enable_WEBGL_draw_instanced_base_vertex_base_instance(GLctx);
     webgl_enable_WEBGL_multi_draw_instanced_base_vertex_base_instance(GLctx);
@@ -6374,7 +6396,7 @@ var _emscripten_glBlendFuncSeparate = (x0, x1, x2, x3) => GLctx.blendFuncSeparat
 var _emscripten_glBlitFramebuffer = (x0, x1, x2, x3, x4, x5, x6, x7, x8, x9) => GLctx.blitFramebuffer(x0, x1, x2, x3, x4, x5, x6, x7, x8, x9);
 
 var _emscripten_glBufferData = (target, size, data, usage) => {
-  if (GL.currentContext.version >= 2) {
+  if (true) {
     // If size is zero, WebGL would interpret uploading the whole input
     // arraybuffer (starting from given offset), which would not make sense in
     // WebAssembly, so avoid uploading if size is zero. However we must still
@@ -6386,11 +6408,6 @@ var _emscripten_glBufferData = (target, size, data, usage) => {
     }
     return;
   }
-  // N.b. here first form specifies a heap subarray, second form an integer
-  // size, so the ?: code here is polymorphic. It is advised to avoid
-  // randomly mixing both uses in calling code, to avoid any potential JS
-  // engine JIT issues.
-  GLctx.bufferData(target, data ? HEAPU8.subarray(data, data + size) : size, usage);
 };
 
 var _emscripten_glBufferSubData = (target, offset, size, data) => webglBufferSubData(target, offset, size, data);
@@ -6451,7 +6468,7 @@ var _emscripten_glCompressedTexImage2D = (target, level, internalFormat, width, 
   // final data parameter, so we simply pass a heap view starting at zero
   // effectively uploading whatever happens to be near address zero.  See
   // https://github.com/emscripten-core/emscripten/issues/19300.
-  if (GL.currentContext.version >= 2) {
+  if (true) {
     if (GLctx.currentPixelUnpackBufferBinding || !imageSize) {
       GLctx.compressedTexImage2D(target, level, internalFormat, width, height, border, imageSize, data);
       return;
@@ -6459,7 +6476,6 @@ var _emscripten_glCompressedTexImage2D = (target, level, internalFormat, width, 
     GLctx.compressedTexImage2D(target, level, internalFormat, width, height, border, HEAPU8, data, imageSize);
     return;
   }
-  GLctx.compressedTexImage2D(target, level, internalFormat, width, height, border, HEAPU8.subarray(data, data + imageSize));
 };
 
 var _emscripten_glCompressedTexImage3D = (target, level, internalFormat, width, height, depth, border, imageSize, data) => {
@@ -6471,7 +6487,7 @@ var _emscripten_glCompressedTexImage3D = (target, level, internalFormat, width, 
 };
 
 var _emscripten_glCompressedTexSubImage2D = (target, level, xoffset, yoffset, width, height, format, imageSize, data) => {
-  if (GL.currentContext.version >= 2) {
+  if (true) {
     if (GLctx.currentPixelUnpackBufferBinding || !imageSize) {
       GLctx.compressedTexSubImage2D(target, level, xoffset, yoffset, width, height, format, imageSize, data);
       return;
@@ -6479,7 +6495,6 @@ var _emscripten_glCompressedTexSubImage2D = (target, level, xoffset, yoffset, wi
     GLctx.compressedTexSubImage2D(target, level, xoffset, yoffset, width, height, format, HEAPU8, data, imageSize);
     return;
   }
-  GLctx.compressedTexSubImage2D(target, level, xoffset, yoffset, width, height, format, HEAPU8.subarray(data, data + imageSize));
 };
 
 var _emscripten_glCompressedTexSubImage3D = (target, level, xoffset, yoffset, zoffset, width, height, depth, format, imageSize, data) => {
@@ -7810,7 +7825,7 @@ var _emscripten_glGetString = name_ => {
       var webGLVersion = GLctx.getParameter(7938);
       // return GLES version string corresponding to the version of the WebGL context
       var glVersion = `OpenGL ES 2.0 (${webGLVersion})`;
-      if (GL.currentContext.version >= 2) glVersion = `OpenGL ES 3.0 (${webGLVersion})`;
+      if (true) glVersion = `OpenGL ES 3.0 (${webGLVersion})`;
       ret = stringToNewUTF8(glVersion);
       break;
 
@@ -8402,43 +8417,6 @@ var _emscripten_glQueryCounterEXT = (id, target) => {
 
 var _emscripten_glReadBuffer = x0 => GLctx.readBuffer(x0);
 
-var computeUnpackAlignedImageSize = (width, height, sizePerPixel) => {
-  function roundedToNextMultipleOf(x, y) {
-    assert((y & (y - 1)) === 0, "Unpack alignment must be a power of 2! (Allowed values per WebGL spec are 1, 2, 4 or 8)");
-    return (x + y - 1) & -y;
-  }
-  var plainRowSize = (GL.unpackRowLength || width) * sizePerPixel;
-  var alignedRowSize = roundedToNextMultipleOf(plainRowSize, GL.unpackAlignment);
-  return height * alignedRowSize;
-};
-
-var colorChannelsInGlTextureFormat = format => {
-  // Micro-optimizations for size: map format to size by subtracting smallest
-  // enum value (0x1902) from all values first.  Also omit the most common
-  // size value (1) from the list, which is assumed by formats not on the
-  // list.
-  var colorChannels = {
-    // 0x1902 /* GL_DEPTH_COMPONENT */ - 0x1902: 1,
-    // 0x1906 /* GL_ALPHA */ - 0x1902: 1,
-    5: 3,
-    6: 4,
-    // 0x1909 /* GL_LUMINANCE */ - 0x1902: 1,
-    8: 2,
-    29502: 3,
-    29504: 4,
-    // 0x1903 /* GL_RED */ - 0x1902: 1,
-    26917: 2,
-    26918: 2,
-    // 0x8D94 /* GL_RED_INTEGER */ - 0x1902: 1,
-    29846: 3,
-    29847: 4
-  };
-  if (!colorChannels[format - 6402] && format != 6402 && format != 6406 && format != 6409 && format != 6403 && format != 36244) {
-    err(`Invalid format=${ptrToString(format)} passed to function colorChannelsInGlTextureFormat()!`);
-  }
-  return colorChannels[format - 6402] || 1;
-};
-
 var heapObjectForWebGLType = type => {
   // Micro-optimization for size: Subtract lowest GL enum number (0x1400/* GL_BYTE */) from type to compare
   // smaller values for the heap, for shorter generated code size.
@@ -8459,16 +8437,8 @@ var heapObjectForWebGLType = type => {
 
 var toTypedArrayIndex = (pointer, heap) => pointer >>> (31 - Math.clz32(heap.BYTES_PER_ELEMENT));
 
-var emscriptenWebGLGetTexPixelData = (type, format, width, height, pixels) => {
-  var heap = heapObjectForWebGLType(type);
-  var sizePerPixel = colorChannelsInGlTextureFormat(format) * heap.BYTES_PER_ELEMENT;
-  var bytes = computeUnpackAlignedImageSize(width, height, sizePerPixel);
-  assert(pixels % heap.BYTES_PER_ELEMENT == 0, "Pointer to texture data passed to texture get function must be aligned to the byte size of the pixel type");
-  return heap.subarray(toTypedArrayIndex(pixels, heap), toTypedArrayIndex(pixels + bytes, heap));
-};
-
 var _emscripten_glReadPixels = (x, y, width, height, format, type, pixels) => {
-  if (GL.currentContext.version >= 2) {
+  if (true) {
     if (GLctx.currentPixelPackBufferBinding) {
       GLctx.readPixels(x, y, width, height, format, type, pixels);
       return;
@@ -8478,13 +8448,6 @@ var _emscripten_glReadPixels = (x, y, width, height, format, type, pixels) => {
     GLctx.readPixels(x, y, width, height, format, type, heap, target);
     return;
   }
-  var pixelData = emscriptenWebGLGetTexPixelData(type, format, width, height, pixels);
-  if (!pixelData) {
-    GL.recordError(1280);
-    err(`GL_INVALID_ENUM in glReadPixels: Unrecognized combination of type=${type} and format=${format}!`);
-    return;
-  }
-  GLctx.readPixels(x, y, width, height, format, type, pixelData);
 };
 
 var _emscripten_glReleaseShaderCompiler = () => {};
@@ -8546,8 +8509,53 @@ var _emscripten_glStencilOp = (x0, x1, x2) => GLctx.stencilOp(x0, x1, x2);
 
 var _emscripten_glStencilOpSeparate = (x0, x1, x2, x3) => GLctx.stencilOpSeparate(x0, x1, x2, x3);
 
+var computeUnpackAlignedImageSize = (width, height, sizePerPixel) => {
+  function roundedToNextMultipleOf(x, y) {
+    assert((y & (y - 1)) === 0, "Unpack alignment must be a power of 2! (Allowed values per WebGL spec are 1, 2, 4 or 8)");
+    return (x + y - 1) & -y;
+  }
+  var plainRowSize = (GL.unpackRowLength || width) * sizePerPixel;
+  var alignedRowSize = roundedToNextMultipleOf(plainRowSize, GL.unpackAlignment);
+  return height * alignedRowSize;
+};
+
+var colorChannelsInGlTextureFormat = format => {
+  // Micro-optimizations for size: map format to size by subtracting smallest
+  // enum value (0x1902) from all values first.  Also omit the most common
+  // size value (1) from the list, which is assumed by formats not on the
+  // list.
+  var colorChannels = {
+    // 0x1902 /* GL_DEPTH_COMPONENT */ - 0x1902: 1,
+    // 0x1906 /* GL_ALPHA */ - 0x1902: 1,
+    5: 3,
+    6: 4,
+    // 0x1909 /* GL_LUMINANCE */ - 0x1902: 1,
+    8: 2,
+    29502: 3,
+    29504: 4,
+    // 0x1903 /* GL_RED */ - 0x1902: 1,
+    26917: 2,
+    26918: 2,
+    // 0x8D94 /* GL_RED_INTEGER */ - 0x1902: 1,
+    29846: 3,
+    29847: 4
+  };
+  if (!colorChannels[format - 6402] && format != 6402 && format != 6406 && format != 6409 && format != 6403 && format != 36244) {
+    err(`Invalid format=${ptrToString(format)} passed to function colorChannelsInGlTextureFormat()!`);
+  }
+  return colorChannels[format - 6402] || 1;
+};
+
+var emscriptenWebGLGetTexPixelData = (type, format, width, height, pixels) => {
+  var heap = heapObjectForWebGLType(type);
+  var sizePerPixel = colorChannelsInGlTextureFormat(format) * heap.BYTES_PER_ELEMENT;
+  var bytes = computeUnpackAlignedImageSize(width, height, sizePerPixel);
+  assert(pixels % heap.BYTES_PER_ELEMENT == 0, "Pointer to texture data passed to texture get function must be aligned to the byte size of the pixel type");
+  return heap.subarray(toTypedArrayIndex(pixels, heap), toTypedArrayIndex(pixels + bytes, heap));
+};
+
 var _emscripten_glTexImage2D = (target, level, internalFormat, width, height, border, format, type, pixels) => {
-  if (GL.currentContext.version >= 2) {
+  if (true) {
     if (GLctx.currentPixelUnpackBufferBinding) {
       GLctx.texImage2D(target, level, internalFormat, width, height, border, format, type, pixels);
       return;
@@ -8593,7 +8601,7 @@ var _emscripten_glTexStorage2D = (x0, x1, x2, x3, x4) => GLctx.texStorage2D(x0, 
 var _emscripten_glTexStorage3D = (x0, x1, x2, x3, x4, x5) => GLctx.texStorage3D(x0, x1, x2, x3, x4, x5);
 
 var _emscripten_glTexSubImage2D = (target, level, xoffset, yoffset, width, height, format, type, pixels) => {
-  if (GL.currentContext.version >= 2) {
+  if (true) {
     if (GLctx.currentPixelUnpackBufferBinding) {
       GLctx.texSubImage2D(target, level, xoffset, yoffset, width, height, format, type, pixels);
       return;
@@ -8634,25 +8642,11 @@ var _emscripten_glUniform1f = (location, v0) => {
   GLctx.uniform1f(webglGetUniformLocation(location), v0);
 };
 
-var miniTempWebGLFloatBuffers = [];
-
 var _emscripten_glUniform1fv = (location, count, value) => {
   GL.validateGLObjectID(GLctx.currentProgram.uniformLocsById, location, "glUniform1fv", "location");
   assert((value & 3) == 0, "pointer passed to glUniform1fv must be 4-byte aligned");
-  if (GL.currentContext.version >= 2) {
-    count && GLctx.uniform1fv(webglGetUniformLocation(location), HEAPF32, ((value) >> 2), count);
-    return;
-  }
-  if (count <= 288) {
-    // avoid allocation when uploading few enough uniforms
-    var view = miniTempWebGLFloatBuffers[count];
-    for (var i = 0; i < count; ++i) {
-      view[i] = HEAPF32[SAFE_HEAP_INDEX(HEAPF32, (((value) + (4 * i)) >> 2), "loading")];
-    }
-  } else {
-    var view = HEAPF32.subarray((((value) >> 2)), ((value + count * 4) >> 2));
-  }
-  GLctx.uniform1fv(webglGetUniformLocation(location), view);
+  assert(GL.currentContext.version >= 2);
+  count && GLctx.uniform1fv(webglGetUniformLocation(location), HEAPF32, ((value) >> 2), count);
 };
 
 var _emscripten_glUniform1i = (location, v0) => {
@@ -8660,25 +8654,11 @@ var _emscripten_glUniform1i = (location, v0) => {
   GLctx.uniform1i(webglGetUniformLocation(location), v0);
 };
 
-var miniTempWebGLIntBuffers = [];
-
 var _emscripten_glUniform1iv = (location, count, value) => {
   GL.validateGLObjectID(GLctx.currentProgram.uniformLocsById, location, "glUniform1iv", "location");
   assert((value & 3) == 0, "pointer passed to glUniform1iv must be 4-byte aligned");
-  if (GL.currentContext.version >= 2) {
-    count && GLctx.uniform1iv(webglGetUniformLocation(location), HEAP32, ((value) >> 2), count);
-    return;
-  }
-  if (count <= 288) {
-    // avoid allocation when uploading few enough uniforms
-    var view = miniTempWebGLIntBuffers[count];
-    for (var i = 0; i < count; ++i) {
-      view[i] = HEAP32[SAFE_HEAP_INDEX(HEAP32, (((value) + (4 * i)) >> 2), "loading")];
-    }
-  } else {
-    var view = HEAP32.subarray((((value) >> 2)), ((value + count * 4) >> 2));
-  }
-  GLctx.uniform1iv(webglGetUniformLocation(location), view);
+  assert(GL.currentContext.version >= 2);
+  count && GLctx.uniform1iv(webglGetUniformLocation(location), HEAP32, ((value) >> 2), count);
 };
 
 var _emscripten_glUniform1ui = (location, v0) => {
@@ -8700,22 +8680,8 @@ var _emscripten_glUniform2f = (location, v0, v1) => {
 var _emscripten_glUniform2fv = (location, count, value) => {
   GL.validateGLObjectID(GLctx.currentProgram.uniformLocsById, location, "glUniform2fv", "location");
   assert((value & 3) == 0, "pointer passed to glUniform2fv must be 4-byte aligned");
-  if (GL.currentContext.version >= 2) {
-    count && GLctx.uniform2fv(webglGetUniformLocation(location), HEAPF32, ((value) >> 2), count * 2);
-    return;
-  }
-  if (count <= 144) {
-    // avoid allocation when uploading few enough uniforms
-    count *= 2;
-    var view = miniTempWebGLFloatBuffers[count];
-    for (var i = 0; i < count; i += 2) {
-      view[i] = HEAPF32[SAFE_HEAP_INDEX(HEAPF32, (((value) + (4 * i)) >> 2), "loading")];
-      view[i + 1] = HEAPF32[SAFE_HEAP_INDEX(HEAPF32, (((value) + (4 * i + 4)) >> 2), "loading")];
-    }
-  } else {
-    var view = HEAPF32.subarray((((value) >> 2)), ((value + count * 8) >> 2));
-  }
-  GLctx.uniform2fv(webglGetUniformLocation(location), view);
+  assert(GL.currentContext.version >= 2);
+  count && GLctx.uniform2fv(webglGetUniformLocation(location), HEAPF32, ((value) >> 2), count * 2);
 };
 
 var _emscripten_glUniform2i = (location, v0, v1) => {
@@ -8726,22 +8692,8 @@ var _emscripten_glUniform2i = (location, v0, v1) => {
 var _emscripten_glUniform2iv = (location, count, value) => {
   GL.validateGLObjectID(GLctx.currentProgram.uniformLocsById, location, "glUniform2iv", "location");
   assert((value & 3) == 0, "pointer passed to glUniform2iv must be 4-byte aligned");
-  if (GL.currentContext.version >= 2) {
-    count && GLctx.uniform2iv(webglGetUniformLocation(location), HEAP32, ((value) >> 2), count * 2);
-    return;
-  }
-  if (count <= 144) {
-    // avoid allocation when uploading few enough uniforms
-    count *= 2;
-    var view = miniTempWebGLIntBuffers[count];
-    for (var i = 0; i < count; i += 2) {
-      view[i] = HEAP32[SAFE_HEAP_INDEX(HEAP32, (((value) + (4 * i)) >> 2), "loading")];
-      view[i + 1] = HEAP32[SAFE_HEAP_INDEX(HEAP32, (((value) + (4 * i + 4)) >> 2), "loading")];
-    }
-  } else {
-    var view = HEAP32.subarray((((value) >> 2)), ((value + count * 8) >> 2));
-  }
-  GLctx.uniform2iv(webglGetUniformLocation(location), view);
+  assert(GL.currentContext.version >= 2);
+  count && GLctx.uniform2iv(webglGetUniformLocation(location), HEAP32, ((value) >> 2), count * 2);
 };
 
 var _emscripten_glUniform2ui = (location, v0, v1) => {
@@ -8763,23 +8715,8 @@ var _emscripten_glUniform3f = (location, v0, v1, v2) => {
 var _emscripten_glUniform3fv = (location, count, value) => {
   GL.validateGLObjectID(GLctx.currentProgram.uniformLocsById, location, "glUniform3fv", "location");
   assert((value % 4) == 0, "pointer passed to glUniform3fv must be 4-byte aligned");
-  if (GL.currentContext.version >= 2) {
-    count && GLctx.uniform3fv(webglGetUniformLocation(location), HEAPF32, ((value) >> 2), count * 3);
-    return;
-  }
-  if (count <= 96) {
-    // avoid allocation when uploading few enough uniforms
-    count *= 3;
-    var view = miniTempWebGLFloatBuffers[count];
-    for (var i = 0; i < count; i += 3) {
-      view[i] = HEAPF32[SAFE_HEAP_INDEX(HEAPF32, (((value) + (4 * i)) >> 2), "loading")];
-      view[i + 1] = HEAPF32[SAFE_HEAP_INDEX(HEAPF32, (((value) + (4 * i + 4)) >> 2), "loading")];
-      view[i + 2] = HEAPF32[SAFE_HEAP_INDEX(HEAPF32, (((value) + (4 * i + 8)) >> 2), "loading")];
-    }
-  } else {
-    var view = HEAPF32.subarray((((value) >> 2)), ((value + count * 12) >> 2));
-  }
-  GLctx.uniform3fv(webglGetUniformLocation(location), view);
+  assert(GL.currentContext.version >= 2);
+  count && GLctx.uniform3fv(webglGetUniformLocation(location), HEAPF32, ((value) >> 2), count * 3);
 };
 
 var _emscripten_glUniform3i = (location, v0, v1, v2) => {
@@ -8790,23 +8727,8 @@ var _emscripten_glUniform3i = (location, v0, v1, v2) => {
 var _emscripten_glUniform3iv = (location, count, value) => {
   GL.validateGLObjectID(GLctx.currentProgram.uniformLocsById, location, "glUniform3iv", "location");
   assert((value & 3) == 0, "pointer passed to glUniform3iv must be 4-byte aligned");
-  if (GL.currentContext.version >= 2) {
-    count && GLctx.uniform3iv(webglGetUniformLocation(location), HEAP32, ((value) >> 2), count * 3);
-    return;
-  }
-  if (count <= 96) {
-    // avoid allocation when uploading few enough uniforms
-    count *= 3;
-    var view = miniTempWebGLIntBuffers[count];
-    for (var i = 0; i < count; i += 3) {
-      view[i] = HEAP32[SAFE_HEAP_INDEX(HEAP32, (((value) + (4 * i)) >> 2), "loading")];
-      view[i + 1] = HEAP32[SAFE_HEAP_INDEX(HEAP32, (((value) + (4 * i + 4)) >> 2), "loading")];
-      view[i + 2] = HEAP32[SAFE_HEAP_INDEX(HEAP32, (((value) + (4 * i + 8)) >> 2), "loading")];
-    }
-  } else {
-    var view = HEAP32.subarray((((value) >> 2)), ((value + count * 12) >> 2));
-  }
-  GLctx.uniform3iv(webglGetUniformLocation(location), view);
+  assert(GL.currentContext.version >= 2);
+  count && GLctx.uniform3iv(webglGetUniformLocation(location), HEAP32, ((value) >> 2), count * 3);
 };
 
 var _emscripten_glUniform3ui = (location, v0, v1, v2) => {
@@ -8828,28 +8750,8 @@ var _emscripten_glUniform4f = (location, v0, v1, v2, v3) => {
 var _emscripten_glUniform4fv = (location, count, value) => {
   GL.validateGLObjectID(GLctx.currentProgram.uniformLocsById, location, "glUniform4fv", "location");
   assert((value & 3) == 0, "pointer passed to glUniform4fv must be 4-byte aligned");
-  if (GL.currentContext.version >= 2) {
-    count && GLctx.uniform4fv(webglGetUniformLocation(location), HEAPF32, ((value) >> 2), count * 4);
-    return;
-  }
-  if (count <= 72) {
-    // avoid allocation when uploading few enough uniforms
-    var view = miniTempWebGLFloatBuffers[4 * count];
-    // hoist the heap out of the loop for size and for pthreads+growth.
-    var heap = HEAPF32;
-    value = ((value) >> 2);
-    count *= 4;
-    for (var i = 0; i < count; i += 4) {
-      var dst = value + i;
-      view[i] = heap[dst];
-      view[i + 1] = heap[dst + 1];
-      view[i + 2] = heap[dst + 2];
-      view[i + 3] = heap[dst + 3];
-    }
-  } else {
-    var view = HEAPF32.subarray((((value) >> 2)), ((value + count * 16) >> 2));
-  }
-  GLctx.uniform4fv(webglGetUniformLocation(location), view);
+  assert(GL.currentContext.version >= 2);
+  count && GLctx.uniform4fv(webglGetUniformLocation(location), HEAPF32, ((value) >> 2), count * 4);
 };
 
 var _emscripten_glUniform4i = (location, v0, v1, v2, v3) => {
@@ -8860,24 +8762,8 @@ var _emscripten_glUniform4i = (location, v0, v1, v2, v3) => {
 var _emscripten_glUniform4iv = (location, count, value) => {
   GL.validateGLObjectID(GLctx.currentProgram.uniformLocsById, location, "glUniform4iv", "location");
   assert((value & 3) == 0, "pointer passed to glUniform4iv must be 4-byte aligned");
-  if (GL.currentContext.version >= 2) {
-    count && GLctx.uniform4iv(webglGetUniformLocation(location), HEAP32, ((value) >> 2), count * 4);
-    return;
-  }
-  if (count <= 72) {
-    // avoid allocation when uploading few enough uniforms
-    count *= 4;
-    var view = miniTempWebGLIntBuffers[count];
-    for (var i = 0; i < count; i += 4) {
-      view[i] = HEAP32[SAFE_HEAP_INDEX(HEAP32, (((value) + (4 * i)) >> 2), "loading")];
-      view[i + 1] = HEAP32[SAFE_HEAP_INDEX(HEAP32, (((value) + (4 * i + 4)) >> 2), "loading")];
-      view[i + 2] = HEAP32[SAFE_HEAP_INDEX(HEAP32, (((value) + (4 * i + 8)) >> 2), "loading")];
-      view[i + 3] = HEAP32[SAFE_HEAP_INDEX(HEAP32, (((value) + (4 * i + 12)) >> 2), "loading")];
-    }
-  } else {
-    var view = HEAP32.subarray((((value) >> 2)), ((value + count * 16) >> 2));
-  }
-  GLctx.uniform4iv(webglGetUniformLocation(location), view);
+  assert(GL.currentContext.version >= 2);
+  count && GLctx.uniform4iv(webglGetUniformLocation(location), HEAP32, ((value) >> 2), count * 4);
 };
 
 var _emscripten_glUniform4ui = (location, v0, v1, v2, v3) => {
@@ -8900,24 +8786,8 @@ var _emscripten_glUniformBlockBinding = (program, uniformBlockIndex, uniformBloc
 var _emscripten_glUniformMatrix2fv = (location, count, transpose, value) => {
   GL.validateGLObjectID(GLctx.currentProgram.uniformLocsById, location, "glUniformMatrix2fv", "location");
   assert((value & 3) == 0, "pointer passed to glUniformMatrix2fv must be 4-byte aligned");
-  if (GL.currentContext.version >= 2) {
-    count && GLctx.uniformMatrix2fv(webglGetUniformLocation(location), !!transpose, HEAPF32, ((value) >> 2), count * 4);
-    return;
-  }
-  if (count <= 72) {
-    // avoid allocation when uploading few enough uniforms
-    count *= 4;
-    var view = miniTempWebGLFloatBuffers[count];
-    for (var i = 0; i < count; i += 4) {
-      view[i] = HEAPF32[SAFE_HEAP_INDEX(HEAPF32, (((value) + (4 * i)) >> 2), "loading")];
-      view[i + 1] = HEAPF32[SAFE_HEAP_INDEX(HEAPF32, (((value) + (4 * i + 4)) >> 2), "loading")];
-      view[i + 2] = HEAPF32[SAFE_HEAP_INDEX(HEAPF32, (((value) + (4 * i + 8)) >> 2), "loading")];
-      view[i + 3] = HEAPF32[SAFE_HEAP_INDEX(HEAPF32, (((value) + (4 * i + 12)) >> 2), "loading")];
-    }
-  } else {
-    var view = HEAPF32.subarray((((value) >> 2)), ((value + count * 16) >> 2));
-  }
-  GLctx.uniformMatrix2fv(webglGetUniformLocation(location), !!transpose, view);
+  assert(GL.currentContext.version >= 2);
+  count && GLctx.uniformMatrix2fv(webglGetUniformLocation(location), !!transpose, HEAPF32, ((value) >> 2), count * 4);
 };
 
 var _emscripten_glUniformMatrix2x3fv = (location, count, transpose, value) => {
@@ -8935,29 +8805,8 @@ var _emscripten_glUniformMatrix2x4fv = (location, count, transpose, value) => {
 var _emscripten_glUniformMatrix3fv = (location, count, transpose, value) => {
   GL.validateGLObjectID(GLctx.currentProgram.uniformLocsById, location, "glUniformMatrix3fv", "location");
   assert((value & 3) == 0, "pointer passed to glUniformMatrix3fv must be 4-byte aligned");
-  if (GL.currentContext.version >= 2) {
-    count && GLctx.uniformMatrix3fv(webglGetUniformLocation(location), !!transpose, HEAPF32, ((value) >> 2), count * 9);
-    return;
-  }
-  if (count <= 32) {
-    // avoid allocation when uploading few enough uniforms
-    count *= 9;
-    var view = miniTempWebGLFloatBuffers[count];
-    for (var i = 0; i < count; i += 9) {
-      view[i] = HEAPF32[SAFE_HEAP_INDEX(HEAPF32, (((value) + (4 * i)) >> 2), "loading")];
-      view[i + 1] = HEAPF32[SAFE_HEAP_INDEX(HEAPF32, (((value) + (4 * i + 4)) >> 2), "loading")];
-      view[i + 2] = HEAPF32[SAFE_HEAP_INDEX(HEAPF32, (((value) + (4 * i + 8)) >> 2), "loading")];
-      view[i + 3] = HEAPF32[SAFE_HEAP_INDEX(HEAPF32, (((value) + (4 * i + 12)) >> 2), "loading")];
-      view[i + 4] = HEAPF32[SAFE_HEAP_INDEX(HEAPF32, (((value) + (4 * i + 16)) >> 2), "loading")];
-      view[i + 5] = HEAPF32[SAFE_HEAP_INDEX(HEAPF32, (((value) + (4 * i + 20)) >> 2), "loading")];
-      view[i + 6] = HEAPF32[SAFE_HEAP_INDEX(HEAPF32, (((value) + (4 * i + 24)) >> 2), "loading")];
-      view[i + 7] = HEAPF32[SAFE_HEAP_INDEX(HEAPF32, (((value) + (4 * i + 28)) >> 2), "loading")];
-      view[i + 8] = HEAPF32[SAFE_HEAP_INDEX(HEAPF32, (((value) + (4 * i + 32)) >> 2), "loading")];
-    }
-  } else {
-    var view = HEAPF32.subarray((((value) >> 2)), ((value + count * 36) >> 2));
-  }
-  GLctx.uniformMatrix3fv(webglGetUniformLocation(location), !!transpose, view);
+  assert(GL.currentContext.version >= 2);
+  count && GLctx.uniformMatrix3fv(webglGetUniformLocation(location), !!transpose, HEAPF32, ((value) >> 2), count * 9);
 };
 
 var _emscripten_glUniformMatrix3x2fv = (location, count, transpose, value) => {
@@ -8975,40 +8824,8 @@ var _emscripten_glUniformMatrix3x4fv = (location, count, transpose, value) => {
 var _emscripten_glUniformMatrix4fv = (location, count, transpose, value) => {
   GL.validateGLObjectID(GLctx.currentProgram.uniformLocsById, location, "glUniformMatrix4fv", "location");
   assert((value & 3) == 0, "pointer passed to glUniformMatrix4fv must be 4-byte aligned");
-  if (GL.currentContext.version >= 2) {
-    count && GLctx.uniformMatrix4fv(webglGetUniformLocation(location), !!transpose, HEAPF32, ((value) >> 2), count * 16);
-    return;
-  }
-  if (count <= 18) {
-    // avoid allocation when uploading few enough uniforms
-    var view = miniTempWebGLFloatBuffers[16 * count];
-    // hoist the heap out of the loop for size and for pthreads+growth.
-    var heap = HEAPF32;
-    value = ((value) >> 2);
-    count *= 16;
-    for (var i = 0; i < count; i += 16) {
-      var dst = value + i;
-      view[i] = heap[dst];
-      view[i + 1] = heap[dst + 1];
-      view[i + 2] = heap[dst + 2];
-      view[i + 3] = heap[dst + 3];
-      view[i + 4] = heap[dst + 4];
-      view[i + 5] = heap[dst + 5];
-      view[i + 6] = heap[dst + 6];
-      view[i + 7] = heap[dst + 7];
-      view[i + 8] = heap[dst + 8];
-      view[i + 9] = heap[dst + 9];
-      view[i + 10] = heap[dst + 10];
-      view[i + 11] = heap[dst + 11];
-      view[i + 12] = heap[dst + 12];
-      view[i + 13] = heap[dst + 13];
-      view[i + 14] = heap[dst + 14];
-      view[i + 15] = heap[dst + 15];
-    }
-  } else {
-    var view = HEAPF32.subarray((((value) >> 2)), ((value + count * 64) >> 2));
-  }
-  GLctx.uniformMatrix4fv(webglGetUniformLocation(location), !!transpose, view);
+  assert(GL.currentContext.version >= 2);
+  count && GLctx.uniformMatrix4fv(webglGetUniformLocation(location), !!transpose, HEAPF32, ((value) >> 2), count * 16);
 };
 
 var _emscripten_glUniformMatrix4x2fv = (location, count, transpose, value) => {
@@ -9981,12 +9798,6 @@ function _fd_write(fd, iov, iovcnt, pnum) {
   }
 }
 
-var _glClear = _emscripten_glClear;
-
-var _glClearColor = _emscripten_glClearColor;
-
-var _glViewport = _emscripten_glViewport;
-
 var autoResumeAudioContext = ctx => {
   for (var event of [ "keydown", "mousedown", "touchstart" ]) {
     for (var element of [ document, document.getElementById("canvas") ]) {
@@ -10035,20 +9846,6 @@ MainLoop.init();
 
 for (let i = 0; i < 32; ++i) tempFixedLengthArray.push(new Array(i));
 
-var miniTempWebGLFloatBuffersStorage = new Float32Array(288);
-
-// Create GL_POOL_TEMP_BUFFERS_SIZE+1 temporary buffers, for uploads of size 0 through GL_POOL_TEMP_BUFFERS_SIZE inclusive
-for (/**@suppress{duplicate}*/ var i = 0; i <= 288; ++i) {
-  miniTempWebGLFloatBuffers[i] = miniTempWebGLFloatBuffersStorage.subarray(0, i);
-}
-
-var miniTempWebGLIntBuffersStorage = new Int32Array(288);
-
-// Create GL_POOL_TEMP_BUFFERS_SIZE+1 temporary buffers, for uploads of size 0 through GL_POOL_TEMP_BUFFERS_SIZE inclusive
-for (/**@suppress{duplicate}*/ var i = 0; i <= 288; ++i) {
-  miniTempWebGLIntBuffers[i] = miniTempWebGLIntBuffersStorage.subarray(0, i);
-}
-
 // End JS library code
 // include: postlibrary.js
 // This file is included after the automatically-generated JS library code
@@ -10094,11 +9891,11 @@ Module["requestFullscreen"] = requestFullscreen;
 
 Module["createContext"] = createContext;
 
-var missingLibrarySymbols = [ "writeI53ToI64Clamped", "writeI53ToI64Signaling", "writeI53ToU64Clamped", "writeI53ToU64Signaling", "convertI32PairToI53", "convertI32PairToI53Checked", "convertU32PairToI53", "getTempRet0", "setTempRet0", "createNamedFunction", "zeroMemory", "withStackSave", "inetPton4", "inetNtop4", "inetPton6", "inetNtop6", "readSockaddr", "writeSockaddr", "getDynCaller", "runtimeKeepalivePush", "runtimeKeepalivePop", "asmjsMangle", "HandleAllocator", "addOnInit", "addOnPostCtor", "addOnPreMain", "STACK_SIZE", "STACK_ALIGN", "POINTER_SIZE", "ASSERTIONS", "ccall", "cwrap", "convertJsFunctionToWasm", "getEmptyTableSlot", "updateTableMap", "getFunctionAddress", "addFunction", "removeFunction", "intArrayToString", "AsciiToString", "stringToAscii", "UTF16ToString", "stringToUTF16", "lengthBytesUTF16", "UTF32ToString", "stringToUTF32", "lengthBytesUTF32", "writeArrayToMemory", "fillDeviceOrientationEventData", "registerDeviceOrientationEventCallback", "fillDeviceMotionEventData", "registerDeviceMotionEventCallback", "screenOrientation", "fillOrientationChangeEventData", "registerOrientationChangeEventCallback", "hideEverythingExceptGivenElement", "restoreHiddenElements", "softFullscreenResizeWebGLRenderTarget", "registerPointerlockErrorEventCallback", "fillBatteryEventData", "registerBatteryEventCallback", "jsStackTrace", "getCallstack", "convertPCtoSourceLocation", "wasiRightsToMuslOFlags", "wasiOFlagsToMuslOFlags", "setImmediateWrapped", "safeRequestAnimationFrame", "clearImmediateWrapped", "registerPostMainLoop", "getPromise", "makePromise", "addPromise", "idsToPromises", "makePromiseCallback", "uncaughtExceptionCount", "ExceptionInfo", "findMatchingCatch", "incrementUncaughtExceptionCount", "decrementUncaughtExceptionCount", "Browser_asyncPrepareDataCounter", "isLeapYear", "ydayFromDate", "arraySum", "addDays", "getSocketFromFD", "getSocketAddress", "FS_mkdirTree", "_setNetworkCallback", "writeGLArray", "registerWebGlEventCallback", "runAndAbortIfError", "writeStringToMemory", "writeAsciiToMemory", "allocateUTF8", "allocateUTF8OnStack", "demangle", "stackTrace", "getNativeTypeSize" ];
+var missingLibrarySymbols = [ "writeI53ToI64Clamped", "writeI53ToI64Signaling", "writeI53ToU64Clamped", "writeI53ToU64Signaling", "convertI32PairToI53", "convertI32PairToI53Checked", "convertU32PairToI53", "getTempRet0", "setTempRet0", "createNamedFunction", "zeroMemory", "withStackSave", "inetPton4", "inetNtop4", "inetPton6", "inetNtop6", "readSockaddr", "writeSockaddr", "getDynCaller", "runtimeKeepalivePush", "runtimeKeepalivePop", "asmjsMangle", "HandleAllocator", "addOnInit", "addOnPostCtor", "addOnPreMain", "STACK_SIZE", "STACK_ALIGN", "POINTER_SIZE", "ASSERTIONS", "ccall", "cwrap", "convertJsFunctionToWasm", "getEmptyTableSlot", "updateTableMap", "getFunctionAddress", "addFunction", "removeFunction", "intArrayToString", "AsciiToString", "stringToAscii", "UTF16ToString", "stringToUTF16", "lengthBytesUTF16", "UTF32ToString", "stringToUTF32", "lengthBytesUTF32", "writeArrayToMemory", "fillDeviceOrientationEventData", "registerDeviceOrientationEventCallback", "fillDeviceMotionEventData", "registerDeviceMotionEventCallback", "screenOrientation", "fillOrientationChangeEventData", "registerOrientationChangeEventCallback", "hideEverythingExceptGivenElement", "restoreHiddenElements", "softFullscreenResizeWebGLRenderTarget", "registerPointerlockErrorEventCallback", "fillBatteryEventData", "registerBatteryEventCallback", "jsStackTrace", "getCallstack", "convertPCtoSourceLocation", "wasiRightsToMuslOFlags", "wasiOFlagsToMuslOFlags", "setImmediateWrapped", "safeRequestAnimationFrame", "clearImmediateWrapped", "registerPostMainLoop", "getPromise", "makePromise", "addPromise", "idsToPromises", "makePromiseCallback", "findMatchingCatch", "incrementUncaughtExceptionCount", "decrementUncaughtExceptionCount", "Browser_asyncPrepareDataCounter", "isLeapYear", "ydayFromDate", "arraySum", "addDays", "getSocketFromFD", "getSocketAddress", "FS_mkdirTree", "_setNetworkCallback", "writeGLArray", "registerWebGlEventCallback", "runAndAbortIfError", "writeStringToMemory", "writeAsciiToMemory", "allocateUTF8", "allocateUTF8OnStack", "demangle", "stackTrace", "getNativeTypeSize" ];
 
 missingLibrarySymbols.forEach(missingLibrarySymbol);
 
-var unexportedSymbols = [ "run", "out", "err", "callMain", "abort", "wasmExports", "writeStackCookie", "checkStackCookie", "writeI53ToI64", "readI53FromI64", "readI53FromU64", "INT53_MAX", "INT53_MIN", "bigintToI53Checked", "HEAP8", "HEAPU8", "HEAP16", "HEAPU16", "HEAP32", "HEAPU32", "HEAPF32", "HEAPF64", "HEAP64", "HEAPU64", "stackSave", "stackRestore", "stackAlloc", "ptrToString", "exitJS", "getHeapMax", "growMemory", "ENV", "setStackLimits", "ERRNO_CODES", "strError", "DNS", "Protocols", "Sockets", "timers", "warnOnce", "readEmAsmArgsArray", "readEmAsmArgs", "runEmAsmFunction", "runMainThreadEmAsm", "jstoi_q", "getExecutableName", "autoResumeAudioContext", "dynCall", "handleException", "keepRuntimeAlive", "callUserCallback", "maybeExit", "asyncLoad", "alignMemory", "mmapAlloc", "wasmTable", "wasmMemory", "getUniqueRunDependency", "noExitRuntime", "addRunDependency", "removeRunDependency", "addOnPreRun", "addOnExit", "addOnPostRun", "freeTableIndexes", "functionsInTableMap", "setValue", "getValue", "PATH", "PATH_FS", "UTF8Decoder", "UTF8ArrayToString", "UTF8ToString", "stringToUTF8Array", "stringToUTF8", "lengthBytesUTF8", "intArrayFromString", "UTF16Decoder", "stringToNewUTF8", "stringToUTF8OnStack", "JSEvents", "registerKeyEventCallback", "specialHTMLTargets", "maybeCStringToJsString", "findEventTarget", "findCanvasEventTarget", "getBoundingClientRect", "fillMouseEventData", "registerMouseEventCallback", "registerWheelEventCallback", "registerUiEventCallback", "registerFocusEventCallback", "fillFullscreenChangeEventData", "registerFullscreenChangeEventCallback", "callCanvasResizedCallback", "JSEvents_requestFullscreen", "JSEvents_resizeCanvasForFullscreen", "registerRestoreOldStyle", "setLetterbox", "currentFullscreenStrategy", "restoreOldWindowedStyle", "doRequestFullscreen", "fillPointerlockChangeEventData", "registerPointerlockChangeEventCallback", "requestPointerLock", "fillVisibilityChangeEventData", "registerVisibilityChangeEventCallback", "registerTouchEventCallback", "fillGamepadEventData", "registerGamepadEventCallback", "registerBeforeUnloadEventCallback", "setCanvasElementSize", "getCanvasElementSize", "UNWIND_CACHE", "ExitStatus", "getEnvStrings", "checkWasiClock", "doReadv", "doWritev", "initRandomFill", "randomFill", "safeSetTimeout", "emSetImmediate", "emClearImmediate_deps", "emClearImmediate", "registerPreMainLoop", "promiseMap", "exceptionCaught", "Browser", "setCanvasSize", "getUserMedia", "getPreloadedImageData__data", "wget", "MONTH_DAYS_REGULAR", "MONTH_DAYS_LEAP", "MONTH_DAYS_REGULAR_CUMULATIVE", "MONTH_DAYS_LEAP_CUMULATIVE", "SYSCALLS", "preloadPlugins", "FS_createPreloadedFile", "FS_preloadFile", "FS_modeStringToFlags", "FS_getMode", "FS_fileDataToTypedArray", "FS_stdin_getChar_buffer", "FS_stdin_getChar", "FS_unlink", "FS_createPath", "FS_createDevice", "FS_readFile", "FS", "FS_root", "FS_mounts", "FS_devices", "FS_streams", "FS_nextInode", "FS_nameTable", "FS_currentPath", "FS_initialized", "FS_ignorePermissions", "FS_filesystems", "FS_syncFSRequests", "FS_lookupPath", "FS_getPath", "FS_hashName", "FS_hashAddNode", "FS_hashRemoveNode", "FS_lookupNode", "FS_createNode", "FS_destroyNode", "FS_isRoot", "FS_isMountpoint", "FS_isFile", "FS_isDir", "FS_isLink", "FS_isChrdev", "FS_isBlkdev", "FS_isFIFO", "FS_isSocket", "FS_flagsToPermissionString", "FS_nodePermissions", "FS_mayLookup", "FS_mayCreate", "FS_mayDelete", "FS_mayOpen", "FS_checkOpExists", "FS_nextfd", "FS_getStreamChecked", "FS_getStream", "FS_createStream", "FS_closeStream", "FS_dupStream", "FS_doSetAttr", "FS_chrdev_stream_ops", "FS_major", "FS_minor", "FS_makedev", "FS_registerDevice", "FS_getDevice", "FS_getMounts", "FS_syncfs", "FS_mount", "FS_unmount", "FS_lookup", "FS_mknod", "FS_statfs", "FS_statfsStream", "FS_statfsNode", "FS_create", "FS_mkdir", "FS_mkdev", "FS_symlink", "FS_link", "FS_rename", "FS_rmdir", "FS_readdir", "FS_readlink", "FS_stat", "FS_fstat", "FS_lstat", "FS_doChmod", "FS_chmod", "FS_lchmod", "FS_fchmod", "FS_doChown", "FS_chown", "FS_lchown", "FS_fchown", "FS_doTruncate", "FS_truncate", "FS_ftruncate", "FS_utime", "FS_open", "FS_close", "FS_isClosed", "FS_llseek", "FS_read", "FS_write", "FS_mmap", "FS_msync", "FS_ioctl", "FS_writeFile", "FS_cwd", "FS_chdir", "FS_createDefaultDirectories", "FS_createDefaultDevices", "FS_createSpecialDirectories", "FS_createStandardStreams", "FS_staticInit", "FS_init", "FS_quit", "FS_findObject", "FS_analyzePath", "FS_createFile", "FS_createDataFile", "FS_forceLoadFile", "FS_createLazyFile", "MEMFS", "TTY", "PIPEFS", "SOCKFS", "tempFixedLengthArray", "miniTempWebGLFloatBuffers", "miniTempWebGLIntBuffers", "heapObjectForWebGLType", "toTypedArrayIndex", "webgl_enable_ANGLE_instanced_arrays", "webgl_enable_OES_vertex_array_object", "webgl_enable_WEBGL_draw_buffers", "webgl_enable_WEBGL_multi_draw", "webgl_enable_EXT_polygon_offset_clamp", "webgl_enable_EXT_clip_control", "webgl_enable_WEBGL_polygon_mode", "GL", "emscriptenWebGLGet", "computeUnpackAlignedImageSize", "colorChannelsInGlTextureFormat", "emscriptenWebGLGetTexPixelData", "emscriptenWebGLGetUniform", "webglGetProgramUniformLocation", "webglGetUniformLocation", "webglPrepareUniformLocationsBeforeFirstUse", "webglGetLeftBracePos", "emscriptenWebGLGetVertexAttrib", "__glGetActiveAttribOrUniform", "emscriptenWebGLGetBufferBinding", "emscriptenWebGLValidateMapBufferTarget", "AL", "GLUT", "EGL", "GLEW", "IDBStore", "emscriptenWebGLGetIndexed", "webgl_enable_WEBGL_draw_instanced_base_vertex_base_instance", "webgl_enable_WEBGL_multi_draw_instanced_base_vertex_base_instance", "print", "printErr", "jstoi_s" ];
+var unexportedSymbols = [ "run", "out", "err", "callMain", "abort", "wasmExports", "writeStackCookie", "checkStackCookie", "writeI53ToI64", "readI53FromI64", "readI53FromU64", "INT53_MAX", "INT53_MIN", "bigintToI53Checked", "HEAP8", "HEAPU8", "HEAP16", "HEAPU16", "HEAP32", "HEAPU32", "HEAPF32", "HEAPF64", "HEAP64", "HEAPU64", "stackSave", "stackRestore", "stackAlloc", "ptrToString", "exitJS", "getHeapMax", "growMemory", "ENV", "setStackLimits", "ERRNO_CODES", "strError", "DNS", "Protocols", "Sockets", "timers", "warnOnce", "readEmAsmArgsArray", "readEmAsmArgs", "runEmAsmFunction", "runMainThreadEmAsm", "jstoi_q", "getExecutableName", "autoResumeAudioContext", "dynCall", "handleException", "keepRuntimeAlive", "callUserCallback", "maybeExit", "asyncLoad", "alignMemory", "mmapAlloc", "wasmTable", "wasmMemory", "getUniqueRunDependency", "noExitRuntime", "addRunDependency", "removeRunDependency", "addOnPreRun", "addOnExit", "addOnPostRun", "freeTableIndexes", "functionsInTableMap", "setValue", "getValue", "PATH", "PATH_FS", "UTF8Decoder", "UTF8ArrayToString", "UTF8ToString", "stringToUTF8Array", "stringToUTF8", "lengthBytesUTF8", "intArrayFromString", "UTF16Decoder", "stringToNewUTF8", "stringToUTF8OnStack", "JSEvents", "registerKeyEventCallback", "specialHTMLTargets", "maybeCStringToJsString", "findEventTarget", "findCanvasEventTarget", "getBoundingClientRect", "fillMouseEventData", "registerMouseEventCallback", "registerWheelEventCallback", "registerUiEventCallback", "registerFocusEventCallback", "fillFullscreenChangeEventData", "registerFullscreenChangeEventCallback", "callCanvasResizedCallback", "JSEvents_requestFullscreen", "JSEvents_resizeCanvasForFullscreen", "registerRestoreOldStyle", "setLetterbox", "currentFullscreenStrategy", "restoreOldWindowedStyle", "doRequestFullscreen", "fillPointerlockChangeEventData", "registerPointerlockChangeEventCallback", "requestPointerLock", "fillVisibilityChangeEventData", "registerVisibilityChangeEventCallback", "registerTouchEventCallback", "fillGamepadEventData", "registerGamepadEventCallback", "registerBeforeUnloadEventCallback", "setCanvasElementSize", "getCanvasElementSize", "UNWIND_CACHE", "ExitStatus", "getEnvStrings", "checkWasiClock", "doReadv", "doWritev", "initRandomFill", "randomFill", "safeSetTimeout", "emSetImmediate", "emClearImmediate_deps", "emClearImmediate", "registerPreMainLoop", "promiseMap", "uncaughtExceptionCount", "exceptionCaught", "ExceptionInfo", "Browser", "setCanvasSize", "getUserMedia", "getPreloadedImageData__data", "wget", "MONTH_DAYS_REGULAR", "MONTH_DAYS_LEAP", "MONTH_DAYS_REGULAR_CUMULATIVE", "MONTH_DAYS_LEAP_CUMULATIVE", "SYSCALLS", "preloadPlugins", "FS_createPreloadedFile", "FS_preloadFile", "FS_modeStringToFlags", "FS_getMode", "FS_fileDataToTypedArray", "FS_stdin_getChar_buffer", "FS_stdin_getChar", "FS_unlink", "FS_createPath", "FS_createDevice", "FS_readFile", "FS", "FS_root", "FS_mounts", "FS_devices", "FS_streams", "FS_nextInode", "FS_nameTable", "FS_currentPath", "FS_initialized", "FS_ignorePermissions", "FS_filesystems", "FS_syncFSRequests", "FS_lookupPath", "FS_getPath", "FS_hashName", "FS_hashAddNode", "FS_hashRemoveNode", "FS_lookupNode", "FS_createNode", "FS_destroyNode", "FS_isRoot", "FS_isMountpoint", "FS_isFile", "FS_isDir", "FS_isLink", "FS_isChrdev", "FS_isBlkdev", "FS_isFIFO", "FS_isSocket", "FS_flagsToPermissionString", "FS_nodePermissions", "FS_mayLookup", "FS_mayCreate", "FS_mayDelete", "FS_mayOpen", "FS_checkOpExists", "FS_nextfd", "FS_getStreamChecked", "FS_getStream", "FS_createStream", "FS_closeStream", "FS_dupStream", "FS_doSetAttr", "FS_chrdev_stream_ops", "FS_major", "FS_minor", "FS_makedev", "FS_registerDevice", "FS_getDevice", "FS_getMounts", "FS_syncfs", "FS_mount", "FS_unmount", "FS_lookup", "FS_mknod", "FS_statfs", "FS_statfsStream", "FS_statfsNode", "FS_create", "FS_mkdir", "FS_mkdev", "FS_symlink", "FS_link", "FS_rename", "FS_rmdir", "FS_readdir", "FS_readlink", "FS_stat", "FS_fstat", "FS_lstat", "FS_doChmod", "FS_chmod", "FS_lchmod", "FS_fchmod", "FS_doChown", "FS_chown", "FS_lchown", "FS_fchown", "FS_doTruncate", "FS_truncate", "FS_ftruncate", "FS_utime", "FS_open", "FS_close", "FS_isClosed", "FS_llseek", "FS_read", "FS_write", "FS_mmap", "FS_msync", "FS_ioctl", "FS_writeFile", "FS_cwd", "FS_chdir", "FS_createDefaultDirectories", "FS_createDefaultDevices", "FS_createSpecialDirectories", "FS_createStandardStreams", "FS_staticInit", "FS_init", "FS_quit", "FS_findObject", "FS_analyzePath", "FS_createFile", "FS_createDataFile", "FS_forceLoadFile", "FS_createLazyFile", "MEMFS", "TTY", "PIPEFS", "SOCKFS", "tempFixedLengthArray", "miniTempWebGLFloatBuffers", "miniTempWebGLIntBuffers", "heapObjectForWebGLType", "toTypedArrayIndex", "webgl_enable_WEBGL_multi_draw", "webgl_enable_EXT_polygon_offset_clamp", "webgl_enable_EXT_clip_control", "webgl_enable_WEBGL_polygon_mode", "GL", "emscriptenWebGLGet", "computeUnpackAlignedImageSize", "colorChannelsInGlTextureFormat", "emscriptenWebGLGetTexPixelData", "emscriptenWebGLGetUniform", "webglGetProgramUniformLocation", "webglGetUniformLocation", "webglPrepareUniformLocationsBeforeFirstUse", "webglGetLeftBracePos", "emscriptenWebGLGetVertexAttrib", "__glGetActiveAttribOrUniform", "emscriptenWebGLGetBufferBinding", "emscriptenWebGLValidateMapBufferTarget", "AL", "GLUT", "EGL", "GLEW", "IDBStore", "emscriptenWebGLGetIndexed", "webgl_enable_WEBGL_draw_instanced_base_vertex_base_instance", "webgl_enable_WEBGL_multi_draw_instanced_base_vertex_base_instance", "print", "printErr", "jstoi_s" ];
 
 unexportedSymbols.forEach(unexportedRuntimeSymbol);
 
@@ -10137,7 +9934,15 @@ function checkIncomingModuleAPI() {
 }
 
 var ASM_CONSTS = {
-  117633: () => {
+  130740: $0 => {
+    var str = UTF8ToString($0) + "\n\n" + "Abort/Retry/Ignore/AlwaysIgnore? [ariA] :";
+    var reply = window.prompt(str, "i");
+    if (reply === null) {
+      reply = "i";
+    }
+    return reply.length === 1 ? reply.charCodeAt(0) : -1;
+  },
+  130955: () => {
     if (typeof (AudioContext) !== "undefined") {
       return true;
     } else if (typeof (webkitAudioContext) !== "undefined") {
@@ -10145,7 +9950,7 @@ var ASM_CONSTS = {
     }
     return false;
   },
-  117780: () => {
+  131102: () => {
     if ((typeof (navigator.mediaDevices) !== "undefined") && (typeof (navigator.mediaDevices.getUserMedia) !== "undefined")) {
       return true;
     } else if (typeof (navigator.webkitGetUserMedia) !== "undefined") {
@@ -10153,7 +9958,7 @@ var ASM_CONSTS = {
     }
     return false;
   },
-  118014: $0 => {
+  131336: $0 => {
     if (typeof (Module["SDL2"]) === "undefined") {
       Module["SDL2"] = {};
     }
@@ -10177,11 +9982,11 @@ var ASM_CONSTS = {
     }
     return SDL2.audioContext === undefined ? -1 : 0;
   },
-  118566: () => {
+  131888: () => {
     var SDL2 = Module["SDL2"];
     return SDL2.audioContext.sampleRate;
   },
-  118634: ($0, $1, $2, $3) => {
+  131956: ($0, $1, $2, $3) => {
     var SDL2 = Module["SDL2"];
     var have_microphone = function(stream) {
       if (SDL2.capture.silenceTimer !== undefined) {
@@ -10223,7 +10028,7 @@ var ASM_CONSTS = {
       }, have_microphone, no_microphone);
     }
   },
-  120327: ($0, $1, $2, $3) => {
+  133649: ($0, $1, $2, $3) => {
     var SDL2 = Module["SDL2"];
     SDL2.audio.scriptProcessorNode = SDL2.audioContext["createScriptProcessor"]($1, 0, $0);
     SDL2.audio.scriptProcessorNode["onaudioprocess"] = function(e) {
@@ -10255,7 +10060,7 @@ var ASM_CONSTS = {
       SDL2.audio.silenceTimer = setInterval(silence_callback, ($1 / SDL2.audioContext.sampleRate) * 1e3);
     }
   },
-  121502: ($0, $1) => {
+  134824: ($0, $1) => {
     var SDL2 = Module["SDL2"];
     var numChannels = SDL2.capture.currentCaptureBuffer.numberOfChannels;
     for (var c = 0; c < numChannels; ++c) {
@@ -10274,7 +10079,7 @@ var ASM_CONSTS = {
       }
     }
   },
-  122107: ($0, $1) => {
+  135429: ($0, $1) => {
     var SDL2 = Module["SDL2"];
     var buf = $0 >>> 2;
     var numChannels = SDL2.audio.currentOutputBuffer["numberOfChannels"];
@@ -10288,7 +10093,7 @@ var ASM_CONSTS = {
       }
     }
   },
-  122596: $0 => {
+  135918: $0 => {
     var SDL2 = Module["SDL2"];
     if ($0) {
       if (SDL2.capture.silenceTimer !== undefined) {
@@ -10322,7 +10127,7 @@ var ASM_CONSTS = {
       SDL2.audioContext = undefined;
     }
   },
-  123602: ($0, $1, $2) => {
+  136924: ($0, $1, $2) => {
     var w = $0;
     var h = $1;
     var pixels = $2;
@@ -10393,7 +10198,7 @@ var ASM_CONSTS = {
     }
     SDL2.ctx.putImageData(SDL2.image, 0, 0);
   },
-  125068: ($0, $1, $2, $3, $4) => {
+  138390: ($0, $1, $2, $3, $4) => {
     var w = $0;
     var h = $1;
     var hot_x = $2;
@@ -10430,26 +10235,26 @@ var ASM_CONSTS = {
     stringToUTF8(url, urlBuf, url.length + 1);
     return urlBuf;
   },
-  126056: $0 => {
+  139378: $0 => {
     if (Module["canvas"]) {
       Module["canvas"].style["cursor"] = UTF8ToString($0);
     }
   },
-  126139: () => {
+  139461: () => {
     if (Module["canvas"]) {
       Module["canvas"].style["cursor"] = "none";
     }
   },
-  126208: () => window.innerWidth,
-  126238: () => window.innerHeight
+  139530: () => window.innerWidth,
+  139560: () => window.innerHeight
 };
 
 // Imports from the Wasm binary.
-var _main = Module["_main"] = makeInvalidEarlyAccess("_main");
-
 var _malloc = makeInvalidEarlyAccess("_malloc");
 
 var _free = makeInvalidEarlyAccess("_free");
+
+var _main = Module["_main"] = makeInvalidEarlyAccess("_main");
 
 var _strerror = makeInvalidEarlyAccess("_strerror");
 
@@ -10484,9 +10289,9 @@ var wasmMemory = makeInvalidEarlyAccess("wasmMemory");
 var wasmTable = makeInvalidEarlyAccess("wasmTable");
 
 function assignWasmExports(wasmExports) {
-  assert(typeof wasmExports["__main_argc_argv"] != "undefined", "missing Wasm export: __main_argc_argv");
   assert(typeof wasmExports["malloc"] != "undefined", "missing Wasm export: malloc");
   assert(typeof wasmExports["free"] != "undefined", "missing Wasm export: free");
+  assert(typeof wasmExports["__main_argc_argv"] != "undefined", "missing Wasm export: __main_argc_argv");
   assert(typeof wasmExports["strerror"] != "undefined", "missing Wasm export: strerror");
   assert(typeof wasmExports["fflush"] != "undefined", "missing Wasm export: fflush");
   assert(typeof wasmExports["emscripten_stack_get_end"] != "undefined", "missing Wasm export: emscripten_stack_get_end");
@@ -10501,9 +10306,9 @@ function assignWasmExports(wasmExports) {
   assert(typeof wasmExports["__set_stack_limits"] != "undefined", "missing Wasm export: __set_stack_limits");
   assert(typeof wasmExports["memory"] != "undefined", "missing Wasm export: memory");
   assert(typeof wasmExports["__indirect_function_table"] != "undefined", "missing Wasm export: __indirect_function_table");
-  _main = Module["_main"] = createExportWrapper("__main_argc_argv", wasmExports["__main_argc_argv"], 2);
   _malloc = createExportWrapper("malloc", wasmExports["malloc"], 1);
   _free = createExportWrapper("free", wasmExports["free"], 1);
+  _main = Module["_main"] = createExportWrapper("__main_argc_argv", wasmExports["__main_argc_argv"], 2);
   _strerror = createExportWrapper("strerror", wasmExports["strerror"], 1);
   _fflush = createExportWrapper("fflush", wasmExports["fflush"], 1);
   _emscripten_stack_get_end = wasmExports["emscripten_stack_get_end"];
@@ -10521,6 +10326,8 @@ function assignWasmExports(wasmExports) {
 }
 
 var wasmImports = {
+  /** @export */ __assert_fail: ___assert_fail,
+  /** @export */ __cxa_throw: ___cxa_throw,
   /** @export */ __handle_stack_overflow: ___handle_stack_overflow,
   /** @export */ __syscall_fcntl64: ___syscall_fcntl64,
   /** @export */ __syscall_fstat64: ___syscall_fstat64,
@@ -10874,13 +10681,11 @@ var wasmImports = {
   /** @export */ emscripten_sleep: _emscripten_sleep,
   /** @export */ environ_get: _environ_get,
   /** @export */ environ_sizes_get: _environ_sizes_get,
+  /** @export */ exit: _exit,
   /** @export */ fd_close: _fd_close,
   /** @export */ fd_read: _fd_read,
   /** @export */ fd_seek: _fd_seek,
   /** @export */ fd_write: _fd_write,
-  /** @export */ glClear: _glClear,
-  /** @export */ glClearColor: _glClearColor,
-  /** @export */ glViewport: _glViewport,
   /** @export */ segfault
 };
 

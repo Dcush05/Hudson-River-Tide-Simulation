@@ -5,14 +5,13 @@
 	#include "platform_win32.h"
 	#include <glad/glad.h>
 	typedef Platform_Win32 Platform_Handle;
-	#define WIN32_PLATFORM_ENABLED 1;
+	#define WIN32_PLATFORM_ENABLED 1
 	typedef void Application_Loop_Callback_Func_Handle;
 #elif __EMSCRIPTEN__
 	#include "platform_web.h"
 	typedef Platform_Web Platform_Handle;
-	#define WEB_PLATFORM_ENABLED 1;
+	#define WEB_PLATFORM_ENABLED 1
 	typedef void Application_Loop_Callback_Func_Handle; // return type, always void
-	typedef em_callback_func Platform_Web_Main_Loop_Fn;  // separate: for emscripten_set_main_loop
 
 #else
 

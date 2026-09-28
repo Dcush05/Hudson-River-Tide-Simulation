@@ -7,17 +7,19 @@
 
 void window_initialize_web(Window_Web* window, const char* window_name, uint64_t window_flags, uint32_t x, uint32_t y, uint32_t w, uint32_t h, bool enable_vsync)
 {
-
-	window->window_name = window_name;
-	window->window_handle = SDL_CreateWindow(window->window_name.c_str(), x,y,w,h, window_flags);
-	window->enable_vsync = enable_vsync;
-
 	SDL_SetHint(SDL_HINT_EMSCRIPTEN_KEYBOARD_ELEMENT, "#canvas");
 	if(SDL_Init(SDL_INIT_VIDEO) < 0)
 	{
 		fprintf(stderr, "Unable to initialize SDL: %s", SDL_GetError());
 	//	assert(1, "FAILED!");
 	}
+
+
+	window->window_name = window_name;
+	window->window_handle = SDL_CreateWindow(window->window_name.c_str(), x,y,w,h, window_flags);
+	window->width = w;
+	window->height = h;
+	window->enable_vsync = enable_vsync;
 
 
 	emscripten_set_keydown_callback(EMSCRIPTEN_EVENT_TARGET_DOCUMENT, nullptr, 1, nullptr);
@@ -28,6 +30,13 @@ void window_initialize_web(Window_Web* window, const char* window_name, uint64_t
 
 
 	window->gl_context = SDL_GL_CreateContext(window->window_handle);
+	if (!gladLoadGLLoader((GLADloadproc)SDL_GL_GetProcAddress)) {
+        printf("Failed to initialize GLAD\n");
+        SDL_GL_DeleteContext(window->gl_context);
+        SDL_DestroyWindow(window->window_handle);
+        SDL_Quit();
+        return;
+    }
 	SDL_GL_SetSwapInterval(window->enable_vsync);
 
 

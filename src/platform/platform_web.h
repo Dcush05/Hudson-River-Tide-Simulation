@@ -1,7 +1,7 @@
 #pragma once
 
 #include <SDL2/SDL.h>
-#include <SDL2/SDL_opengl.h>
+#include <glad/glad.h>
 #include <cstdint>
 #include <string>
 #include "platform_events.h"
@@ -21,7 +21,7 @@ struct Window_Web
 	std::string window_name;
 	Window_Handle window_handle;
 	GL_Context_Handle gl_context;
-	uint32_t x,y,w,h;
+	uint32_t x,y,width,height;
 	uint32_t client_width, client_height;
 	bool is_window_open;
 	bool enable_vsync;

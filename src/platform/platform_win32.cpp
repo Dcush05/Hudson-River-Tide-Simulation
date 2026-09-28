@@ -1,9 +1,10 @@
 #include "platform_win32.h"
 #include "platform_events.h"
+#include <winuser.h>
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 #include <cassert>
-
+static bool window_resize = false;
 LRESULT CALLBACK WindowProc(HWND hwnd, UINT u_msg, WPARAM w_param, LPARAM l_param)
 {
 	switch(u_msg)
@@ -16,6 +17,9 @@ LRESULT CALLBACK WindowProc(HWND hwnd, UINT u_msg, WPARAM w_param, LPARAM l_para
 		//		restore_mouse();
 	//		else
 	//			hide_and_confine_mouse(hwnd);	
+		break;
+		case WM_SIZE:
+			window_resize = true;
 		break;
 		case WM_LBUTTONDOWN:
 	//		SetCapture(hwnd);
@@ -189,6 +193,28 @@ void window_initialize_win32(Window_Win32* window, const char* window_name, uint
 
 	
 }
+
+
+uint32_t window_get_current_width(Window_Win32* window)
+{
+
+	RECT window_rect;
+	GetWindowRect(window->window_handle, &window_rect);
+	window->width  = (float)(window_rect.right - window_rect.left);
+	return window->width;
+
+}
+
+uint32_t window_get_current_height(Window_Win32* window)
+{
+
+	RECT window_rect;
+	GetWindowRect(window->window_handle, &window_rect);
+	window->height = (float)(window_rect.bottom - window_rect.top);
+	return window->height;
+
+}
+
 void window_set_vsync(Window_Win32* window, bool enable_vsync)
 {
 	window->enable_vsync = enable_vsync;
@@ -249,8 +275,17 @@ bool event_window_dispatch(Event_Win32* event, Event_State state)
 	if(event->event_handle.message == event_state_translate(state))
 	{
 		if(event->event_handle.message == WM_QUIT)
+		{
 			is_pressed = true;
+		}	
 	}
+	if(window_resize && state == SYS_RESIZE)
+	{
+		is_pressed = true;
+		window_resize = false;
+
+	}
+
 	return is_pressed;
 }
 bool event_key_handle(Event_Win32* event, Event_Key_Type type, Event_State state)
@@ -289,6 +324,8 @@ int event_state_translate(Event_State state)
 			return WM_MOUSEMOVE;
 		case SYS_QUIT:
 			return WM_QUIT;
+		case SYS_RESIZE:
+			return WM_SIZE;
 	}
 	
 }
