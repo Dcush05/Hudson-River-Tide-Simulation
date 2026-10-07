@@ -1220,3 +1220,135 @@ events:
         
       exitCode: 0
 ...
+
+---
+events:
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "include/curl/CMake/Macros.cmake:44 (try_compile)"
+      - "include/curl/CMakeLists.txt:214 (curl_internal_test)"
+    directories:
+      source: "C:/Users/scors/OneDrive/Desktop/SchoolStuff/SWE/Hudson-River-Tide-Simulation/build/native/include/curl/CMakeFiles/CMakeTmp"
+      binary: "C:/Users/scors/OneDrive/Desktop/SchoolStuff/SWE/Hudson-River-Tide-Simulation/build/native/include/curl/CMakeFiles/CMakeTmp"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "C:/Program Files/LLVM/bin/clang-scan-deps.exe"
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-O0 -g -Xclang -gcodeview"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "C:/Users/scors/OneDrive/Desktop/SchoolStuff/SWE/Hudson-River-Tide-Simulation/include/curl/CMake"
+    buildResult:
+      variable: "HAVE_WIN32_WINNT"
+      cached: true
+      stdout: |
+        Change Dir: 'C:/Users/scors/OneDrive/Desktop/SchoolStuff/SWE/Hudson-River-Tide-Simulation/build/native/include/curl/CMakeFiles/CMakeTmp'
+        
+        Run Build Command(s): C:/Users/scors/AppData/Local/Microsoft/WinGet/Packages/Ninja-build.Ninja_Microsoft.Winget.Source_8wekyb3d8bbwe/ninja.exe -v cmTC_8012e
+        [1/2] C:\\PROGRA~1\\LLVM\\bin\\clang.exe -DHAVE_WIN32_WINNT -DWIN32_LEAN_AND_MEAN  -O0 -g -Xclang -gcodeview -D_DEBUG -D_DLL -D_MT -Xclang --dependent-lib=msvcrtd -MD -MT CMakeFiles/cmTC_8012e.dir/CurlTests.c.obj -MF CMakeFiles\\cmTC_8012e.dir\\CurlTests.c.obj.d -o CMakeFiles/cmTC_8012e.dir/CurlTests.c.obj -c C:/Users/scors/OneDrive/Desktop/SchoolStuff/SWE/Hudson-River-Tide-Simulation/include/curl/CMake/CurlTests.c
+        C:/Users/scors/OneDrive/Desktop/SchoolStuff/SWE/Hudson-River-Tide-Simulation/include/curl/CMake/CurlTests.c:367:9: warning: _WIN32_WINNT=0x0A00 [-W#pragma-messages]
+          367 | #pragma message("_WIN32_WINNT=" expand(_WIN32_WINNT))
+              |         ^
+        1 warning generated.
+        [2/2] C:\\WINDOWS\\system32\\cmd.exe /C "cd . && C:\\PROGRA~1\\LLVM\\bin\\clang.exe -nostartfiles -nostdlib -O0 -g -Xclang -gcodeview -D_DEBUG -D_DLL -D_MT -Xclang --dependent-lib=msvcrtd -Xlinker /subsystem:console -fuse-ld=lld-link CMakeFiles/cmTC_8012e.dir/CurlTests.c.obj -o cmTC_8012e.exe -Xlinker /MANIFEST:EMBED -Xlinker /implib:cmTC_8012e.lib -Xlinker /pdb:cmTC_8012e.pdb -Xlinker /version:0.0   -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32 -loldnames  && cd ."
+        
+      exitCode: 0
+...
+
+---
+events:
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "include/curl/CMake/Macros.cmake:44 (try_compile)"
+      - "include/curl/CMakeLists.txt:214 (curl_internal_test)"
+    directories:
+      source: "C:/Users/scors/OneDrive/Desktop/SchoolStuff/SWE/Hudson-River-Tide-Simulation/build/native/include/curl/CMakeFiles/CMakeTmp"
+      binary: "C:/Users/scors/OneDrive/Desktop/SchoolStuff/SWE/Hudson-River-Tide-Simulation/build/native/include/curl/CMakeFiles/CMakeTmp"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "C:/Program Files/LLVM/bin/clang-scan-deps.exe"
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-O0 -g -Xclang -gcodeview"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "C:/Users/scors/OneDrive/Desktop/SchoolStuff/SWE/Hudson-River-Tide-Simulation/include/curl/CMake"
+    buildResult:
+      variable: "HAVE_WIN32_WINNT"
+      cached: true
+      stdout: |
+        Change Dir: 'C:/Users/scors/OneDrive/Desktop/SchoolStuff/SWE/Hudson-River-Tide-Simulation/build/native/include/curl/CMakeFiles/CMakeTmp'
+        
+        Run Build Command(s): C:/Users/scors/AppData/Local/Microsoft/WinGet/Packages/Ninja-build.Ninja_Microsoft.Winget.Source_8wekyb3d8bbwe/ninja.exe -v cmTC_5ae04
+        [1/2] C:\\PROGRA~1\\LLVM\\bin\\clang.exe -DHAVE_WIN32_WINNT -DWIN32_LEAN_AND_MEAN  -O0 -g -Xclang -gcodeview -D_DEBUG -D_DLL -D_MT -Xclang --dependent-lib=msvcrtd -MD -MT CMakeFiles/cmTC_5ae04.dir/CurlTests.c.obj -MF CMakeFiles\\cmTC_5ae04.dir\\CurlTests.c.obj.d -o CMakeFiles/cmTC_5ae04.dir/CurlTests.c.obj -c C:/Users/scors/OneDrive/Desktop/SchoolStuff/SWE/Hudson-River-Tide-Simulation/include/curl/CMake/CurlTests.c
+        C:/Users/scors/OneDrive/Desktop/SchoolStuff/SWE/Hudson-River-Tide-Simulation/include/curl/CMake/CurlTests.c:367:9: warning: _WIN32_WINNT=0x0A00 [-W#pragma-messages]
+          367 | #pragma message("_WIN32_WINNT=" expand(_WIN32_WINNT))
+              |         ^
+        1 warning generated.
+        [2/2] C:\\WINDOWS\\system32\\cmd.exe /C "cd . && C:\\PROGRA~1\\LLVM\\bin\\clang.exe -nostartfiles -nostdlib -O0 -g -Xclang -gcodeview -D_DEBUG -D_DLL -D_MT -Xclang --dependent-lib=msvcrtd -Xlinker /subsystem:console -fuse-ld=lld-link CMakeFiles/cmTC_5ae04.dir/CurlTests.c.obj -o cmTC_5ae04.exe -Xlinker /MANIFEST:EMBED -Xlinker /implib:cmTC_5ae04.lib -Xlinker /pdb:cmTC_5ae04.pdb -Xlinker /version:0.0   -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32 -loldnames  && cd ."
+        
+      exitCode: 0
+...
+
+---
+events:
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "include/curl/CMake/Macros.cmake:44 (try_compile)"
+      - "include/curl/CMakeLists.txt:214 (curl_internal_test)"
+    directories:
+      source: "C:/Users/scors/OneDrive/Desktop/SchoolStuff/SWE/Hudson-River-Tide-Simulation/build/native/include/curl/CMakeFiles/CMakeTmp"
+      binary: "C:/Users/scors/OneDrive/Desktop/SchoolStuff/SWE/Hudson-River-Tide-Simulation/build/native/include/curl/CMakeFiles/CMakeTmp"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "C:/Program Files/LLVM/bin/clang-scan-deps.exe"
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-O0 -g -Xclang -gcodeview"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "C:/Users/scors/OneDrive/Desktop/SchoolStuff/SWE/Hudson-River-Tide-Simulation/include/curl/CMake"
+    buildResult:
+      variable: "HAVE_WIN32_WINNT"
+      cached: true
+      stdout: |
+        Change Dir: 'C:/Users/scors/OneDrive/Desktop/SchoolStuff/SWE/Hudson-River-Tide-Simulation/build/native/include/curl/CMakeFiles/CMakeTmp'
+        
+        Run Build Command(s): C:/Users/scors/AppData/Local/Microsoft/WinGet/Packages/Ninja-build.Ninja_Microsoft.Winget.Source_8wekyb3d8bbwe/ninja.exe -v cmTC_8af53
+        [1/2] C:\\PROGRA~1\\LLVM\\bin\\clang.exe -DHAVE_WIN32_WINNT -DWIN32_LEAN_AND_MEAN  -O0 -g -Xclang -gcodeview -D_DEBUG -D_DLL -D_MT -Xclang --dependent-lib=msvcrtd -MD -MT CMakeFiles/cmTC_8af53.dir/CurlTests.c.obj -MF CMakeFiles\\cmTC_8af53.dir\\CurlTests.c.obj.d -o CMakeFiles/cmTC_8af53.dir/CurlTests.c.obj -c C:/Users/scors/OneDrive/Desktop/SchoolStuff/SWE/Hudson-River-Tide-Simulation/include/curl/CMake/CurlTests.c
+        C:/Users/scors/OneDrive/Desktop/SchoolStuff/SWE/Hudson-River-Tide-Simulation/include/curl/CMake/CurlTests.c:367:9: warning: _WIN32_WINNT=0x0A00 [-W#pragma-messages]
+          367 | #pragma message("_WIN32_WINNT=" expand(_WIN32_WINNT))
+              |         ^
+        1 warning generated.
+        [2/2] C:\\WINDOWS\\system32\\cmd.exe /C "cd . && C:\\PROGRA~1\\LLVM\\bin\\clang.exe -nostartfiles -nostdlib -O0 -g -Xclang -gcodeview -D_DEBUG -D_DLL -D_MT -Xclang --dependent-lib=msvcrtd -Xlinker /subsystem:console -fuse-ld=lld-link CMakeFiles/cmTC_8af53.dir/CurlTests.c.obj -o cmTC_8af53.exe -Xlinker /MANIFEST:EMBED -Xlinker /implib:cmTC_8af53.lib -Xlinker /pdb:cmTC_8af53.pdb -Xlinker /version:0.0   -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32 -loldnames  && cd ."
+        
+      exitCode: 0
+...
+
+---
+events:
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "include/curl/CMake/Macros.cmake:44 (try_compile)"
+      - "include/curl/CMakeLists.txt:214 (curl_internal_test)"
+    directories:
+      source: "C:/Users/scors/OneDrive/Desktop/SchoolStuff/SWE/Hudson-River-Tide-Simulation/build/native/include/curl/CMakeFiles/CMakeTmp"
+      binary: "C:/Users/scors/OneDrive/Desktop/SchoolStuff/SWE/Hudson-River-Tide-Simulation/build/native/include/curl/CMakeFiles/CMakeTmp"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "C:/Program Files/LLVM/bin/clang-scan-deps.exe"
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-O0 -g -Xclang -gcodeview"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "C:/Users/scors/OneDrive/Desktop/SchoolStuff/SWE/Hudson-River-Tide-Simulation/include/curl/CMake"
+    buildResult:
+      variable: "HAVE_WIN32_WINNT"
+      cached: true
+      stdout: |
+        Change Dir: 'C:/Users/scors/OneDrive/Desktop/SchoolStuff/SWE/Hudson-River-Tide-Simulation/build/native/include/curl/CMakeFiles/CMakeTmp'
+        
+        Run Build Command(s): C:/Users/scors/AppData/Local/Microsoft/WinGet/Packages/Ninja-build.Ninja_Microsoft.Winget.Source_8wekyb3d8bbwe/ninja.exe -v cmTC_b1558
+        [1/2] C:\\PROGRA~1\\LLVM\\bin\\clang.exe -DHAVE_WIN32_WINNT -DWIN32_LEAN_AND_MEAN  -O0 -g -Xclang -gcodeview -D_DEBUG -D_DLL -D_MT -Xclang --dependent-lib=msvcrtd -MD -MT CMakeFiles/cmTC_b1558.dir/CurlTests.c.obj -MF CMakeFiles\\cmTC_b1558.dir\\CurlTests.c.obj.d -o CMakeFiles/cmTC_b1558.dir/CurlTests.c.obj -c C:/Users/scors/OneDrive/Desktop/SchoolStuff/SWE/Hudson-River-Tide-Simulation/include/curl/CMake/CurlTests.c
+        C:/Users/scors/OneDrive/Desktop/SchoolStuff/SWE/Hudson-River-Tide-Simulation/include/curl/CMake/CurlTests.c:367:9: warning: _WIN32_WINNT=0x0A00 [-W#pragma-messages]
+          367 | #pragma message("_WIN32_WINNT=" expand(_WIN32_WINNT))
+              |         ^
+        1 warning generated.
+        [2/2] C:\\WINDOWS\\system32\\cmd.exe /C "cd . && C:\\PROGRA~1\\LLVM\\bin\\clang.exe -nostartfiles -nostdlib -O0 -g -Xclang -gcodeview -D_DEBUG -D_DLL -D_MT -Xclang --dependent-lib=msvcrtd -Xlinker /subsystem:console -fuse-ld=lld-link CMakeFiles/cmTC_b1558.dir/CurlTests.c.obj -o cmTC_b1558.exe -Xlinker /MANIFEST:EMBED -Xlinker /implib:cmTC_b1558.lib -Xlinker /pdb:cmTC_b1558.pdb -Xlinker /version:0.0   -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32 -loldnames  && cd ."
+        
+      exitCode: 0
+...

@@ -1,0 +1,344 @@
+#include "Object.hpp"
+#include <cfloat>
+#include <cstdio>
+
+#define TINYOBJ_LOADER_C_IMPLEMENTATION
+#include "tinyobj_loader_c.h"
+
+inline void calc_norms(float N[3], float v0[3], float v1[3], float v2[3])
+{
+	  float v10[3];
+	  float v20[3];
+	  float len2;
+
+	  v10[0] = v1[0] - v0[0];
+	  v10[1] = v1[1] - v0[1];
+	  v10[2] = v1[2] - v0[2];
+
+	  v20[0] = v2[0] - v0[0];
+	  v20[1] = v2[1] - v0[1];
+	  v20[2] = v2[2] - v0[2];
+
+	  N[0] = v20[1] * v10[2] - v20[2] * v10[1];
+	  N[1] = v20[2] * v10[0] - v20[0] * v10[2];
+	  N[2] = v20[0] * v10[1] - v20[1] * v10[0];
+
+	  len2 = N[0] * N[0] + N[1] * N[1] + N[2] * N[2];
+	  if (len2 > 0.0f) {
+		float len = (float)sqrt((double)len2);
+
+		N[0] /= len;
+		N[1] /= len;
+		N[2] /= len; 
+
+		
+	}
+}
+
+static void my_file_reader(
+    void* ctx,
+    const char* filename,
+    int is_mtl,
+    const char* obj_filename,
+    char** out_buf,
+    size_t* out_len)
+{
+    printf("Attempting to read: %s (is_mtl: %d)\n", filename, is_mtl);
+    
+    FILE* file = fopen(filename, "rb");
+	
+	if (!file) {
+        fprintf(stderr, "Failed to open %s: %s\n", filename, strerror(errno));
+        *out_buf = NULL;
+        *out_len = 0;
+        return;
+    }
+    
+    printf("File opened successfully\n");
+    
+    fseek(file, 0, SEEK_END);
+    long len = ftell(file);
+    printf("File size: %ld bytes\n", len);
+    
+    if (len <= 0) {
+        fprintf(stderr, "File is empty or ftell failed\n");
+        fclose(file);
+        *out_buf = NULL;
+        *out_len = 0;
+        return;
+    }
+    
+    fseek(file, 0, SEEK_SET);
+    
+    char* data = (char*)malloc(len + 1);
+    if (!data) {
+        fclose(file);
+        fprintf(stderr, "Failed to allocate buffer for %ld bytes\n", len);
+        *out_buf = NULL;
+        *out_len = 0;
+        return;
+    }
+    
+    size_t bytes_read = fread(data, 1, len, file);
+    printf("Bytes read: %zu of %ld\n", bytes_read, len);
+    
+    if (bytes_read != (size_t)len) {
+        fprintf(stderr, "Failed to read complete file. Expected %ld, got %zu\n", len, bytes_read);
+        free(data);
+        fclose(file);
+        *out_buf = NULL;
+        *out_len = 0;
+        return;
+    }
+    
+    data[len] = '\0';
+    fclose(file);
+    
+    // Debug: print first few lines of the file
+   /* printf("First 200 characters of file:\n");
+    for (int i = 0; i < len && i < 200; i++) {
+        if (data[i] == '\n') {
+            printf("\\n");
+        } else if (data[i] == '\r') {
+            printf("\\r");
+        } else if (data[i] >= 32 && data[i] <= 126) {
+            printf("%c", data[i]);
+        } else {
+            printf("[%02x]", (unsigned char)data[i]);
+        }
+    }*/
+    printf("\n");
+    
+    *out_buf = data;
+    *out_len = (size_t)len;
+    
+    printf("Successfully read %zu bytes from %s\n", (size_t)len, filename);
+
+}
+
+
+Object object_init()
+{
+	Object obj = (Object){};
+	
+	obj.mesh.max_position[0] = -FLT_MAX;
+	obj.mesh.max_position[1] = -FLT_MAX;
+	obj.mesh.max_position[2] = -FLT_MAX;
+
+
+	obj.mesh.min_position[0] = FLT_MAX;
+	obj.mesh.min_position[1] = FLT_MAX;
+	obj.mesh.min_position[2] = FLT_MAX;
+
+
+	return obj;
+}
+void object_generate_from_file(Object* obj, const std::string& filepath)
+{
+	tinyobj_attrib_t attrib{};
+	tinyobj_shape_t* shapes;
+	tinyobj_material_t* materials;
+	size_t shape_count = 0;
+	size_t material_count = 0;
+
+	s32 check = tinyobj_parse_obj(&attrib, &shapes, &shape_count, &materials, &material_count, filepath.c_str(), my_file_reader, NULL, TINYOBJ_FLAG_TRIANGULATE);
+	ASSERT(check == TINYOBJ_SUCCESS, "Unable to load model at path: %s", filepath.c_str())
+
+	obj->mesh.triangle_count = attrib.num_face_num_verts;	
+	obj->mesh.vertices.reserve(obj->mesh.triangle_count * 3);
+	obj->mesh.vertex_count = 0;
+
+	s64 face_offset = 0;
+	float bmin[3], bmax[3];
+
+	bmin[0] = FLT_MAX;
+	bmin[1] = FLT_MAX;
+	bmin[2] = FLT_MAX;
+	bmax[0] = -FLT_MAX;
+	bmax[1] = -FLT_MAX;
+	bmax[2] = -FLT_MAX;
+
+	
+	fprintf(stderr, "Generating model vertices from %s...\n", filepath.c_str());
+	for(s64 idx = 0; idx < obj->mesh.triangle_count; ++idx)
+	{
+		for(s64 j = 0; j < attrib.face_num_verts[idx] / 3; ++j)
+		{
+			float v[3][3];
+			float n[3][3];
+			float c[3];
+
+			float len2 = 0;
+			tinyobj_vertex_index_t idx0 = attrib.faces[face_offset + 3 * j + 0];
+			tinyobj_vertex_index_t idx1 = attrib.faces[face_offset + 3 * j + 1];
+			tinyobj_vertex_index_t idx2 = attrib.faces[face_offset + 3 * j + 2];
+
+			for(s64 k = 0; k < 3; ++k)
+			{
+				s32 f0 = idx0.v_idx;
+				s32 f1 = idx1.v_idx;
+				s32 f2 = idx2.v_idx;
+				
+				assert(f0 >= 0);
+				assert(f1 >= 0);
+				assert(f2 >= 0);
+				v[0][k] = attrib.vertices[3 * (size_t)f0 + k];
+				v[1][k] = attrib.vertices[3 * (size_t)f1 + k];
+				v[2][k] = attrib.vertices[3 * (size_t)f2 + k];
+				bmin[k] = (v[0][k] < bmin[k]) ? v[0][k] : bmin[k];
+				bmin[k] = (v[1][k] < bmin[k]) ? v[1][k] : bmin[k];
+				bmin[k] = (v[2][k] < bmin[k]) ? v[2][k] : bmin[k];
+				bmax[k] = (v[0][k] > bmax[k]) ? v[0][k] : bmax[k];
+				bmax[k] = (v[1][k] > bmax[k]) ? v[1][k] : bmax[k];
+				bmax[k] = (v[2][k] > bmax[k]) ? v[2][k] : bmax[k];
+			}
+			if(attrib.num_normals > 0)
+			{
+				s32 f0 = idx0.vn_idx;
+				s32 f1 = idx1.vn_idx;
+				s32 f2 = idx2.vn_idx;
+				if (f0 >= 0 && f1 >= 0 && f2 >= 0) {
+					assert(f0 < (s32)attrib.num_normals);
+					assert(f1 < (s32)attrib.num_normals);
+					assert(f2 < (s32)attrib.num_normals);
+				for (size_t k = 0; k < 3; k++) {
+				  n[0][k] = attrib.normals[3 * (size_t)f0 + k];
+				  n[1][k] = attrib.normals[3 * (size_t)f1 + k];
+				  n[2][k] = attrib.normals[3 * (size_t)f2 + k];
+				}
+			} else { 
+				calc_norms(n[0], v[0], v[1], v[2]);
+				n[1][0] = n[0][0];
+				n[1][1] = n[0][1];
+				n[1][2] = n[0][2];
+				n[2][0] = n[0][0];
+				n[2][1] = n[0][1];
+				n[2][2] = n[0][2];
+			}
+			} else {
+				  calc_norms(n[0], v[0], v[1], v[2]);
+				  n[1][0] = n[0][0];
+				  n[1][1] = n[0][1];
+				  n[1][2] = n[0][2];
+				  n[2][0] = n[0][0];
+				  n[2][1] = n[0][1];
+				  n[2][2] = n[0][2];
+			}
+			Vertex vert;
+			vert.is_water_vertex = false;
+			s64 vert_indices[3] = {idx0.vt_idx, idx1.vt_idx, idx2.vt_idx};
+			for (size_t k = 0; k < 3; k++) {
+					
+				vert.position[0] = v[k][0];
+				vert.position[1] = v[k][1];
+				vert.position[2] = v[k][2];
+
+				vert.normals[0] = n[k][0];
+				vert.normals[1] = n[k][1];
+				vert.normals[2] = n[k][2];
+
+				  int tex_idx = vert_indices[k];
+				  if(tex_idx >= 0)
+				  {
+					vert.tex_coords[0] = attrib.texcoords[2 * (size_t)tex_idx + 0];
+					vert.tex_coords[1] = 1.0 - attrib.texcoords[2 * (size_t)tex_idx + 1];
+					}else{
+
+						vert.tex_coords[0] = 0.0f;
+						vert.tex_coords[1] = 0.0f;
+					}
+
+				  c[0] = n[k][0];
+				  c[1] = n[k][1];
+				  c[2] = n[k][2];
+				  vert.color[0] = c[0];
+				  vert.color[1] = c[1];
+				  vert.color[2] = c[2];
+				  len2 = c[0] * c[0] + c[1] * c[1] + c[2] * c[2];
+				  if (len2 > 0.0f) {
+					float len = (float)sqrt((double)len2);
+
+					c[0] /= len;
+					c[1] /= len;
+					c[2] /= len;
+				  }
+
+				  vert.color[0] = c[0] * 0.5f + 0.5f;
+				  vert.color[1] = c[1] * 0.5f + 0.5f;
+				  vert.color[2] = c[2] * 0.5f + 0.5f;
+
+			  if (attrib.material_ids[idx] >= 0) {
+				s32 matidx = attrib.material_ids[idx];
+				vert.color[0]= materials[matidx].diffuse[0];
+				vert.color[1]= materials[matidx].diffuse[1];
+				vert.color[2]= materials[matidx].diffuse[2];
+				
+			  } 
+
+
+
+				obj->mesh.vertices.push_back(vert);
+				obj->mesh.vertex_count++;
+			}
+
+		}
+			face_offset += attrib.face_num_verts[idx];
+	}
+	fprintf(stderr, "Completed vertice generation :)\n");	
+	tinyobj_attrib_free(&attrib);
+	tinyobj_materials_free(materials, material_count);
+	tinyobj_shapes_free(shapes, shape_count);
+
+}
+
+
+//[AI]
+void object_generate_water(Object* obj, float water_level_ratio, uint32_t grid_res_x, uint32_t grid_res_z)
+{
+    float mn[3] = { FLT_MAX,  FLT_MAX,  FLT_MAX};
+    float mx[3] = {-FLT_MAX, -FLT_MAX, -FLT_MAX};
+    for (const Vertex& v : obj->mesh.vertices) {
+        if (v.is_water_vertex) continue;
+        for (int k = 0; k < 3; ++k) {
+            mn[k] = fminf(mn[k], v.position[k]);
+            mx[k] = fmaxf(mx[k], v.position[k]);
+        }
+    }
+
+    const float water_y = mn[1] + (mx[1] - mn[1]) * water_level_ratio;
+    const float step_x  = (mx[0] - mn[0]) / (float)grid_res_x;
+    const float step_z  = (mx[2] - mn[2]) / (float)grid_res_z;
+
+    const glm::vec4 col(0.05f, 0.30f, 0.60f, 0.85f);
+    const glm::vec3 up(0, 1, 0), sz(1), rot(0);
+
+    size_t before = obj->mesh.vertices.size();
+
+    for (uint32_t z = 0; z < grid_res_z; ++z)
+    for (uint32_t x = 0; x < grid_res_x; ++x)
+    {
+        float x0 = mn[0] + x * step_x, x1 = x0 + step_x;
+        float z0 = mn[2] + z * step_z, z1 = z0 + step_z;
+        float u0 = (float)x / grid_res_x, u1 = (float)(x + 1) / grid_res_x;
+        float t0 = (float)z / grid_res_z, t1 = (float)(z + 1) / grid_res_z;
+
+        Vertex v00 = { col, glm::vec3(x0, water_y, z0), up, sz, glm::vec2(u0, t0), rot, 1u };
+        Vertex v10 = { col, glm::vec3(x1, water_y, z0), up, sz, glm::vec2(u1, t0), rot, 1u };
+        Vertex v01 = { col, glm::vec3(x0, water_y, z1), up, sz, glm::vec2(u0, t1), rot, 1u };
+        Vertex v11 = { col, glm::vec3(x1, water_y, z1), up, sz, glm::vec2(u1, t1), rot, 1u };
+
+        // front (+Y)
+        obj->mesh.vertices.insert(obj->mesh.vertices.end(), {v00, v01, v10, v10, v01, v11});
+        // back (-Y), temporary: remove once you confirm it renders
+        obj->mesh.vertices.insert(obj->mesh.vertices.end(), {v00, v10, v01, v10, v11, v01});
+    }
+
+    obj->mesh.vertex_count = (s64)obj->mesh.vertices.size();
+
+}
+void object_set_position(Object* obj, glm::vec3 position);
+void object_set_rotation_x(Object* obj, f32 x);
+void object_set_rotation_y(Object* obj, f32 x);
+void object_set_rotation_z(Object* obj, f32 x);
+
+

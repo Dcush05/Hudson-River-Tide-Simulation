@@ -112,6 +112,17 @@ build CMakeFiles/HudRiverTideSim.dir/src/graphics/graphics.cpp.obj: CXX_COMPILER
   TARGET_COMPILE_PDB = CMakeFiles\HudRiverTideSim.dir\
   TARGET_PDB = HudRiverTideSim.pdb
 
+build CMakeFiles/HudRiverTideSim.dir/src/graphics/Object.cpp.obj: CXX_COMPILER__HudRiverTideSim_unscanned_Debug C$:/Users/scors/OneDrive/Desktop/SchoolStuff/SWE/Hudson-River-Tide-Simulation/src/graphics/Object.cpp || cmake_object_order_depends_target_HudRiverTideSim
+  CONFIG = Debug
+  DEFINES = -DCURL_STATICLIB -DSIMDJSON_DEVELOPMENT_CHECKS -DSIMDJSON_THREADS_ENABLED=1
+  DEP_FILE = CMakeFiles\HudRiverTideSim.dir\src\graphics\Object.cpp.obj.d
+  FLAGS = -O0 -g -Xclang -gcodeview -std=c++20 -D_DEBUG -D_DLL -D_MT -Xclang --dependent-lib=msvcrtd -Wall -Wextra
+  INCLUDES = -IC:/Users/scors/OneDrive/Desktop/SchoolStuff/SWE/Hudson-River-Tide-Simulation/include -IC:/Users/scors/OneDrive/Desktop/SchoolStuff/SWE/Hudson-River-Tide-Simulation/src -IC:/Users/scors/OneDrive/Desktop/SchoolStuff/SWE/Hudson-River-Tide-Simulation/include/simdjson/include -IC:/Users/scors/OneDrive/Desktop/SchoolStuff/SWE/Hudson-River-Tide-Simulation/include/curl/include
+  OBJECT_DIR = CMakeFiles\HudRiverTideSim.dir
+  OBJECT_FILE_DIR = CMakeFiles\HudRiverTideSim.dir\src\graphics
+  TARGET_COMPILE_PDB = CMakeFiles\HudRiverTideSim.dir\
+  TARGET_PDB = HudRiverTideSim.pdb
+
 build CMakeFiles/HudRiverTideSim.dir/src/main.cpp.obj: CXX_COMPILER__HudRiverTideSim_unscanned_Debug C$:/Users/scors/OneDrive/Desktop/SchoolStuff/SWE/Hudson-River-Tide-Simulation/src/main.cpp || cmake_object_order_depends_target_HudRiverTideSim
   CONFIG = Debug
   DEFINES = -DCURL_STATICLIB -DSIMDJSON_DEVELOPMENT_CHECKS -DSIMDJSON_THREADS_ENABLED=1
@@ -164,7 +175,7 @@ build CMakeFiles/HudRiverTideSim.dir/src/platform/platform_win32.cpp.obj: CXX_CO
 #############################################
 # Link the executable HudRiverTideSim.exe
 
-build HudRiverTideSim.exe: CXX_EXECUTABLE_LINKER__HudRiverTideSim_Debug CMakeFiles/HudRiverTideSim.dir/src/glad.cpp.obj CMakeFiles/HudRiverTideSim.dir/src/graphics/graphics.cpp.obj CMakeFiles/HudRiverTideSim.dir/src/main.cpp.obj CMakeFiles/HudRiverTideSim.dir/src/platform/platform.cpp.obj CMakeFiles/HudRiverTideSim.dir/src/glad_wgl.cpp.obj CMakeFiles/HudRiverTideSim.dir/src/platform/platform_win32.cpp.obj | include/simdjson/simdjson.lib include/curl/lib/libcurl-d.lib || include/curl/lib/libcurl-d.lib include/simdjson/simdjson.lib
+build HudRiverTideSim.exe: CXX_EXECUTABLE_LINKER__HudRiverTideSim_Debug CMakeFiles/HudRiverTideSim.dir/src/glad.cpp.obj CMakeFiles/HudRiverTideSim.dir/src/graphics/graphics.cpp.obj CMakeFiles/HudRiverTideSim.dir/src/graphics/Object.cpp.obj CMakeFiles/HudRiverTideSim.dir/src/main.cpp.obj CMakeFiles/HudRiverTideSim.dir/src/platform/platform.cpp.obj CMakeFiles/HudRiverTideSim.dir/src/glad_wgl.cpp.obj CMakeFiles/HudRiverTideSim.dir/src/platform/platform_win32.cpp.obj | include/simdjson/simdjson.lib include/curl/lib/libcurl-d.lib || include/curl/lib/libcurl-d.lib include/simdjson/simdjson.lib
   CONFIG = Debug
   FLAGS = -O0 -g -Xclang -gcodeview -D_DEBUG -D_DLL -D_MT -Xclang --dependent-lib=msvcrtd
   LINK_FLAGS = -Xlinker /subsystem:windows -fuse-ld=lld-link

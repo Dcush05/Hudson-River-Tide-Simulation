@@ -1,5 +1,6 @@
 #include "platform_win32.h"
 #include "platform_events.h"
+#include <consoleapi.h>
 #include <winuser.h>
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
@@ -52,6 +53,17 @@ void window_initialize_win32(Window_Win32* window, const char* window_name, uint
 	window->enable_vsync = enable_vsync;
 
 
+	if(AttachConsole(ATTACH_PARENT_PROCESS))
+	{
+		freopen("CONOUT$", "w", stdout);
+		freopen("CONOUT$", "w", stderr);
+        freopen("CONIN$", "r", stdin);
+		printf("Attached console\n");
+
+
+	}
+
+
 	LPCTSTR CLASS_NAME = "Dyl Engine Window";
 	WNDCLASS window_class = {0};
 	window_class.style = CS_OWNDC | CS_HREDRAW | CS_VREDRAW;
@@ -61,12 +73,22 @@ void window_initialize_win32(Window_Win32* window, const char* window_name, uint
 	window_class.lpfnWndProc = WindowProc;
 	window_class.hInstance = instance;
 	window_class.lpszClassName = CLASS_NAME;
-	RegisterClass(&window_class);
+	if(!RegisterClass(&window_class) && GetLastError() != ERROR_CLASS_ALREADY_EXISTS)
+	{
+		fprintf(stderr, "RegisterClass failed: %lu\n", GetLastError());
+		exit(EXIT_FAILURE);
+	}
 
 
 	//DUMMY WINDOW
-	HWND fake_wnd = CreateWindowEx(0,"core", "Fake Window", WS_CLIPSIBLINGS | WS_CLIPCHILDREN, 0,0,1,1, NULL, NULL, instance, NULL);
+	HWND fake_wnd = CreateWindowEx(0, CLASS_NAME, "Fake Window", WS_CLIPSIBLINGS | WS_CLIPCHILDREN, 0,0,1,1, NULL, NULL, instance, NULL);
+	if(!fake_wnd)
+	{
+		fprintf(stderr, "Temporary OpenGL window creation failed: %lu\n", GetLastError());
+		exit(EXIT_FAILURE);
+	}
 	HDC fake_dc = GetDC(fake_wnd);
+	if(!fake_dc) exit(EXIT_FAILURE);
 	PIXELFORMATDESCRIPTOR fake_pfd;
 	memset(&fake_pfd, 0, sizeof(fake_pfd));
 	fake_pfd.nSize = sizeof(fake_pfd);
@@ -81,13 +103,13 @@ void window_initialize_win32(Window_Win32* window, const char* window_name, uint
 	if(!fake_pf)
 	{
 		MessageBox(NULL, "ChoosePixelFormat() failed cannot find suitable format.", "Error", MB_OK);
-		//ASSERT(1, "Failed");
+		exit(EXIT_FAILURE);
 	}
 	int fake_spf = SetPixelFormat(fake_dc, fake_pf, &fake_pfd);
 	if(!fake_spf)
 	{
 		MessageBox(NULL, "SetPixelFormat() failed cannot find suitable format.", "Error", MB_OK);
-	//	ASSERT(1, "Failed");
+		exit(EXIT_FAILURE);
 	}	
 	DescribePixelFormat(fake_dc, fake_pf, sizeof(PIXELFORMATDESCRIPTOR), &fake_pfd);
 	
@@ -96,16 +118,20 @@ void window_initialize_win32(Window_Win32* window, const char* window_name, uint
 	if(!fake_rc)
 	{
 		MessageBox(NULL, "wglCreateContext() failed", "ERROR", MB_OK);
-	//	ASSERT(1, "Failed");
+		exit(EXIT_FAILURE);
 	}
 	
 	if(!wglMakeCurrent(fake_dc, fake_rc))
 	{
 		MessageBox(NULL, "wglMakeCurrent() failed", "ERROR", MB_OK);
-	//	assert(0, "Failed");
+		exit(EXIT_FAILURE);
 	}
 
-	gladLoadWGL(fake_dc);	
+	if(!gladLoadWGL(fake_dc) || !wglChoosePixelFormatARB || !wglCreateContextAttribsARB)
+	{
+		MessageBox(NULL, "The graphics driver does not provide the required WGL extensions.", "OpenGL initialization failed", MB_OK);
+		exit(EXIT_FAILURE);
+	}
 
 	wglMakeCurrent(NULL, NULL);
 	wglDeleteContext(fake_rc);
@@ -123,7 +149,7 @@ void window_initialize_win32(Window_Win32* window, const char* window_name, uint
 	window->is_window_open = true;
 	
 	window->device_context = GetDC(window->window_handle);
-	const int pixelAttribs[] = {
+	int pixelAttribs[] = {
 	WGL_DRAW_TO_WINDOW_ARB, GL_TRUE,
 	WGL_SUPPORT_OPENGL_ARB, GL_TRUE,
 	WGL_DOUBLE_BUFFER_ARB, GL_TRUE,
@@ -139,11 +165,17 @@ void window_initialize_win32(Window_Win32* window, const char* window_name, uint
 	};
 	int pfid = 0;
 	UINT num_formats = 0;
-	const bool status = wglChoosePixelFormatARB(window->device_context, pixelAttribs, NULL, 1, &pfid, &num_formats);
+	bool status = wglChoosePixelFormatARB(window->device_context, pixelAttribs, NULL, 1, &pfid, &num_formats);
+	if(!status || !num_formats)
+	{
+		// Multisampling is optional; retry without the sample attributes.
+		pixelAttribs[18] = 0;
+		status = wglChoosePixelFormatARB(window->device_context, pixelAttribs, NULL, 1, &pfid, &num_formats);
+	}
 	if(!status || !num_formats)
 	{
 		MessageBox(NULL, "wglChoosePixelFormatARB() failed.", "ERROR", MB_OK);
-	//	ASSERT(0, "Failed");
+		exit(EXIT_FAILURE);
 	}
 
 
@@ -159,7 +191,7 @@ void window_initialize_win32(Window_Win32* window, const char* window_name, uint
 	if(!spf)
 	{
 		MessageBox(NULL, "SetPixelFormat() failed cannot find suitable format.", "Error", MB_OK);
-//		asset(0, "Failed");
+		exit(EXIT_FAILURE);
 	}	
 
 
@@ -168,7 +200,6 @@ void window_initialize_win32(Window_Win32* window, const char* window_name, uint
 	WGL_CONTEXT_MAJOR_VERSION_ARB, major_min,
 	WGL_CONTEXT_MINOR_VERSION_ARB, minor_min,
 	WGL_CONTEXT_PROFILE_MASK_ARB, WGL_CONTEXT_ES2_PROFILE_BIT_EXT, 
-	WGL_CONTEXT_FLAGS_ARB, WGL_CONTEXT_DEBUG_BIT_ARB,
 	0
 	};
 
@@ -176,11 +207,14 @@ void window_initialize_win32(Window_Win32* window, const char* window_name, uint
 	if(!window->gl_context)
 	{
 		MessageBox(NULL, "Unable to setup window gl_context :(.", "ERROR", MB_OK );
-	//	assert(0, "Failed");
+		exit(EXIT_FAILURE);
 	}
-	wglMakeCurrent(window->device_context, window->gl_context);
-	gladLoadGL();
-	wglSwapIntervalEXT(window->enable_vsync);
+	if(!wglMakeCurrent(window->device_context, window->gl_context) || !gladLoadGL())
+	{
+		MessageBox(NULL, "Unable to activate and load the OpenGL context.", "OpenGL initialization failed", MB_OK);
+		exit(EXIT_FAILURE);
+	}
+	if(wglSwapIntervalEXT) wglSwapIntervalEXT(window->enable_vsync);
 
 	ShowWindow(window->window_handle, SW_SHOW);
 	
@@ -218,7 +252,7 @@ uint32_t window_get_current_height(Window_Win32* window)
 void window_set_vsync(Window_Win32* window, bool enable_vsync)
 {
 	window->enable_vsync = enable_vsync;
-	wglSwapIntervalEXT(window->enable_vsync);
+	if(wglSwapIntervalEXT) wglSwapIntervalEXT(window->enable_vsync);
 }
 void window_start(Window_Win32* window)
 {

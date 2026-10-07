@@ -2,6 +2,9 @@
 #include "SDL_events.h"
 #include "SDL_mouse.h"
 #include "SDL_scancode.h"
+#include "SDL_video.h"
+#include "platform_events.h"
+#include <cstdint>
 #include <emscripten/html5.h>
 #include <cassert>
 
@@ -41,6 +44,24 @@ void window_initialize_web(Window_Web* window, const char* window_name, uint64_t
 
 
 }
+int window_get_current_width(Window_Web* window)
+{
+/*	int width = 0;
+	SDL_GetWindowSize(window->window_handle,&width, NULL);
+	window->width = width;*/
+
+	return window->width;
+}
+int window_get_current_height(Window_Web* window)
+{
+
+/*	int height = 0;
+	SDL_GetWindowSize(window->window_handle, NULL, &height);
+	window->height = height;*/
+	return window->height;
+
+}
+
 
 void window_set_vsync(Window_Web* window, bool enable_vsync)
 {
@@ -85,6 +106,11 @@ bool event_window_dispatch(Event_Web* event, Event_State state)
 		{
 			is_pressed = true;	
 		}
+
+		if(event->event_handle.type == SDL_WINDOWEVENT_RESIZED) //FIX: (Dylan) Does not work on web, havent tested for linux
+		{
+			is_pressed = true;
+		}
 	}
 	return is_pressed;
 }
@@ -117,6 +143,8 @@ int event_state_translate(Event_State state)
 			return SDL_MOUSEMOTION;
 		case SYS_QUIT:
 			return SDL_QUIT;
+		case SYS_RESIZE:
+			return SDL_WINDOWEVENT_RESIZED;
 	}
 	
 }

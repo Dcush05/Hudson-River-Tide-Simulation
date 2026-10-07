@@ -47,6 +47,7 @@ endif()
 set(APP_SOURCES
     src/glad.cpp
     src/graphics/graphics.cpp
+    src/graphics/Object.cpp
     src/main.cpp
     src/platform/platform.cpp
 )
@@ -90,6 +91,7 @@ if(EMSCRIPTEN)
         "SHELL:-s SAFE_HEAP=1"
         "SHELL:-s ASSERTIONS=2"
         "SHELL:-s GROWABLE_ARRAYBUFFERS=0"
+        "SHELL:--preload-file ${CMAKE_SOURCE_DIR}/build/web/assets@assets"
     )
 else()
     find_package(OpenGL REQUIRED)

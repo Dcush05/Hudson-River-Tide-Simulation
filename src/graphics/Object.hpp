@@ -1,14 +1,16 @@
 #pragma once
 
+#include "glm/ext/vector_float2.hpp"
+#include "../utils.h"
 #include <vector>
 #include <cstdint>
 #include <glm/glm.hpp>
+#include <limits>
+#include <algorithm>
+#include <iostream>
+#include <fstream>
+#include <glad/glad.h>
 
-enum class MeshType
-{
-    Cube,
-    FlatPlane
-};
 
 struct Vertex
 {
@@ -18,139 +20,118 @@ struct Vertex
     glm::vec3 size{1.0f};
     glm::vec2 tex_coords{0.0f};
     glm::vec3 rotation{0.0f};
+	u32 is_water_vertex;
 };
 
 struct Mesh
 {
     std::vector<Vertex> vertices;
     std::vector<uint32_t> indices;
+	glm::vec3 min_position;
+	glm::vec3 max_position;
+	GLuint vao;
+	GLuint vbo;
+	u64 vertex_count;
+	u64 indice_count;
+    u64 triangle_count;
+
 };
 
-class Object
+enum Object_Type
+{
+	OBJECT_NIL,
+	OBJECT_QUAD,
+	OBJECT_TERRAIN_MODEL,
+	OBJECT_WATER
+};
+
+
+struct Object
+{
+	Mesh mesh;
+	glm::mat4 model;
+	glm::vec3 position;
+	glm::vec3 size;
+	glm::vec3 rotation;
+	Object_Type type;
+};
+
+
+
+Object object_init();
+void object_generate_from_file(Object* obj, const std::string& filepath);
+void object_generate_water(Object* obj,
+                           float water_level_ratio = 0.25f,
+                           uint32_t grid_res_x = 128,
+                           uint32_t grid_res_z = 128);
+void object_set_position(Object* obj, glm::vec3 position);
+void object_set_rotation_x(Object* obj, f32 x);
+void object_set_rotation_y(Object* obj, f32 x);
+void object_set_rotation_z(Object* obj, f32 x);
+
+/*class Object
 {
 public:
     // Single constructor handling both Cube and FlatPlane generation
     Object(MeshType type, int resolution = 2, float size = 1.0f, glm::vec2 position = glm::vec2(0.0f), glm::vec4 color = glm::vec4(1.0f))
         : position(position), size(size), rotation(0.0f)
     {
-        if (type == MeshType::Cube)
-        {
-            float h = size * 0.5f;
+        std::string filepath = "terrain_data.bin";
+		std::ifstream file(filepath, std::ios::binary);
+		if (!file.is_open()) {
+			std::cerr << "Failed to open bin file: " << filepath << std::endl;
+			return;
+		}
+	
 
-            struct FaceDef {
-                glm::vec3 normal;
-                glm::vec3 corners[4]; // BL, BR, TR, TL
-            };
+		
+		file.read(reinterpret_cast<char*>(&mesh.vertex_count), sizeof(unsigned int));
+		file.read(reinterpret_cast<char*>(&mesh.indice_count), sizeof(unsigned int));
 
-            FaceDef faces[6] = {
-                // Front (+Z)
-                { { 0.0f,  0.0f,  1.0f}, { {-h, -h,  h}, { h, -h,  h}, { h,  h,  h}, {-h,  h,  h} } },
-                // Back (-Z)
-                { { 0.0f,  0.0f, -1.0f}, { { h, -h, -h}, {-h, -h, -h}, {-h,  h, -h}, { h,  h, -h} } },
-                // Left (-X)
-                { {-1.0f,  0.0f,  0.0f}, { {-h, -h, -h}, {-h, -h,  h}, {-h,  h,  h}, {-h,  h, -h} } },
-                // Right (+X)
-                { { 1.0f,  0.0f,  0.0f}, { { h, -h,  h}, { h, -h, -h}, { h,  h, -h}, { h,  h,  h} } },
-                // Top (+Y)
-                { { 0.0f,  1.0f,  0.0f}, { {-h,  h,  h}, { h,  h,  h}, { h,  h, -h}, {-h,  h, -h} } },
-                // Bottom (-Y)
-                { { 0.0f, -1.0f,  0.0f}, { {-h, -h, -h}, { h, -h, -h}, { h, -h,  h}, {-h, -h,  h} } }
-            };
+		printf("Mesh count is %d\n", mesh.vertex_count);
+		mesh.vertex_count = 6084;
+		mesh.indice_count = 35574;
 
-            glm::vec2 uvs[4] = {
-                {0.0f, 0.0f},
-                {1.0f, 0.0f},
-                {1.0f, 1.0f},
-                {0.0f, 1.0f}
-            };
+		mesh.vertices.resize(mesh.vertex_count);
+		mesh.indices.resize(mesh.indice_count);
 
-            mesh.vertices.reserve(24);
-            mesh.indices.reserve(36);
+		file.read(reinterpret_cast<char*>(mesh.vertices.data()), mesh.vertex_count * sizeof(Vertex));
+		file.read(reinterpret_cast<char*>(mesh.indices.data()),	mesh.indice_count * sizeof(unsigned int));
 
-            for (int f = 0; f < 6; ++f)
-            {
-                uint32_t base_idx = static_cast<uint32_t>(mesh.vertices.size());
+		file.close();
 
-                for (int v = 0; v < 4; ++v)
-                {
-                    Vertex vert{};
-                    vert.position   = faces[f].corners[v] + glm::vec3(position.x, 0.0f, position.y);
-                    vert.normals    = faces[f].normal;
-                    vert.color      = color;
-                    vert.tex_coords = uvs[v];
-                    vert.size       = glm::vec3(size);
-                    vert.rotation   = glm::vec3(0.0f);
-
-                    mesh.vertices.push_back(vert);
-                }
-
-                // 2 Triangles per face (CCW winding)
-                mesh.indices.push_back(base_idx + 0);
-                mesh.indices.push_back(base_idx + 1);
-                mesh.indices.push_back(base_idx + 2);
-
-                mesh.indices.push_back(base_idx + 2);
-                mesh.indices.push_back(base_idx + 3);
-                mesh.indices.push_back(base_idx + 0);
-            }
-        }
-        else if (type == MeshType::FlatPlane)
-        {
-            if (resolution < 2) resolution = 2;
-
-            int total_vertices = resolution * resolution;
-            int total_quads    = (resolution - 1) * (resolution - 1);
-
-            mesh.vertices.reserve(total_vertices);
-            mesh.indices.reserve(total_quads * 6);
-
-            float half_size = size * 0.5f;
-            float step = size / static_cast<float>(resolution - 1);
-
-            // 1. Grid Vertices on X-Z plane
-            for (int z = 0; z < resolution; ++z)
-            {
-                float z_pos = -half_size + (z * step) + position.y;
-                float v_tex = static_cast<float>(z) / static_cast<float>(resolution - 1);
-
-                for (int x = 0; x < resolution; ++x)
-                {
-                    float x_pos = -half_size + (x * step) + position.x;
-                    float u_tex = static_cast<float>(x) / static_cast<float>(resolution - 1);
-
-                    Vertex vert{};
-                    vert.position   = glm::vec3(x_pos, 0.0f, z_pos);
-                    vert.normals    = glm::vec3(0.0f, 1.0f, 0.0f);
-                    vert.color      = color;
-                    vert.tex_coords = glm::vec2(u_tex, v_tex);
-                    vert.size       = glm::vec3(1.0f);
-                    vert.rotation   = glm::vec3(0.0f);
-
-                    mesh.vertices.push_back(vert);
-                }
-            }
-
-            // 2. Grid Triangles
-            for (int z = 0; z < resolution - 1; ++z)
-            {
-                for (int x = 0; x < resolution - 1; ++x)
-                {
-                    uint32_t top_left     = static_cast<uint32_t>(z * resolution + x);
-                    uint32_t top_right    = top_left + 1;
-                    uint32_t bottom_left  = static_cast<uint32_t>((z + 1) * resolution + x);
-                    uint32_t bottom_right = bottom_left + 1;
-
-                    mesh.indices.push_back(top_left);
-                    mesh.indices.push_back(bottom_left);
-                    mesh.indices.push_back(top_right);
-
-                    mesh.indices.push_back(top_right);
-                    mesh.indices.push_back(bottom_left);
-                    mesh.indices.push_back(bottom_right);
-                }
-            }
-        }
     }
+	glm::vec3 get_center() const
+    {
+        if (mesh.vertices.empty()) return glm::vec3(0.0f);
+
+        glm::vec3 min_bound(std::numeric_limits<float>::max());
+        glm::vec3 max_bound(std::numeric_limits<float>::lowest());
+
+        for (const auto& vert : mesh.vertices)
+        {
+            min_bound = glm::min(min_bound, vert.position);
+            max_bound = glm::max(max_bound, vert.position);
+        }
+
+        return (min_bound + max_bound) * 0.5f;
+    }
+	glm::vec3 get_extents() const
+    {
+        if (mesh.vertices.empty()) return glm::vec3(0.0f);
+
+        glm::vec3 min_bound(std::numeric_limits<float>::max());
+        glm::vec3 max_bound(std::numeric_limits<float>::lowest());
+
+        for (const auto& vert : mesh.vertices)
+        {
+            min_bound = glm::min(min_bound, vert.position);
+            max_bound = glm::max(max_bound, vert.position);
+        }
+
+        return (max_bound - min_bound) * 0.5f;
+    }
+
 
     Mesh& get_mesh() { return mesh; }
     const Mesh& get_mesh() const { return mesh; }
@@ -164,4 +145,4 @@ private:
     glm::vec2 position{0.0f};
     glm::vec3 rotation{0.0f};
     float size{1.0f};
-};
+};*/
