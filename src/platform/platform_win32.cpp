@@ -1,5 +1,6 @@
 #include "platform_win32.h"
 #include "platform_events.h"
+#include <consoleapi.h>
 #include <winuser.h>
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
@@ -50,6 +51,17 @@ void window_initialize_win32(Window_Win32* window, const char* window_name, uint
 	window->width = w;
 	window->height = h;
 	window->enable_vsync = enable_vsync;
+
+
+	if(AttachConsole(ATTACH_PARENT_PROCESS))
+	{
+		freopen("CONOUT$", "w", stdout);
+		freopen("CONOUT$", "w", stderr);
+        freopen("CONIN$", "r", stdin);
+		printf("Attached console\n");
+
+
+	}
 
 
 	LPCTSTR CLASS_NAME = "Dyl Engine Window";
