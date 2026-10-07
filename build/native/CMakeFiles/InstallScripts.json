@@ -1,0 +1,14 @@
+{
+	"InstallScripts" : 
+	[
+		"C:/Users/scors/OneDrive/Desktop/SchoolStuff/SWE/Hudson-River-Tide-Simulation/build/native/cmake_install.cmake",
+		"C:/Users/scors/OneDrive/Desktop/SchoolStuff/SWE/Hudson-River-Tide-Simulation/build/native/include/simdjson/cmake_install.cmake",
+		"C:/Users/scors/OneDrive/Desktop/SchoolStuff/SWE/Hudson-River-Tide-Simulation/build/native/include/curl/cmake_install.cmake",
+		"C:/Users/scors/OneDrive/Desktop/SchoolStuff/SWE/Hudson-River-Tide-Simulation/build/native/include/curl/docs/cmake_install.cmake",
+		"C:/Users/scors/OneDrive/Desktop/SchoolStuff/SWE/Hudson-River-Tide-Simulation/build/native/include/curl/docs/libcurl/cmake_install.cmake",
+		"C:/Users/scors/OneDrive/Desktop/SchoolStuff/SWE/Hudson-River-Tide-Simulation/build/native/include/curl/docs/libcurl/opts/cmake_install.cmake",
+		"C:/Users/scors/OneDrive/Desktop/SchoolStuff/SWE/Hudson-River-Tide-Simulation/build/native/include/curl/scripts/cmake_install.cmake",
+		"C:/Users/scors/OneDrive/Desktop/SchoolStuff/SWE/Hudson-River-Tide-Simulation/build/native/include/curl/lib/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

@@ -5,14 +5,6 @@ setlocal enabledelayedexpansion
 set "TARGET=%~1"
 if "%TARGET%"=="" set "TARGET=all"
 
-:: Common compiler flags
-set "CXXFLAGS=-std=c++20 -Wall -Wextra -Iinclude -Llib -lopengl32 -g"
-
-::SRC Files
-
-set "PLATFORM_WIN32_SRC=src\platform\platform.cpp src\platform\platform_win32.cpp"
-set "PLATFORM_WEB_SRC=src\platform\platform.cpp src\platform\platform_web.cpp"
-
 if /i "%TARGET%"=="native" goto :build_native
 if /i "%TARGET%"=="web"    goto :build_web
 if /i "%TARGET%"=="all"    goto :build_all
@@ -36,9 +28,12 @@ exit /b 0
 :build_native
 echo.
 echo [1/2] Compiling native executable using Clang toolchain...
-if not exist "build\native" mkdir "build\native"
-
-clang++ %CXXFLAGS% src\*.cpp  src\graphics\graphics.cpp %PLATFORM_WIN32_SRC%  -o build\native\HudRiverTideSim.exe
+cmake -S . -B build\native -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++
+if errorlevel 1 (
+    echo [ERROR] Native configuration failed.
+    exit /b 1
+)
+cmake --build build\native --target HudRiverTideSim
 if errorlevel 1 (
     echo [ERROR] Native build failed.
     exit /b 1
@@ -58,8 +53,12 @@ if errorlevel 1 (
     exit /b 1
 )
 
-if not exist "build\web" mkdir "build\web"
-em++ -Iinclude src\glad.cpp src\graphics\graphics.cpp src\main.cpp %PLATFORM_WEB_SRC% -o build\web\index.html -s USE_SDL=2 -s USE_WEBGL2=1 -s  MIN_WEBGL_VERSION=2  -s MAX_WEBGL_VERSION=2 -s FULL_ES3=1 -s GL_ASSERTIONS=1 ^ -s ALLOW_MEMORY_GROWTH=1 -gsource-map -s SAFE_HEAP=1 -s ASSERTIONS=2 -s GROWABLE_ARRAYBUFFERS=0 
+call emcmake cmake -S . -B build\web -G Ninja -DCMAKE_BUILD_TYPE=Debug
+if errorlevel 1 (
+    echo [ERROR] Web configuration failed.
+    exit /b 1
+)
+cmake --build build\web --target HudRiverTideSim
 if errorlevel 1 (
     echo [ERROR] emcc compilation failed.
     exit /b 1
