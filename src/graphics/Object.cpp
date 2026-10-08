@@ -225,7 +225,6 @@ void object_generate_from_file(Object* obj, const std::string& filepath)
 				  n[2][2] = n[0][2];
 			}
 			Vertex vert;
-			vert.is_water_vertex = false;
 			s64 vert_indices[3] = {idx0.vt_idx, idx1.vt_idx, idx2.vt_idx};
 			for (size_t k = 0; k < 3; k++) {
 					
@@ -275,7 +274,7 @@ void object_generate_from_file(Object* obj, const std::string& filepath)
 				
 			  } 
 
-
+				vert.is_water_vertex = 0;
 
 				obj->mesh.vertices.push_back(vert);
 				obj->mesh.vertex_count++;
@@ -305,6 +304,25 @@ void object_generate_water(Object* obj, float water_level_ratio, uint32_t grid_r
         }
     }
 
+/*	if(water_level_ratio > mx[1])
+	{
+		water_level_ratio = mx[1];
+	}*/
+		// Map station tide to a 0.0 - 1.0 ratio
+	float min_expected_tide = -1.0f; // Lower datum (e.g. MLLW)
+	float max_expected_tide =  5.0f; // High tide limit
+
+	float normalized_tide = (water_level_ratio - min_expected_tide) / (max_expected_tide - min_expected_tide);
+	normalized_tide = std::clamp(normalized_tide, 0.0f, 1.0f);
+
+	// When placing the water plane inside the mesh bounding box:
+	float mesh_min_y = mn[1];
+	float mesh_max_y = mx[1];
+
+	// This guarantees low tide sits near the bottom and high tide reaches the peak:
+	float target_water_y = mesh_min_y + (mesh_max_y - mesh_min_y) * normalized_tide;
+
+
     const float water_y = mn[1] + (mx[1] - mn[1]) * water_level_ratio;
     const float step_x  = (mx[0] - mn[0]) / (float)grid_res_x;
     const float step_z  = (mx[2] - mn[2]) / (float)grid_res_z;
@@ -322,10 +340,10 @@ void object_generate_water(Object* obj, float water_level_ratio, uint32_t grid_r
         float u0 = (float)x / grid_res_x, u1 = (float)(x + 1) / grid_res_x;
         float t0 = (float)z / grid_res_z, t1 = (float)(z + 1) / grid_res_z;
 
-        Vertex v00 = { col, glm::vec3(x0, water_y, z0), up, sz, glm::vec2(u0, t0), rot, 1u };
-        Vertex v10 = { col, glm::vec3(x1, water_y, z0), up, sz, glm::vec2(u1, t0), rot, 1u };
-        Vertex v01 = { col, glm::vec3(x0, water_y, z1), up, sz, glm::vec2(u0, t1), rot, 1u };
-        Vertex v11 = { col, glm::vec3(x1, water_y, z1), up, sz, glm::vec2(u1, t1), rot, 1u };
+        Vertex v00 = { col, glm::vec3(x0, water_y, z0), up, sz, rot, glm::vec2(u0, t0), 1u};
+        Vertex v10 = { col, glm::vec3(x1, water_y, z0), up, sz, rot,  glm::vec2(u1, t0), 1u};
+        Vertex v01 = { col, glm::vec3(x0, water_y, z1), up, sz, rot, glm::vec2(u0, t1), 1u};
+        Vertex v11 = { col, glm::vec3(x1, water_y, z1), up, sz, rot, glm::vec2(u1, t1), 1u};
 
         // front (+Y)
         obj->mesh.vertices.insert(obj->mesh.vertices.end(), {v00, v01, v10, v10, v01, v11});

@@ -1,5 +1,5 @@
 #pragma once
-#include <simdjson.h>
+#include "../simdjson.h"
 #include <charconv>
 #include <cmath>
 #include <optional>

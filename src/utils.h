@@ -39,4 +39,5 @@ typedef struct {int x, y;} Vec2i;
 typedef struct {float x, y;} Vec2f;
 typedef struct {int x,y,z;} Vec3i;
 typedef struct {float x, y, z;} Vec3f;
+typedef struct {float x, y, w, h;} Vec4f;
 

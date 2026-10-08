@@ -18,8 +18,8 @@ struct Vertex
     glm::vec3 position{0.0f};
     glm::vec3 normals{0.0f, 1.0f, 0.0f};
     glm::vec3 size{1.0f};
-    glm::vec2 tex_coords{0.0f};
     glm::vec3 rotation{0.0f};
+    glm::vec2 tex_coords{0.0f};
 	u32 is_water_vertex;
 };
 

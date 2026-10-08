@@ -135,7 +135,7 @@ void set_float(Shader* shader, const char* name, float value)
 	GLint uniform = get_uniform_location(shader, name);
 	if(uniform == -1)
 	{
-		printf("Unable to find uniform %s for int", name);
+		printf("Unable to find uniform %s for float", name);
 		return;
 	}
 	glUniform1f(uniform, value);		
@@ -224,11 +224,11 @@ void graphics_init(Graphics* graphics,  u64 window_width, u64 window_height)
 void graphics_setup(Graphics* graphics)
 {
 	graphics->object = object_init();
-	object_generate_from_file(&graphics->object, "assets/low-polytestterrain.obj");
-	object_generate_water(&graphics->object, 0.15f, 68, 68);
+	//object_generate_from_file(&graphics->object, "assets/low-polytestterrain.obj");
+	//object_generate_water(&graphics->object, 0.15f, 68, 68);
 
 
-	glGenVertexArrays(1, &graphics->object.mesh.vao);
+/*	glGenVertexArrays(1, &graphics->object.mesh.vao);
 	glBindVertexArray(graphics->object.mesh.vao);
 
 	glGenBuffers(1, &graphics->object.mesh.vbo);
@@ -259,13 +259,13 @@ void graphics_setup(Graphics* graphics)
 
 
 	glBindBuffer(GL_ARRAY_BUFFER, 0);
-	glBindVertexArray(0);
+	glBindVertexArray(0);*/
 	
 }
 
 void graphics_update(Graphics* graphics)
 {
-    use(&graphics->shader);
+   /* use(&graphics->shader);
 	graphics->object.model = glm::mat4(1.0f);
     graphics->object.model = glm::translate(graphics->object.model, glm::vec3(0.0f, -0.6f, -35.f));
 	graphics->object.model = glm::rotate(graphics->object.model, glm::radians(graphics->object.rotation.z), glm::vec3(0.0f,0.0f,1.0f));
@@ -274,7 +274,7 @@ void graphics_update(Graphics* graphics)
     glEnable(GL_DEPTH_TEST);
 	set_matrix4(&graphics->shader, "projection", graphics->projection);
     //set_matrix4(&gr, "view", view);
-    set_matrix4(&graphics->shader, "model", graphics->object.model);
+    set_matrix4(&graphics->shader, "model", graphics->object.model);*/
 }
 
 
