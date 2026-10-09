@@ -10,7 +10,8 @@
 
 struct WaterLevel {
   std::string time;
-  std::optional<double> value;
+ // std::optional<double> value;
+  double value;
   std::string quality;
   std::string flags;
 };
@@ -45,8 +46,12 @@ struct Station {
     station.longitude = number(metadata["lon"].get_string().value());
     for (auto entry : document["data"].get_array().value()) {
       WaterLevel level;
+
       level.time = entry["t"].get_string().value();
+
+		//TEST: 
       auto value = entry["v"].get_string().value();
+	  //NOTE:(Dylan) Might be better to eval the value itself instead of relying on optional, I ran into some problems because of optional
       if (!value.empty()) level.value = number(value);
       level.quality = entry["q"].get_string().value();
       level.flags = entry["f"].get_string().value();

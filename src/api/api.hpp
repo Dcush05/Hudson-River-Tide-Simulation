@@ -50,14 +50,14 @@ inline size_t write_callback(char* ptr, size_t size, size_t count, void* userdat
 
 // Observed heights in metres above MLLW; timestamps are UTC, not current velocities.
 [[nodiscard]] inline Station get_water_levels(std::string_view station_id = "8518750",
-                                              std::string_view date = "today") {
+                                              std::string_view date = "recent") {
   if (station_id.size() != 7 || station_id.find_first_not_of("0123456789") != std::string_view::npos)
     throw std::invalid_argument("Station ID must have seven digits");
-  if (date != "today" && (date.size() != 8 || date.find_first_not_of("0123456789") != std::string_view::npos))
+  if ((date != "today" && date != "recent") && (date.size() != 8 || date.find_first_not_of("0123456789") != std::string_view::npos))
     throw std::invalid_argument("Date must be today or YYYYMMDD");
   return parse_water_levels(get("https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?date=" +
       std::string(date) + "&station=" + std::string(station_id) +
-      "&product=water_level&datum=MLLW&time_zone=gmt&units=metric"
+      "&product=water_level&datum=MLLW&time_zone=lst_ldt&units=metric"
       "&application=HudsonRiverTideSimulation&format=json"));
 }
 

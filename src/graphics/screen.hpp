@@ -24,9 +24,10 @@ struct Station_Tag
 	std::string id;
 	std::string name;
 	std::string model_path;
-	bool is_live;
-};
 
+	u8 is_live;
+
+};
 
 
 
@@ -40,7 +41,7 @@ const Station_Tag station_tag_map[STATION_AMOUNT]  =
 	[STATION_BEACON_HR] = {"8518934", "Beacon Hudson River, NY", "Assets/low-polytestterrain.obj", false},
 	[STATION_HYDE_PARK] = {"8518951", "Hyde Park, NY", "Assets/low-polytestterrain.obj", false},
 	[STATION_TURKEY_POINT_NEERS_HR] = {"8518962", "Turkey Point NEERS Hudson River, NY", "Assets/low-polytestterrain.obj", true},
-	[STATION_COXSACKIE_HR] = {"8518979", "Coxsackie Hudson River, NY", "Assets/low-polytestterrain.obj", true},
+	[STATION_COXSACKIE_HR] = {"8518979", "Coxsackie Hudson River, NY", "Assets/low-polytestterrain.obj", false}, //NOTE: (Dylan) Can show data for data, but cant show recent??
 	[STATION_UNION_CITY_HR] = {"8530645", "Union city, NY", "Assets/low-polytestterrain.obj", false},
 };
 
@@ -61,11 +62,17 @@ struct Screen
 	Object object;
 	Station station;
 	Station_Tag tag;
-	float current_window_width, current_window_height;
 	Vec4f screen_dimensions;
 	double initial_height;
+	double current_height;
+	double last_height;
+	float current_window_width, current_window_height;
+	u64 limit_water_levels;
+	s32 current_water_level_idx;
+	s32 last_water_level_idx;
 	u32 screen_id;
 	u32 screen_flag;
+
 	 
 };
 
@@ -76,13 +83,12 @@ struct Screen
 
 void screen_update(Screen* screen, float dt);
 void screen_obj_init(Screen* screen);
+void screen_decrement_time(Screen* screen, int multiplier);
+void screen_increment_time(Screen* screen, int multiplier);
 void screen_set_flag(u32 flag);
 void screen_render(Screen* screen, Graphics* graphics);
 
-enum Screen_Manger_Flags
-{
-
-};
+enum Screen_Manger_Flags {  };
 
 struct Screen_Manager
 {

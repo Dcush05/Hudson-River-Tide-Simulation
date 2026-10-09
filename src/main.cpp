@@ -65,7 +65,6 @@ Application_Loop_Callback_Func_Handle application_loop()
 		{
 			current_rotation_x += 0.5f;
 			screen_manager.screens[STATION_THE_BATTERY].object.rotation.x += current_rotation_x;
-
 			screen_manager.screens[STATION_TURKEY_POINT_NEERS_HR].object.rotation.x += current_rotation_x;
 		//	graphics->camera->RotateVertical(current_rotation_y, 0.16f);
 
@@ -76,11 +75,44 @@ Application_Loop_Callback_Func_Handle application_loop()
 		{
 			current_rotation_x -= 0.50f;
 			screen_manager.screens[STATION_THE_BATTERY].object.rotation.x += current_rotation_x;
-
 			screen_manager.screens[STATION_TURKEY_POINT_NEERS_HR].object.rotation.x += current_rotation_x;
 		//	graphics->camera->RotateVertical(current_rotation_y, 0.16f);
 
 
+
+		}
+
+		if(platform_event_key_handle(app->get_platform(), KEY_Q, KEY_PRESSED))
+		{
+			screen_decrement_time(&screen_manager.screens[STATION_THE_BATTERY], 1);
+			Station station = screen_manager.screens[STATION_THE_BATTERY].station;
+			printf("The Battery NY\n");
+			printf("New time: %s, New water level: %f, last water level: %f\n", station.levels[screen_manager.screens[STATION_THE_BATTERY].current_water_level_idx].time.c_str(),
+			screen_manager.screens[STATION_THE_BATTERY].current_height, screen_manager.screens[STATION_THE_BATTERY].last_height);
+
+			screen_decrement_time(&screen_manager.screens[STATION_TURKEY_POINT_NEERS_HR], 1);
+			station = screen_manager.screens[STATION_TURKEY_POINT_NEERS_HR].station;
+
+			printf("Turkey point NY\n");
+			printf("New time: %s, New water level: %f, last water level: %f\n", station.levels[screen_manager.screens[STATION_TURKEY_POINT_NEERS_HR].current_water_level_idx].time.c_str(),
+			screen_manager.screens[STATION_TURKEY_POINT_NEERS_HR].current_height, screen_manager.screens[STATION_TURKEY_POINT_NEERS_HR].last_height);
+		}
+
+		if(platform_event_key_handle(app->get_platform(), KEY_E, KEY_PRESSED))
+		{
+
+			screen_increment_time(&screen_manager.screens[STATION_THE_BATTERY], 1);
+			Station station = screen_manager.screens[STATION_THE_BATTERY].station;
+
+			printf("The Battery NY\n");
+			printf("New time: %s, New water level: %f, last water level: %f\n", station.levels[screen_manager.screens[STATION_THE_BATTERY].current_water_level_idx].time.c_str(),
+			screen_manager.screens[STATION_THE_BATTERY].current_height, screen_manager.screens[STATION_THE_BATTERY].last_height);
+			screen_increment_time(&screen_manager.screens[STATION_TURKEY_POINT_NEERS_HR], 1);
+			station = screen_manager.screens[STATION_TURKEY_POINT_NEERS_HR].station;
+
+			printf("Turkey point NY\n");
+			printf("New time: %s, New water level: %f, last water level: %f\n", station.levels[screen_manager.screens[STATION_TURKEY_POINT_NEERS_HR].current_water_level_idx].time.c_str(),
+			screen_manager.screens[STATION_TURKEY_POINT_NEERS_HR].current_height, screen_manager.screens[STATION_TURKEY_POINT_NEERS_HR].last_height);
 
 		}
 		platform_event_end(app->get_platform());

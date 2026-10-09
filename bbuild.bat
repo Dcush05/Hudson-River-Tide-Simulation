@@ -60,7 +60,7 @@ if errorlevel 1 (
 )
 
 if not exist "build\web" mkdir "build\web"
-em++ -Iinclude src\glad.cpp src\graphics\graphics.cpp src\main.cpp %PLATFORM_WEB_SRC% -o build\web\index.html -s USE_SDL=2 -s USE_WEBGL2=1 -s  MIN_WEBGL_VERSION=2  -s MAX_WEBGL_VERSION=2 -s FULL_ES3=1 -s GL_ASSERTIONS=1 ^ -s ALLOW_MEMORY_GROWTH=1 -gsource-map -s SAFE_HEAP=1 -s ASSERTIONS=2 -s GROWABLE_ARRAYBUFFERS=0 
+em++ -Iinclude src\glad.cpp src\simdjson.cpp src\graphics\*.cpp src\main.cpp %PLATFORM_WEB_SRC% -o build\web\index.html -s USE_SDL=2 -s USE_WEBGL2=1 -s  MIN_WEBGL_VERSION=2  -s MAX_WEBGL_VERSION=2 -s FULL_ES3=1 -s GL_ASSERTIONS=1 ^ -s ALLOW_MEMORY_GROWTH=1 -gsource-map -s SAFE_HEAP=1 -s ASSERTIONS=2 -s GROWABLE_ARRAYBUFFERS=0  -s USE_CURL=1 -s USE_ZLIB=1
 if errorlevel 1 (
     echo [ERROR] emcc compilation failed.
     exit /b 1
