@@ -4,8 +4,13 @@
 #include <string>
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+
+
+#include <wininet.h>
+#pragma comment(lib, "wininet.lib")
 #include <glad/glad_wgl.h>
 #include "platform_events.h"
+#include "../utils.h"
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 //-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
 /*NOTE:(Dylan): Platform layer abstractions for window handling, thread handling, file handling and network handling + anything that is specifc
@@ -68,7 +73,7 @@ bool event_window_dispatch(Event_Win32* event, Event_State state);
 bool event_key_handle(Event_Win32* event, Event_Key_Type type, Event_State state);
 int event_state_translate(Event_State state);
 int event_key_translate(Event_Key_Type key);
-bool event_mouse_movement(Event_Win32* event);
+void event_mouse_movement(Event_Win32* event);
 void event_end(Event_Win32* event);
 
 
@@ -82,8 +87,12 @@ struct Platform_Win32
 	HINSTANCE h_prev_instance;
 	PSTR lp_cmd_line;
 	int cmd_show;
+	u16 is_connected;
 	
 };
+
+
+bool platform_win32_have_received_connection(Platform_Win32* platform);
 
 
 

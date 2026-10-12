@@ -1,11 +1,12 @@
 #include "screen.hpp"
 #include "Object.hpp"
+#include "Ui.hpp"
 #include "graphics.hpp"
 #include <windows.h>
 
 
 
-#define UI_STARTER_WIDTH 150
+#define UI_STARTER_WIDTH 100
 
 
 
@@ -116,9 +117,10 @@ void screen_increment_time(Screen* screen, int multiplier)
 }
 //TEST:
 static float time_elasped = 0;
-void screen_update(Screen* screen, float dt)
+void screen_update(Screen* screen, u64 current_water_level_idx, float dt)
 {
 	time_elasped += dt;
+
 
 	glm::mat4 model = glm::mat4(1.0f);
     model = glm::translate(model, glm::vec3(0.0f, -0.6f, -35.0f));
@@ -130,8 +132,8 @@ void screen_update(Screen* screen, float dt)
 
 //	screen->last_height = screen->station.levels[screen->last_water_level_idx].value.value();
 //	screen->current_height = screen->station.levels[screen->current_water_level_idx].value.value();
-    screen->last_height = screen->station.levels[screen->last_water_level_idx].value;
-	screen->current_height = screen->station.levels[screen->current_water_level_idx].value;
+   // screen->last_height = screen->station.levels[screen->last_water_level_idx].value;
+	screen->current_height = screen->station.levels[current_water_level_idx].value;
 
 
 
@@ -165,15 +167,36 @@ void screen_render(Screen* screen, Graphics* graphics)
 }
 
 
+//FIX: 
+static void screen_layout(Screen* screen, u64 idx, float window_w, float window_h)
+{
+    const float gap     = 15.0f;
+    const float panel_w = (window_w - gap) / 2.0f;
+    const float panel_h = window_h / 2.0f;
+
+
+    screen->screen_dimensions.w = panel_w;
+    screen->screen_dimensions.h = panel_h;
+    screen->screen_dimensions.y = 40.0f;
+    screen->screen_dimensions.x = (idx == STATION_THE_BATTERY)
+        ? 0
+        : panel_w;
+
+    screen->current_window_width  = window_w;
+    screen->current_window_height = window_h;
+}
+
 
 //TODO: Multithread this code
 void screen_manager_init(Screen_Manager* manager, float window_width, float window_height)
 {
 	manager->initial_capacity = INITIAL_CAPACITY;
+	manager->max_water_level_count = 0;
 	//manager->screens =;
 	for(u64 idx = 0; idx < manager->initial_capacity; ++idx)
 	{
 		manager->screens[idx] = screen_create(station_tag_map[idx]);
+		u64 max_water_level_count = manager->screens[idx].limit_water_levels;
 		screen_obj_init(&manager->screens[idx]);
 		//printf("STATION name: %s\n,", manager->screens[idx].tag.name.c_str());
 
@@ -182,14 +205,16 @@ void screen_manager_init(Screen_Manager* manager, float window_width, float wind
 		manager->screens[idx].current_window_width = window_width;
 
 		manager->screens[idx].current_window_height = window_width;
+		if(max_water_level_count > manager->max_water_level_count)
+			manager->max_water_level_count = max_water_level_count;
 
 	}
 	//TEST:
-	manager->screens[STATION_THE_BATTERY].screen_dimensions.x = UI_STARTER_WIDTH;
-	manager->screens[STATION_THE_BATTERY].screen_dimensions.w = window_width / 2;
-	manager->screens[STATION_THE_BATTERY].screen_dimensions.h = window_height / 2;
-	manager->screens[STATION_THE_BATTERY].screen_dimensions.y = (window_height - manager->screens[STATION_THE_BATTERY].screen_dimensions.h) / 2.0f;
-	
+	screen_layout(&manager->screens[STATION_THE_BATTERY], STATION_THE_BATTERY, window_width, window_height);
+	screen_layout(&manager->screens[STATION_TURKEY_POINT_NEERS_HR], STATION_TURKEY_POINT_NEERS_HR, window_width, window_height);
+
+
+
 	printf("Data for The Battery NY\n");
 	for(u64 idx = 0; idx < manager->screens[STATION_THE_BATTERY].limit_water_levels + 1; ++idx)
 	{
@@ -199,11 +224,7 @@ void screen_manager_init(Screen_Manager* manager, float window_width, float wind
 		
 	}
 
-	manager->screens[STATION_TURKEY_POINT_NEERS_HR].screen_dimensions.x = manager->screens[STATION_THE_BATTERY].screen_dimensions.x + (UI_STARTER_WIDTH * 2);
-	manager->screens[STATION_TURKEY_POINT_NEERS_HR].screen_dimensions.w = window_width / 2;
-	manager->screens[STATION_TURKEY_POINT_NEERS_HR].screen_dimensions.h = window_height / 2;
-	manager->screens[STATION_TURKEY_POINT_NEERS_HR].screen_dimensions.y = (window_height - manager->screens[STATION_TURKEY_POINT_NEERS_HR].screen_dimensions.h) / 2.0f;
-	printf("Data for The Turkey Point NY\n");
+		printf("Data for The Turkey Point NY\n");
 	for(u64 idx = 0; idx < manager->screens[STATION_TURKEY_POINT_NEERS_HR].limit_water_levels + 1; ++idx)
 	{
 		printf("Timestamp: %s\n", manager->screens[STATION_TURKEY_POINT_NEERS_HR].station.levels[idx].time.c_str());
@@ -230,8 +251,11 @@ void screen_manager_init(Screen_Manager* manager, float window_width, float wind
 	//manager->last_last = manager->screens[1];
 }
 
-void screen_manager_update(Screen_Manager* manager, float dt)
+void screen_manager_update(Screen_Manager* manager, u64 current_water_level_idx, float dt)
 {
+	
+
+	
 	for(u64 idx = 0; idx < manager->active_count; ++idx)
 	{
 		if(!manager->screens[idx].tag.is_live)
@@ -239,56 +263,77 @@ void screen_manager_update(Screen_Manager* manager, float dt)
 		if(idx == STATION_THE_BATTERY || idx == STATION_TURKEY_POINT_NEERS_HR)
 		{
 
-			screen_update(&manager->screens[idx], dt);
+			screen_update(&manager->screens[idx], current_water_level_idx, dt);
 		}
 	}
 }
+
 
 void screen_manager_render(Screen_Manager* manager, Graphics* graphics, float current_width, float current_height)
 {
-	for (u64 idx = 0; idx < manager->active_count; ++idx)
-	{
-		Screen* screen = &manager->screens[idx];
+    const float bt = 10.0f; // border thickness
+	static float test = 0.0;
+	test += 0.2;
+	Temp_Arena scratch = temp_arena_scratch_get(NULL, 0, sizeof(String8) * 100 * 100);
+    for (u64 idx = 0; idx < manager->active_count; ++idx)
+    {
+        Screen* screen = &manager->screens[idx];
 
-		if (!screen->tag.is_live)
-			continue;
+        if (!screen->tag.is_live)
+            continue;
 
-		if (idx == STATION_THE_BATTERY || idx == STATION_TURKEY_POINT_NEERS_HR)
-		{
-			if (current_width != screen->current_window_width || current_height != screen->current_window_height)
-			{
-				float half_width  = current_width / 2.0f;
-				float half_height = current_height / 2.0f;
+        if (idx != STATION_TURKEY_POINT_NEERS_HR && idx != STATION_THE_BATTERY)
+            continue;
 
-				screen->screen_dimensions.w = half_width;
-				screen->screen_dimensions.h = half_height;
+        if (current_width  != screen->current_window_width ||
+            current_height != screen->current_window_height)
+        {
+            screen_layout(screen, idx, current_width, current_height);
+        }
 
-				screen->screen_dimensions.y = (current_height - half_height) / 2.0f;
+        Vec4f* d = &screen->screen_dimensions;
+		float offset_y = 40;
 
-				if (idx == STATION_THE_BATTERY)
-				{
-					screen->screen_dimensions.x = 0.0f;
-				}
-				else 
-				{
-					screen->screen_dimensions.x = half_width;
-				}
+		float offset_x = 15;
 
-				screen->current_window_width  = current_width;
-				screen->current_window_height = current_height;
-			}
+        glViewport(0, 0, (GLsizei)current_width, (GLsizei)current_height);
+        glDisable(GL_DEPTH_TEST);
+		String8 panel_name = string8_lit_fmt(scratch.arena, (char*)"Screen %zu", idx);
+		//ui_manager.graphics.projection = glm::ortho(0.0f, current_width, 0.0f, current_height, -1.0f, 1.0f);
+        ui_init_panel((char*)panel_name.string_data,
+                      (Vec2f){d->x, d->y},
+                      (Vec2f){d->w, d->h},
+                      bt, UI_COLOR_LIGHT_GRAY, UI_PANEL_OPENGL_SURFACE_FLAG);
+        ui_panel_end();
+        ui_render();
 
-			glViewport(
-				(GLint)screen->screen_dimensions.x,
-				(GLint)screen->screen_dimensions.y,
-				(GLsizei)screen->screen_dimensions.w,
-				(GLsizei)screen->screen_dimensions.h
-			);
 
-			screen_render(screen, graphics);
-		}
-	}
+		// 2. OpenGL Viewport / Scissor Calculation
+		GLint   vx = (GLint)(d->x + bt);
+		GLint   top_y = (GLint)(d->y + bt); // Top-down Y coordinate
+		GLsizei vw = (GLsizei)(d->w - bt * 2.0f);
+		GLsizei vh = (GLsizei)(d->h - bt * 2.0f);
+
+		// Convert top-down Y to OpenGL's bottom-up Y coordinate space
+		GLint open_gl_bottom_y = (GLint)(current_height - (top_y + vh));
+
+		glEnable(GL_SCISSOR_TEST);
+		glScissor(vx, open_gl_bottom_y, vw, vh);
+		glViewport(vx, open_gl_bottom_y, vw, vh);	
+        glClearColor(0.05f, 0.08f, 0.12f, 1.0f);
+        glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+
+        glEnable(GL_DEPTH_TEST);
+        glDepthFunc(GL_LESS);
+
+        graphics->projection = glm::perspective(glm::radians(45.0f),
+                                                (float)vw / (float)vh, 0.1f, 1000.0f);
+
+        screen_render(screen, graphics);
+
+        glDisable(GL_SCISSOR_TEST);
+        glViewport(0, 0, (GLsizei)current_width, (GLsizei)current_height);
+		arena_reset(scratch.arena);
+    }
+	temp_arena_scratch_end(scratch);
 }
-
-
-

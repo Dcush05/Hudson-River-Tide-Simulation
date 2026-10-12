@@ -2,11 +2,13 @@
 #include "Object.hpp"
 #include "glm/ext/matrix_transform.hpp"
 #include "glm/ext/vector_float3.hpp"
+#include "glm/ext/vector_float4.hpp"
 #include "glm/trigonometric.hpp"
-#include <iostream>  // Required for std::cerr
-#include <fstream>   // Required for std::ifstream
-#include <sstream>   // Required for std::stringstream (if using the buffer fix)
-#include <string>    // Required for std::string
+#include <iostream>  
+#include <fstream>   
+#include <sstream>   
+#include <string>    
+#include <freetype/freetype.h>
 
 
 static std::string read_shader_source(const char* shader_path)
@@ -206,14 +208,24 @@ void set_matrix4(Shader* shader, const char* name, glm::mat4 value)
 	glUniformMatrix4fv(uniform, 1, GL_FALSE, glm::value_ptr(value));
 }
 
-void graphics_init(Graphics* graphics,  u64 window_width, u64 window_height)
+void graphics_init(Graphics* graphics,  u64 window_width, u64 window_height, bool is_3d)
 {
 	
+	if(is_3d)
+	{
 
-	graphics->projection = glm::perspective(glm::radians(45.0f), (float)window_width / (float)window_height, 0.1f, 300.0f);
+		graphics->projection = glm::perspective(glm::radians(45.0f), (float)window_width / (float)window_height, 0.1f, 300.0f);
+	}else{
+		graphics->projection = glm::ortho(0.0f, (float)window_width, (float)window_height, 0.0f, -1.0f, 1.0f);
+
+	}
 	graphics->shader = shader_init("assets/shader.vs", "assets/shader.fs");
 	ASSERT(graphics->shader.shader_program != 0, "Failed to initialize shader program");
+	graphics->ui_shader = shader_init("assets/ui_shader.vs", "assets/ui_shader.fs");
+	ASSERT(graphics->shader.shader_program != 0, "Failed to initialize shader program");
+	
 	/*if (graphics->shader.shader_program == 0)
+	
     {
         printf("Failed to initialize shader\n");
         exit(0);
@@ -223,7 +235,7 @@ void graphics_init(Graphics* graphics,  u64 window_width, u64 window_height)
 
 void graphics_setup(Graphics* graphics)
 {
-	graphics->object = object_init();
+	//graphics->object = object_init();
 	//object_generate_from_file(&graphics->object, "assets/low-polytestterrain.obj");
 	//object_generate_water(&graphics->object, 0.15f, 68, 68);
 
@@ -287,4 +299,173 @@ void graphics_render(Graphics* graphics)
 
 
 }
+Font_Renderer font_renderer_init(char* path, unsigned int size, mat4* projection)
+{
+	Font_Renderer new_font_renderer{};
 
+	new_font_renderer.path = strdup(path);
+
+	new_font_renderer.projection = *projection;
+
+	if(FT_Init_FreeType(&new_font_renderer.ft_lib))
+	{
+		fprintf(stderr, "Unable to init free type library\n");
+		return (Font_Renderer){0};
+	}
+
+	if(FT_New_Face(new_font_renderer.ft_lib,new_font_renderer.path, 0, &new_font_renderer.ft_face))
+	{
+		fprintf(stderr, "Unable to Load font\n");
+		return (Font_Renderer){0};
+
+	}
+	fprintf(stderr, "Font: %s loaded successfully\n", new_font_renderer.path);
+	FT_Set_Pixel_Sizes(new_font_renderer.ft_face, 0, size);  
+
+	new_font_renderer.ascent = new_font_renderer.ft_face->size->metrics.ascender >> 6;
+
+	glPixelStorei(GL_UNPACK_ALIGNMENT, 1); // disable byte-alignment restriction
+
+	for(u8 c = 0; c < MAX_CHARACTERS; ++c)
+	{
+		if(FT_Load_Char(new_font_renderer.ft_face, c, FT_LOAD_RENDER))
+			{
+				fprintf(stderr, "Unable to Load Glyph\n");
+				return (Font_Renderer){0};
+			}
+			GLuint tex;
+			glGenTextures(1, &tex);
+		    glBindTexture(GL_TEXTURE_2D, tex);
+
+
+			glTexImage2D(
+				GL_TEXTURE_2D,
+				0,
+				GL_RED,
+				new_font_renderer.ft_face->glyph->bitmap.width,
+				new_font_renderer.ft_face->glyph->bitmap.rows,
+				0,
+				GL_RED,
+				GL_UNSIGNED_BYTE,
+				new_font_renderer.ft_face->glyph->bitmap.buffer
+			);
+			// set texture options
+			glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+			glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+			glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+			glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+		
+			// now store character for later use
+		    ivec2 size = {new_font_renderer.ft_face->glyph->bitmap.width, new_font_renderer.ft_face->glyph->bitmap.rows};
+		    ivec2 bearing = {new_font_renderer.ft_face->glyph->bitmap_left, new_font_renderer.ft_face->glyph->bitmap_top};
+
+			
+			character character = {
+				.texture_id = tex, 
+				.size = {new_font_renderer.ft_face->glyph->bitmap.width, new_font_renderer.ft_face->glyph->bitmap.rows},
+				.bearing = {new_font_renderer.ft_face->glyph->bitmap_left, new_font_renderer.ft_face->glyph->bitmap_top},
+				.advance = (unsigned int)new_font_renderer.ft_face->glyph->advance.x
+			};
+			if (c < MAX_CHARACTERS) 
+			{
+				new_font_renderer.characters[c] = character;
+			}
+		
+
+		}
+	new_font_renderer.line_height = (new_font_renderer.ft_face->size->metrics.height >> 6);
+	FT_Done_Face(new_font_renderer.ft_face);
+	FT_Done_FreeType(new_font_renderer.ft_lib);
+	glGenVertexArrays(1, &new_font_renderer.font_VAO);
+	glGenBuffers(1, &new_font_renderer.font_VBO);
+	glBindVertexArray(new_font_renderer.font_VAO);
+	glBindBuffer(GL_ARRAY_BUFFER, new_font_renderer.font_VBO);
+	glBufferData(GL_ARRAY_BUFFER, sizeof(float) * 6 * 4, NULL, GL_DYNAMIC_DRAW);
+	glEnableVertexAttribArray(0);
+	glVertexAttribPointer(0, 4, GL_FLOAT, GL_FALSE, 4 * sizeof(float), 0);
+	glBindBuffer(GL_ARRAY_BUFFER, 0);
+	glBindVertexArray(0);     
+	new_font_renderer.font_shader = shader_init("assets/font_shader.vs", "assets/font_shader.fs");
+	return new_font_renderer;
+}
+void render_text(Font_Renderer* renderer, const u8* text, float x, float y, float scale, Color color)
+{
+
+	use(&renderer->font_shader);
+	glDisable(GL_DEPTH_TEST);
+	glDisable(GL_CULL_FACE);
+	vec4 _color = glm::vec4(color.x, color.y, color.w, color.h);
+	
+    set_vec4f(&renderer->font_shader, "textColor", _color);
+    set_int(&renderer->font_shader, "text", 0);
+    set_matrix4(&renderer->font_shader, "projection", renderer->projection);
+    glActiveTexture(GL_TEXTURE0);
+    glBindVertexArray(renderer->font_VAO);
+    //int ascent = renderer->ft_face->size->metrics.ascender >> 6;
+    
+// Iterate through each character
+//	float xpos = x;
+//	float ypos = y;
+	float start_x = x;
+	//NOTE: Account fo rnew for font rendering
+    for (const u8* p = text; *p; ++p)
+    {
+        u8 c = *p;
+        character ch = renderer->characters[c];
+		if(c == '\n')
+		{
+			x = start_x;
+			y += renderer->line_height * scale;
+			continue;
+		}
+
+        float xpos = x + ch.bearing[0] * scale;
+		float ypos = y + (renderer->ascent - ch.bearing[1]) * scale;
+
+        float w = ch.size[0] * scale;
+        float h = ch.size[1] * scale;
+
+        float vertices[6][4] = {
+            { xpos,     ypos + h,   0.0f, 0.0f },
+            { xpos,     ypos,       0.0f, 1.0f },
+            { xpos + w, ypos,       1.0f, 1.0f },
+
+            { xpos,     ypos + h,   0.0f, 0.0f },
+            { xpos + w, ypos,       1.0f, 1.0f },
+            { xpos + w, ypos + h,   1.0f, 0.0f }
+        };
+
+
+        glBindTexture(GL_TEXTURE_2D,  ch.texture_id);
+
+        glBindBuffer(GL_ARRAY_BUFFER, renderer->font_VBO);
+        glBufferSubData(GL_ARRAY_BUFFER, 0, sizeof(vertices), vertices);
+		glBindBuffer(GL_ARRAY_BUFFER, 0);
+
+
+        glDrawArrays(GL_TRIANGLES, 0, 6);
+
+        x += (ch.advance >> 6) * scale;  // Bitshift by 6 to get pixels from 1/64 pixels
+    }
+
+    glBindVertexArray(0);
+    glBindTexture(GL_TEXTURE_2D, 0);
+	glEnable(GL_DEPTH_TEST);
+	glEnable(GL_CULL_FACE);
+
+
+	
+}
+
+void destroy_font_renderer(Font_Renderer* renderer)
+{
+	memset((void*)&renderer->font_shader,0, sizeof(Shader));
+	FT_Done_Face(renderer->ft_face);
+	FT_Done_FreeType(renderer->ft_lib);
+	glDeleteVertexArrays(1, &renderer->font_VAO);
+	glDeleteBuffers(1,&renderer->font_VBO);
+
+
+
+
+}

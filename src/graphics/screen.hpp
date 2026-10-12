@@ -81,7 +81,7 @@ struct Screen
 #define INITIAL_CAPACITY STATION_AMOUNT
 
 
-void screen_update(Screen* screen, float dt);
+void screen_update(Screen* screen, u64 current_water_level_idx, float dt);
 void screen_obj_init(Screen* screen);
 void screen_decrement_time(Screen* screen, int multiplier);
 void screen_increment_time(Screen* screen, int multiplier);
@@ -95,6 +95,7 @@ struct Screen_Manager
 	Screen screens[MAX_SCREENS];
 	Screen next_screen;
 	Screen last_last;
+	u64 max_water_level_count;
 	u32 current_selected;
 	u32 capacity;
 	u32 initial_capacity;
@@ -105,7 +106,7 @@ struct Screen_Manager
 
 void screen_manager_init(Screen_Manager* manager, float window_width, float window_height);
 
-void screen_manager_update(Screen_Manager* manager, float dt);
+void screen_manager_update(Screen_Manager* manager, u64 current_water_level_idx, float dt);
 
 void screen_manager_render(Screen_Manager* manager, Graphics* graphics, float current_width, float current_height);
 

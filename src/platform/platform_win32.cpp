@@ -1,11 +1,15 @@
 #include "platform_win32.h"
 #include "platform_events.h"
 #include <consoleapi.h>
+#include <winerror.h>
 #include <winuser.h>
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include <windowsx.h> 
 #include <cassert>
 static bool window_resize = false;
+static int x_pos = 0;
+static int y_pos = 0;
 LRESULT CALLBACK WindowProc(HWND hwnd, UINT u_msg, WPARAM w_param, LPARAM l_param)
 {
 	switch(u_msg)
@@ -27,6 +31,15 @@ LRESULT CALLBACK WindowProc(HWND hwnd, UINT u_msg, WPARAM w_param, LPARAM l_para
 		break;
 		case WM_LBUTTONUP:
 	//		ReleaseCapture();
+		break;
+		case WM_MOUSEMOVE:
+		//	x_pos = GET_X_LPARAM(l_param); 
+		//	y_pos = GET_Y_LPARAM(l_param);
+			POINT p;
+			GetCursorPos(&p);
+			ScreenToClient(hwnd, &p);
+			x_pos = p.x;
+			y_pos = p.y;
 		break;
 
 		default:
@@ -469,9 +482,44 @@ int event_key_translate(Event_Key_Type key)
 
 	}
 }
-bool event_mouse_movement(Event_Win32* event);
+void event_mouse_movement(Event_Win32* event)
+{
+	event->mouse_pos_x = x_pos;
+	event->mouse_pos_y = y_pos;
+
+//ui_manager.events.mouse_pos.x = (float)p.x;
+//ui_manager.events.mouse_pos.y = (float)p.y;
+}
 void event_end(Event_Win32* event)
 {
 	TranslateMessage(&event->event_handle);
 	DispatchMessage(&event->event_handle);
+}
+
+
+
+bool platform_win32_have_received_connection(Platform_Win32* platform)
+{
+	
+/*	NLM_CONNECTIVITY connection_status;
+	if(GetConnectivity(&connection_status) != S_OK)
+	{
+		platform->is_connected = false;
+		fprintf(stderr, "Connection is strange\n");
+	}else{
+		if(connection_status != NLM_CONNECTIVITY_DISCONNECTED)
+		{
+			platform->is_connected = true;
+		}
+	}*/
+    DWORD connection_flags;
+	if(InternetGetConnectedState(&connection_flags, 0))
+	{
+
+		platform->is_connected = !(connection_flags & INTERNET_CONNECTION_OFFLINE) ? true : false;
+
+	}else{
+		platform->is_connected = false;
+	}
+	return platform->is_connected;
 }

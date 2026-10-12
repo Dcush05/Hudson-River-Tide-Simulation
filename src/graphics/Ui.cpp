@@ -1,0 +1,623 @@
+#include "Ui.hpp"
+#include "Graphics.hpp"
+#include "Object.hpp"
+#include <cstdio>
+#include <cstring>
+#include <winnt.h>
+#include "../platform/platform.h"
+#include "graphics.hpp"
+
+
+
+Ui_Manager ui_manager{};
+
+void ui_manager_init(u32* window_width, u32* window_height)
+{
+
+//	ui_manager = (Ui_Manager){};
+	ui_manager.element_count = 0;	
+	ui_manager.element_capacity = MAX_ELEMENTS;
+	memset(ui_manager.parent_stack, -1, sizeof(s32) * MAX_ELEMENTS);
+	memset(ui_manager.elements, 0, sizeof(Ui_Element) * MAX_ELEMENTS);
+	ui_manager.window_width = window_width;
+	ui_manager.window_height = window_height;
+
+//	ui_manager.events.selected_ui_element = -1;
+	graphics_init(&ui_manager.graphics, *window_width, *window_height, false);
+	ui_manager.text_renderer = font_renderer_init((char*)"assets/ARIAL.ttf", 20, &ui_manager.graphics.projection);
+	glGenVertexArrays(1, &ui_manager.graphics.quad_vao);
+	glBindVertexArray(ui_manager.graphics.quad_vao);
+	glGenBuffers(1, &ui_manager.graphics.quad_vbo);
+	glBindBuffer(GL_ARRAY_BUFFER, ui_manager.graphics.quad_vbo);
+	glBufferData(GL_ARRAY_BUFFER, MAX_VERTICES * sizeof(Vertex), NULL, GL_STREAM_DRAW);
+
+
+	glEnableVertexAttribArray(2);
+	glVertexAttribPointer(2, 4, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)offsetof(Vertex, color));
+
+	glEnableVertexAttribArray(0);
+	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)offsetof(Vertex, position));
+
+	glEnableVertexAttribArray(1);	
+	glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)offsetof(Vertex, normals));
+
+
+	glEnableVertexAttribArray(4);	
+	glVertexAttribPointer(4, 3, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)offsetof(Vertex, size));
+
+
+
+	glEnableVertexAttribArray(3);
+	glVertexAttribPointer(3, 2, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)offsetof(Vertex, tex_coords));
+
+
+	glBindBuffer(GL_ARRAY_BUFFER, 0);
+	glBindVertexArray(0);
+
+//	memset(ui_manager.free_elements, 0, sizeof(Ui_Element) * MAX_ELEMENTS);
+
+}
+
+
+
+Ui_State_View ui_get_or_set_state(const char* name)
+{
+	
+
+	u16* state_flag = NULL;
+	Ui_State_View state;
+	state.state_flags = NULL;
+	state.saved_rect = NULL;
+	for(u64 idx = 0; idx < MAX_ELEMENTS; ++idx)
+	{
+		if(strncmp((char*)name, ui_manager.events.state.name[idx], 64) == 0)
+		{
+			state.state_flags = &ui_manager.events.state.state_flags[idx];
+			state.saved_rect = &ui_manager.events.state.saved_rect[idx];
+			return state;
+		}
+	}
+
+	if(ui_manager.events.state.state_count >= MAX_ELEMENTS)
+	{
+		fprintf(stderr, "Allocated too many states\n");
+		return state;
+	}
+	//UNSAFE
+	//BUG:
+	strncpy(ui_manager.events.state.name[ui_manager.events.state.state_count], name, 64);
+
+
+	state.state_flags = &ui_manager.events.state.state_flags[ui_manager.events.state.state_count];
+	state.saved_rect = &ui_manager.events.state.saved_rect[ui_manager.events.state.state_count];
+	ui_manager.events.state.state_count++;
+	return state;
+
+
+}
+
+bool is_mouse_in_rect(Vec4f rect)
+{
+	float mx = ui_manager.events.mouse_pos.x;
+	float my = ui_manager.events.mouse_pos.y;
+	return mx >= rect.x && mx <= rect.w && my >= rect.y && my <= rect.h;	
+
+}
+
+Vertex build_ui_vertex(float x, float y, float u, float v_coord, Color c, glm::vec3 size) 
+{
+    Vertex v{};
+    v.position   = glm::vec3(x, y, 0.0f);
+    v.color      = glm::vec4(c.x, c.y, c.w, c.h); 
+    v.normals    = glm::vec3(0.0f, 0.0f, 1.0f);   
+    v.tex_coords = glm::vec2(u, v_coord);
+    v.size       = size; 
+    return v;
+}
+
+
+void push_rect(float x0, float y0, float x1, float y1, Color color, glm::vec3 size)
+{
+    if(ui_manager.vertex_count + 6 > MAX_VERTICES)
+    {
+        fprintf(stderr, "Unable to push rect\n");
+        return;
+    }
+    u64 vc = ui_manager.vertex_count;
+
+    ui_manager.vertex_buffer[vc + 0] = build_ui_vertex(x0, y0, 0.0f, 0.0f, color, size);
+    ui_manager.vertex_buffer[vc + 1] = build_ui_vertex(x0, y1, 0.0f, 1.0f, color, size);
+    ui_manager.vertex_buffer[vc + 2] = build_ui_vertex(x1, y0, 1.0f, 0.0f, color, size);
+
+    ui_manager.vertex_buffer[vc + 3] = build_ui_vertex(x1, y0, 1.0f, 0.0f, color, size);
+    ui_manager.vertex_buffer[vc + 4] = build_ui_vertex(x0, y1, 0.0f, 1.0f, color, size);
+    ui_manager.vertex_buffer[vc + 5] = build_ui_vertex(x1, y1, 1.0f, 1.0f, color, size);
+
+    ui_manager.vertex_count += 6;
+}
+
+
+void ui_events(Platform* platform)
+{
+	ui_manager.events.mouse_click = false;
+	if(platform_event_key_handle(platform, MOUSE_KEY_LBUTTON, MOUSE_KEY_LPRESS))
+	{
+		ui_manager.events.mouse_click = true;
+	}
+	event_mouse_movement(&platform->platform_handle.platform_event);
+	ui_manager.events.mouse_pos.x = platform->platform_handle.platform_event.mouse_pos_x;
+	ui_manager.events.mouse_pos.y = platform->platform_handle.platform_event.mouse_pos_y;
+}
+
+
+#define INNER_RECT 0
+#define BORDER_RECT 1
+
+void ui_init_panel(const char* name,  Vec2f position, Vec2f size, float border_thickness, Color color, u32 flags)
+{
+
+	Ui_Element ui{};
+	ui.type = UI_PANEL;
+	ui.child_idx = -1; // -1 means no children yet
+	ui.next_sibling_idx = 0; 
+	ui.parent_idx = -1; // -1 means in this case panels are always parents and they will never be children
+
+	ui.panel.panel_flags |= flags;
+	Ui_State_View loaded_state = ui_get_or_set_state(name);
+
+	//NOTE:(Dylan)Mkae ai code more efficient	
+	float x = position.x;
+    float y = position.y;
+    float w = size.x;
+    float h = size.y;
+	
+	
+
+    ui.panel.rect[BORDER_RECT].x = x;
+    ui.panel.rect[BORDER_RECT].y = y;
+    ui.panel.rect[BORDER_RECT].w = x + w; 
+    ui.panel.rect[BORDER_RECT].h = y + h; 
+	
+
+
+    ui.panel.rect[INNER_RECT].x = x + border_thickness;
+    ui.panel.rect[INNER_RECT].y = y + border_thickness;
+    ui.panel.rect[INNER_RECT].w = (x + w) - border_thickness; 
+    ui.panel.rect[INNER_RECT].h = (y + h) - border_thickness; 
+
+
+	
+    ui.panel.color[INNER_RECT] = color;
+
+
+
+
+    glm::vec3 border_size = glm::vec3(w, h, 0.0f);
+    glm::vec3 inner_size  = glm::vec3(w - (border_thickness * 2.0f), h - (border_thickness * 2.0f), 0.0f);
+	//printf("Mouse pos x: %f\n", ui_manager.events.mouse_pos.x);
+	//
+	//Flip y if its a UI_PANEL_OPENGL_SURFACE_FLAG
+	
+	Vec4f bounding_box = ui.panel.rect[BORDER_RECT];
+
+	if(flags & UI_PANEL_OPENGL_SURFACE_FLAG)
+	{
+		// drawn rect is y-up, mouse is y-down: mirror the vertical edges into mouse space
+		float top    = (*ui_manager.window_height) + ui.panel.rect[BORDER_RECT].h;
+		float bottom = (*ui_manager.window_height) + ui.panel.rect[BORDER_RECT].y;
+		bounding_box.y = top;
+		bounding_box.h = bottom;
+	}
+
+	bool mouse_in = is_mouse_in_rect(ui.panel.rect[BORDER_RECT]);
+
+    if ((flags & UI_PANEL_OPENGL_SURFACE_FLAG))
+	{
+		if(ui_manager.events.mouse_click && mouse_in)
+		{
+			ui_manager.events.selected_ui_element = ui_manager.element_count;
+			ui.panel.panel_flags |= UI_PRESSED_FLAG;
+			(*loaded_state.state_flags) ^= ui.panel.panel_flags;
+			
+		}
+
+	}
+
+	if((*loaded_state.state_flags) & UI_PRESSED_FLAG)
+	{
+	
+		ui.panel.color[BORDER_RECT] = (Color){ color.x + 0.5f, color.y + 0.5f, color.w + 0.5f, color.w };
+	}else{
+		ui.panel.color[BORDER_RECT] = (Color){ color.x * 0.5f, color.y * 0.5f, color.w * 0.5f, color.w };
+	}
+
+
+    if (!(flags & UI_PANEL_OPENGL_SURFACE_FLAG))
+    {
+	
+			
+        push_rect(
+            ui.panel.rect[INNER_RECT].x, ui.panel.rect[INNER_RECT].y, 
+            ui.panel.rect[INNER_RECT].w, ui.panel.rect[INNER_RECT].h, 
+            ui.panel.color[INNER_RECT], inner_size
+        ); 
+    }
+	push_rect(
+        ui.panel.rect[BORDER_RECT].x, ui.panel.rect[BORDER_RECT].y, 
+        ui.panel.rect[BORDER_RECT].w, ui.panel.rect[BORDER_RECT].h, 
+        ui.panel.color[BORDER_RECT], border_size
+    ); 
+
+
+	
+	if(ui_manager.element_count >= ui_manager.element_capacity)
+	{
+		fprintf(stderr, "Reached max vertices in ui\n");
+		return;
+	}
+	ui_manager.elements[ui_manager.element_count] = ui;
+	ui_manager.parent_stack[ui_manager.element_count] = ui_manager.element_count;
+
+
+	ui_manager.element_count++;
+
+}
+void ui_panel_end()
+{
+	
+	s64 idx = ui_manager.element_count - 1;
+	if(ui_manager.elements[idx].type != UI_PANEL
+	 || ui_manager.elements[idx].type == UI_NIL)
+		return;
+
+	ui_manager.element_count--;
+
+}
+void ui_row_set(Ui_Alignment alignment, Vec2f position, Vec2f size);
+void ui_row_end();
+void ui_set_element_alignment(Ui_Alignment alignment);
+
+
+#define BUTTON_THICKNESS 5.0f
+bool ui_push_button(const char* tag, Vec2f position, Vec2f size, Color inner_color)
+{
+	bool is_pressed = false;
+
+	s32 parent_idx = -1;
+    if (ui_manager.element_count > 0)
+    {
+        s32 last_idx = ui_manager.element_count - 1;
+        if (ui_manager.elements[last_idx].type == UI_PANEL)
+        {
+            parent_idx = last_idx;
+            position.x += ui_manager.elements[parent_idx].panel.rect[INNER_RECT].x;
+            position.y += ui_manager.elements[parent_idx].panel.rect[INNER_RECT].y;
+        }
+    }	
+	Ui_Element ui{};
+	ui.type = UI_BUTTON;
+	ui.child_idx = -1; // -1 means no children yet
+	ui.next_sibling_idx = 0; 
+	ui.parent_idx = parent_idx; // Its immediate parent
+	
+	Ui_State_View loaded_state = ui_get_or_set_state(tag);
+
+	float x = position.x;
+    float y = position.y;
+    float w = size.x;
+    float h = size.y;
+	
+	
+
+    ui.button.rect[BORDER_RECT].x = x;
+    ui.button.rect[BORDER_RECT].y = y;
+    ui.button.rect[BORDER_RECT].w = x + w; 
+    ui.button.rect[BORDER_RECT].h = y + h; 
+
+	
+
+	ui.button.color[BORDER_RECT] = (Vec4f){inner_color.x * 0.5f, inner_color.y * 0.5f, inner_color.w * 0.5f
+	, inner_color.h};
+
+    ui.button.rect[INNER_RECT].x = x + BUTTON_THICKNESS;
+    ui.button.rect[INNER_RECT].y = y + BUTTON_THICKNESS;
+    ui.button.rect[INNER_RECT].w = (x + w) - BUTTON_THICKNESS; 
+    ui.button.rect[INNER_RECT].h = (y + h) - BUTTON_THICKNESS; 
+
+    glm::vec3 border_size = glm::vec3(w, h, 0.0f);
+    glm::vec3 inner_size  = glm::vec3(w - (BUTTON_THICKNESS * 2.0f), h - (BUTTON_THICKNESS * 2.0f), 0.0f);
+	bool mouse_in = is_mouse_in_rect(ui.button.rect[INNER_RECT]);	
+
+  	if(ui_manager.events.mouse_click && mouse_in)
+	{
+		ui.panel.panel_flags |= UI_PRESSED_FLAG;
+		(*loaded_state.state_flags) |= ui.panel.panel_flags;
+		is_pressed = true;
+			
+	}else{
+
+		(*loaded_state.state_flags) = UI_NIL_FLAG;
+	}
+
+
+	if((*loaded_state.state_flags) & UI_PRESSED_FLAG)
+	{
+
+		ui.panel.color[INNER_RECT] = (Color){inner_color.x * 1.5f, inner_color.y * 1.5f, inner_color.w * 1.5f, inner_color.h};
+	}else{
+
+		ui.panel.color[INNER_RECT] = inner_color;
+	}
+
+	push_rect(
+        ui.panel.rect[BORDER_RECT].x, ui.panel.rect[BORDER_RECT].y, 
+        ui.panel.rect[BORDER_RECT].w, ui.panel.rect[BORDER_RECT].h, 
+        ui.panel.color[BORDER_RECT], border_size
+    ); 
+
+	push_rect(
+            ui.panel.rect[INNER_RECT].x, ui.panel.rect[INNER_RECT].y, 
+            ui.panel.rect[INNER_RECT].w, ui.panel.rect[INNER_RECT].h, 
+            ui.panel.color[INNER_RECT], inner_size
+        );
+
+
+
+	if(ui_manager.element_count >= ui_manager.element_capacity)
+	{
+		fprintf(stderr, "Reached max vertices in ui\n");
+		return false;
+	}
+	ui_manager.elements[ui_manager.element_count] = ui;
+	ui_manager.element_count++;
+
+	return is_pressed;
+}
+void ui_button_end()
+{
+	s64 idx = ui_manager.element_count - 1;
+	if(ui_manager.elements[idx].type != UI_BUTTON
+	 || ui_manager.elements[idx].type == UI_NIL)
+		return;
+
+	ui_manager.element_count--;
+
+}
+
+#define SLIDER_THICKNESS 10.0f
+
+s64 ui_push_slider(const char* tag, Vec2f position, Vec2f size, Color color, Vec2i ranges, u32 flags)
+{
+
+    if (ui_manager.element_count >= ui_manager.element_capacity)
+    {
+        fprintf(stderr, "Reached max vertices in ui\n");
+        return -1;
+    }
+
+    s64 current_val = ranges.x;
+    s32 parent_idx = -1;
+    if (ui_manager.element_count > 0)
+    {
+        s32 last_idx = ui_manager.element_count - 1;
+        if (ui_manager.elements[last_idx].type == UI_PANEL)
+        {
+            parent_idx = last_idx;
+            position.x += ui_manager.elements[parent_idx].panel.rect[INNER_RECT].x;
+            position.y += ui_manager.elements[parent_idx].panel.rect[INNER_RECT].y;
+        }
+    }
+
+    Ui_Element ui{};
+    ui.type = UI_SLIDER;
+    ui.slider.slider_flags = flags;
+    ui.parent_idx = parent_idx;
+
+	Ui_State_View loaded_state = ui_get_or_set_state(tag);
+
+    float x = position.x;
+    float y = position.y;
+    float w = size.x;
+    float h = size.y;
+
+	  ui.slider.slide_rect[BORDER_RECT].x = x;
+    ui.slider.slide_rect[BORDER_RECT].y = y;
+    ui.slider.slide_rect[BORDER_RECT].w = x + w;
+    ui.slider.slide_rect[BORDER_RECT].h = y + h;
+
+    float track_left   = x + SLIDER_THICKNESS;
+    float track_right  = (x + w) - SLIDER_THICKNESS;
+    float inner_top    = y + SLIDER_THICKNESS;
+    float inner_bottom = (y + h) - SLIDER_THICKNESS;
+
+    float knob_w = (track_right - track_left) * 0.065f;
+    float knob_h = inner_bottom - inner_top;
+    float travel = (track_right - track_left) - knob_w;   // how far the knob can move
+    if (travel < 1.0f) travel = 1.0f;
+
+    // saved_rect.x = knob position as 0..1 along the track (survives panel moves)
+    // saved_rect.w = "initialized" marker (state memory starts zeroed)
+    Vec4f* saved = loaded_state.saved_rect;
+    if (saved->w == 0.0f)
+    {
+        if      (flags & UI_SLIDER_AT_MIDDLE_FLAG) saved->x = 0.5f;
+        else if (flags & UI_SLIDER_AT_END_FLAG)    saved->x = 1.0f;
+        else                                       saved->x = 0.0f;
+        saved->w = 1.0f;
+    }
+
+    // current knob rect from saved t (used for hit test)
+    float knob_left = track_left + saved->x * travel;
+    Vec4f knob_rect = { knob_left, inner_top, knob_left + knob_w, inner_bottom };
+    bool mouse_in = is_mouse_in_rect(knob_rect);
+
+    u16* state_flags = loaded_state.state_flags;
+
+    if (ui_manager.events.mouse_click)
+    {
+        if (mouse_in)
+		{
+            (*state_flags) ^= UI_SLIDER_SLIDING_FLAG;
+		}		
+    }
+    
+
+    if ((*state_flags) & UI_SLIDER_SLIDING_FLAG)
+    {
+        float t = (ui_manager.events.mouse_pos.x - (knob_w * 0.5f) - track_left) / travel;
+        if (t < 0.0f) t = 0.0f;
+        if (t > 1.0f) t = 1.0f;
+        saved->x = t;
+        knob_left = track_left + t * travel;
+    }
+
+    ui.slider.slide_rect[INNER_RECT].x = knob_left;
+    ui.slider.slide_rect[INNER_RECT].y = inner_top;
+    ui.slider.slide_rect[INNER_RECT].w = knob_left + knob_w;   // right edge
+    ui.slider.slide_rect[INNER_RECT].h = inner_bottom;         // bottom edge
+
+    ui.slider.slide_color[BORDER_RECT] = (Vec4f){ color.x * 0.5f, color.y * 0.5f, color.w * 0.5f, color.h };
+    ui.slider.slide_color[INNER_RECT]  = color;
+
+    glm::vec3 border_size = glm::vec3(w, h, 0.0f);
+    glm::vec3 inner_size  = glm::vec3(knob_w, knob_h, 0.0f);
+
+    push_rect(
+        ui.slider.slide_rect[BORDER_RECT].x, ui.slider.slide_rect[BORDER_RECT].y,
+        ui.slider.slide_rect[BORDER_RECT].w, ui.slider.slide_rect[BORDER_RECT].h,
+        ui.slider.slide_color[BORDER_RECT], border_size
+    );
+
+    push_rect(
+        ui.slider.slide_rect[INNER_RECT].x, ui.slider.slide_rect[INNER_RECT].y,
+        ui.slider.slide_rect[INNER_RECT].w, ui.slider.slide_rect[INNER_RECT].h,
+        ui.slider.slide_color[INNER_RECT], inner_size
+    ); 
+
+    ui_manager.elements[ui_manager.element_count] = ui;
+    ui_manager.element_count++;
+    current_val = ranges.x + (s64)((float)(ranges.y - ranges.x) * saved->x + 0.5f);
+
+    return current_val;
+}
+
+
+
+void ui_slider_end()
+{
+	s64 idx = ui_manager.element_count - 1;
+	if(ui_manager.elements[idx].type != UI_SLIDER
+	 || ui_manager.elements[idx].type == UI_NIL)
+		return;
+
+	ui_manager.element_count--;
+
+
+}
+
+void ui_push_text(const char* text, Vec2f position, f32 scale, Color color)
+{
+    if (ui_manager.element_count >= ui_manager.element_capacity)
+    {
+        fprintf(stderr, "Reached max vertices in ui\n");
+        return;
+    }
+
+    s32 parent_idx = -1;
+    if (ui_manager.element_count > 0)
+    {
+        s32 last_idx = ui_manager.element_count - 1;
+        if (ui_manager.elements[last_idx].type == UI_PANEL)
+        {
+            parent_idx = last_idx;
+            position.x += ui_manager.elements[parent_idx].panel.rect[INNER_RECT].x;
+            position.y += ui_manager.elements[parent_idx].panel.rect[INNER_RECT].y;
+        }
+    }
+	Ui_Element ui;
+	ui.type = UI_TEXT;
+	ui.parent_idx = parent_idx;
+	ui.text.pos.x = position.x;
+	ui.text.pos.y = position.y;
+	ui.text.color = color;
+	ui.text.scale = scale;
+	ui.text.text = text;
+	ui_manager.elements[ui_manager.element_count] = ui;
+	ui_manager.text[ui_manager.text_count] = ui.text;
+	ui_manager.text_count++;	
+    ui_manager.element_count++;
+
+
+
+
+	
+}
+
+
+
+
+void ui_text_end()
+{
+	s64 idx = ui_manager.element_count - 1;
+	if(ui_manager.elements[idx].type != UI_TEXT
+	 || ui_manager.elements[idx].type == UI_NIL)
+		return;
+
+	ui_manager.element_count--;
+
+
+}
+
+void ui_render()
+{
+    GLboolean depth_was_on = glIsEnabled(GL_DEPTH_TEST);
+    GLboolean cull_was_on  = glIsEnabled(GL_CULL_FACE);
+    glDisable(GL_DEPTH_TEST);
+    glDisable(GL_CULL_FACE);
+
+    if (ui_manager.vertex_count > 0)
+    {
+        glBindVertexArray(ui_manager.graphics.quad_vao);
+        glBindBuffer(GL_ARRAY_BUFFER, ui_manager.graphics.quad_vbo);
+        glBufferSubData(GL_ARRAY_BUFFER, 0,
+                        ui_manager.vertex_count * sizeof(Vertex),
+                        ui_manager.vertex_buffer);
+
+        use(&ui_manager.graphics.ui_shader);
+        set_matrix4(&ui_manager.graphics.ui_shader, "projection",
+                    ui_manager.graphics.projection);
+
+        glDrawArrays(GL_TRIANGLES, 0, (GLsizei)ui_manager.vertex_count);
+        glBindVertexArray(0);
+    }
+
+    for (u64 idx = 0; idx < ui_manager.text_count; ++idx)
+    {
+        render_text(&ui_manager.text_renderer,
+                    (const u8*)ui_manager.text[idx].text,
+                    ui_manager.text[idx].pos.x,
+                    ui_manager.text[idx].pos.y,
+                    ui_manager.text[idx].scale,
+                    ui_manager.text[idx].color);
+    }
+
+    if (depth_was_on) glEnable(GL_DEPTH_TEST); else glDisable(GL_DEPTH_TEST);
+    if (cull_was_on)  glEnable(GL_CULL_FACE);  else glDisable(GL_CULL_FACE);
+
+    ui_manager.text_count   = 0;
+    ui_manager.vertex_count = 0;
+    ui_manager.element_count = 0;
+}
+
+
+
+
+void ui_flush()
+{
+//	ui_manager.vertex_count = 0;
+//	ui_manager.element_count = 0;
+	ui_manager.events.state.state_count = 0;
+
+}
+
+

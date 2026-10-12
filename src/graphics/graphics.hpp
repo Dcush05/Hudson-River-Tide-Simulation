@@ -6,6 +6,8 @@
 #include <glm/gtc/type_ptr.hpp>
 #include <vector>
 #include "Camera.hpp"
+#include <ft2build.h>
+#include FT_FREETYPE_H
 
 #include "Object.hpp"
 
@@ -62,18 +64,52 @@ enum Command_Buffer_Type
 struct Graphics
 {
 	Shader shader;
+	Shader ui_shader;
 	Object object;
 	glm::mat4 projection;
 	glm::mat4 view;
-	u64 quad_vao;
-	u64 quad_vbo;
-	u64 quad_ebo;
+	GLuint quad_vao;
+	GLuint quad_vbo;
+	GLuint quad_ebo;
 };
 
 
 
-void graphics_init(Graphics* graphics,  u64 window_width, u64 window_height);
+void graphics_init(Graphics* graphics,  u64 window_width, u64 window_height, bool is_3d = true);
 void graphics_setup(Graphics* graphics);
 void graphics_update(Graphics* graphics);
 void graphics_render(Graphics* graphics);
+
+
+#define MAX_CHARACTERS 128
+typedef struct
+{
+	ivec2 size;
+	ivec2 bearing;
+	unsigned int texture_id;
+	unsigned int advance;
+}character;
+
+typedef struct
+{
+
+	Shader font_shader;
+	character characters[MAX_CHARACTERS];
+	mat4 projection;
+	FT_Library ft_lib;
+	FT_Face ft_face;
+	char* path;
+	unsigned int font_VAO;
+	unsigned int font_VBO;
+	unsigned int texture;
+	int ascent;
+	f32 line_height;
+		
+
+}Font_Renderer;
+
+Font_Renderer font_renderer_init(char* path, unsigned int size, mat4* projection);
+void render_text(Font_Renderer* renderer, const u8* text, float x, float y, float scale, Color color);
+void destroy_font_renderer(Font_Renderer* renderer);
+
 
