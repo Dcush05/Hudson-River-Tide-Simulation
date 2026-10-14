@@ -5,8 +5,9 @@ setlocal enabledelayedexpansion
 set "TARGET=%~1"
 if "%TARGET%"=="" set "TARGET=all"
 
+
 :: Common compiler flags
-set "CXXFLAGS=-std=c++20 -Wall -Wextra -Iinclude -Llib -llibcurl -lopengl32 -lfreetype -llibpng16 -lzlib -lbrotlidec -lbrotlicommon -lbz2 -g"
+set "CXXFLAGS=-std=c++20 -DDEBUG -Wall -Wextra -Iinclude -Llib -llibcurl -lopengl32 -lfreetype -llibpng16 -lzlib -lbrotlidec -lbrotlicommon -lbz2 -g"
 
 ::SRC Files
 

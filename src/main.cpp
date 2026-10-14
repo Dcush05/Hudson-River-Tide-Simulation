@@ -8,12 +8,12 @@
 #include "graphics/screen.hpp"
 #include "platform/platform_win32.h"
 #include "utils.h"
+#include "config.h"
 #include <cstdint>
 #include <cstdlib>
 
 
 
-#define VERSION "0.0.1"
 App* app = nullptr;
 
 Screen_Manager screen_manager{};
@@ -24,8 +24,8 @@ Graphics graphics;
 
 Application_Loop_Callback_Func_Handle application_loop()
 {
-	uint32_t current_window_width = app->get_platform()->platform_handle.platform_window.width;
-	uint32_t current_window_height = app->get_platform()->platform_handle.platform_window.height;
+	uint32_t current_window_width = app->get_platform()->platform_handle.platform_window.client_width;
+	uint32_t current_window_height = app->get_platform()->platform_handle.platform_window.client_height;
 	float current_rotation_x = 0.0f;
 	float current_rotation_y =  0.0f;
 	static float test = 0.0;
@@ -55,23 +55,12 @@ Application_Loop_Callback_Func_Handle application_loop()
 
 		if(platform_event_key_handle(app->get_platform(), KEY_A, KEY_PRESSED))
 		{
-		//	glm::vec3 current_rotation = graphics->water->get_rotation();
-		//	current_rotation.x -= 0.02f;
-		//	graphics->water->set_rotation(current_rotation);
 			current_rotation_x -= 0.02f;
-		//	graphics->camera->RotateHorizontal(current_rotation_x, 0.16f);
-		//	printf("HELLO PRESSING A\n");
 		}
 		if(platform_event_key_handle(app->get_platform(), KEY_D, KEY_PRESSED))
 		{
 				
-	/*		app->r += 0.05;
-			glm::vec3 current_rotation = graphics->water->get_rotation();
-			current_rotation.x += 0.02f;
-			graphics->water->set_rotation(current_rotation);*/
 			current_rotation_x += 0.20f;
-		//	graphics->camera->RotateHorizontal(current_rotation_x, 0.16f);
-
 
 			printf("HELLO PRESSING D\n");
 		}
@@ -81,9 +70,7 @@ Application_Loop_Callback_Func_Handle application_loop()
 			current_rotation_x += 0.5f;
 			screen_manager.screens[STATION_THE_BATTERY].object.rotation.x += current_rotation_x;
 			screen_manager.screens[STATION_TURKEY_POINT_NEERS_HR].object.rotation.x += current_rotation_x;
-		//	graphics->camera->RotateVertical(current_rotation_y, 0.16f);
 
-	
 		}
 
 		if(platform_event_key_handle(app->get_platform(), KEY_S, KEY_PRESSED))
@@ -91,9 +78,6 @@ Application_Loop_Callback_Func_Handle application_loop()
 			current_rotation_x -= 0.50f;
 			screen_manager.screens[STATION_THE_BATTERY].object.rotation.x += current_rotation_x;
 			screen_manager.screens[STATION_TURKEY_POINT_NEERS_HR].object.rotation.x += current_rotation_x;
-		//	graphics->camera->RotateVertical(current_rotation_y, 0.16f);
-
-
 
 		}
 
@@ -130,18 +114,12 @@ Application_Loop_Callback_Func_Handle application_loop()
 			screen_manager.screens[STATION_TURKEY_POINT_NEERS_HR].current_height, screen_manager.screens[STATION_TURKEY_POINT_NEERS_HR].last_height);
 
 		}
-		ui_events(app->get_platform());
 		platform_event_end(app->get_platform());
 	}
 
+	ui_events(app->get_platform());
 
-	/*if(ui_manager.events.mouse_click)
-	{
-		printf("Mouse has been clicked\n");
-	}else{
 
-		printf("Mouse has not been clicked\n");
-	}*/
 	
 
 	platform_start_window(app->get_platform());
@@ -154,13 +132,13 @@ Application_Loop_Callback_Func_Handle application_loop()
 	glViewport(0, 0, current_window_width, current_window_height);
 	ui_manager.graphics.projection = glm::ortho(0.0f, (float)current_window_width, (float)current_window_height, 0.0f, -1.0f, 1.0f);
 	float panel_w = (float)current_window_width - 15;
-	float panel_h = (float)current_window_height / 2 - 38.0f;
+	float panel_h = (float)current_window_height / 2;
 	float sx = panel_w / 785.0f;
 	float sy = panel_h / 262.0f;
 	float st = sx < sy ? sx : sy;
 	ui_init_panel("Control panel", (Vec2f){
-	0, (float)current_window_height - (((float) current_window_height / 2) - 40.0f)
-}, (Vec2f){(float)current_window_width - 15, (float)current_window_height / 2 - 38.0f}, 10.0f, UI_COLOR_GRAY);
+	0, (float)current_window_height - (((float) current_window_height / 2))
+}, (Vec2f){(float)current_window_width, (float)current_window_height / 2}, 10.0f, UI_COLOR_GRAY);
 
 		Temp_Arena scratch = temp_arena_scratch_get(NULL, 0, sizeof(String8) * 300);
 		value = ui_push_slider("slider1", (Vec2f){100 * sx, 100 * sy}, (Vec2f){565 * sx, 50 * sy},(Color){UI_COLOR_LIGHT_BLUE}, (Vec2i){0, (int)screen_manager.max_water_level_count}, UI_SLIDER_AT_START_FLAG);
@@ -249,8 +227,8 @@ entry_point
 		printf("Timestamps: %s\n", test.levels[idx].time.c_str());
 	}
 	printf("Test: %f", test.latitude);*/
-	ui_manager_init(&app->get_platform()->platform_handle.platform_window.width, &app->get_platform()->platform_handle.platform_window.height);
-	screen_manager_init(&screen_manager,app->get_platform()->platform_handle.platform_window.width, app->get_platform()->platform_handle.platform_window.height);
+	ui_manager_init(&app->get_platform()->platform_handle.platform_window.client_width, &app->get_platform()->platform_handle.platform_window.client_height);
+	screen_manager_init(&screen_manager,app->get_platform()->platform_handle.platform_window.client_width, app->get_platform()->platform_handle.platform_window.client_height);
 	
 	app->run();
 	delete app;

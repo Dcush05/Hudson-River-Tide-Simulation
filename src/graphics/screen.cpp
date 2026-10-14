@@ -22,7 +22,7 @@ Screen screen_create(Station_Tag tag)
 	new_screen.initial_height = 0.25;
 	if(tag.is_live)
 	{
-		new_screen.station = noaa::get_water_levels(tag.id, "recent");
+		new_screen.station = noaa::get_water_levels(tag.id, "today");
 		new_screen.limit_water_levels = new_screen.station.levels.size() - 1;
 		new_screen.current_water_level_idx = new_screen.station.levels.size() - 1;
 
@@ -115,11 +115,8 @@ void screen_increment_time(Screen* screen, int multiplier)
 	screen->current_water_level_idx += (1 * multiplier);
 	
 }
-//TEST:
-static float time_elasped = 0;
 void screen_update(Screen* screen, u64 current_water_level_idx, float dt)
 {
-	time_elasped += dt;
 
 
 	glm::mat4 model = glm::mat4(1.0f);
@@ -143,13 +140,16 @@ void screen_update(Screen* screen, u64 current_water_level_idx, float dt)
 void screen_set_flag(u32 flag);
 void screen_render(Screen* screen, Graphics* graphics)
 {
-
+	static float time_elasped = 0.0f;
+	time_elasped += 0.1f;
     use(&graphics->shader);
 	glEnable(GL_DEPTH_TEST);
 	set_matrix4(&graphics->shader, "projection", graphics->projection);
     //set_matrix4(&gr, "view", view);
     set_matrix4(&graphics->shader, "model", screen->object.model);
     set_float(&graphics->shader, "uTime", time_elasped);
+	
+
 
 
 	//TODO: (Dylan) Lerp between the last height and the current height in the shader!!! -- MAYBE??
@@ -170,14 +170,14 @@ void screen_render(Screen* screen, Graphics* graphics)
 //FIX: 
 static void screen_layout(Screen* screen, u64 idx, float window_w, float window_h)
 {
-    const float gap     = 15.0f;
+    const float gap     = 0.0f;
     const float panel_w = (window_w - gap) / 2.0f;
     const float panel_h = window_h / 2.0f;
 
 
     screen->screen_dimensions.w = panel_w;
     screen->screen_dimensions.h = panel_h;
-    screen->screen_dimensions.y = 40.0f;
+    screen->screen_dimensions.y = 0.0f;
     screen->screen_dimensions.x = (idx == STATION_THE_BATTERY)
         ? 0
         : panel_w;

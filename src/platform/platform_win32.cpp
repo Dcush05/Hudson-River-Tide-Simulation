@@ -7,11 +7,12 @@
 #include <windows.h>
 #include <windowsx.h> 
 #include <cassert>
-static bool window_resize = false;
-static int x_pos = 0;
-static int y_pos = 0;
+
+extern global_win32_event_state global_events;
 LRESULT CALLBACK WindowProc(HWND hwnd, UINT u_msg, WPARAM w_param, LPARAM l_param)
 {
+
+	POINT p;
 	switch(u_msg)
 	{
 		case WM_CLOSE:
@@ -24,22 +25,60 @@ LRESULT CALLBACK WindowProc(HWND hwnd, UINT u_msg, WPARAM w_param, LPARAM l_para
 	//			hide_and_confine_mouse(hwnd);	
 		break;
 		case WM_SIZE:
-			window_resize = true;
+			global_events.window_resize = true;
 		break;
 		case WM_LBUTTONDOWN:
 	//		SetCapture(hwnd);
+			global_events.lmouse_pressed = true;
+			global_events.lmouse_released = false;
+			GetCursorPos(&p);
+			ScreenToClient(hwnd, &p);
+			global_events.mouse_pos.x = p.x;
+			global_events.mouse_pos.y = p.y;
+
 		break;
 		case WM_LBUTTONUP:
 	//		ReleaseCapture();
+			
+			global_events.lmouse_pressed = false;
+			global_events.lmouse_released = true;
+			GetCursorPos(&p);
+			ScreenToClient(hwnd, &p);
+			global_events.mouse_pos.x = p.x;
+			global_events.mouse_pos.y = p.y;
+
+
 		break;
+		case WM_RBUTTONDOWN:
+	//		SetCapture(hwnd);
+			global_events.rmouse_pressed = true;
+			global_events.rmouse_released = false;
+			GetCursorPos(&p);
+			ScreenToClient(hwnd, &p);
+			global_events.mouse_pos.x = p.x;
+			global_events.mouse_pos.y = p.y;
+
+
+		break;
+		case WM_RBUTTONUP:
+	//		ReleaseCapture();
+			//
+			global_events.rmouse_pressed = false;
+			global_events.rmouse_released = true;
+			GetCursorPos(&p);
+			ScreenToClient(hwnd, &p);
+			global_events.mouse_pos.x= p.x;
+			global_events.mouse_pos.y= p.y;
+
+		break;
+		
 		case WM_MOUSEMOVE:
 		//	x_pos = GET_X_LPARAM(l_param); 
 		//	y_pos = GET_Y_LPARAM(l_param);
-			POINT p;
 			GetCursorPos(&p);
 			ScreenToClient(hwnd, &p);
-			x_pos = p.x;
-			y_pos = p.y;
+			global_events.mouse_pos.x = p.x;
+			global_events.mouse_pos.y = p.y;
 		break;
 
 		default:
@@ -227,7 +266,8 @@ void window_initialize_win32(Window_Win32* window, const char* window_name, uint
 		MessageBox(NULL, "Unable to activate and load the OpenGL context.", "OpenGL initialization failed", MB_OK);
 		exit(EXIT_FAILURE);
 	}
-	if(wglSwapIntervalEXT) wglSwapIntervalEXT(window->enable_vsync);
+	if(wglSwapIntervalEXT) 
+		wglSwapIntervalEXT(window->enable_vsync);
 
 	ShowWindow(window->window_handle, SW_SHOW);
 	
@@ -246,9 +286,9 @@ uint32_t window_get_current_width(Window_Win32* window)
 {
 
 	RECT window_rect;
-	GetWindowRect(window->window_handle, &window_rect);
-	window->width  = (float)(window_rect.right - window_rect.left);
-	return window->width;
+	GetClientRect(window->window_handle, &window_rect);
+	window->client_width  = (float)(window_rect.right - window_rect.left);
+	return window->client_width;
 
 }
 
@@ -256,9 +296,9 @@ uint32_t window_get_current_height(Window_Win32* window)
 {
 
 	RECT window_rect;
-	GetWindowRect(window->window_handle, &window_rect);
-	window->height = (float)(window_rect.bottom - window_rect.top);
-	return window->height;
+	GetClientRect(window->window_handle, &window_rect);
+	window->client_height = (float)(window_rect.bottom - window_rect.top);
+	return window->client_height;
 
 }
 
@@ -318,6 +358,7 @@ int event_poll(Event_Win32* event)
 
 bool event_window_dispatch(Event_Win32* event, Event_State state)
 {
+	
 	bool is_pressed = false;	
 	if(event->event_handle.message == event_state_translate(state))
 	{
@@ -326,10 +367,10 @@ bool event_window_dispatch(Event_Win32* event, Event_State state)
 			is_pressed = true;
 		}	
 	}
-	if(window_resize && state == SYS_RESIZE)
+	if(global_events.window_resize && state == SYS_RESIZE)
 	{
 		is_pressed = true;
-		window_resize = false;
+		global_events.window_resize = false;
 
 	}
 
@@ -337,6 +378,7 @@ bool event_window_dispatch(Event_Win32* event, Event_State state)
 }
 bool event_key_handle(Event_Win32* event, Event_Key_Type type, Event_State state)
 {
+	
 	bool is_active = false;
 	if(event->event_handle.message == event_state_translate(state))
 	{
@@ -346,6 +388,24 @@ bool event_key_handle(Event_Win32* event, Event_Key_Type type, Event_State state
 			is_active = true;
 		//	printf("Key press has been initialized\n");
 		}
+
+	}
+
+	if(state == MOUSE_KEY_LPRESS)
+	{
+		is_active = global_events.lmouse_pressed;
+	}else if (state == MOUSE_KEY_LRELEASED){
+
+		is_active = global_events.lmouse_released;
+
+	}
+
+	if(state == MOUSE_KEY_RPRESS)
+	{
+		is_active = global_events.rmouse_pressed;
+	}else if (state == MOUSE_KEY_RRELEASED){
+		is_active = global_events.rmouse_released;
+
 	}
 
 	event->keys[type].is_active = is_active;
@@ -484,8 +544,8 @@ int event_key_translate(Event_Key_Type key)
 }
 void event_mouse_movement(Event_Win32* event)
 {
-	event->mouse_pos_x = x_pos;
-	event->mouse_pos_y = y_pos;
+	event->mouse_pos_x = global_events.mouse_pos.x;
+	event->mouse_pos_y = global_events.mouse_pos.y;
 
 //ui_manager.events.mouse_pos.x = (float)p.x;
 //ui_manager.events.mouse_pos.y = (float)p.y;

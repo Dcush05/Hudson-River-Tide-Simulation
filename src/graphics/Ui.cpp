@@ -139,10 +139,13 @@ void push_rect(float x0, float y0, float x1, float y1, Color color, glm::vec3 si
 
 void ui_events(Platform* platform)
 {
-	ui_manager.events.mouse_click = false;
 	if(platform_event_key_handle(platform, MOUSE_KEY_LBUTTON, MOUSE_KEY_LPRESS))
 	{
 		ui_manager.events.mouse_click = true;
+
+	}else if(platform_event_key_handle(platform, MOUSE_KEY_LBUTTON, MOUSE_KEY_LRELEASED)){
+		ui_manager.events.mouse_click = false;
+
 	}
 	event_mouse_movement(&platform->platform_handle.platform_event);
 	ui_manager.events.mouse_pos.x = platform->platform_handle.platform_event.mouse_pos_x;
@@ -213,17 +216,19 @@ void ui_init_panel(const char* name,  Vec2f position, Vec2f size, float border_t
 
     if ((flags & UI_PANEL_OPENGL_SURFACE_FLAG))
 	{
-		if(ui_manager.events.mouse_click && mouse_in)
+		if(mouse_in)
 		{
 			ui_manager.events.selected_ui_element = ui_manager.element_count;
-			ui.panel.panel_flags |= UI_PRESSED_FLAG;
-			(*loaded_state.state_flags) ^= ui.panel.panel_flags;
+			ui.panel.panel_flags |= UI_HOVER_FLAG;
+			(*loaded_state.state_flags) |= ui.panel.panel_flags;
 			
+		}else{
+			(*loaded_state.state_flags) &= ~UI_HOVER_FLAG;
 		}
 
 	}
 
-	if((*loaded_state.state_flags) & UI_PRESSED_FLAG)
+	if((*loaded_state.state_flags) & UI_HOVER_FLAG)
 	{
 	
 		ui.panel.color[BORDER_RECT] = (Color){ color.x + 0.5f, color.y + 0.5f, color.w + 0.5f, color.w };
@@ -457,9 +462,19 @@ s64 ui_push_slider(const char* tag, Vec2f position, Vec2f size, Color color, Vec
     {
         if (mouse_in)
 		{
-            (*state_flags) ^= UI_SLIDER_SLIDING_FLAG;
-		}		
-    }
+            (*state_flags) |= UI_SLIDER_SLIDING_FLAG;
+		}
+	}else{
+
+        (*state_flags) &= ~UI_SLIDER_SLIDING_FLAG;
+
+	}
+
+
+	
+
+
+
     
 
     if ((*state_flags) & UI_SLIDER_SLIDING_FLAG)

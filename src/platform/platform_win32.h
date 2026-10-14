@@ -34,6 +34,20 @@ typedef MSG Event_Handle;
 
 #define entry_point int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine, int nCmdShow)
 
+
+struct global_win32_event_state
+{
+	b32 window_resize;
+	b32 lmouse_pressed;
+	b32 lmouse_released;
+	b32 rmouse_pressed;
+	b32 rmouse_released;
+	Vec2i mouse_pos;
+};
+
+static global_win32_event_state global_events;
+
+
 struct Window_Win32
 {
 
