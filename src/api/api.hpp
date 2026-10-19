@@ -1,5 +1,7 @@
 #pragma once
 #include "json_types.hpp"
+#include "../utils.h"
+#include <cstring>
 #include <curl/curl.h>
 #include <memory>
 #include <stdexcept>
@@ -15,7 +17,7 @@ inline size_t write_callback(char* ptr, size_t size, size_t count, void* userdat
   } catch (...) { return 0; }
 }
 
-[[nodiscard]] inline std::string get(std::string_view url) {
+[[nodiscard]] inline String8 get(Arena* arena, String8* url) {
   struct Runtime {
     Runtime() {
       if (curl_global_init(CURL_GLOBAL_DEFAULT) != CURLE_OK)
@@ -26,13 +28,12 @@ inline size_t write_callback(char* ptr, size_t size, size_t count, void* userdat
   static const Runtime runtime;
   std::unique_ptr<CURL, decltype(&curl_easy_cleanup)> curl(curl_easy_init(), curl_easy_cleanup);
   if (!curl) throw std::runtime_error("curl_easy_init failed");
-  const std::string owned_url(url);
   std::string response;
   auto set = [&](CURLoption option, auto value) {
     const auto result = curl_easy_setopt(curl.get(), option, value);
     if (result != CURLE_OK) throw std::runtime_error(curl_easy_strerror(result));
   };
-  set(CURLOPT_URL, owned_url.c_str());
+  set(CURLOPT_URL, url->string_data);
   set(CURLOPT_WRITEFUNCTION, write_callback);
   set(CURLOPT_WRITEDATA, &response);
   set(CURLOPT_PROTOCOLS_STR, "https");
@@ -45,21 +46,26 @@ inline size_t write_callback(char* ptr, size_t size, size_t count, void* userdat
   long status{};
   if (curl_easy_getinfo(curl.get(), CURLINFO_RESPONSE_CODE, &status) != CURLE_OK || status != 200)
     throw std::runtime_error("NOAA returned HTTP " + std::to_string(status));
-  return response;
+  String8 response_str8 = string8_lit_fmt(arena, (char*)"%s", response.c_str());
+ // printf("Json is: %s", response_str8.string_data);
+  return response_str8;
 }
 
 // Observed heights in metres above MLLW; timestamps are UTC, not current velocities.
-[[nodiscard]] inline Station get_water_levels(std::string_view station_id = "8518750",
+[[nodiscard]] inline Station get_water_levels(Arena* arena, std::string_view station_id = "8518750",
                                               std::string_view date = "recent") {
   if (station_id.size() != 7 || station_id.find_first_not_of("0123456789") != std::string_view::npos)
     throw std::invalid_argument("Station ID must have seven digits");
   if ((date != "today" && date != "recent") && (date.size() != 8 || date.find_first_not_of("0123456789") != std::string_view::npos))
     throw std::invalid_argument("Date must be today or YYYYMMDD");
-  return parse_water_levels(get("https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?date=" +
-      std::string(date) + "&station=" + std::string(station_id) +
-      "&product=water_level&datum=MLLW&time_zone=lst_ldt&units=metric"
-      "&application=HudsonRiverTideSimulation&format=json"));
+
+  String8 url = string8_lit_fmt(arena, (char*)"https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?date=%s&station=%s"
+										  "&product=water_level&datum=MLLW&time_zone=lst_ldt&units=metric"
+										  "&application=HudsonRiverTideSimulation&format=json", date.data(),  station_id.data());
+
+  
+  return parse_water_levels(arena, get(arena, &url));
 }
 
-[[nodiscard]] inline Station get_tide_currents() { return get_water_levels(); }
+[[nodiscard]] inline Station get_tide_currents(Arena* arena) { return get_water_levels(arena); }
 }

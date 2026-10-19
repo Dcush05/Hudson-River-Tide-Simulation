@@ -2,6 +2,7 @@
 
 #include "glm/ext/vector_float2.hpp"
 #include "../utils.h"
+#include <cstdio>
 #include <vector>
 #include <cstdint>
 #include <glm/glm.hpp>
@@ -22,10 +23,37 @@ struct Vertex
     glm::vec2 tex_coords{0.0f};
 	u32 is_water_vertex;
 };
+struct Vertex_Container
+{
+	Vertex* data;
+	u64 count;
+	u64 capacity;
+};
+
+
+inline void vertex_container_init(Arena* arena, Vertex_Container* container, u64 capacity)
+{
+	container->capacity = capacity;
+	container->count = 0;
+	container->data = (Vertex*)arena_push(arena, capacity * sizeof(Vertex));
+}
+
+inline void vertex_container_push(Vertex_Container* container, Vertex* v)
+{
+	if(!container)
+		return;
+
+
+	ASSERT(container->data, "Container data is not properly allocated");
+	ASSERT(container->count < container->capacity, "Container has reached capacity");
+
+	container->data[container->count] = *v;
+	container->count++;
+}
 
 struct Mesh
 {
-    std::vector<Vertex> vertices;
+    Vertex_Container vertices;
     std::vector<uint32_t> indices;
 	glm::vec3 min_position;
 	glm::vec3 max_position;
@@ -59,7 +87,7 @@ struct Object
 
 
 Object object_init();
-void object_generate_from_file(Object* obj, const std::string& filepath);
+void object_generate_from_file(Arena* arena, Object* obj, const char* filepath);
 void object_generate_water(Object* obj,
                            float water_level_ratio = 0.25f,
                            uint32_t grid_res_x = 128,

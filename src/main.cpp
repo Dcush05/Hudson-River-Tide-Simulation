@@ -19,11 +19,12 @@ App* app = nullptr;
 Screen_Manager screen_manager{};
 Graphics graphics;
 
-
+//TODO: (Dylan) Before building oon top of the current code base we have, made some optimizations, no way this program should be taking 300mb of ram at this stage
 //GLuint vao, vbo, ebo;
 
 Application_Loop_Callback_Func_Handle application_loop()
 {
+	
 	uint32_t current_window_width = app->get_platform()->platform_handle.platform_window.client_width;
 	uint32_t current_window_height = app->get_platform()->platform_handle.platform_window.client_height;
 	float current_rotation_x = 0.0f;
@@ -46,9 +47,7 @@ Application_Loop_Callback_Func_Handle application_loop()
 		{
 			current_window_width = window_get_current_width(&app->get_platform()->platform_handle.platform_window);	
 			current_window_height = window_get_current_height(&app->get_platform()->platform_handle.platform_window);	
-
 			ui_manager.text_renderer.projection = glm::ortho(0.0f, (float)current_window_width, (float)current_window_height, 0.0f, -1.0f, 1.0f);
-
 
 		}
 
@@ -86,14 +85,14 @@ Application_Loop_Callback_Func_Handle application_loop()
 			screen_decrement_time(&screen_manager.screens[STATION_THE_BATTERY], 1);
 			Station station = screen_manager.screens[STATION_THE_BATTERY].station;
 			printf("The Battery NY\n");
-			printf("New time: %s, New water level: %f, last water level: %f\n", station.levels[screen_manager.screens[STATION_THE_BATTERY].current_water_level_idx].time.c_str(),
+			printf("New time: %s, New water level: %f, last water level: %f\n", station.water_levels.levels[screen_manager.screens[STATION_THE_BATTERY].current_water_level_idx].time.string_data,
 			screen_manager.screens[STATION_THE_BATTERY].current_height, screen_manager.screens[STATION_THE_BATTERY].last_height);
 
 			screen_decrement_time(&screen_manager.screens[STATION_TURKEY_POINT_NEERS_HR], 1);
 			station = screen_manager.screens[STATION_TURKEY_POINT_NEERS_HR].station;
 
 			printf("Turkey point NY\n");
-			printf("New time: %s, New water level: %f, last water level: %f\n", station.levels[screen_manager.screens[STATION_TURKEY_POINT_NEERS_HR].current_water_level_idx].time.c_str(),
+			printf("New time: %s, New water level: %f, last water level: %f\n", station.water_levels.levels[screen_manager.screens[STATION_TURKEY_POINT_NEERS_HR].current_water_level_idx].time.string_data,
 			screen_manager.screens[STATION_TURKEY_POINT_NEERS_HR].current_height, screen_manager.screens[STATION_TURKEY_POINT_NEERS_HR].last_height);
 		}
 
@@ -104,13 +103,13 @@ Application_Loop_Callback_Func_Handle application_loop()
 			Station station = screen_manager.screens[STATION_THE_BATTERY].station;
 
 			printf("The Battery NY\n");
-			printf("New time: %s, New water level: %f, last water level: %f\n", station.levels[screen_manager.screens[STATION_THE_BATTERY].current_water_level_idx].time.c_str(),
+			printf("New time: %s, New water level: %f, last water level: %f\n", station.water_levels.levels[screen_manager.screens[STATION_THE_BATTERY].current_water_level_idx].time.string_data,
 			screen_manager.screens[STATION_THE_BATTERY].current_height, screen_manager.screens[STATION_THE_BATTERY].last_height);
 			screen_increment_time(&screen_manager.screens[STATION_TURKEY_POINT_NEERS_HR], 1);
 			station = screen_manager.screens[STATION_TURKEY_POINT_NEERS_HR].station;
 
 			printf("Turkey point NY\n");
-			printf("New time: %s, New water level: %f, last water level: %f\n", station.levels[screen_manager.screens[STATION_TURKEY_POINT_NEERS_HR].current_water_level_idx].time.c_str(),
+			printf("New time: %s, New water level: %f, last water level: %f\n", station.water_levels.levels[screen_manager.screens[STATION_TURKEY_POINT_NEERS_HR].current_water_level_idx].time.string_data,
 			screen_manager.screens[STATION_TURKEY_POINT_NEERS_HR].current_height, screen_manager.screens[STATION_TURKEY_POINT_NEERS_HR].last_height);
 
 		}
@@ -126,10 +125,9 @@ Application_Loop_Callback_Func_Handle application_loop()
 	glClearColor(0.0, 0.0,0,1.0);
 	glEnable(GL_BLEND);
 	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
-	
-
 	glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 	glViewport(0, 0, current_window_width, current_window_height);
+	//FIX: We dont need to do tis calc every frame - I tink
 	ui_manager.graphics.projection = glm::ortho(0.0f, (float)current_window_width, (float)current_window_height, 0.0f, -1.0f, 1.0f);
 	float panel_w = (float)current_window_width - 15;
 	float panel_h = (float)current_window_height / 2;
@@ -140,31 +138,30 @@ Application_Loop_Callback_Func_Handle application_loop()
 	0, (float)current_window_height - (((float) current_window_height / 2))
 }, (Vec2f){(float)current_window_width, (float)current_window_height / 2}, 10.0f, UI_COLOR_GRAY);
 
-		Temp_Arena scratch = temp_arena_scratch_get(NULL, 0, sizeof(String8) * 300);
 		value = ui_push_slider("slider1", (Vec2f){100 * sx, 100 * sy}, (Vec2f){565 * sx, 50 * sy},(Color){UI_COLOR_LIGHT_BLUE}, (Vec2i){0, (int)screen_manager.max_water_level_count}, UI_SLIDER_AT_START_FLAG);
 		ui_slider_end();
 
-		String8 txt = string8_lit_fmt(scratch.arena, "Current Timestamp: %s",
-										  screen_manager.screens[STATION_TURKEY_POINT_NEERS_HR].station.levels[value].time.c_str());
+		String8 txt = string8_lit_fmt(&app->global_app_arena, "Current Timestamp: %s",
+										  screen_manager.screens[STATION_TURKEY_POINT_NEERS_HR].station.water_levels.levels[value].time.string_data);
 		ui_push_text((char*)txt.string_data, (Vec2f){100 * sx, 75 * sy}, 1.0f * st, UI_COLOR_BLACK);
 		ui_text_end();
 
 
-		txt = string8_lit_fmt(scratch.arena, "Location(Left): %s", screen_manager.screens[STATION_THE_BATTERY].tag.name.c_str());
+		txt = string8_lit_fmt(&app->global_app_arena, "Location(Left): %s", screen_manager.screens[STATION_THE_BATTERY].tag.name.string_data);
 		ui_push_text((char*)txt.string_data, (Vec2f){100 * sx, 150 * sy}, 0.5f * st, UI_COLOR_BLACK);
 		ui_text_end();
 
-		txt = string8_lit_fmt(scratch.arena, "Water level: %.3f", screen_manager.screens[STATION_THE_BATTERY].station.levels[value].value);
+		txt = string8_lit_fmt(&app->global_app_arena, "Water level: %.3f", screen_manager.screens[STATION_THE_BATTERY].station.water_levels.levels[value].value);
 		ui_push_text((char*)txt.string_data, (Vec2f){100 * sx, 165 * sy}, 0.5f * st, UI_COLOR_BLACK);
 		ui_text_end();
 		
 
 
-		txt = string8_lit_fmt(scratch.arena, "Location(Right): %s", screen_manager.screens[STATION_TURKEY_POINT_NEERS_HR].tag.name.c_str());
+		txt = string8_lit_fmt(&app->global_app_arena, "Location(Right): %s", screen_manager.screens[STATION_TURKEY_POINT_NEERS_HR].tag.name.string_data);
 		ui_push_text((char*)txt.string_data, (Vec2f){450 * sx, 150 * sy}, 0.5f * st, UI_COLOR_BLACK);
 		ui_text_end();
 		
-		txt = string8_lit_fmt(scratch.arena, "Water level: %.3f", screen_manager.screens[STATION_TURKEY_POINT_NEERS_HR].station.levels[value].value);
+		txt = string8_lit_fmt(&app->global_app_arena, "Water level: %.3f", screen_manager.screens[STATION_TURKEY_POINT_NEERS_HR].station.water_levels.levels[value].value);
 		ui_push_text((char*)txt.string_data, (Vec2f){450 * sx, 164 * sy}, 0.5f * st, UI_COLOR_BLACK);
 		ui_text_end();
 
@@ -184,13 +181,12 @@ Application_Loop_Callback_Func_Handle application_loop()
 	/*	if(ui_push_button("button1", (Vec2f){0, 0}, (Vec2f){64,64}, (Color){UI_COLOR_LIGHT_BLUE}))
 		{
 			printf("Current val is : %d!\n", value);
-		}*/
-		ui_button_end();
+		}
+		ui_button_end();*/
 
 
 	ui_panel_end();
 	ui_render();
-	temp_arena_scratch_end(scratch);
 	//	graphics_update(&graphics);
 //	graphics_render(&graphics);
 	screen_manager_update(&screen_manager, value, 0.16f);
@@ -198,7 +194,16 @@ Application_Loop_Callback_Func_Handle application_loop()
 
 	ui_flush();
 
+/*	platform_start_window(app->get_platform());
+	glClearColor(0.0, 0.0,0,1.0);
+	glEnable(GL_BLEND);
+	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+	
+
+	glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);*/
+
 	platform_end_window(app->get_platform());
+//	arena_reset(&app->global_app_arena);
 		
 	
 }
@@ -228,7 +233,7 @@ entry_point
 	}
 	printf("Test: %f", test.latitude);*/
 	ui_manager_init(&app->get_platform()->platform_handle.platform_window.client_width, &app->get_platform()->platform_handle.platform_window.client_height);
-	screen_manager_init(&screen_manager,app->get_platform()->platform_handle.platform_window.client_width, app->get_platform()->platform_handle.platform_window.client_height);
+	screen_manager_init(&app->global_app_arena, &screen_manager,app->get_platform()->platform_handle.platform_window.client_width, app->get_platform()->platform_handle.platform_window.client_height);
 	
 	app->run();
 	delete app;

@@ -2,29 +2,41 @@
 #include "../simdjson.h"
 #include <charconv>
 #include <cmath>
+#include <cstring>
 #include <optional>
 #include <stdexcept>
 #include <string>
 #include <string_view>
 #include <vector>
+#include "../utils.h"
 
 struct WaterLevel {
-  std::string time;
+  String8 time;
  // std::optional<double> value;
+  String8 quality;
+  String8 flags;
   double value;
-  std::string quality;
-  std::string flags;
 };
 
-struct Station {
-  std::string id;
-  std::string name;
+#define MAX_WATER_LEVEL_COUNT 720 //we get timestamps for 6 minute intervals over 3 days. 10 * 72 (amount of hours in days)
+struct WaterLevel_Container
+{
+  WaterLevel levels[MAX_WATER_LEVEL_COUNT];
+  u64 count;
+  u64 capacity;
+
+};
+
+struct Station 
+{
+  WaterLevel_Container water_levels;
+  String8 id;
+  String8 name;
   double latitude{};
   double longitude{};
-  std::vector<WaterLevel> levels;
 };
 
-[[nodiscard]] inline Station parse_water_levels(std::string_view json) {
+[[nodiscard]] inline Station parse_water_levels(Arena* arena, String8 json) {
   auto number = [](std::string_view text) {
     double value{};
     auto result = std::from_chars(text.data(), text.data() + text.size(), value);
@@ -34,29 +46,37 @@ struct Station {
   };
   try {
     simdjson::dom::parser parser;
-    const auto document = parser.parse(json.data(), json.size()).value();
+    const auto document = parser.parse(json.string_data, json.size).value(); //parse is expecting a escaped char*
     simdjson::dom::element error;
     if (document["error"].get(error) == simdjson::SUCCESS)
       throw std::runtime_error("NOAA API error: " + std::string(error["message"].get_string().value()));
     const auto metadata = document["metadata"];
     Station station;
-    station.id = metadata["id"].get_string().value();
-    station.name = metadata["name"].get_string().value();
+    station.id = STR8_LIT((char*)metadata["id"].get_string().value().data());
+    station.name = STR8_LIT((char*)metadata["name"].get_string().value().data());
     station.latitude = number(metadata["lat"].get_string().value());
     station.longitude = number(metadata["lon"].get_string().value());
-    for (auto entry : document["data"].get_array().value()) {
+	station.water_levels.count = 0;
+	station.water_levels.capacity = MAX_WATER_LEVEL_COUNT;
+    for (auto entry : document["data"].get_array().value())
+	{
+	  if(station.water_levels.count >= MAX_WATER_LEVEL_COUNT)
+		{
+			fprintf(stderr, "Reached max of array, cant push levels to array\n");
+			break;
+		}
       WaterLevel level;
+	  u64* count = &station.water_levels.count;
+	  level.time = string8_lit_fmt(arena, (char*)"%s", entry["t"].get_string().value().data());
 
-      level.time = entry["t"].get_string().value();
-
-		//TEST: 
       auto value = entry["v"].get_string().value();
-	  //NOTE:(Dylan) Might be better to eval the value itself instead of relying on optional, I ran into some problems because of optional
       if (!value.empty()) level.value = number(value);
-      level.quality = entry["q"].get_string().value();
-      level.flags = entry["f"].get_string().value();
-      station.levels.push_back(std::move(level));
+      level.quality = STR8_LIT((char*)entry["q"].get_string().value().data());
+      level.flags = STR8_LIT((char*)entry["f"].get_string().value().data());
+	  station.water_levels.levels[(*count)] = level;
+	  (*count)++;
     }
+
     return station;
   } catch (const simdjson::simdjson_error& error) {
     throw std::runtime_error("Invalid NOAA response: " + std::string(error.what()));

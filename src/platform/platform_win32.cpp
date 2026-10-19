@@ -113,6 +113,14 @@ void window_initialize_win32(Window_Win32* window, const char* window_name, uint
 		printf("Attached console\n");
 
 
+	}else if(AllocConsole()){
+		freopen("CONOUT$", "w", stdout);
+		freopen("CONOUT$", "w", stderr);
+        freopen("CONIN$", "r", stdin);
+		printf("Allocated new console\n");
+
+
+		
 	}
 
 
@@ -323,6 +331,7 @@ void window_destroy(Window_Win32* window)
 	window->width = 0;
 	window->height = 0;
 	wglMakeCurrent(NULL, NULL);
+	FreeConsole();
 	if(window->gl_context)
 		wglDeleteContext(window->gl_context);
 

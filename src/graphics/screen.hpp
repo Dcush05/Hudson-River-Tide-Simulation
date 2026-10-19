@@ -21,10 +21,9 @@ enum Station_Type
 
 struct Station_Tag
 {
-	std::string id;
-	std::string name;
-	std::string model_path;
-
+	String8 id;
+	String8 name;
+	String8 model_path;
 	u8 is_live;
 
 };
@@ -34,15 +33,15 @@ struct Station_Tag
 //NOTE: (Dylan) I am aware, I can use a hash-map, however that is overkill
 const Station_Tag station_tag_map[STATION_AMOUNT]  = 
 { 
-	[STATION_THE_BATTERY] = {"8518750", "The Battery, NY", "Assets/low-polytestterrain.obj", true},
-	[STATION_SPUYTEN_DUYVIL] = {"8518903", "Spuyten Duyvil, NY", "Assets/low-polytestterrain.obj", false},
-	[STATION_RIVERDALE_HR] = {"8518905", "Riverdale Hudson River, NY", "Assets/low-polytestterrain.obj", false},
-	[STATION_ALPINE_HR] = {"8530095", "Alpine Hudson River, NY", "Assets/low-polytestterrain.obj", false},
-	[STATION_BEACON_HR] = {"8518934", "Beacon Hudson River, NY", "Assets/low-polytestterrain.obj", false},
-	[STATION_HYDE_PARK] = {"8518951", "Hyde Park, NY", "Assets/low-polytestterrain.obj", false},
-	[STATION_TURKEY_POINT_NEERS_HR] = {"8518962", "Turkey Point NEERS Hudson River, NY", "Assets/low-polytestterrain.obj", true},
-	[STATION_COXSACKIE_HR] = {"8518979", "Coxsackie Hudson River, NY", "Assets/low-polytestterrain.obj", false}, //NOTE: (Dylan) Can show data for data, but cant show recent??
-	[STATION_UNION_CITY_HR] = {"8530645", "Union city, NY", "Assets/low-polytestterrain.obj", false},
+	[STATION_THE_BATTERY] = {STR8_LIT("8518750"), STR8_LIT("The Battery, NY"), STR8_LIT("Assets/low-polytestterrain.obj"), true},
+	[STATION_SPUYTEN_DUYVIL] = {STR8_LIT("8518903"), STR8_LIT("Spuyten Duyvil, NY"), STR8_LIT("Assets/low-polytestterrain.obj"), false},
+	[STATION_RIVERDALE_HR] = {STR8_LIT("8518905"), STR8_LIT("Riverdale Hudson River, NY"), STR8_LIT("Assets/low-polytestterrain.obj"), false},
+	[STATION_ALPINE_HR] = {STR8_LIT("8530095"), STR8_LIT("Alpine Hudson River, NY"), STR8_LIT("Assets/low-polytestterrain.obj"), false},
+	[STATION_BEACON_HR] = {STR8_LIT("8518934"), STR8_LIT("Beacon Hudson River, NY"), STR8_LIT("Assets/low-polytestterrain.obj"), false},
+	[STATION_HYDE_PARK] = {STR8_LIT("8518951"), STR8_LIT("Hyde Park, NY"), STR8_LIT("Assets/low-polytestterrain.obj"), false},
+	[STATION_TURKEY_POINT_NEERS_HR] = {STR8_LIT("8518962"), STR8_LIT("Turkey Point NEERS Hudson River, NY"), STR8_LIT("Assets/low-polytestterrain.obj"), true},
+	[STATION_COXSACKIE_HR] = {STR8_LIT("8518979"), STR8_LIT("Coxsackie Hudson River, NY"), STR8_LIT("Assets/low-polytestterrain.obj"), false}, //NOTE: (Dylan) Can show data for data, but cant show recent??
+	[STATION_UNION_CITY_HR] = {STR8_LIT("8530645"), STR8_LIT("Union city, NY"), STR8_LIT("Assets/low-polytestterrain.obj"), false},
 };
 
 
@@ -95,6 +94,7 @@ struct Screen_Manager
 	Screen screens[MAX_SCREENS];
 	Screen next_screen;
 	Screen last_last;
+	Arena* arena;
 	u64 max_water_level_count;
 	u32 current_selected;
 	u32 capacity;
@@ -104,7 +104,7 @@ struct Screen_Manager
 
 
 
-void screen_manager_init(Screen_Manager* manager, float window_width, float window_height);
+void screen_manager_init(Arena* arena, Screen_Manager* manager, float window_width, float window_height);
 
 void screen_manager_update(Screen_Manager* manager, u64 current_water_level_idx, float dt);
 

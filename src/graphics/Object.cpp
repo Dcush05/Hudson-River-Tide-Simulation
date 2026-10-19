@@ -43,7 +43,7 @@ static void my_file_reader(
     char** out_buf,
     size_t* out_len)
 {
-    printf("Attempting to read: %s (is_mtl: %d)\n", filename, is_mtl);
+  //  printf("Attempting to read: %s (is_mtl: %d)\n", filename, is_mtl);
     
     FILE* file = fopen(filename, "rb");
 	
@@ -54,11 +54,11 @@ static void my_file_reader(
         return;
     }
     
-    printf("File opened successfully\n");
+ //   printf("File opened successfully\n");
     
     fseek(file, 0, SEEK_END);
     long len = ftell(file);
-    printf("File size: %ld bytes\n", len);
+//    printf("File size: %ld bytes\n", len);
     
     if (len <= 0) {
         fprintf(stderr, "File is empty or ftell failed\n");
@@ -70,7 +70,7 @@ static void my_file_reader(
     
     fseek(file, 0, SEEK_SET);
     
-    char* data = (char*)malloc(len + 1);
+    /*char* data = (char*)malloc(len + 1);
     if (!data) {
         fclose(file);
         fprintf(stderr, "Failed to allocate buffer for %ld bytes\n", len);
@@ -91,7 +91,32 @@ static void my_file_reader(
         return;
     }
     
+    data[len] = '\0';*/
+	char* data = (char*)arena_push((Arena*)ctx, len+1);
+	if (!data) {
+        fclose(file);
+        fprintf(stderr, "Failed to allocate buffer for %ld bytes\n", len);
+        *out_buf = NULL;
+        *out_len = 0;
+        return;
+    }
+    
+    size_t bytes_read = fread(data, 1, len, file);
+   // printf("Bytes read: %zu of %ld\n", bytes_read, len);
+    
+    if (bytes_read != (size_t)len) {
+        fprintf(stderr, "Failed to read complete file. Expected %ld, got %zu\n", len, bytes_read);
+        free(data);
+        fclose(file);
+        *out_buf = NULL;
+        *out_len = 0;
+        return;
+    }
+    
     data[len] = '\0';
+	
+
+	
     fclose(file);
     
     // Debug: print first few lines of the file
@@ -107,12 +132,12 @@ static void my_file_reader(
             printf("[%02x]", (unsigned char)data[i]);
         }
     }*/
-    printf("\n");
+   /// printf("\n");
     
     *out_buf = data;
     *out_len = (size_t)len;
     
-    printf("Successfully read %zu bytes from %s\n", (size_t)len, filename);
+  //  printf("Successfully read %zu bytes from %s\n", (size_t)len, filename);
 
 }
 
@@ -133,7 +158,7 @@ Object object_init()
 
 	return obj;
 }
-void object_generate_from_file(Object* obj, const std::string& filepath)
+void object_generate_from_file(Arena* arena, Object* obj, const char* filepath)
 {
 	tinyobj_attrib_t attrib{};
 	tinyobj_shape_t* shapes;
@@ -141,12 +166,11 @@ void object_generate_from_file(Object* obj, const std::string& filepath)
 	size_t shape_count = 0;
 	size_t material_count = 0;
 
-	s32 check = tinyobj_parse_obj(&attrib, &shapes, &shape_count, &materials, &material_count, filepath.c_str(), my_file_reader, NULL, TINYOBJ_FLAG_TRIANGULATE);
-	ASSERT(check == TINYOBJ_SUCCESS, "Unable to load model at path: %s", filepath.c_str())
+	s32 check = tinyobj_parse_obj(&attrib, &shapes, &shape_count, &materials, &material_count, filepath, my_file_reader, arena, TINYOBJ_FLAG_TRIANGULATE);
+	ASSERT(check == TINYOBJ_SUCCESS, "Unable to load model at path: %s", filepath)
 
 	obj->mesh.triangle_count = attrib.num_face_num_verts;	
-	obj->mesh.vertices.reserve(obj->mesh.triangle_count * 3);
-	obj->mesh.vertex_count = 0;
+	vertex_container_init(arena, &obj->mesh.vertices, (obj->mesh.triangle_count * 3) * 5);
 
 	s64 face_offset = 0;
 	float bmin[3], bmax[3];
@@ -159,7 +183,7 @@ void object_generate_from_file(Object* obj, const std::string& filepath)
 	bmax[2] = -FLT_MAX;
 
 	
-	fprintf(stderr, "Generating model vertices from %s...\n", filepath.c_str());
+//	fprintf(stderr, "Generating model vertices from %s...\n", filepath);
 	for(s64 idx = 0; idx < obj->mesh.triangle_count; ++idx)
 	{
 		for(s64 j = 0; j < attrib.face_num_verts[idx] / 3; ++j)
@@ -276,14 +300,14 @@ void object_generate_from_file(Object* obj, const std::string& filepath)
 
 				vert.is_water_vertex = 0;
 
-				obj->mesh.vertices.push_back(vert);
-				obj->mesh.vertex_count++;
+				vertex_container_push(&obj->mesh.vertices, &vert);
 			}
 
 		}
 			face_offset += attrib.face_num_verts[idx];
 	}
-	fprintf(stderr, "Completed vertice generation :)\n");	
+//	printf("Vertex count: %llu\n", obj->mesh.vertex_count);
+//	fprintf(stderr, "Completed vertice generation :)\n");	
 	tinyobj_attrib_free(&attrib);
 	tinyobj_materials_free(materials, material_count);
 	tinyobj_shapes_free(shapes, shape_count);
@@ -291,16 +315,16 @@ void object_generate_from_file(Object* obj, const std::string& filepath)
 }
 
 
-//[AI]
 void object_generate_water(Object* obj, float water_level_ratio, uint32_t grid_res_x, uint32_t grid_res_z)
 {
     float mn[3] = { FLT_MAX,  FLT_MAX,  FLT_MAX};
     float mx[3] = {-FLT_MAX, -FLT_MAX, -FLT_MAX};
-    for (const Vertex& v : obj->mesh.vertices) {
-        if (v.is_water_vertex) continue;
+    for (u64 idx = 0; idx < obj->mesh.vertices.count; idx++) {
+		Vertex* v = &obj->mesh.vertices.data[idx];
+        if (v->is_water_vertex) continue;
         for (int k = 0; k < 3; ++k) {
-            mn[k] = fminf(mn[k], v.position[k]);
-            mx[k] = fmaxf(mx[k], v.position[k]);
+            mn[k] = fminf(mn[k], v->position[k]);
+            mx[k] = fmaxf(mx[k], v->position[k]);
         }
     }
 
@@ -330,7 +354,7 @@ void object_generate_water(Object* obj, float water_level_ratio, uint32_t grid_r
     const glm::vec4 col(0.05f, 0.30f, 0.60f, 0.85f);
     const glm::vec3 up(0, 1, 0), sz(1), rot(0);
 
-    size_t before = obj->mesh.vertices.size();
+    size_t before = obj->mesh.vertices.count;
 
     for (uint32_t z = 0; z < grid_res_z; ++z)
     for (uint32_t x = 0; x < grid_res_x; ++x)
@@ -346,12 +370,27 @@ void object_generate_water(Object* obj, float water_level_ratio, uint32_t grid_r
         Vertex v11 = { col, glm::vec3(x1, water_y, z1), up, sz, rot, glm::vec2(u1, t1), 1u};
 
         // front (+Y)
-        obj->mesh.vertices.insert(obj->mesh.vertices.end(), {v00, v01, v10, v10, v01, v11});
+        //obj->mesh.vertices.insert(obj->mesh.vertices.end(), {v00, v01, v10, v10, v01, v11});
+		vertex_container_push(&obj->mesh.vertices, &v00);
+		vertex_container_push(&obj->mesh.vertices, &v01);
+		vertex_container_push(&obj->mesh.vertices, &v10);
+		vertex_container_push(&obj->mesh.vertices, &v10);
+		vertex_container_push(&obj->mesh.vertices, &v01);
+		vertex_container_push(&obj->mesh.vertices, &v11);
+
         // back (-Y), temporary: remove once you confirm it renders
-        obj->mesh.vertices.insert(obj->mesh.vertices.end(), {v00, v10, v01, v10, v11, v01});
+        //obj->mesh.vertices.insert(obj->mesh.vertices.end(), {v00, v10, v01, v10, v11, v01});
+		vertex_container_push(&obj->mesh.vertices, &v00);
+		vertex_container_push(&obj->mesh.vertices, &v10);
+		vertex_container_push(&obj->mesh.vertices, &v01);
+		vertex_container_push(&obj->mesh.vertices, &v10);
+		vertex_container_push(&obj->mesh.vertices, &v11);
+		vertex_container_push(&obj->mesh.vertices, &v01);
+
+
     }
 
-    obj->mesh.vertex_count = (s64)obj->mesh.vertices.size();
+    //obj->mesh.vertex_count = (s64)obj->mesh.vertices.size();
 
 }
 void object_set_position(Object* obj, glm::vec3 position);

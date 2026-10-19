@@ -45,6 +45,10 @@ typedef struct {float x, y, w, h;} Vec4f;
 
 
 typedef Vec4f Color;
+
+
+
+#define MB(x) (x * 1000000)
 typedef struct Arena
 {
 	u8* data;
@@ -429,7 +433,7 @@ typedef struct
 }String8;
 
 #define U8_STR_LIT(s)  { (u8*)s } 
-#define DYL_STR_LIT(s) (String_U8){ (u8*)(s), strlen(s) }
+#define STR8_LIT(s) (String8){ (u8*)(s), strlen(s) }
 
 Internal String8 string8_lit_fmt(Arena* arena, char* fmt, ...)
 {
@@ -482,7 +486,7 @@ Internal void string8_cpy(String8* dest, u8* src, size_t size)
 	}
 	size_t new_str_size = min(size, dest->size - size);
 	dest->size = new_str_size;
-	memcpy(dest->string_data + size, src, new_str_size);;
+	memcpy(dest->string_data, src, new_str_size);;
 
 	
 }

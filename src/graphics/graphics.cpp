@@ -10,7 +10,7 @@
 #include <string>    
 #include <freetype/freetype.h>
 
-
+//TODO: Use scratch arena and non terminated strings instead for shader code.... NO MORE STD::STRING!
 static std::string read_shader_source(const char* shader_path)
 {
 	std::ifstream inputFile(shader_path);
@@ -73,9 +73,9 @@ Shader shader_init(const char* vertex_shader_path, const char* fragment_shader_p
 	shader.use = false;
 	shader.cache.count = 0;
 	const std::string vertex_shader_source = read_shader_source(vertex_shader_path);
-	printf("Vertex shader: %s\n", vertex_shader_source.c_str());
+//	printf("Vertex shader: %s\n", vertex_shader_source.c_str());
 	const std::string fragment_shader_source = read_shader_source(fragment_shader_path);
-	printf("Fragment shader: %s\n", fragment_shader_source.c_str());
+//	printf("Fragment shader: %s\n", fragment_shader_source.c_str());
 
 	GLuint vertex_shader_program = compile_shader(vertex_shader_source.c_str(), GL_VERTEX_SHADER);
 

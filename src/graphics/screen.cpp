@@ -10,29 +10,29 @@
 
 
 
-Screen screen_create(Station_Tag tag)
+Screen screen_create(Arena* arena, Station_Tag tag)
 {
 	Screen new_screen{};
 	
 	new_screen.object = object_init();;
-	object_generate_from_file(&new_screen.object, tag.model_path);
+	object_generate_from_file(arena,&new_screen.object, (char*)tag.model_path.string_data);
 
 	new_screen.tag = tag;
 
 	new_screen.initial_height = 0.25;
 	if(tag.is_live)
 	{
-		new_screen.station = noaa::get_water_levels(tag.id, "today");
-		new_screen.limit_water_levels = new_screen.station.levels.size() - 1;
-		new_screen.current_water_level_idx = new_screen.station.levels.size() - 1;
+		new_screen.station = noaa::get_water_levels(arena, (char*)tag.id.string_data, "recent");
+		new_screen.limit_water_levels = new_screen.station.water_levels.count - 1;
+		new_screen.current_water_level_idx = new_screen.station.water_levels.count - 1;
 
-		if(!new_screen.station.levels.back().value)
+		if(!new_screen.station.water_levels.levels[new_screen.station.water_levels.count - 1].value)
 		{
 			fprintf(stderr, "Failed to retrieve height value data from station...defaulting\n");
 		}else {
 		//	new_screen.initial_height = new_screen.station.levels[new_screen.current_water_level_idx].value.value();
 			//
-		    new_screen.initial_height = new_screen.station.levels[new_screen.current_water_level_idx].value;
+		    new_screen.initial_height = new_screen.station.water_levels.levels[new_screen.current_water_level_idx].value;
 			//NOTE: (Dylan) Starting at the back index for now
 			//new_screen.initial_height = new_screen.station.levels.back().value.value();
 		}
@@ -41,7 +41,7 @@ Screen screen_create(Station_Tag tag)
 	
 	//NOTE: Generate water based on initial height
 	
-	object_generate_water(&new_screen.object, new_screen.initial_height);
+	object_generate_water(&new_screen.object, new_screen.initial_height, 64, 64);
 
 	
 	new_screen.screen_flag |= SCREEN_ACTIVE;
@@ -57,8 +57,8 @@ void screen_obj_init(Screen* screen)
 	glGenBuffers(1, &screen->object.mesh.vbo);
 	glBindBuffer(GL_ARRAY_BUFFER, screen->object.mesh.vbo);
 	glBufferData(GL_ARRAY_BUFFER,
-			  screen->object.mesh.vertex_count * sizeof(Vertex),
-			  screen->object.mesh.vertices.data(), GL_STATIC_DRAW);
+			  screen->object.mesh.vertices.count * sizeof(Vertex),
+			  (void*)screen->object.mesh.vertices.data, GL_STATIC_DRAW);
 
 	glEnableVertexAttribArray(0);
 	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)offsetof(Vertex, position));
@@ -130,7 +130,7 @@ void screen_update(Screen* screen, u64 current_water_level_idx, float dt)
 //	screen->last_height = screen->station.levels[screen->last_water_level_idx].value.value();
 //	screen->current_height = screen->station.levels[screen->current_water_level_idx].value.value();
    // screen->last_height = screen->station.levels[screen->last_water_level_idx].value;
-	screen->current_height = screen->station.levels[current_water_level_idx].value;
+	screen->current_height = screen->station.water_levels.levels[current_water_level_idx].value;
 
 
 
@@ -160,7 +160,7 @@ void screen_render(Screen* screen, Graphics* graphics)
 		set_float(&graphics->shader, "uCurrentTide", screen->current_height);
 	}
 	glBindVertexArray(screen->object.mesh.vao);
-	glDrawArrays(GL_TRIANGLES, 0, screen->object.mesh.vertex_count);
+	glDrawArrays(GL_TRIANGLES, 0, screen->object.mesh.vertices.count);
 	glBindVertexArray(0);
 	
 	
@@ -188,14 +188,15 @@ static void screen_layout(Screen* screen, u64 idx, float window_w, float window_
 
 
 //TODO: Multithread this code
-void screen_manager_init(Screen_Manager* manager, float window_width, float window_height)
+void screen_manager_init(Arena* arena,Screen_Manager* manager, float window_width, float window_height)
 {
 	manager->initial_capacity = INITIAL_CAPACITY;
 	manager->max_water_level_count = 0;
+	manager->arena = arena;
 	//manager->screens =;
 	for(u64 idx = 0; idx < manager->initial_capacity; ++idx)
 	{
-		manager->screens[idx] = screen_create(station_tag_map[idx]);
+		manager->screens[idx] = screen_create(arena, station_tag_map[idx]);
 		u64 max_water_level_count = manager->screens[idx].limit_water_levels;
 		screen_obj_init(&manager->screens[idx]);
 		//printf("STATION name: %s\n,", manager->screens[idx].tag.name.c_str());
@@ -218,19 +219,19 @@ void screen_manager_init(Screen_Manager* manager, float window_width, float wind
 	printf("Data for The Battery NY\n");
 	for(u64 idx = 0; idx < manager->screens[STATION_THE_BATTERY].limit_water_levels + 1; ++idx)
 	{
-		printf("Timestamp: %s\n", manager->screens[STATION_THE_BATTERY].station.levels[idx].time.c_str());
+	//	printf("Timestamp: %s\n", manager->screens[STATION_THE_BATTERY].station.water_levels.levels[idx].time.string_data);
 	// printf("Water level: %f\n", manager->screens[STATION_THE_BATTERY].station.levels[idx].value.value());
-		printf("Water level: %f\n", manager->screens[STATION_THE_BATTERY].station.levels[idx].value);
+	//	printf("Water level: %f\n", manager->screens[STATION_THE_BATTERY].station.water_levels.levels[idx].value);
 		
 	}
 
-		printf("Data for The Turkey Point NY\n");
+	printf("Data for The Turkey Point NY\n");
 	for(u64 idx = 0; idx < manager->screens[STATION_TURKEY_POINT_NEERS_HR].limit_water_levels + 1; ++idx)
 	{
-		printf("Timestamp: %s\n", manager->screens[STATION_TURKEY_POINT_NEERS_HR].station.levels[idx].time.c_str());
+	///	printf("Timestamp: %s\n", manager->screens[STATION_TURKEY_POINT_NEERS_HR].station.water_levels.levels[idx].time.string_data);
 		//printf("Water level: %f\n", manager->screens[STATION_TURKEY_POINT_NEERS_HR].station.levels[idx].value.value());
 
-		printf("Water level: %f\n", manager->screens[STATION_TURKEY_POINT_NEERS_HR].station.levels[idx].value);
+	//	printf("Water level: %f\n", manager->screens[STATION_TURKEY_POINT_NEERS_HR].station.water_levels.levels[idx].value);
 
 		
 	}
@@ -274,7 +275,6 @@ void screen_manager_render(Screen_Manager* manager, Graphics* graphics, float cu
     const float bt = 10.0f; // border thickness
 	static float test = 0.0;
 	test += 0.2;
-	Temp_Arena scratch = temp_arena_scratch_get(NULL, 0, sizeof(String8) * 100 * 100);
     for (u64 idx = 0; idx < manager->active_count; ++idx)
     {
         Screen* screen = &manager->screens[idx];
@@ -298,7 +298,7 @@ void screen_manager_render(Screen_Manager* manager, Graphics* graphics, float cu
 
         glViewport(0, 0, (GLsizei)current_width, (GLsizei)current_height);
         glDisable(GL_DEPTH_TEST);
-		String8 panel_name = string8_lit_fmt(scratch.arena, (char*)"Screen %zu", idx);
+		String8 panel_name = string8_lit_fmt(manager->arena, (char*)"Screen %zu", idx);
 		//ui_manager.graphics.projection = glm::ortho(0.0f, current_width, 0.0f, current_height, -1.0f, 1.0f);
         ui_init_panel((char*)panel_name.string_data,
                       (Vec2f){d->x, d->y},
@@ -333,7 +333,5 @@ void screen_manager_render(Screen_Manager* manager, Graphics* graphics, float cu
 
         glDisable(GL_SCISSOR_TEST);
         glViewport(0, 0, (GLsizei)current_width, (GLsizei)current_height);
-		arena_reset(scratch.arena);
     }
-	temp_arena_scratch_end(scratch);
 }
