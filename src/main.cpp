@@ -2,6 +2,7 @@
 #include "glm/ext/matrix_clip_space.hpp"
 #include "graphics/Graphics.hpp"
 #include "graphics/Ui.hpp"
+#include "language_table.hpp"
 #include "platform/platform.h"
 #include "graphics/graphics.hpp"
 #include "platform/platform_events.h"
@@ -18,9 +19,7 @@ App* app = nullptr;
 
 Screen_Manager screen_manager{};
 Graphics graphics;
-
-//TODO: (Dylan) Before building oon top of the current code base we have, made some optimizations, no way this program should be taking 300mb of ram at this stage
-//GLuint vao, vbo, ebo;
+Language_Text_Manager text_manager;
 
 Application_Loop_Callback_Func_Handle application_loop()
 {
@@ -44,7 +43,7 @@ Application_Loop_Callback_Func_Handle application_loop()
 			#endif
 		}
 		if(platform_event_window_dispatch(app->get_platform(), SYS_RESIZE))
-		{
+{
 			current_window_width = window_get_current_width(&app->get_platform()->platform_handle.platform_window);	
 			current_window_height = window_get_current_height(&app->get_platform()->platform_handle.platform_window);	
 			ui_manager.text_renderer.projection = glm::ortho(0.0f, (float)current_window_width, (float)current_window_height, 0.0f, -1.0f, 1.0f);
@@ -82,7 +81,9 @@ Application_Loop_Callback_Func_Handle application_loop()
 
 		if(platform_event_key_handle(app->get_platform(), KEY_Q, KEY_PRESSED))
 		{
-			screen_decrement_time(&screen_manager.screens[STATION_THE_BATTERY], 1);
+			
+			text_manager_change_language(&text_manager, LANGUAGE_TEXT_ENGLISH);
+			/*screen_decrement_time(&screen_manager.screens[STATION_THE_BATTERY], 1);
 			Station station = screen_manager.screens[STATION_THE_BATTERY].station;
 			printf("The Battery NY\n");
 			printf("New time: %s, New water level: %f, last water level: %f\n", station.water_levels.levels[screen_manager.screens[STATION_THE_BATTERY].current_water_level_idx].time.string_data,
@@ -93,13 +94,15 @@ Application_Loop_Callback_Func_Handle application_loop()
 
 			printf("Turkey point NY\n");
 			printf("New time: %s, New water level: %f, last water level: %f\n", station.water_levels.levels[screen_manager.screens[STATION_TURKEY_POINT_NEERS_HR].current_water_level_idx].time.string_data,
-			screen_manager.screens[STATION_TURKEY_POINT_NEERS_HR].current_height, screen_manager.screens[STATION_TURKEY_POINT_NEERS_HR].last_height);
+			screen_manager.screens[STATION_TURKEY_POINT_NEERS_HR].current_height, screen_manager.screens[STATION_TURKEY_POINT_NEERS_HR].last_height);*/
 		}
 
 		if(platform_event_key_handle(app->get_platform(), KEY_E, KEY_PRESSED))
 		{
 
-			screen_increment_time(&screen_manager.screens[STATION_THE_BATTERY], 1);
+			text_manager_change_language(&text_manager, LANGUAGE_TEXT_SPANISH);
+
+			/*screen_increment_time(&screen_manager.screens[STATION_THE_BATTERY], 1);
 			Station station = screen_manager.screens[STATION_THE_BATTERY].station;
 
 			printf("The Battery NY\n");
@@ -110,12 +113,11 @@ Application_Loop_Callback_Func_Handle application_loop()
 
 			printf("Turkey point NY\n");
 			printf("New time: %s, New water level: %f, last water level: %f\n", station.water_levels.levels[screen_manager.screens[STATION_TURKEY_POINT_NEERS_HR].current_water_level_idx].time.string_data,
-			screen_manager.screens[STATION_TURKEY_POINT_NEERS_HR].current_height, screen_manager.screens[STATION_TURKEY_POINT_NEERS_HR].last_height);
+			screen_manager.screens[STATION_TURKEY_POINT_NEERS_HR].current_height, screen_manager.screens[STATION_TURKEY_POINT_NEERS_HR].last_height);*/
 
 		}
 		platform_event_end(app->get_platform());
 	}
-
 	ui_events(app->get_platform());
 
 
@@ -141,34 +143,32 @@ Application_Loop_Callback_Func_Handle application_loop()
 		value = ui_push_slider("slider1", (Vec2f){100 * sx, 100 * sy}, (Vec2f){565 * sx, 50 * sy},(Color){UI_COLOR_LIGHT_BLUE}, (Vec2i){0, (int)screen_manager.max_water_level_count}, UI_SLIDER_AT_START_FLAG);
 		ui_slider_end();
 
-		String8 txt = string8_lit_fmt(&app->global_app_arena, "Current Timestamp: %s",
+		String8 txt = string8_lit_fmt(&app->global_app_arena, "%s: %s", text_manager_get_text(&text_manager, TEXT_CATEGORY_TIMESTAMP_SLIDER).string_data,
 										  screen_manager.screens[STATION_TURKEY_POINT_NEERS_HR].station.water_levels.levels[value].time.string_data);
 		ui_push_text((char*)txt.string_data, (Vec2f){100 * sx, 75 * sy}, 1.0f * st, UI_COLOR_BLACK);
 		ui_text_end();
 
 
-		txt = string8_lit_fmt(&app->global_app_arena, "Location(Left): %s", screen_manager.screens[STATION_THE_BATTERY].tag.name.string_data);
+		txt = string8_lit_fmt(&app->global_app_arena, "%s: %s", text_manager_get_text(&text_manager, TEXT_CATEGORY_LOCATION_LEFT).string_data ,screen_manager.screens[STATION_THE_BATTERY].tag.name.string_data);
 		ui_push_text((char*)txt.string_data, (Vec2f){100 * sx, 150 * sy}, 0.5f * st, UI_COLOR_BLACK);
 		ui_text_end();
 
-		txt = string8_lit_fmt(&app->global_app_arena, "Water level: %.3f", screen_manager.screens[STATION_THE_BATTERY].station.water_levels.levels[value].value);
+		txt = string8_lit_fmt(&app->global_app_arena, "%s: %.3f", text_manager_get_text(&text_manager, TEXT_CATEGORY_WATER_LEVEL).string_data,screen_manager.screens[STATION_THE_BATTERY].station.water_levels.levels[value].value);
 		ui_push_text((char*)txt.string_data, (Vec2f){100 * sx, 165 * sy}, 0.5f * st, UI_COLOR_BLACK);
 		ui_text_end();
 		
 
 
-		txt = string8_lit_fmt(&app->global_app_arena, "Location(Right): %s", screen_manager.screens[STATION_TURKEY_POINT_NEERS_HR].tag.name.string_data);
+		txt = string8_lit_fmt(&app->global_app_arena, "%s: %s",text_manager_get_text(&text_manager, TEXT_CATEGORY_LOCATION_RIGHT).string_data, screen_manager.screens[STATION_TURKEY_POINT_NEERS_HR].tag.name.string_data);
 		ui_push_text((char*)txt.string_data, (Vec2f){450 * sx, 150 * sy}, 0.5f * st, UI_COLOR_BLACK);
 		ui_text_end();
 		
-		txt = string8_lit_fmt(&app->global_app_arena, "Water level: %.3f", screen_manager.screens[STATION_TURKEY_POINT_NEERS_HR].station.water_levels.levels[value].value);
+		txt = string8_lit_fmt(&app->global_app_arena, "%s: %.3f", text_manager_get_text(&text_manager, TEXT_CATEGORY_WATER_LEVEL).string_data, screen_manager.screens[STATION_TURKEY_POINT_NEERS_HR].station.water_levels.levels[value].value);
 		ui_push_text((char*)txt.string_data, (Vec2f){450 * sx, 164 * sy}, 0.5f * st, UI_COLOR_BLACK);
 		ui_text_end();
 
 
-		ui_push_text((char*)"Work in progress! Does not represent the final look of the product."
-							" Version: "
-							VERSION,(Vec2f){10 * sx, 225 * sy}, 0.60f * st, UI_COLOR_RED);
+		ui_push_text((char*)text_manager_get_text(&text_manager, TEXT_CATEGORY_VERSION_NOTE).string_data,(Vec2f){10 * sx, 225 * sy}, 0.60f * st, UI_COLOR_RED);
 		ui_text_end();
 
 		
@@ -210,9 +210,18 @@ Application_Loop_Callback_Func_Handle application_loop()
 
 entry_point
 {
-
 	app = new App(application_loop);
-	if(!platform_win32_have_received_connection(&app->get_platform()->platform_handle))
+	text_manager_initialize(&text_manager);	
+	
+
+
+
+
+
+
+	
+
+	/*if(!platform_win32_have_received_connection(&app->get_platform()->platform_handle))
 	{
 
 		fprintf(stderr, "Connection has failed\n");
@@ -220,7 +229,7 @@ entry_point
 		//TODO: for now we just exit, but later
 		// we should plan on doing a loop that checks for an available connection every couple seconds 
 		
-	}
+	}*/
 	//graphics = new Graphics(app->get_platform()->platform_handle.platform_window.width, app->get_platform()->platform_handle.platform_window.height);
 	graphics_init(&graphics, app->get_platform()->platform_handle.platform_window.width, app->get_platform()->platform_handle.platform_window.height);
 	//graphics_setup(&graphics);

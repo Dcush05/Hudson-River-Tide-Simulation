@@ -6,7 +6,22 @@
 #include "platform_events.h"
 #include <cstdint>
 #include <emscripten/html5.h>
+#include <emscripten/fetch.h>
 #include <cassert>
+
+
+struct Event_Glob
+{
+	bool is_mouse_down;
+};
+Event_Glob global_events;
+
+
+EM_BOOL on_mouse_down(int eventType, const EmscriptenMouseEvent *e, void *userData) {
+    fprintf(stderr, "Mouse down at: %d, %d", e->canvasX, e->canvasY);
+	global_events.is_mouse_down = true;
+    return EM_TRUE; // Return true if event was handled
+}
 
 void window_initialize_web(Window_Web* window, const char* window_name, uint64_t window_flags, uint32_t x, uint32_t y, uint32_t w, uint32_t h, bool enable_vsync)
 {
@@ -22,11 +37,16 @@ void window_initialize_web(Window_Web* window, const char* window_name, uint64_t
 	window->window_handle = SDL_CreateWindow(window->window_name.c_str(), x,y,w,h, window_flags);
 	window->width = w;
 	window->height = h;
+	window->client_width = w;
+	window->client_height = h;
+
 	window->enable_vsync = enable_vsync;
 
 
 	emscripten_set_keydown_callback(EMSCRIPTEN_EVENT_TARGET_DOCUMENT, nullptr, 1, nullptr);
 	emscripten_set_keyup_callback(EMSCRIPTEN_EVENT_TARGET_DOCUMENT, nullptr, 1, nullptr);
+
+
 	SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 3);
 	SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 0);
 	SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_ES);
@@ -44,22 +64,22 @@ void window_initialize_web(Window_Web* window, const char* window_name, uint64_t
 
 
 }
-int window_get_current_width(Window_Web* window)
+u32 window_get_current_width(Window_Web* window)
 {
-/*	int width = 0;
-	SDL_GetWindowSize(window->window_handle,&width, NULL);
-	window->width = width;*/
+	u32 width = 0;
+	emscripten_get_canvas_element_size("canvas", (int*)&width, NULL);
+
+	printf("WIDTH: %u\n", width);
+	window->client_width = width;
 
 	return window->width;
 }
-int window_get_current_height(Window_Web* window)
+u32 window_get_current_height(Window_Web* window)
 {
-
-/*	int height = 0;
-	SDL_GetWindowSize(window->window_handle, NULL, &height);
-	window->height = height;*/
-	return window->height;
-
+	u32 height = 0;
+	emscripten_get_canvas_element_size("canvas", NULL, (int*)&height);
+	window->client_height = height;
+	return window->client_height;
 }
 
 
@@ -92,7 +112,7 @@ void event_initialize(Event_Web* event)
 	for(int i = 0; i < KEY_AMOUNT; ++i)
 	{
 		event->keys[i].key_state = KEY_RELEASED;
-		event->keys[i].key_type = static_cast<Event_Key_Type>(i);
+		event->keys[i].key_type = (Event_Key_Type)i;
 	}
 }
 
@@ -264,16 +284,74 @@ bool event_key_handle(Event_Web* event, Event_Key_Type type, Event_State state)
 			event->keys[type].key_state = state; 
 			is_active = true;
 			
+		}	
+	}
+	if(global_events.is_mouse_down)
+	{
+		if(state == MOUSE_KEY_LPRESS || state == MOUSE_KEY_LRELEASED)
+		{ //the case if it is a mouse button being pressed
+			if(event->event_handle.button.button == event_key_translate(type))
+			{
+				event->keys[type].key_state = state; 
+				is_active = true;
+			}
 		}
+
 	}
 	event->keys[type].is_active = is_active;
 	return is_active;
 }
-bool event_mouse_movement(Event_Web* event);
-void event_end(Event_Web* event)
+bool event_mouse_movement(Event_Web* event)
 {
-	printf("Meow\n");
+//	bool is_moving = false;
+	SDL_GetMouseState(&event->mouse_pos_x, &event->mouse_pos_y);	
+	printf("Mouse pos: %d, %d\n", event->mouse_pos_x, event->mouse_pos_y);
+	return true;
+}
+void event_end(Event_Web* event)
+{ return; }
+
+
+struct FetchCtx {
+    std::string* out;
+    bool done = false;
+};
+
+static void on_fetch_success(emscripten_fetch_t* fetch)
+{
+    FetchCtx* c = static_cast<FetchCtx*>(fetch->userData);
+    c->out->assign(fetch->data, (size_t)fetch->numBytes);
+    c->done = true;
+    emscripten_fetch_close(fetch);
 }
 
+static void on_fetch_failure(emscripten_fetch_t* fetch)
+{
+    FetchCtx* c = static_cast<FetchCtx*>(fetch->userData);
+    fprintf(stderr, "Fetch failed: %s status=%d\n", fetch->url, fetch->status);
+    c->out->clear();
+    c->done = true;
+    emscripten_fetch_close(fetch);
+}
 
+void make_network_request(String8* url, std::string* response)
+{
+    std::string u((const char*)url->string_data /*, url->size if not null-terminated */);
 
+    FetchCtx ctx{ response };
+
+    emscripten_fetch_attr_t attr;
+    emscripten_fetch_attr_init(&attr);
+    strcpy(attr.requestMethod, "GET");
+    attr.attributes = EMSCRIPTEN_FETCH_LOAD_TO_MEMORY;   // required, or fetch->data is null
+    attr.onsuccess  = on_fetch_success;
+    attr.onerror    = on_fetch_failure;
+    attr.userData   = &ctx;                              // ctx outlives the request: we wait below
+    emscripten_fetch(&attr, u.c_str());
+
+    // block until a callback fires (10 s timeout)
+    for (int i = 0; !ctx.done && i < 1000; i++)
+        emscripten_sleep(10);
+
+    if (!ctx.done) fprintf(stderr, "Fetch timed out: %s\n", u.c_str());
+}

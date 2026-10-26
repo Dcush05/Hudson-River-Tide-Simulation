@@ -1,13 +1,18 @@
 #include "platform_win32.h"
 #include "platform_events.h"
+#include "platform_language.h"
 #include <consoleapi.h>
 #include <winerror.h>
+#include <winnls.h>
+#include <winnt.h>
 #include <winuser.h>
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 #include <windowsx.h> 
 #include <cassert>
-
+#include <curl/curl.h>
+#include <stdexcept>
+#include "platform_language.h"
 extern global_win32_event_state global_events;
 LRESULT CALLBACK WindowProc(HWND hwnd, UINT u_msg, WPARAM w_param, LPARAM l_param)
 {
@@ -591,4 +596,76 @@ bool platform_win32_have_received_connection(Platform_Win32* platform)
 		platform->is_connected = false;
 	}
 	return platform->is_connected;
+}
+
+inline size_t write_callback(char* ptr, size_t size, size_t count, void* userdata) noexcept {
+  try {
+    auto& output = *static_cast<std::string*>(userdata);
+    const auto bytes = size * count;
+    if (bytes > 16 * 1024 * 1024 - output.size()) return 0;
+    output.append(ptr, bytes);
+    return bytes;
+  } catch (...) { return 0; }
+}
+
+
+
+/*static size_t write_callback(void *contents, size_t size, size_t nmemb, void *userp) 
+{
+    size_t total_size = size * nmemb;
+    strncat((char *)userp, (char *)contents, total_size);
+    return total_size;
+}*/
+
+
+
+
+void make_network_request(String8* url, std::string* response)
+{
+	CURL* curl = curl_easy_init();
+	curl_easy_setopt(curl, CURLOPT_URL, url->string_data);
+	curl_easy_setopt(curl, CURLOPT_WRITEFUNCTION, write_callback);
+	curl_easy_setopt(curl, CURLOPT_WRITEDATA, response);
+	curl_easy_setopt(curl, CURLOPT_PROTOCOLS_STR, "https");
+	curl_easy_setopt(curl, CURLOPT_CONNECTTIMEOUT, 10L);
+	curl_easy_setopt(curl, CURLOPT_TIMEOUT, 30L);
+	curl_easy_setopt(curl, CURLOPT_USERAGENT, "HudsonRiverTideSimulation/1.0");
+	CURLcode result = curl_easy_perform(curl);
+
+	ASSERT(result == CURLE_OK, "NOAA request failed: %s", curl_easy_strerror(result));
+	long status = 0;
+	if (curl_easy_getinfo(curl, CURLINFO_RESPONSE_CODE, &status) != CURLE_OK || status != 200)
+		ASSERT(false, "NOAA returned HTTP %d", status);
+
+}
+
+
+
+
+
+
+Language_ID_Type platform_win32_get_language()
+{
+	
+	wchar_t str[LOCALE_NAME_MAX_LENGTH];
+	//NOTE: (Dylan) This gives a iso 639-1 code that is stored in str, it is formatted as [LANGUAGE]-[REGION], language is stored as two 
+	//letters, if it doesnt have a two letter code it will fall back to iso 639-2/T which is a 3 letter code
+	u64 buffer_size = GetUserDefaultLocaleName(str, LOCALE_NAME_MAX_LENGTH);
+
+
+	Temp_Arena scratch = temp_arena_scratch_get(NULL, 0, 4097);
+	String8 language_local_code = string8_lit_fmt(scratch.arena, "%ls", str);
+	String8* language_code_buffer = string8_split(scratch.arena, language_local_code.string_data, '-');
+	printf("Language_id: %s\n", language_code_buffer[0].string_data);
+	Language_ID_Type language_id = LANGUAGE_ID_NONE;	
+	if(strcmp((char*)language_code_buffer[0].string_data, LANGUAGE_TEXT_ID_ENGLISH) == 0)
+	{
+		language_id = LANGUAGE_ID_ENGISH;
+	}else if(strcmp((char*)language_code_buffer[0].string_data, LANGUAGE_TEXT_ID_SPANISH) == 0)
+	{
+		language_id = LANGUAGE_ID_SPANISH;
+	}
+	
+	temp_arena_scratch_end(scratch);
+	return language_id;
 }

@@ -72,7 +72,7 @@ var ENVIRONMENT_IS_SHELL = !ENVIRONMENT_IS_WEB && !ENVIRONMENT_IS_NODE && !ENVIR
 
 // --pre-jses are emitted after the Module integration code, so that they can
 // refer to Module (if they choose; they can also define Module)
-// include: C:\Users\dcush\AppData\Local\Temp\tmpakrjd44i.js
+// include: C:\Users\dcush\AppData\Local\Temp\tmpxaywusnk.js
 if (!Module["expectedDataFileDownloads"]) Module["expectedDataFileDownloads"] = 0;
 
 Module["expectedDataFileDownloads"]++;
@@ -154,6 +154,7 @@ Module["expectedDataFileDownloads"]++;
         if (!check) throw new Error(msg);
       }
       Module["FS_createPath"]("/", "assets", true, true);
+      Module["FS_createPath"]("/assets", "arial", true, true);
       async function processPackageData(arrayBuffer) {
         assert(arrayBuffer, "Loading data file failed.");
         assert(arrayBuffer.constructor.name === ArrayBuffer.name, "bad input to processPackageData " + arrayBuffer.constructor.name);
@@ -188,51 +189,163 @@ Module["expectedDataFileDownloads"]++;
   }
   loadPackage({
     "files": [ {
-      "filename": "/assets/canyon.obj",
+      "filename": "/assets/arial.ttf",
       "start": 0,
-      "end": 481184
+      "end": 1036584
+    }, {
+      "filename": "/assets/arial.zip",
+      "start": 1036584,
+      "end": 4870919
+    }, {
+      "filename": "/assets/arial/ARIAL.TTF",
+      "start": 4870919,
+      "end": 5907503
+    }, {
+      "filename": "/assets/arial/ARIALBD 1.TTF",
+      "start": 5907503,
+      "end": 6888259
+    }, {
+      "filename": "/assets/arial/ARIALBD.TTF",
+      "start": 6888259,
+      "end": 7869015
+    }, {
+      "filename": "/assets/arial/ARIALBI 1.TTF",
+      "start": 7869015,
+      "end": 8590159
+    }, {
+      "filename": "/assets/arial/ARIALBI.TTF",
+      "start": 8590159,
+      "end": 9311303
+    }, {
+      "filename": "/assets/arial/ARIALBLACKITALIC.TTF",
+      "start": 9311303,
+      "end": 9376847
+    }, {
+      "filename": "/assets/arial/ARIALI 1.TTF",
+      "start": 9376847,
+      "end": 10094275
+    }, {
+      "filename": "/assets/arial/ARIALI.TTF",
+      "start": 10094275,
+      "end": 10811703
+    }, {
+      "filename": "/assets/arial/ARIALLGT.TTF",
+      "start": 10811703,
+      "end": 10833723
+    }, {
+      "filename": "/assets/arial/ARIALLGTITL.TTF",
+      "start": 10833723,
+      "end": 10857515
+    }, {
+      "filename": "/assets/arial/ARIALN.TTF",
+      "start": 10857515,
+      "end": 11033471
+    }, {
+      "filename": "/assets/arial/ARIALNB.TTF",
+      "start": 11033471,
+      "end": 11214211
+    }, {
+      "filename": "/assets/arial/ARIALNBI.TTF",
+      "start": 11214211,
+      "end": 11394295
+    }, {
+      "filename": "/assets/arial/ARIALNI.TTF",
+      "start": 11394295,
+      "end": 11575419
+    }, {
+      "filename": "/assets/arial/ARIBLK.TTF",
+      "start": 11575419,
+      "end": 11743011
+    }, {
+      "filename": "/assets/arial/ArialCE.ttf",
+      "start": 11743011,
+      "end": 11766123
+    }, {
+      "filename": "/assets/arial/ArialCEBoldItalic.ttf",
+      "start": 11766123,
+      "end": 11799899
+    }, {
+      "filename": "/assets/arial/ArialCEItalic.ttf",
+      "start": 11799899,
+      "end": 11835147
+    }, {
+      "filename": "/assets/arial/ArialCEMTBlack.ttf",
+      "start": 11835147,
+      "end": 11880019
+    }, {
+      "filename": "/assets/arial/ArialMdm.ttf",
+      "start": 11880019,
+      "end": 11902227
+    }, {
+      "filename": "/assets/arial/ArialMdmItl.ttf",
+      "start": 11902227,
+      "end": 11925383
+    }, {
+      "filename": "/assets/arial/arialceb.ttf",
+      "start": 11925383,
+      "end": 11976067
+    }, {
+      "filename": "/assets/canyon.obj",
+      "start": 11976067,
+      "end": 12475975
+    }, {
+      "filename": "/assets/font_shader.fs",
+      "start": 12475975,
+      "end": 12476236
+    }, {
+      "filename": "/assets/font_shader.vs",
+      "start": 12476236,
+      "end": 12476487
     }, {
       "filename": "/assets/low-polytestterrain.mtl",
-      "start": 481184,
-      "end": 481624
+      "start": 12476487,
+      "end": 12476927
     }, {
       "filename": "/assets/low-polytestterrain.obj",
-      "start": 481624,
-      "end": 1418905
+      "start": 12476927,
+      "end": 13414208
     }, {
       "filename": "/assets/shader.fs",
-      "start": 1418905,
-      "end": 1419061
+      "start": 13414208,
+      "end": 13414363
     }, {
       "filename": "/assets/shader.vs",
-      "start": 1419061,
-      "end": 1419505
+      "start": 13414363,
+      "end": 13416051
     }, {
       "filename": "/assets/test.obj",
-      "start": 1419505,
-      "end": 1421725
+      "start": 13416051,
+      "end": 13418379
+    }, {
+      "filename": "/assets/ui_shader.fs",
+      "start": 13418379,
+      "end": 13418899
+    }, {
+      "filename": "/assets/ui_shader.vs",
+      "start": 13418899,
+      "end": 13419297
     } ],
-    "remote_package_size": 1421725
+    "remote_package_size": 13419297
   });
 })();
 
-// end include: C:\Users\dcush\AppData\Local\Temp\tmpakrjd44i.js
-// include: C:\Users\dcush\AppData\Local\Temp\tmpxk64a3md.js
+// end include: C:\Users\dcush\AppData\Local\Temp\tmpxaywusnk.js
+// include: C:\Users\dcush\AppData\Local\Temp\tmppvdflw7t.js
 // All the pre-js content up to here must remain later on, we need to run
 // it.
 if ((typeof ENVIRONMENT_IS_WASM_WORKER != "undefined" && ENVIRONMENT_IS_WASM_WORKER) || (typeof ENVIRONMENT_IS_PTHREAD != "undefined" && ENVIRONMENT_IS_PTHREAD) || (typeof ENVIRONMENT_IS_AUDIO_WORKLET != "undefined" && ENVIRONMENT_IS_AUDIO_WORKLET)) Module["preRun"] = [];
 
 var necessaryPreJSTasks = Module["preRun"].slice();
 
-// end include: C:\Users\dcush\AppData\Local\Temp\tmpxk64a3md.js
-// include: C:\Users\dcush\AppData\Local\Temp\tmpqta050zx.js
+// end include: C:\Users\dcush\AppData\Local\Temp\tmppvdflw7t.js
+// include: C:\Users\dcush\AppData\Local\Temp\tmpb45j275p.js
 if (!Module["preRun"]) throw "Module.preRun should exist because file support used it; did a pre-js delete it?";
 
 necessaryPreJSTasks.forEach(task => {
   if (Module["preRun"].indexOf(task) < 0) throw "All preRun tasks that exist before user pre-js code should remain after; did you replace Module or modify Module.preRun?";
 });
 
-// end include: C:\Users\dcush\AppData\Local\Temp\tmpqta050zx.js
+// end include: C:\Users\dcush\AppData\Local\Temp\tmpb45j275p.js
 var programArgs = [];
 
 var thisProgram = "./this.program";
@@ -427,9 +540,19 @@ var EXITSTATUS;
 // include: runtime_common.js
 // include: runtime_exceptions.js
 // Base Emscripten EH error class
-class EmscriptenEH {}
+class EmscriptenEH extends Error {}
 
 class EmscriptenSjLj extends EmscriptenEH {}
+
+class CppException extends EmscriptenEH {
+  constructor(excPtr) {
+    super(excPtr);
+    this.excPtr = excPtr;
+    const excInfo = getExceptionMessage(this);
+    this.name = excInfo[0];
+    this.message = excInfo[1];
+  }
+}
 
 // end include: runtime_exceptions.js
 // include: runtime_debug.js
@@ -750,6 +873,9 @@ function postRun() {
   // catches the exception?
   err(what);
   ABORT = true;
+  if (what.search(/RuntimeError: [Uu]nreachable/) >= 0) {
+    what += '. "unreachable" may be due to ASYNCIFY_STACK_SIZE not being large enough (try increasing it)';
+  }
   // Use a wasm runtime error, because a JS error might be seen as a foreign
   // exception, which means we'd run destructors on it. We need the error to
   // simply make the program stop.
@@ -841,6 +967,10 @@ async function instantiateAsync(binary, binaryFile, imports) {
 }
 
 function getWasmImports() {
+  // instrumenting imports is used in asyncify in two ways: to add assertions
+  // that check for proper import use, and for JSPI we use them to set up
+  // the Promise API on the import side.
+  Asyncify.instrumentWasmImports(wasmImports);
   // prepare imports
   var imports = {
     "env": wasmImports,
@@ -857,6 +987,7 @@ async function createWasm() {
   // performing other necessary setup
   function receiveInstance(instance) {
     wasmExports = instance.exports;
+    wasmExports = Asyncify.instrumentWasmExports(wasmExports);
     assignWasmExports(wasmExports);
     updateMemoryViews();
     return wasmExports;
@@ -943,6 +1074,33 @@ var addOnPostRun = cb => onPostRuns.push(cb);
 var onPreRuns = [];
 
 var addOnPreRun = cb => onPreRuns.push(cb);
+
+var dynCalls = {};
+
+var dynCallLegacy = (sig, ptr, args) => {
+  sig = sig.replace(/p/g, "i");
+  assert(sig in dynCalls, `bad function pointer type - sig is not in dynCalls: '${sig}'`);
+  if (args?.length) {
+    // j (64-bit integer) is fine, and is implemented as a BigInt. Without
+    // legalization, the number of parameters should match (j is not expanded
+    // into two i's).
+    assert(args.length === sig.length - 1);
+  } else {
+    assert(sig.length == 1);
+  }
+  var f = dynCalls[sig];
+  return f(ptr, ...args);
+};
+
+var dynCall = (sig, ptr, args = [], promising = false) => {
+  assert(ptr, `null function pointer in dynCall`);
+  assert(!promising, "async dynCall is not supported in this mode");
+  var rtn = dynCallLegacy(sig, ptr, args);
+  function convert(rtn) {
+    return rtn;
+  }
+  return convert(rtn);
+};
 
 /**
    * @param {number} ptr
@@ -1142,6 +1300,33 @@ var UTF8Decoder = globalThis.TextDecoder && new TextDecoder;
 
 var ___assert_fail = (condition, filename, line, func) => abort(`Assertion failed: ${UTF8ToString(condition)}, at: ` + [ filename ? UTF8ToString(filename) : "unknown filename", line, func ? UTF8ToString(func) : "unknown function" ]);
 
+var exceptionCaught = [];
+
+var uncaughtExceptionCount = 0;
+
+var ___cxa_begin_catch = ptr => {
+  var info = new ExceptionInfo(ptr);
+  if (!info.get_caught()) {
+    info.set_caught(true);
+    uncaughtExceptionCount--;
+  }
+  info.set_rethrown(false);
+  exceptionCaught.push(info);
+  return ___cxa_get_exception_ptr(ptr);
+};
+
+var exceptionLast = null;
+
+var ___cxa_end_catch = () => {
+  // Clear state flag.
+  _setThrew(0, 0);
+  assert(exceptionCaught.length > 0);
+  // Call destructor if one is registered then clear it.
+  var info = exceptionCaught.pop();
+  ___cxa_decrement_exception_refcount(info.excPtr);
+  exceptionLast = null;
+};
+
 class ExceptionInfo {
   // excPtr - Thrown object pointer to wrap. Metadata pointer is calculated from it.
   constructor(excPtr) {
@@ -1190,24 +1375,116 @@ class ExceptionInfo {
   }
 }
 
-var uncaughtExceptionCount = 0;
+var setTempRet0 = val => __emscripten_tempret_set(val);
+
+var findMatchingCatch = args => {
+  var thrown = exceptionLast?.excPtr;
+  if (!thrown) {
+    // just pass through the null ptr
+    setTempRet0(0);
+    return 0;
+  }
+  var info = new ExceptionInfo(thrown);
+  info.set_adjusted_ptr(thrown);
+  var thrownType = info.get_type();
+  if (!thrownType) {
+    // just pass through the thrown ptr
+    setTempRet0(0);
+    return thrown;
+  }
+  // can_catch receives a **, add indirection
+  // The different catch blocks are denoted by different types.
+  // Due to inheritance, those types may not precisely match the
+  // type of the thrown object. Find one which matches, and
+  // return the type of the catch block which should be called.
+  for (var caughtType of args) {
+    if (!caughtType || caughtType === thrownType) {
+      // Catch all clause matched or exactly the same type is caught
+      break;
+    }
+    var adjusted_ptr_addr = info.ptr + 16;
+    if (___cxa_can_catch(caughtType, thrownType, adjusted_ptr_addr)) {
+      setTempRet0(caughtType);
+      return thrown;
+    }
+  }
+  setTempRet0(thrownType);
+  return thrown;
+};
+
+var ___cxa_find_matching_catch_2 = () => findMatchingCatch([]);
+
+var ___cxa_find_matching_catch_3 = arg0 => findMatchingCatch([ arg0 ]);
 
 var __Unwind_RaiseException = ex => {
-  assert(false, "Exception thrown, but exception catching is not enabled. Compile with -sNO_DISABLE_EXCEPTION_CATCHING or -sEXCEPTION_CATCHING_ALLOWED=[..] to catch.");
+  throw ex;
 };
+
+var ___cxa_rethrow = () => {
+  if (!exceptionCaught.length) {
+    abort("no exception to throw");
+  }
+  var info = exceptionCaught.at(-1);
+  var ptr = info.excPtr;
+  info.set_rethrown(true);
+  info.set_caught(false);
+  uncaughtExceptionCount++;
+  ___cxa_increment_exception_refcount(ptr);
+  ptr = exceptionLast = new CppException(ptr);
+  __Unwind_RaiseException(ptr);
+};
+
+var stackAlloc = sz => __emscripten_stack_alloc(sz);
+
+var getExceptionMessageCommon = ptr => {
+  var sp = stackSave();
+  var type_addr_addr = stackAlloc(4);
+  var message_addr_addr = stackAlloc(4);
+  ___get_exception_message(ptr, type_addr_addr, message_addr_addr);
+  var type_addr = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, ((type_addr_addr) >> 2), "loading")];
+  var message_addr = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, ((message_addr_addr) >> 2), "loading")];
+  var type = UTF8ToString(type_addr);
+  _free(type_addr);
+  var message;
+  if (message_addr) {
+    message = UTF8ToString(message_addr);
+    _free(message_addr);
+  }
+  stackRestore(sp);
+  return [ type, message ];
+};
+
+var getExceptionMessage = exn => getExceptionMessageCommon(exn.excPtr);
+
+var decrementExceptionRefcount = exn => ___cxa_decrement_exception_refcount(exn.excPtr);
+
+var incrementExceptionRefcount = exn => ___cxa_increment_exception_refcount(exn.excPtr);
 
 var ___cxa_throw = (ptr, type, destructor) => {
   var info = new ExceptionInfo(ptr);
   // Initialize ExceptionInfo content after it was allocated in __cxa_allocate_exception.
   info.init(type, destructor);
+  ___cxa_increment_exception_refcount(ptr);
+  ptr = exceptionLast = new CppException(ptr);
   uncaughtExceptionCount++;
   __Unwind_RaiseException(ptr);
 };
+
+var ___cxa_uncaught_exceptions = () => uncaughtExceptionCount;
 
 var ___handle_stack_overflow = requested => {
   var base = _emscripten_stack_get_base();
   var end = _emscripten_stack_get_end();
   abort(`stack overflow (Attempt to set SP to ${ptrToString(requested)}` + `, with stack limits [${ptrToString(end)} - ${ptrToString(base)}` + "]). If you require more stack space build with -sSTACK_SIZE=<bytes>");
+};
+
+var __Unwind_Resume = ex => {
+  throw ex;
+};
+
+var ___resumeException = ptr => {
+  ptr = exceptionLast ??= new CppException(ptr);
+  __Unwind_Resume(ptr);
 };
 
 var syscallGetVarargI = () => {
@@ -1585,8 +1862,18 @@ var TTY = {
   }
 };
 
+var zeroMemory = (ptr, size) => HEAPU8.fill(0, ptr, ptr + size);
+
+var alignMemory = (size, alignment) => {
+  assert(alignment, "alignment argument is required");
+  return Math.ceil(size / alignment) * alignment;
+};
+
 var mmapAlloc = size => {
-  abort("internal error: mmapAlloc called but `emscripten_builtin_memalign` native symbol not exported");
+  size = alignMemory(size, 65536);
+  var ptr = _emscripten_builtin_memalign(65536, size);
+  if (ptr) zeroMemory(ptr, size);
+  return ptr;
 };
 
 var MEMFS = {
@@ -4243,6 +4530,48 @@ function ___syscall_stat64(path, buf) {
 
 var __abort_js = () => abort("native code called abort()");
 
+var __emscripten_throw_longjmp = () => {
+  throw new EmscriptenSjLj;
+};
+
+var INT53_MAX = 9007199254740992;
+
+var INT53_MIN = -9007199254740992;
+
+var bigintToI53Checked = num => (num < INT53_MIN || num > INT53_MAX) ? NaN : Number(num);
+
+function __mmap_js(len, prot, flags, fd, offset, allocated, addr) {
+  offset = bigintToI53Checked(offset);
+  try {
+    // musl's mmap doesn't allow values over a certain limit
+    // see OFF_MASK in mmap.c.
+    assert(!isNaN(offset));
+    var stream = SYSCALLS.getStreamFromFD(fd);
+    var res = FS.mmap(stream, len, offset, prot, flags);
+    var ptr = res.ptr;
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((allocated) >> 2), "storing")] = res.allocated;
+    checkInt32(res.allocated);
+    HEAPU32[SAFE_HEAP_INDEX(HEAPU32, ((addr) >> 2), "storing")] = ptr;
+    return 0;
+  } catch (e) {
+    if (typeof FS == "undefined" || !(e.name === "ErrnoError")) throw e;
+    return -e.errno;
+  }
+}
+
+function __munmap_js(addr, len, prot, flags, fd, offset) {
+  offset = bigintToI53Checked(offset);
+  try {
+    var stream = SYSCALLS.getStreamFromFD(fd);
+    if (prot & 2) {
+      SYSCALLS.doMsync(addr, stream, len, flags, offset);
+    }
+  } catch (e) {
+    if (typeof FS == "undefined" || !(e.name === "ErrnoError")) throw e;
+    return -e.errno;
+  }
+}
+
 var stringToUTF8 = (str, outPtr, maxBytesToWrite) => {
   assert(typeof maxBytesToWrite == "number", "stringToUTF8 requires a third parameter that specifies the length of the output buffer");
   return stringToUTF8Array(str, HEAPU8, outPtr, maxBytesToWrite);
@@ -4303,12 +4632,6 @@ var nowIsMonotonic = 1;
 
 var checkWasiClock = clock_id => clock_id >= 0 && clock_id <= 3;
 
-var INT53_MAX = 9007199254740992;
-
-var INT53_MIN = -9007199254740992;
-
-var bigintToI53Checked = num => (num < INT53_MIN || num > INT53_MAX) ? NaN : Number(num);
-
 function _clock_time_get(clk_id, ignored_precision, ptime) {
   ignored_precision = bigintToI53Checked(ignored_precision);
   if (!checkWasiClock(clk_id)) {
@@ -4342,7 +4665,7 @@ var handleException = e => {
   checkStackCookie();
   if (e instanceof WebAssembly.RuntimeError) {
     if (_emscripten_stack_get_current() <= 0) {
-      err("Stack overflow detected.  You can try increasing -sSTACK_SIZE (currently set to 65536)");
+      err("Stack overflow detected.  You can try increasing -sSTACK_SIZE (currently set to 268435456)");
     }
   }
   quit_(1, e);
@@ -6179,8 +6502,6 @@ var _emscripten_get_canvas_element_size = (target, width, height) => {
   checkInt32(canvas.height);
 };
 
-var stackAlloc = sz => __emscripten_stack_alloc(sz);
-
 var stringToUTF8OnStack = str => {
   var size = lengthBytesUTF8(str) + 1;
   var ret = stackAlloc(size);
@@ -6223,20 +6544,9 @@ var setCanvasElementSize = (target, width, height) => {
 
 var currentFullscreenStrategy = 0;
 
-var wasmTableMirror = [];
-
-var getWasmTableEntry = funcPtr => {
-  var func = wasmTableMirror[funcPtr];
-  if (!func) {
-    /** @suppress {checkTypes} */ wasmTableMirror[funcPtr] = func = wasmTable.get(funcPtr);
-  }
-  /** @suppress {checkTypes} */ assert(wasmTable.get(funcPtr) == func, "table mirror is out of date");
-  return func;
-};
-
 var callCanvasResizedCallback = strategy => {
   if (strategy.canvasResizedCallback) {
-    getWasmTableEntry(strategy.canvasResizedCallback)(37, 0, strategy.canvasResizedCallbackUserData);
+    ((a1, a2, a3) => dynCall_iiii(strategy.canvasResizedCallback, a1, a2, a3))(37, 0, strategy.canvasResizedCallbackUserData);
   }
 };
 
@@ -6426,6 +6736,17 @@ var _emscripten_exit_pointerlock = () => {
   document.exitPointerLock();
   return 0;
 };
+
+function _emscripten_fetch_free(id) {
+  if (Fetch.xhrs.has(id)) {
+    var xhr = Fetch.xhrs.get(id);
+    Fetch.xhrs.free(id);
+    // check if fetch is still in progress and should be aborted
+    if (xhr.readyState > 0 && xhr.readyState < 4) {
+      xhr.abort();
+    }
+  }
+}
 
 var _emscripten_get_device_pixel_ratio = () => globalThis.devicePixelRatio ?? 1;
 
@@ -9194,7 +9515,9 @@ var _emscripten_glWaitSync = (sync, flags, timeout) => {
   GLctx.waitSync(GL.syncs[sync], flags, timeout);
 };
 
-var _emscripten_has_asyncify = () => 0;
+var _emscripten_has_asyncify = () => 1;
+
+var _emscripten_is_main_browser_thread = () => !ENVIRONMENT_IS_WORKER;
 
 var doRequestFullscreen = (target, strategy) => {
   if (!JSEvents.fullscreenEnabled()) return -1;
@@ -9250,11 +9573,6 @@ var getHeapMax = () => // Stay one Wasm page short of 4GB: while e.g. Chrome is 
 // for any code that deals with heap sizes, which would require special
 // casing all heap size related code to treat 0 specially.
 2147483648;
-
-var alignMemory = (size, alignment) => {
-  assert(alignment, "alignment argument is required");
-  return Math.ceil(size / alignment) * alignment;
-};
 
 var growMemory = size => {
   var oldHeapSize = wasmMemory.buffer.byteLength;
@@ -9334,7 +9652,7 @@ var _emscripten_resize_heap = requestedSize => {
 var registerBeforeUnloadEventCallback = (target, userData, useCapture, callbackfunc, eventTypeId, eventTypeString) => {
   var beforeUnloadEventHandlerFunc = e => {
     // Note: This is always called on the main browser thread, since it needs synchronously return a value!
-    var confirmationMessage = getWasmTableEntry(callbackfunc)(eventTypeId, 0, userData);
+    var confirmationMessage = ((a1, a2, a3) => dynCall_iiii(callbackfunc, a1, a2, a3))(eventTypeId, 0, userData);
     if (confirmationMessage) {
       confirmationMessage = UTF8ToString(confirmationMessage);
     }
@@ -9373,7 +9691,7 @@ var registerFocusEventCallback = (target, userData, useCapture, callbackfunc, ev
     var focusEvent = JSEvents.focusEvent;
     stringToUTF8(nodeName, focusEvent + 0, 128);
     stringToUTF8(id, focusEvent + 128, 128);
-    if (getWasmTableEntry(callbackfunc)(eventTypeId, focusEvent, userData)) e.preventDefault();
+    if (((a1, a2, a3) => dynCall_iiii(callbackfunc, a1, a2, a3))(eventTypeId, focusEvent, userData)) e.preventDefault();
   };
   var eventHandler = {
     target: findEventTarget(target),
@@ -9433,7 +9751,7 @@ var registerFullscreenChangeEventCallback = (target, userData, useCapture, callb
   var fullscreenChangeEventHandlerFunc = e => {
     var fullscreenChangeEvent = JSEvents.fullscreenChangeEvent;
     fillFullscreenChangeEventData(fullscreenChangeEvent);
-    if (getWasmTableEntry(callbackfunc)(eventTypeId, fullscreenChangeEvent, userData)) e.preventDefault();
+    if (((a1, a2, a3) => dynCall_iiii(callbackfunc, a1, a2, a3))(eventTypeId, fullscreenChangeEvent, userData)) e.preventDefault();
   };
   var eventHandler = {
     target,
@@ -9462,7 +9780,7 @@ var registerGamepadEventCallback = (target, userData, useCapture, callbackfunc, 
   var gamepadEventHandlerFunc = e => {
     var gamepadEvent = JSEvents.gamepadEvent;
     fillGamepadEventData(gamepadEvent, e["gamepad"]);
-    if (getWasmTableEntry(callbackfunc)(eventTypeId, gamepadEvent, userData)) e.preventDefault();
+    if (((a1, a2, a3) => dynCall_iiii(callbackfunc, a1, a2, a3))(eventTypeId, gamepadEvent, userData)) e.preventDefault();
   };
   var eventHandler = {
     target: findEventTarget(target),
@@ -9508,7 +9826,7 @@ var registerKeyEventCallback = (target, userData, useCapture, callbackfunc, even
     stringToUTF8(e.code ?? "", keyEventData + 64, 32);
     stringToUTF8(e.char ?? "", keyEventData + 96, 32);
     stringToUTF8(e.locale ?? "", keyEventData + 128, 32);
-    if (getWasmTableEntry(callbackfunc)(eventTypeId, keyEventData, userData)) e.preventDefault();
+    if (((a1, a2, a3) => dynCall_iiii(callbackfunc, a1, a2, a3))(eventTypeId, keyEventData, userData)) e.preventDefault();
   };
   var eventHandler = {
     target: findEventTarget(target),
@@ -9529,7 +9847,7 @@ var _emscripten_set_keypress_callback_on_thread = (target, userData, useCapture,
 var _emscripten_set_keyup_callback_on_thread = (target, userData, useCapture, callbackfunc, targetThread) => registerKeyEventCallback(target, userData, useCapture, callbackfunc, 3, "keyup", targetThread);
 
 var _emscripten_set_main_loop = (func, fps, simulateInfiniteLoop) => {
-  var iterFunc = getWasmTableEntry(func);
+  var iterFunc = (() => dynCall_v(func));
   setMainLoop(iterFunc, fps, simulateInfiniteLoop);
 };
 
@@ -9562,7 +9880,7 @@ var registerMouseEventCallback = (target, userData, useCapture, callbackfunc, ev
   var mouseEventHandlerFunc = e => {
     // TODO: Make this access thread safe, or this could update live while app is reading it.
     fillMouseEventData(JSEvents.mouseEvent, e, target);
-    if (getWasmTableEntry(callbackfunc)(eventTypeId, JSEvents.mouseEvent, userData)) e.preventDefault();
+    if (((a1, a2, a3) => dynCall_iiii(callbackfunc, a1, a2, a3))(eventTypeId, JSEvents.mouseEvent, userData)) e.preventDefault();
   };
   var eventHandler = {
     target,
@@ -9606,7 +9924,7 @@ var registerPointerlockChangeEventCallback = (target, userData, useCapture, call
   var pointerlockChangeEventHandlerFunc = e => {
     var pointerlockChangeEvent = JSEvents.pointerlockChangeEvent;
     fillPointerlockChangeEventData(pointerlockChangeEvent);
-    if (getWasmTableEntry(callbackfunc)(eventTypeId, pointerlockChangeEvent, userData)) e.preventDefault();
+    if (((a1, a2, a3) => dynCall_iiii(callbackfunc, a1, a2, a3))(eventTypeId, pointerlockChangeEvent, userData)) e.preventDefault();
   };
   var eventHandler = {
     target,
@@ -9668,7 +9986,7 @@ var registerUiEventCallback = (target, userData, useCapture, callbackfunc, event
     // scroll offsets are float
     HEAP32[SAFE_HEAP_INDEX(HEAP32, (((uiEvent) + (32)) >> 2), "storing")] = pageYOffset | 0;
     checkInt32(pageYOffset | 0);
-    if (getWasmTableEntry(callbackfunc)(eventTypeId, uiEvent, userData)) e.preventDefault();
+    if (((a1, a2, a3) => dynCall_iiii(callbackfunc, a1, a2, a3))(eventTypeId, uiEvent, userData)) e.preventDefault();
   };
   var eventHandler = {
     target,
@@ -9739,7 +10057,7 @@ var registerTouchEventCallback = (target, userData, useCapture, callbackfunc, ev
     }
     HEAP32[SAFE_HEAP_INDEX(HEAP32, (((touchEvent) + (8)) >> 2), "storing")] = numTouches;
     checkInt32(numTouches);
-    if (getWasmTableEntry(callbackfunc)(eventTypeId, touchEvent, userData)) e.preventDefault();
+    if (((a1, a2, a3) => dynCall_iiii(callbackfunc, a1, a2, a3))(eventTypeId, touchEvent, userData)) e.preventDefault();
   };
   var eventHandler = {
     target,
@@ -9778,7 +10096,7 @@ var registerVisibilityChangeEventCallback = (target, userData, useCapture, callb
   var visibilityChangeEventHandlerFunc = e => {
     var visibilityChangeEvent = JSEvents.visibilityChangeEvent;
     fillVisibilityChangeEventData(visibilityChangeEvent);
-    if (getWasmTableEntry(callbackfunc)(eventTypeId, visibilityChangeEvent, userData)) e.preventDefault();
+    if (((a1, a2, a3) => dynCall_iiii(callbackfunc, a1, a2, a3))(eventTypeId, visibilityChangeEvent, userData)) e.preventDefault();
   };
   var eventHandler = {
     target,
@@ -9811,7 +10129,7 @@ var registerWheelEventCallback = (target, userData, useCapture, callbackfunc, ev
     HEAPF64[SAFE_HEAP_INDEX(HEAPF64, (((wheelEvent) + (80)) >> 3), "storing")] = e["deltaZ"];
     HEAP32[SAFE_HEAP_INDEX(HEAP32, (((wheelEvent) + (88)) >> 2), "storing")] = e["deltaMode"];
     checkInt32(e["deltaMode"]);
-    if (getWasmTableEntry(callbackfunc)(eventTypeId, wheelEvent, userData)) e.preventDefault();
+    if (((a1, a2, a3) => dynCall_iiii(callbackfunc, a1, a2, a3))(eventTypeId, wheelEvent, userData)) e.preventDefault();
   };
   var eventHandler = {
     target,
@@ -9838,9 +10156,479 @@ var _emscripten_set_wheel_callback_on_thread = (target, userData, useCapture, ca
 
 var _emscripten_set_window_title = title => document.title = UTF8ToString(title);
 
-var _emscripten_sleep = () => {
-  abort("Please compile your program with async support in order to use asynchronous operations like emscripten_sleep");
+var _emscripten_sleep = function(ms) {
+  let innerFunc = () => new Promise(resolve => setTimeout(resolve, ms));
+  return Asyncify.handleAsync(innerFunc);
 };
+
+_emscripten_sleep.isAsync = true;
+
+class HandleAllocator {
+  allocated=[ undefined ];
+  freelist=[];
+  get(id) {
+    assert(this.allocated[id] !== undefined, `invalid handle: ${id}`);
+    return this.allocated[id];
+  }
+  has(id) {
+    return this.allocated[id] !== undefined;
+  }
+  allocate(handle) {
+    var id = this.freelist.pop() ?? this.allocated.length;
+    this.allocated[id] = handle;
+    return id;
+  }
+  free(id) {
+    assert(this.allocated[id] !== undefined);
+    // Set the slot to `undefined` rather than using `delete` here since
+    // apparently arrays with holes in them can be less efficient.
+    this.allocated[id] = undefined;
+    this.freelist.push(id);
+  }
+}
+
+var Fetch = {
+  async openDatabase(dbname, dbversion) {
+    return new Promise((resolve, reject) => {
+      try {
+        var openRequest = indexedDB.open(dbname, dbversion);
+      } catch (e) {
+        return reject(e);
+      }
+      openRequest.onupgradeneeded = event => {
+        var db = /** @type {IDBDatabase} */ (event.target.result);
+        if (db.objectStoreNames.contains("FILES")) {
+          db.deleteObjectStore("FILES");
+        }
+        db.createObjectStore("FILES");
+      };
+      openRequest.onsuccess = event => resolve(event.target.result);
+      openRequest.onerror = reject;
+    });
+  },
+  async init() {
+    Fetch.xhrs = new HandleAllocator;
+    addRunDependency("library_fetch_init");
+    try {
+      var db = await Fetch.openDatabase("emscripten_filesystem", 1);
+      Fetch.dbInstance = db;
+    } catch (e) {
+      Fetch.dbInstance = false;
+    } finally {
+      removeRunDependency("library_fetch_init");
+    }
+  }
+};
+
+function fetchXHR(fetch, onsuccess, onerror, onprogress, onreadystatechange) {
+  var url = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch) + (8)) >> 2), "loading")];
+  if (!url) {
+    onerror(fetch, "no url specified!");
+    return;
+  }
+  var url_ = UTF8ToString(url);
+  var fetch_attr = fetch + 108;
+  var requestMethod = UTF8ToString(fetch_attr + 0);
+  requestMethod ||= "GET";
+  var timeoutMsecs = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch_attr) + (56)) >> 2), "loading")];
+  var userName = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch_attr) + (68)) >> 2), "loading")];
+  var password = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch_attr) + (72)) >> 2), "loading")];
+  var requestHeaders = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch_attr) + (76)) >> 2), "loading")];
+  var overriddenMimeType = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch_attr) + (80)) >> 2), "loading")];
+  var dataPtr = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch_attr) + (84)) >> 2), "loading")];
+  var dataLength = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch_attr) + (88)) >> 2), "loading")];
+  var fetchAttributes = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch_attr) + (52)) >> 2), "loading")];
+  var fetchAttrLoadToMemory = !!(fetchAttributes & 1);
+  var fetchAttrStreamData = !!(fetchAttributes & 2);
+  var fetchAttrSynchronous = !!(fetchAttributes & 64);
+  var userNameStr = userName ? UTF8ToString(userName) : undefined;
+  var passwordStr = password ? UTF8ToString(password) : undefined;
+  var xhr = new XMLHttpRequest;
+  xhr.withCredentials = !!HEAPU8[SAFE_HEAP_INDEX(HEAPU8, (fetch_attr) + (60), "loading")];
+  xhr._streamData = fetchAttrStreamData;
+  xhr.open(requestMethod, url_, !fetchAttrSynchronous, userNameStr, passwordStr);
+  if (!fetchAttrSynchronous) xhr.timeout = timeoutMsecs;
+  // XHR timeout field is only accessible in async XHRs, and must be set after .open() but before .send().
+  xhr.url_ = url_;
+  // Save the url for debugging purposes (and for comparing to the responseURL that server side advertised)
+  assert(!fetchAttrStreamData, "streaming is only supported when FETCH_STREAMING is enabled");
+  xhr.responseType = "arraybuffer";
+  if (overriddenMimeType) {
+    var overriddenMimeTypeStr = UTF8ToString(overriddenMimeType);
+    xhr.overrideMimeType(overriddenMimeTypeStr);
+  }
+  if (requestHeaders) {
+    for (;;) {
+      var key = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, ((requestHeaders) >> 2), "loading")];
+      if (!key) break;
+      var value = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((requestHeaders) + (4)) >> 2), "loading")];
+      if (!value) break;
+      requestHeaders += 8;
+      var keyStr = UTF8ToString(key);
+      var valueStr = UTF8ToString(value);
+      xhr.setRequestHeader(keyStr, valueStr);
+    }
+  }
+  var id = Fetch.xhrs.allocate(xhr);
+  HEAPU32[SAFE_HEAP_INDEX(HEAPU32, ((fetch) >> 2), "storing")] = id;
+  checkInt32(id);
+  var data = (dataPtr && dataLength) ? HEAPU8.subarray(dataPtr, dataPtr + dataLength) : null;
+  // TODO: Support specifying custom headers to the request.
+  // Share the code to save the response, as we need to do so both on success
+  // and on error (despite an error, there may be a response, like a 404 page).
+  // This receives a condition, which determines whether to save the xhr's
+  // response, or just 0.
+  function saveResponseAndStatus() {
+    var ptr = 0;
+    var ptrLen = 0;
+    if (xhr.response && fetchAttrLoadToMemory && HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch) + (12)) >> 2), "loading")] === 0) {
+      ptrLen = xhr.response.byteLength;
+    }
+    if (ptrLen > 0) {
+      // The data pointer malloc()ed here has the same lifetime as the emscripten_fetch_t structure itself has, and is
+      // freed when emscripten_fetch_close() is called.
+      ptr = _realloc(HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch) + (12)) >> 2), "loading")], ptrLen);
+      HEAPU8.set(new Uint8Array(/** @type{Array<number>} */ (xhr.response)), ptr);
+    }
+    HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch) + (12)) >> 2), "storing")] = ptr;
+    writeI53ToI64(fetch + 16, ptrLen);
+    writeI53ToI64(fetch + 24, 0);
+    var len = xhr.response?.byteLength ?? 0;
+    if (len) {
+      // If the final XHR.onload handler receives the bytedata to compute total length, report that,
+      // otherwise don't write anything out here, which will retain the latest byte size reported in
+      // the most recent XHR.onprogress handler.
+      writeI53ToI64(fetch + 32, len);
+    }
+    HEAP16[SAFE_HEAP_INDEX(HEAP16, (((fetch) + (40)) >> 1), "storing")] = xhr.readyState;
+    checkInt16(xhr.readyState);
+    HEAP16[SAFE_HEAP_INDEX(HEAP16, (((fetch) + (42)) >> 1), "storing")] = xhr.status;
+    checkInt16(xhr.status);
+    if (xhr.statusText) stringToUTF8(xhr.statusText, fetch + 44, 64);
+    if (fetchAttrSynchronous) {
+      // The response url pointer malloc()ed here has the same lifetime as the emscripten_fetch_t structure itself has, and is
+      // freed when emscripten_fetch_close() is called.
+      var ruPtr = stringToNewUTF8(xhr.responseURL);
+      HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch) + (200)) >> 2), "storing")] = ruPtr;
+    }
+  }
+  xhr.onload = e => {
+    // check if xhr was aborted by user and don't try to call back
+    if (!Fetch.xhrs.has(id)) {
+      return;
+    }
+    saveResponseAndStatus();
+    if (xhr.status >= 200 && xhr.status < 300) {
+      if (fetchAttrStreamData) {
+        assert(xhr.response === null);
+      }
+      onsuccess(fetch, xhr, e);
+    } else {
+      onerror(fetch, e);
+    }
+  };
+  xhr.onerror = e => {
+    // check if xhr was aborted by user and don't try to call back
+    if (!Fetch.xhrs.has(id)) {
+      return;
+    }
+    saveResponseAndStatus();
+    onerror(fetch, e);
+  };
+  xhr.ontimeout = e => {
+    // check if xhr was aborted by user and don't try to call back
+    if (!Fetch.xhrs.has(id)) {
+      return;
+    }
+    onerror(fetch, e);
+  };
+  xhr.onprogress = e => {
+    // check if xhr was aborted by user and don't try to call back
+    if (!Fetch.xhrs.has(id)) {
+      return;
+    }
+    var ptrLen = (fetchAttrLoadToMemory && fetchAttrStreamData) ? xhr.response?.byteLength ?? 0 : 0;
+    // Specifies the maximum chunk size that a streaming fetch will transfer from
+    // JS over to WebAssembly side. Used to cap a streaming fetch to avoid
+    // overallocating WebAssembly memory needlessly.
+    var FETCH_STREAMING_MAX_CHUNK_SIZE = 8 * 1024 * 1024;
+    for (var bytePos = 0; bytePos < ptrLen || !ptrLen; ) {
+      var sz = Math.min(ptrLen - bytePos, FETCH_STREAMING_MAX_CHUNK_SIZE);
+      var ptr = 0;
+      if (sz > 0 && fetchAttrLoadToMemory && fetchAttrStreamData) {
+        // Even though we are doing a streaming fetch (i.e. in small chunks), Safari may call onprogress with a huge
+        // chunk size. This will be a problem for Wasm applications that intend to use streaming fetch to process
+        // an input file in small chunks (to avoid blowing up the WebAssembly heap size). Therefore apply a max
+        // chunk size ceiling to the received chunks, and transfer the data over to WebAssembly using max sized chunks.
+        assert(onprogress, "streaming fetch requires an onprogress handler");
+        // The data pointer malloc()ed here has the same lifetime as the emscripten_fetch_t structure itself has, and is
+        // freed when emscripten_fetch_close() is called.
+        ptr = _realloc(HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch) + (12)) >> 2), "loading")], sz);
+        HEAPU8.set(new Uint8Array(/** @type{Array<number>} */ (xhr.response), bytePos, sz), ptr);
+      }
+      HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch) + (12)) >> 2), "storing")] = ptr;
+      writeI53ToI64(fetch + 16, sz);
+      writeI53ToI64(fetch + 24, e.loaded - ptrLen + bytePos);
+      writeI53ToI64(fetch + 32, e.total);
+      HEAP16[SAFE_HEAP_INDEX(HEAP16, (((fetch) + (40)) >> 1), "storing")] = xhr.readyState;
+      checkInt16(xhr.readyState);
+      var status = xhr.status;
+      // If loading files from a source that does not give HTTP status code, assume success if we get data bytes
+      if (xhr.readyState >= 3 && xhr.status === 0 && e.loaded > 0) status = 200;
+      HEAP16[SAFE_HEAP_INDEX(HEAP16, (((fetch) + (42)) >> 1), "storing")] = status;
+      checkInt16(status);
+      if (xhr.statusText) stringToUTF8(xhr.statusText, fetch + 44, 64);
+      onprogress(fetch, e);
+      bytePos += sz;
+      if (!ptrLen) break;
+    }
+  };
+  xhr.onreadystatechange = e => {
+    // check if xhr was aborted by user and don't try to call back
+    if (!Fetch.xhrs.has(id)) {
+      return;
+    }
+    HEAP16[SAFE_HEAP_INDEX(HEAP16, (((fetch) + (40)) >> 1), "storing")] = xhr.readyState;
+    checkInt16(xhr.readyState);
+    if (xhr.readyState >= 2) {
+      HEAP16[SAFE_HEAP_INDEX(HEAP16, (((fetch) + (42)) >> 1), "storing")] = xhr.status;
+      checkInt16(xhr.status);
+    }
+    if (!fetchAttrSynchronous && (xhr.readyState === 2 && xhr.responseURL.length > 0)) {
+      // The response url pointer malloc()ed here has the same lifetime as the emscripten_fetch_t structure itself has, and is
+      // freed when emscripten_fetch_close() is called.
+      var ruPtr = stringToNewUTF8(xhr.responseURL);
+      HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch) + (200)) >> 2), "storing")] = ruPtr;
+    }
+    onreadystatechange(fetch, e);
+  };
+  try {
+    xhr.send(data);
+  } catch (e) {
+    onerror(fetch, e);
+  }
+}
+
+function fetchCacheData(/** @type {IDBDatabase} */ db, fetch, data, onsuccess, onerror) {
+  if (!db) {
+    onerror(fetch, 0, "IndexedDB not available!");
+    return;
+  }
+  var fetch_attr = fetch + 108;
+  var destinationPath = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch_attr) + (64)) >> 2), "loading")];
+  destinationPath ||= HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch) + (8)) >> 2), "loading")];
+  var destinationPathStr = UTF8ToString(destinationPath);
+  try {
+    var transaction = db.transaction([ "FILES" ], "readwrite");
+    var packages = transaction.objectStore("FILES");
+    var putRequest = packages.put(data, destinationPathStr);
+    putRequest.onsuccess = event => {
+      HEAP16[SAFE_HEAP_INDEX(HEAP16, (((fetch) + (40)) >> 1), "storing")] = 4;
+      checkInt16(4);
+      // Mimic XHR readyState 4 === 'DONE: The operation is complete'
+      HEAP16[SAFE_HEAP_INDEX(HEAP16, (((fetch) + (42)) >> 1), "storing")] = 200;
+      checkInt16(200);
+      // Mimic XHR HTTP status code 200 "OK"
+      stringToUTF8("OK", fetch + 44, 64);
+      onsuccess(fetch, 0, destinationPathStr);
+    };
+    putRequest.onerror = error => {
+      // Most likely we got an error if IndexedDB is unwilling to store any more data for this page.
+      // TODO: Can we identify and break down different IndexedDB-provided errors and convert those
+      // to more HTTP status codes for more information?
+      HEAP16[SAFE_HEAP_INDEX(HEAP16, (((fetch) + (40)) >> 1), "storing")] = 4;
+      checkInt16(4);
+      // Mimic XHR readyState 4 === 'DONE: The operation is complete'
+      HEAP16[SAFE_HEAP_INDEX(HEAP16, (((fetch) + (42)) >> 1), "storing")] = 413;
+      checkInt16(413);
+      // Mimic XHR HTTP status code 413 "Payload Too Large"
+      stringToUTF8("Payload Too Large", fetch + 44, 64);
+      onerror(fetch, 0, error);
+    };
+  } catch (e) {
+    onerror(fetch, 0, e);
+  }
+}
+
+function fetchLoadCachedData(db, fetch, onsuccess, onerror) {
+  if (!db) {
+    onerror(fetch, 0, "IndexedDB not available!");
+    return;
+  }
+  var fetch_attr = fetch + 108;
+  var path = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch_attr) + (64)) >> 2), "loading")];
+  path ||= HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch) + (8)) >> 2), "loading")];
+  var pathStr = UTF8ToString(path);
+  try {
+    var transaction = db.transaction([ "FILES" ], "readonly");
+    var packages = transaction.objectStore("FILES");
+    var getRequest = packages.get(pathStr);
+    getRequest.onsuccess = event => {
+      if (event.target.result) {
+        var value = event.target.result;
+        var len = value.byteLength || value.length;
+        // The data pointer malloc()ed here has the same lifetime as the emscripten_fetch_t structure itself has, and is
+        // freed when emscripten_fetch_close() is called.
+        var ptr = _malloc(len);
+        HEAPU8.set(new Uint8Array(value), ptr);
+        HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch) + (12)) >> 2), "storing")] = ptr;
+        writeI53ToI64(fetch + 16, len);
+        writeI53ToI64(fetch + 24, 0);
+        writeI53ToI64(fetch + 32, len);
+        HEAP16[SAFE_HEAP_INDEX(HEAP16, (((fetch) + (40)) >> 1), "storing")] = 4;
+        checkInt16(4);
+        // Mimic XHR readyState 4 === 'DONE: The operation is complete'
+        HEAP16[SAFE_HEAP_INDEX(HEAP16, (((fetch) + (42)) >> 1), "storing")] = 200;
+        checkInt16(200);
+        // Mimic XHR HTTP status code 200 "OK"
+        stringToUTF8("OK", fetch + 44, 64);
+        onsuccess(fetch, 0, value);
+      } else {
+        // Succeeded to load, but the load came back with the value of undefined, treat that as an error since we never store undefined in db.
+        HEAP16[SAFE_HEAP_INDEX(HEAP16, (((fetch) + (40)) >> 1), "storing")] = 4;
+        checkInt16(4);
+        // Mimic XHR readyState 4 === 'DONE: The operation is complete'
+        HEAP16[SAFE_HEAP_INDEX(HEAP16, (((fetch) + (42)) >> 1), "storing")] = 404;
+        checkInt16(404);
+        // Mimic XHR HTTP status code 404 "Not Found"
+        stringToUTF8("Not Found", fetch + 44, 64);
+        onerror(fetch, 0, "no data");
+      }
+    };
+    getRequest.onerror = error => {
+      HEAP16[SAFE_HEAP_INDEX(HEAP16, (((fetch) + (40)) >> 1), "storing")] = 4;
+      checkInt16(4);
+      // Mimic XHR readyState 4 === 'DONE: The operation is complete'
+      HEAP16[SAFE_HEAP_INDEX(HEAP16, (((fetch) + (42)) >> 1), "storing")] = 404;
+      checkInt16(404);
+      // Mimic XHR HTTP status code 404 "Not Found"
+      stringToUTF8("Not Found", fetch + 44, 64);
+      onerror(fetch, 0, error);
+    };
+  } catch (e) {
+    onerror(fetch, 0, e);
+  }
+}
+
+function fetchDeleteCachedData(db, fetch, onsuccess, onerror) {
+  if (!db) {
+    onerror(fetch, 0, "IndexedDB not available!");
+    return;
+  }
+  var fetch_attr = fetch + 108;
+  var path = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch_attr) + (64)) >> 2), "loading")];
+  path ||= HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch) + (8)) >> 2), "loading")];
+  var pathStr = UTF8ToString(path);
+  try {
+    var transaction = db.transaction([ "FILES" ], "readwrite");
+    var packages = transaction.objectStore("FILES");
+    var request = packages.delete(pathStr);
+    request.onsuccess = event => {
+      var value = event.target.result;
+      HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch) + (12)) >> 2), "storing")] = 0;
+      writeI53ToI64(fetch + 16, 0);
+      writeI53ToI64(fetch + 24, 0);
+      writeI53ToI64(fetch + 32, 0);
+      // Mimic XHR readyState 4 === 'DONE: The operation is complete'
+      HEAP16[SAFE_HEAP_INDEX(HEAP16, (((fetch) + (40)) >> 1), "storing")] = 4;
+      checkInt16(4);
+      // Mimic XHR HTTP status code 200 "OK"
+      HEAP16[SAFE_HEAP_INDEX(HEAP16, (((fetch) + (42)) >> 1), "storing")] = 200;
+      checkInt16(200);
+      stringToUTF8("OK", fetch + 44, 64);
+      onsuccess(fetch, 0, value);
+    };
+    request.onerror = error => {
+      HEAP16[SAFE_HEAP_INDEX(HEAP16, (((fetch) + (40)) >> 1), "storing")] = 4;
+      checkInt16(4);
+      // Mimic XHR readyState 4 === 'DONE: The operation is complete'
+      HEAP16[SAFE_HEAP_INDEX(HEAP16, (((fetch) + (42)) >> 1), "storing")] = 404;
+      checkInt16(404);
+      // Mimic XHR HTTP status code 404 "Not Found"
+      stringToUTF8("Not Found", fetch + 44, 64);
+      onerror(fetch, 0, error);
+    };
+  } catch (e) {
+    onerror(fetch, 0, e);
+  }
+}
+
+function _emscripten_start_fetch(fetch, successcb, errorcb, progresscb, readystatechangecb) {
+  // Avoid shutting down the runtime since we want to wait for the async
+  // response.
+  var fetch_attr = fetch + 108;
+  var onsuccess = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch_attr) + (36)) >> 2), "loading")];
+  var onerror = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch_attr) + (40)) >> 2), "loading")];
+  var onprogress = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch_attr) + (44)) >> 2), "loading")];
+  var onreadystatechange = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch_attr) + (48)) >> 2), "loading")];
+  var fetchAttributes = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch_attr) + (52)) >> 2), "loading")];
+  var fetchAttrSynchronous = !!(fetchAttributes & 64);
+  function doCallback(f) {
+    if (fetchAttrSynchronous) {
+      f();
+    } else {
+      callUserCallback(f);
+    }
+  }
+  var reportSuccess = (fetch, xhr, e) => {
+    doCallback(() => {
+      if (onsuccess) (a1 => dynCall_vi(onsuccess, a1))(fetch); else successcb?.(fetch);
+    });
+  };
+  var reportProgress = (fetch, e) => {
+    doCallback(() => {
+      if (onprogress) (a1 => dynCall_vi(onprogress, a1))(fetch); else progresscb?.(fetch);
+    });
+  };
+  var reportError = (fetch, e) => {
+    doCallback(() => {
+      if (onerror) (a1 => dynCall_vi(onerror, a1))(fetch); else errorcb?.(fetch);
+    });
+  };
+  var reportReadyStateChange = (fetch, e) => {
+    doCallback(() => {
+      if (onreadystatechange) (a1 => dynCall_vi(onreadystatechange, a1))(fetch); else readystatechangecb?.(fetch);
+    });
+  };
+  var performUncachedXhr = (fetch, xhr, e) => {
+    fetchXHR(fetch, reportSuccess, reportError, reportProgress, reportReadyStateChange);
+  };
+  var cacheResultAndReportSuccess = (fetch, xhr, e) => {
+    var storeSuccess = (fetch, xhr, e) => {
+      doCallback(() => {
+        if (onsuccess) (a1 => dynCall_vi(onsuccess, a1))(fetch); else successcb?.(fetch);
+      });
+    };
+    var storeError = (fetch, xhr, e) => {
+      doCallback(() => {
+        if (onsuccess) (a1 => dynCall_vi(onsuccess, a1))(fetch); else successcb?.(fetch);
+      });
+    };
+    fetchCacheData(Fetch.dbInstance, fetch, xhr.response, storeSuccess, storeError);
+  };
+  var performCachedXhr = (fetch, xhr, e) => {
+    fetchXHR(fetch, cacheResultAndReportSuccess, reportError, reportProgress, reportReadyStateChange);
+  };
+  var requestMethod = UTF8ToString(fetch_attr + 0);
+  var fetchAttrReplace = !!(fetchAttributes & 16);
+  var fetchAttrPersistFile = !!(fetchAttributes & 4);
+  var fetchAttrNoDownload = !!(fetchAttributes & 32);
+  if (requestMethod === "EM_IDB_STORE") {
+    var ptr = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch_attr) + (84)) >> 2), "loading")];
+    var size = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch_attr) + (88)) >> 2), "loading")];
+    // Storing shared or resizable typed arrays to IndexedDB is not allowed, so use getHeapViewOrCopy.
+    fetchCacheData(Fetch.dbInstance, fetch, HEAPU8.subarray(ptr, ptr + size), reportSuccess, reportError);
+  } else if (requestMethod === "EM_IDB_DELETE") {
+    fetchDeleteCachedData(Fetch.dbInstance, fetch, reportSuccess, reportError);
+  } else if (!fetchAttrReplace) {
+    fetchLoadCachedData(Fetch.dbInstance, fetch, reportSuccess, fetchAttrNoDownload ? reportError : (fetchAttrPersistFile ? performCachedXhr : performUncachedXhr));
+  } else if (!fetchAttrNoDownload) {
+    fetchXHR(fetch, fetchAttrPersistFile ? cacheResultAndReportSuccess : reportSuccess, reportError, reportProgress, reportReadyStateChange);
+  } else {
+    return 0;
+  }
+  return fetch;
+}
 
 var ENV = {};
 
@@ -10006,6 +10794,8 @@ function _fd_write(fd, iov, iovcnt, pnum) {
   }
 }
 
+var _llvm_eh_typeid_for = type => type;
+
 var autoResumeAudioContext = ctx => {
   for (var event of [ "keydown", "mousedown", "touchstart" ]) {
     for (var element of [ document, document.getElementById("canvas") ]) {
@@ -10018,16 +10808,279 @@ var autoResumeAudioContext = ctx => {
   }
 };
 
-var dynCall = (sig, ptr, args = [], promising = false) => {
-  assert(ptr, `null function pointer in dynCall`);
-  assert(!promising, "async dynCall is not supported in this mode");
-  assert(getWasmTableEntry(ptr), `missing table entry in dynCall: ${ptr}`);
-  var func = getWasmTableEntry(ptr);
-  var rtn = func(...args);
-  function convert(rtn) {
-    return rtn;
+var wasmTableMirror = [];
+
+var getWasmTableEntry = funcPtr => {
+  var func = wasmTableMirror[funcPtr];
+  if (!func) {
+    /** @suppress {checkTypes} */ wasmTableMirror[funcPtr] = func = wasmTable.get(funcPtr);
   }
-  return convert(rtn);
+  /** @suppress {checkTypes} */ assert(wasmTable.get(funcPtr) == func, "table mirror is out of date");
+  return func;
+};
+
+var runAndAbortIfError = func => {
+  try {
+    return func();
+  } catch (e) {
+    abort(e);
+  }
+};
+
+var createNamedFunction = (name, func) => Object.defineProperty(func, "name", {
+  value: name
+});
+
+var runtimeKeepalivePush = () => {
+  runtimeKeepaliveCounter += 1;
+};
+
+var runtimeKeepalivePop = () => {
+  assert(runtimeKeepaliveCounter > 0);
+  runtimeKeepaliveCounter -= 1;
+};
+
+var Asyncify = {
+  instrumentWasmImports(imports) {
+    var importPattern = /^(invoke_.*|__asyncjs__.*)$/;
+    for (let [x, original] of Object.entries(imports)) {
+      if (typeof original == "function") {
+        let isAsyncifyImport = original.isAsync || importPattern.test(x);
+        imports[x] = (...args) => {
+          var originalAsyncifyState = Asyncify.state;
+          try {
+            return original(...args);
+          } finally {
+            // Only asyncify-declared imports are allowed to change the
+            // state.
+            // Changing the state from normal to disabled is allowed (in any
+            // function) as that is what shutdown does (and we don't have an
+            // explicit list of shutdown imports).
+            var changedToDisabled = originalAsyncifyState === Asyncify.State.Normal && Asyncify.state === Asyncify.State.Disabled;
+            // invoke_* functions are allowed to change the state if we do
+            // not ignore indirect calls.
+            var ignoredInvoke = x.startsWith("invoke_") && true;
+            if (Asyncify.state !== originalAsyncifyState && !isAsyncifyImport && !changedToDisabled && !ignoredInvoke) {
+              abort(`import ${x} was not in ASYNCIFY_IMPORTS, but changed the state`);
+            }
+          }
+        };
+      }
+    }
+  },
+  instrumentFunction(original) {
+    var wrapper = (...args) => {
+      Asyncify.exportCallStack.push(original);
+      try {
+        return original(...args);
+      } finally {
+        if (!ABORT) {
+          var top = Asyncify.exportCallStack.pop();
+          assert(top === original);
+          Asyncify.maybeStopUnwind();
+        }
+      }
+    };
+    Asyncify.funcWrappers.set(original, wrapper);
+    wrapper = createNamedFunction(`__asyncify_wrapper_${original.name}`, wrapper);
+    return wrapper;
+  },
+  instrumentWasmExports(exports) {
+    var ret = {};
+    for (let [x, original] of Object.entries(exports)) {
+      if (typeof original == "function") {
+        var wrapper = Asyncify.instrumentFunction(original);
+        ret[x] = wrapper;
+      } else {
+        ret[x] = original;
+      }
+    }
+    return ret;
+  },
+  State: {
+    Normal: 0,
+    Unwinding: 1,
+    Rewinding: 2,
+    Disabled: 3
+  },
+  state: 0,
+  StackSize: 4096,
+  currData: null,
+  handleSleepReturnValue: 0,
+  exportCallStack: [],
+  callstackFuncToId: new Map,
+  callStackIdToFunc: new Map,
+  funcWrappers: new Map,
+  callStackId: 0,
+  asyncPromiseHandlers: null,
+  sleepCallbacks: [],
+  getCallStackId(func) {
+    assert(func);
+    if (!Asyncify.callstackFuncToId.has(func)) {
+      var id = Asyncify.callStackId++;
+      Asyncify.callstackFuncToId.set(func, id);
+      Asyncify.callStackIdToFunc.set(id, func);
+    }
+    return Asyncify.callstackFuncToId.get(func);
+  },
+  maybeStopUnwind() {
+    if (Asyncify.currData && Asyncify.state === Asyncify.State.Unwinding && !Asyncify.exportCallStack.length) {
+      // We just finished unwinding.
+      // Be sure to set the state before calling any other functions to avoid
+      // possible infinite recursion here (For example in debug pthread builds
+      // the dbg() function itself can call back into WebAssembly to get the
+      // current pthread_self() pointer).
+      Asyncify.state = Asyncify.State.Normal;
+      // Keep the runtime alive so that a re-wind can be done later.
+      runAndAbortIfError(_asyncify_stop_unwind);
+      if (typeof Fibers != "undefined") {
+        Fibers.trampoline();
+      }
+    }
+  },
+  whenDone() {
+    assert(Asyncify.currData, "tried to wait for an async operation when none is in progress");
+    assert(!Asyncify.asyncPromiseHandlers, "cannot have multiple async operations in flight at once");
+    return new Promise((resolve, reject) => {
+      Asyncify.asyncPromiseHandlers = {
+        resolve,
+        reject
+      };
+    });
+  },
+  allocateData() {
+    // An asyncify data structure has three fields:
+    //  0  current stack pos
+    //  4  max stack pos
+    //  8  id of function at bottom of the call stack (callStackIdToFunc[id] == wasm func)
+    // The Asyncify ABI only interprets the first two fields, the rest is for the runtime.
+    // We also embed a stack in the same memory region here, right next to the structure.
+    // This struct is also defined as asyncify_data_t in emscripten/fiber.h
+    var ptr = _malloc(12 + Asyncify.StackSize);
+    Asyncify.setDataHeader(ptr, ptr + 12, Asyncify.StackSize);
+    Asyncify.setDataRewindFunc(ptr);
+    return ptr;
+  },
+  setDataHeader(ptr, stack, stackSize) {
+    HEAPU32[SAFE_HEAP_INDEX(HEAPU32, ((ptr) >> 2), "storing")] = stack;
+    HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((ptr) + (4)) >> 2), "storing")] = stack + stackSize;
+  },
+  setDataRewindFunc(ptr) {
+    var bottomOfCallStack = Asyncify.exportCallStack[0];
+    assert(bottomOfCallStack, "exportCallStack is empty");
+    var rewindId = Asyncify.getCallStackId(bottomOfCallStack);
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, (((ptr) + (8)) >> 2), "storing")] = rewindId;
+    checkInt32(rewindId);
+  },
+  getDataRewindFunc(ptr) {
+    var id = HEAP32[SAFE_HEAP_INDEX(HEAP32, (((ptr) + (8)) >> 2), "loading")];
+    var func = Asyncify.callStackIdToFunc.get(id);
+    assert(func, `id ${id} not found in callStackIdToFunc`);
+    return func;
+  },
+  doRewind(ptr) {
+    var original = Asyncify.getDataRewindFunc(ptr);
+    var func = Asyncify.funcWrappers.get(original);
+    assert(original);
+    assert(func);
+    // Once we have rewound and the stack we no longer need to artificially
+    // keep the runtime alive.
+    return callUserCallback(func);
+  },
+  handleSleep(startAsync) {
+    assert(Asyncify.state !== Asyncify.State.Disabled, "handleSleep called after Asyncify was shut down");
+    if (ABORT) return;
+    if (Asyncify.state === Asyncify.State.Normal) {
+      // Prepare to sleep. Call startAsync, and see what happens:
+      // if the code decided to call our callback synchronously,
+      // then no async operation was in fact begun, and we don't
+      // need to do anything.
+      var reachedCallback = false;
+      var reachedAfterCallback = false;
+      startAsync((handleSleepReturnValue = 0) => {
+        // old emterpretify API supported other stuff
+        assert([ "undefined", "number", "boolean", "bigint" ].includes(typeof handleSleepReturnValue), `invalid type for handleSleepReturnValue: '${typeof handleSleepReturnValue}'`);
+        if (ABORT) return;
+        Asyncify.handleSleepReturnValue = handleSleepReturnValue;
+        reachedCallback = true;
+        if (!reachedAfterCallback) {
+          // We are happening synchronously, so no need for async.
+          return;
+        }
+        // This async operation did not happen synchronously, so we did
+        // unwind. In that case there can be no compiled code on the stack,
+        // as it might break later operations (we can rewind ok now, but if
+        // we unwind again, we would unwind through the extra compiled code
+        // too).
+        assert(!Asyncify.exportCallStack.length, "waking up (starting to rewind) must be done from JS, without compiled code on the stack");
+        Asyncify.state = Asyncify.State.Rewinding;
+        runAndAbortIfError(() => _asyncify_start_rewind(Asyncify.currData));
+        if (typeof MainLoop != "undefined" && MainLoop.func) {
+          MainLoop.resume();
+        }
+        var asyncWasmReturnValue, isError = false;
+        try {
+          asyncWasmReturnValue = Asyncify.doRewind(Asyncify.currData);
+        } catch (err) {
+          asyncWasmReturnValue = err;
+          isError = true;
+        }
+        // Track whether the return value was handled by any promise handlers.
+        var handled = false;
+        if (!Asyncify.currData) {
+          // All asynchronous execution has finished.
+          // `asyncWasmReturnValue` now contains the final
+          // return value of the exported async WASM function.
+          // Note: `asyncWasmReturnValue` is distinct from
+          // `Asyncify.handleSleepReturnValue`.
+          // `Asyncify.handleSleepReturnValue` contains the return
+          // value of the last C function to have executed
+          // `Asyncify.handleSleep()`, whereas `asyncWasmReturnValue`
+          // contains the return value of the exported WASM function
+          // that may have called C functions that
+          // call `Asyncify.handleSleep()`.
+          var asyncPromiseHandlers = Asyncify.asyncPromiseHandlers;
+          if (asyncPromiseHandlers) {
+            Asyncify.asyncPromiseHandlers = null;
+            (isError ? asyncPromiseHandlers.reject : asyncPromiseHandlers.resolve)(asyncWasmReturnValue);
+            handled = true;
+          }
+        }
+        if (isError && !handled) {
+          // If there was an error and it was not handled by now, we have no choice but to
+          // rethrow that error into the global scope where it can be caught only by
+          // `onerror` or `onunhandledpromiserejection`.
+          throw asyncWasmReturnValue;
+        }
+      });
+      reachedAfterCallback = true;
+      if (!reachedCallback) {
+        // A true async operation was begun; start a sleep.
+        Asyncify.state = Asyncify.State.Unwinding;
+        // TODO: reuse, don't alloc/free every sleep
+        Asyncify.currData = Asyncify.allocateData();
+        if (typeof MainLoop != "undefined" && MainLoop.func) {
+          MainLoop.pause();
+        }
+        runAndAbortIfError(() => _asyncify_start_unwind(Asyncify.currData));
+      }
+    } else if (Asyncify.state === Asyncify.State.Rewinding) {
+      // Stop a resume.
+      Asyncify.state = Asyncify.State.Normal;
+      runAndAbortIfError(_asyncify_stop_rewind);
+      _free(Asyncify.currData);
+      Asyncify.currData = null;
+      // Call all sleep callbacks now that the sleep-resume is all done.
+      Asyncify.sleepCallbacks.forEach(callUserCallback);
+    } else {
+      abort(`invalid state: ${Asyncify.state}`);
+    }
+    return Asyncify.handleSleepReturnValue;
+  },
+  handleAsync: startAsync => Asyncify.handleSleep(async wakeUp => {
+    // TODO: add error handling as a second param when handleSleep implements it.
+    wakeUp(await startAsync());
+  })
 };
 
 var requestFullscreen = Browser.requestFullscreen;
@@ -10061,6 +11114,8 @@ Module["resumeMainLoop"] = MainLoop.resume;
 MainLoop.init();
 
 for (let i = 0; i < 32; ++i) tempFixedLengthArray.push(new Array(i));
+
+Fetch.init();
 
 // End JS library code
 // include: postlibrary.js
@@ -10123,11 +11178,11 @@ Module["FS_createDataFile"] = FS_createDataFile;
 
 Module["FS_createLazyFile"] = FS_createLazyFile;
 
-var missingLibrarySymbols = [ "writeI53ToI64Clamped", "writeI53ToI64Signaling", "writeI53ToU64Clamped", "writeI53ToU64Signaling", "convertI32PairToI53", "convertI32PairToI53Checked", "convertU32PairToI53", "getTempRet0", "setTempRet0", "createNamedFunction", "zeroMemory", "withStackSave", "inetPton4", "inetNtop4", "inetPton6", "inetNtop6", "readSockaddr", "writeSockaddr", "getDynCaller", "runtimeKeepalivePush", "runtimeKeepalivePop", "asmjsMangle", "HandleAllocator", "addOnInit", "addOnPostCtor", "addOnPreMain", "STACK_SIZE", "STACK_ALIGN", "POINTER_SIZE", "ASSERTIONS", "ccall", "cwrap", "convertJsFunctionToWasm", "getEmptyTableSlot", "updateTableMap", "getFunctionAddress", "addFunction", "removeFunction", "intArrayToString", "AsciiToString", "stringToAscii", "UTF16ToString", "stringToUTF16", "lengthBytesUTF16", "UTF32ToString", "stringToUTF32", "lengthBytesUTF32", "writeArrayToMemory", "fillDeviceOrientationEventData", "registerDeviceOrientationEventCallback", "fillDeviceMotionEventData", "registerDeviceMotionEventCallback", "screenOrientation", "fillOrientationChangeEventData", "registerOrientationChangeEventCallback", "hideEverythingExceptGivenElement", "restoreHiddenElements", "softFullscreenResizeWebGLRenderTarget", "registerPointerlockErrorEventCallback", "fillBatteryEventData", "registerBatteryEventCallback", "jsStackTrace", "getCallstack", "convertPCtoSourceLocation", "wasiRightsToMuslOFlags", "wasiOFlagsToMuslOFlags", "setImmediateWrapped", "safeRequestAnimationFrame", "clearImmediateWrapped", "registerPostMainLoop", "getPromise", "makePromise", "addPromise", "idsToPromises", "makePromiseCallback", "findMatchingCatch", "incrementUncaughtExceptionCount", "decrementUncaughtExceptionCount", "Browser_asyncPrepareDataCounter", "isLeapYear", "ydayFromDate", "arraySum", "addDays", "getSocketFromFD", "getSocketAddress", "FS_mkdirTree", "_setNetworkCallback", "writeGLArray", "registerWebGlEventCallback", "runAndAbortIfError", "writeStringToMemory", "writeAsciiToMemory", "allocateUTF8", "allocateUTF8OnStack", "demangle", "stackTrace", "getNativeTypeSize" ];
+var missingLibrarySymbols = [ "writeI53ToI64Clamped", "writeI53ToI64Signaling", "writeI53ToU64Clamped", "writeI53ToU64Signaling", "convertI32PairToI53", "convertI32PairToI53Checked", "convertU32PairToI53", "getTempRet0", "withStackSave", "inetPton4", "inetNtop4", "inetPton6", "inetNtop6", "readSockaddr", "writeSockaddr", "getDynCaller", "asmjsMangle", "addOnInit", "addOnPostCtor", "addOnPreMain", "STACK_SIZE", "STACK_ALIGN", "POINTER_SIZE", "ASSERTIONS", "ccall", "cwrap", "convertJsFunctionToWasm", "getEmptyTableSlot", "updateTableMap", "getFunctionAddress", "addFunction", "removeFunction", "intArrayToString", "AsciiToString", "stringToAscii", "UTF16ToString", "stringToUTF16", "lengthBytesUTF16", "UTF32ToString", "stringToUTF32", "lengthBytesUTF32", "writeArrayToMemory", "fillDeviceOrientationEventData", "registerDeviceOrientationEventCallback", "fillDeviceMotionEventData", "registerDeviceMotionEventCallback", "screenOrientation", "fillOrientationChangeEventData", "registerOrientationChangeEventCallback", "hideEverythingExceptGivenElement", "restoreHiddenElements", "softFullscreenResizeWebGLRenderTarget", "registerPointerlockErrorEventCallback", "fillBatteryEventData", "registerBatteryEventCallback", "jsStackTrace", "getCallstack", "convertPCtoSourceLocation", "wasiRightsToMuslOFlags", "wasiOFlagsToMuslOFlags", "setImmediateWrapped", "safeRequestAnimationFrame", "clearImmediateWrapped", "registerPostMainLoop", "getPromise", "makePromise", "addPromise", "idsToPromises", "makePromiseCallback", "incrementUncaughtExceptionCount", "decrementUncaughtExceptionCount", "Browser_asyncPrepareDataCounter", "isLeapYear", "ydayFromDate", "arraySum", "addDays", "getSocketFromFD", "getSocketAddress", "FS_mkdirTree", "_setNetworkCallback", "writeGLArray", "registerWebGlEventCallback", "writeStringToMemory", "writeAsciiToMemory", "allocateUTF8", "allocateUTF8OnStack", "demangle", "stackTrace", "getNativeTypeSize" ];
 
 missingLibrarySymbols.forEach(missingLibrarySymbol);
 
-var unexportedSymbols = [ "run", "out", "err", "callMain", "abort", "wasmExports", "writeStackCookie", "checkStackCookie", "writeI53ToI64", "readI53FromI64", "readI53FromU64", "INT53_MAX", "INT53_MIN", "bigintToI53Checked", "HEAP8", "HEAPU8", "HEAP16", "HEAPU16", "HEAP32", "HEAPU32", "HEAPF32", "HEAPF64", "HEAP64", "HEAPU64", "stackSave", "stackRestore", "stackAlloc", "ptrToString", "exitJS", "getHeapMax", "growMemory", "ENV", "setStackLimits", "ERRNO_CODES", "strError", "DNS", "Protocols", "Sockets", "timers", "warnOnce", "readEmAsmArgsArray", "readEmAsmArgs", "runEmAsmFunction", "runMainThreadEmAsm", "jstoi_q", "getExecutableName", "autoResumeAudioContext", "dynCall", "handleException", "keepRuntimeAlive", "callUserCallback", "maybeExit", "asyncLoad", "alignMemory", "mmapAlloc", "wasmTable", "wasmMemory", "getUniqueRunDependency", "noExitRuntime", "addOnPreRun", "addOnExit", "addOnPostRun", "freeTableIndexes", "functionsInTableMap", "setValue", "getValue", "PATH", "PATH_FS", "UTF8Decoder", "UTF8ArrayToString", "UTF8ToString", "stringToUTF8Array", "stringToUTF8", "lengthBytesUTF8", "intArrayFromString", "UTF16Decoder", "stringToNewUTF8", "stringToUTF8OnStack", "JSEvents", "registerKeyEventCallback", "specialHTMLTargets", "maybeCStringToJsString", "findEventTarget", "findCanvasEventTarget", "getBoundingClientRect", "fillMouseEventData", "registerMouseEventCallback", "registerWheelEventCallback", "registerUiEventCallback", "registerFocusEventCallback", "fillFullscreenChangeEventData", "registerFullscreenChangeEventCallback", "callCanvasResizedCallback", "JSEvents_requestFullscreen", "JSEvents_resizeCanvasForFullscreen", "registerRestoreOldStyle", "setLetterbox", "currentFullscreenStrategy", "restoreOldWindowedStyle", "doRequestFullscreen", "fillPointerlockChangeEventData", "registerPointerlockChangeEventCallback", "requestPointerLock", "fillVisibilityChangeEventData", "registerVisibilityChangeEventCallback", "registerTouchEventCallback", "fillGamepadEventData", "registerGamepadEventCallback", "registerBeforeUnloadEventCallback", "setCanvasElementSize", "getCanvasElementSize", "UNWIND_CACHE", "ExitStatus", "getEnvStrings", "checkWasiClock", "doReadv", "doWritev", "initRandomFill", "randomFill", "safeSetTimeout", "emSetImmediate", "emClearImmediate_deps", "emClearImmediate", "registerPreMainLoop", "promiseMap", "uncaughtExceptionCount", "exceptionCaught", "ExceptionInfo", "Browser", "setCanvasSize", "getUserMedia", "getPreloadedImageData__data", "wget", "MONTH_DAYS_REGULAR", "MONTH_DAYS_LEAP", "MONTH_DAYS_REGULAR_CUMULATIVE", "MONTH_DAYS_LEAP_CUMULATIVE", "SYSCALLS", "preloadPlugins", "FS_createPreloadedFile", "FS_modeStringToFlags", "FS_getMode", "FS_fileDataToTypedArray", "FS_stdin_getChar_buffer", "FS_stdin_getChar", "FS_readFile", "FS", "FS_root", "FS_mounts", "FS_devices", "FS_streams", "FS_nextInode", "FS_nameTable", "FS_currentPath", "FS_initialized", "FS_ignorePermissions", "FS_filesystems", "FS_syncFSRequests", "FS_lookupPath", "FS_getPath", "FS_hashName", "FS_hashAddNode", "FS_hashRemoveNode", "FS_lookupNode", "FS_createNode", "FS_destroyNode", "FS_isRoot", "FS_isMountpoint", "FS_isFile", "FS_isDir", "FS_isLink", "FS_isChrdev", "FS_isBlkdev", "FS_isFIFO", "FS_isSocket", "FS_flagsToPermissionString", "FS_nodePermissions", "FS_mayLookup", "FS_mayCreate", "FS_mayDelete", "FS_mayOpen", "FS_checkOpExists", "FS_nextfd", "FS_getStreamChecked", "FS_getStream", "FS_createStream", "FS_closeStream", "FS_dupStream", "FS_doSetAttr", "FS_chrdev_stream_ops", "FS_major", "FS_minor", "FS_makedev", "FS_registerDevice", "FS_getDevice", "FS_getMounts", "FS_syncfs", "FS_mount", "FS_unmount", "FS_lookup", "FS_mknod", "FS_statfs", "FS_statfsStream", "FS_statfsNode", "FS_create", "FS_mkdir", "FS_mkdev", "FS_symlink", "FS_link", "FS_rename", "FS_rmdir", "FS_readdir", "FS_readlink", "FS_stat", "FS_fstat", "FS_lstat", "FS_doChmod", "FS_chmod", "FS_lchmod", "FS_fchmod", "FS_doChown", "FS_chown", "FS_lchown", "FS_fchown", "FS_doTruncate", "FS_truncate", "FS_ftruncate", "FS_utime", "FS_open", "FS_close", "FS_isClosed", "FS_llseek", "FS_read", "FS_write", "FS_mmap", "FS_msync", "FS_ioctl", "FS_writeFile", "FS_cwd", "FS_chdir", "FS_createDefaultDirectories", "FS_createDefaultDevices", "FS_createSpecialDirectories", "FS_createStandardStreams", "FS_staticInit", "FS_init", "FS_quit", "FS_findObject", "FS_analyzePath", "FS_createFile", "FS_forceLoadFile", "MEMFS", "TTY", "PIPEFS", "SOCKFS", "tempFixedLengthArray", "miniTempWebGLFloatBuffers", "miniTempWebGLIntBuffers", "heapObjectForWebGLType", "toTypedArrayIndex", "webgl_enable_WEBGL_multi_draw", "webgl_enable_EXT_polygon_offset_clamp", "webgl_enable_EXT_clip_control", "webgl_enable_WEBGL_polygon_mode", "GL", "emscriptenWebGLGet", "computeUnpackAlignedImageSize", "colorChannelsInGlTextureFormat", "emscriptenWebGLGetTexPixelData", "emscriptenWebGLGetUniform", "webglGetProgramUniformLocation", "webglGetUniformLocation", "webglPrepareUniformLocationsBeforeFirstUse", "webglGetLeftBracePos", "emscriptenWebGLGetVertexAttrib", "__glGetActiveAttribOrUniform", "emscriptenWebGLGetBufferBinding", "emscriptenWebGLValidateMapBufferTarget", "AL", "GLUT", "EGL", "GLEW", "IDBStore", "emscriptenWebGLGetIndexed", "webgl_enable_WEBGL_draw_instanced_base_vertex_base_instance", "webgl_enable_WEBGL_multi_draw_instanced_base_vertex_base_instance", "print", "printErr", "jstoi_s" ];
+var unexportedSymbols = [ "run", "out", "err", "callMain", "abort", "wasmExports", "writeStackCookie", "checkStackCookie", "writeI53ToI64", "readI53FromI64", "readI53FromU64", "INT53_MAX", "INT53_MIN", "bigintToI53Checked", "HEAP8", "HEAPU8", "HEAP16", "HEAPU16", "HEAP32", "HEAPU32", "HEAPF32", "HEAPF64", "HEAP64", "HEAPU64", "stackSave", "stackRestore", "stackAlloc", "setTempRet0", "createNamedFunction", "ptrToString", "zeroMemory", "exitJS", "getHeapMax", "growMemory", "ENV", "setStackLimits", "ERRNO_CODES", "strError", "DNS", "Protocols", "Sockets", "timers", "warnOnce", "readEmAsmArgsArray", "readEmAsmArgs", "runEmAsmFunction", "runMainThreadEmAsm", "jstoi_q", "getExecutableName", "autoResumeAudioContext", "dynCallLegacy", "dynCall", "handleException", "keepRuntimeAlive", "runtimeKeepalivePush", "runtimeKeepalivePop", "callUserCallback", "maybeExit", "asyncLoad", "alignMemory", "mmapAlloc", "HandleAllocator", "wasmTable", "wasmMemory", "getUniqueRunDependency", "noExitRuntime", "addOnPreRun", "addOnExit", "addOnPostRun", "freeTableIndexes", "functionsInTableMap", "setValue", "getValue", "PATH", "PATH_FS", "UTF8Decoder", "UTF8ArrayToString", "UTF8ToString", "stringToUTF8Array", "stringToUTF8", "lengthBytesUTF8", "intArrayFromString", "UTF16Decoder", "stringToNewUTF8", "stringToUTF8OnStack", "JSEvents", "registerKeyEventCallback", "specialHTMLTargets", "maybeCStringToJsString", "findEventTarget", "findCanvasEventTarget", "getBoundingClientRect", "fillMouseEventData", "registerMouseEventCallback", "registerWheelEventCallback", "registerUiEventCallback", "registerFocusEventCallback", "fillFullscreenChangeEventData", "registerFullscreenChangeEventCallback", "callCanvasResizedCallback", "JSEvents_requestFullscreen", "JSEvents_resizeCanvasForFullscreen", "registerRestoreOldStyle", "setLetterbox", "currentFullscreenStrategy", "restoreOldWindowedStyle", "doRequestFullscreen", "fillPointerlockChangeEventData", "registerPointerlockChangeEventCallback", "requestPointerLock", "fillVisibilityChangeEventData", "registerVisibilityChangeEventCallback", "registerTouchEventCallback", "fillGamepadEventData", "registerGamepadEventCallback", "registerBeforeUnloadEventCallback", "setCanvasElementSize", "getCanvasElementSize", "UNWIND_CACHE", "ExitStatus", "getEnvStrings", "checkWasiClock", "doReadv", "doWritev", "initRandomFill", "randomFill", "safeSetTimeout", "emSetImmediate", "emClearImmediate_deps", "emClearImmediate", "registerPreMainLoop", "promiseMap", "uncaughtExceptionCount", "exceptionLast", "exceptionCaught", "ExceptionInfo", "findMatchingCatch", "getExceptionMessageCommon", "incrementExceptionRefcount", "decrementExceptionRefcount", "getExceptionMessage", "Browser", "setCanvasSize", "getUserMedia", "getPreloadedImageData__data", "wget", "MONTH_DAYS_REGULAR", "MONTH_DAYS_LEAP", "MONTH_DAYS_REGULAR_CUMULATIVE", "MONTH_DAYS_LEAP_CUMULATIVE", "SYSCALLS", "preloadPlugins", "FS_createPreloadedFile", "FS_modeStringToFlags", "FS_getMode", "FS_fileDataToTypedArray", "FS_stdin_getChar_buffer", "FS_stdin_getChar", "FS_readFile", "FS", "FS_root", "FS_mounts", "FS_devices", "FS_streams", "FS_nextInode", "FS_nameTable", "FS_currentPath", "FS_initialized", "FS_ignorePermissions", "FS_filesystems", "FS_syncFSRequests", "FS_lookupPath", "FS_getPath", "FS_hashName", "FS_hashAddNode", "FS_hashRemoveNode", "FS_lookupNode", "FS_createNode", "FS_destroyNode", "FS_isRoot", "FS_isMountpoint", "FS_isFile", "FS_isDir", "FS_isLink", "FS_isChrdev", "FS_isBlkdev", "FS_isFIFO", "FS_isSocket", "FS_flagsToPermissionString", "FS_nodePermissions", "FS_mayLookup", "FS_mayCreate", "FS_mayDelete", "FS_mayOpen", "FS_checkOpExists", "FS_nextfd", "FS_getStreamChecked", "FS_getStream", "FS_createStream", "FS_closeStream", "FS_dupStream", "FS_doSetAttr", "FS_chrdev_stream_ops", "FS_major", "FS_minor", "FS_makedev", "FS_registerDevice", "FS_getDevice", "FS_getMounts", "FS_syncfs", "FS_mount", "FS_unmount", "FS_lookup", "FS_mknod", "FS_statfs", "FS_statfsStream", "FS_statfsNode", "FS_create", "FS_mkdir", "FS_mkdev", "FS_symlink", "FS_link", "FS_rename", "FS_rmdir", "FS_readdir", "FS_readlink", "FS_stat", "FS_fstat", "FS_lstat", "FS_doChmod", "FS_chmod", "FS_lchmod", "FS_fchmod", "FS_doChown", "FS_chown", "FS_lchown", "FS_fchown", "FS_doTruncate", "FS_truncate", "FS_ftruncate", "FS_utime", "FS_open", "FS_close", "FS_isClosed", "FS_llseek", "FS_read", "FS_write", "FS_mmap", "FS_msync", "FS_ioctl", "FS_writeFile", "FS_cwd", "FS_chdir", "FS_createDefaultDirectories", "FS_createDefaultDevices", "FS_createSpecialDirectories", "FS_createStandardStreams", "FS_staticInit", "FS_init", "FS_quit", "FS_findObject", "FS_analyzePath", "FS_createFile", "FS_forceLoadFile", "MEMFS", "TTY", "PIPEFS", "SOCKFS", "tempFixedLengthArray", "miniTempWebGLFloatBuffers", "miniTempWebGLIntBuffers", "heapObjectForWebGLType", "toTypedArrayIndex", "webgl_enable_WEBGL_multi_draw", "webgl_enable_EXT_polygon_offset_clamp", "webgl_enable_EXT_clip_control", "webgl_enable_WEBGL_polygon_mode", "GL", "emscriptenWebGLGet", "computeUnpackAlignedImageSize", "colorChannelsInGlTextureFormat", "emscriptenWebGLGetTexPixelData", "emscriptenWebGLGetUniform", "webglGetProgramUniformLocation", "webglGetUniformLocation", "webglPrepareUniformLocationsBeforeFirstUse", "webglGetLeftBracePos", "emscriptenWebGLGetVertexAttrib", "__glGetActiveAttribOrUniform", "emscriptenWebGLGetBufferBinding", "emscriptenWebGLValidateMapBufferTarget", "AL", "GLUT", "EGL", "GLEW", "IDBStore", "runAndAbortIfError", "Asyncify", "Fibers", "emscriptenWebGLGetIndexed", "webgl_enable_WEBGL_draw_instanced_base_vertex_base_instance", "webgl_enable_WEBGL_multi_draw_instanced_base_vertex_base_instance", "print", "printErr", "jstoi_s", "Fetch", "fetchDeleteCachedData", "fetchLoadCachedData", "fetchCacheData", "fetchXHR" ];
 
 unexportedSymbols.forEach(unexportedRuntimeSymbol);
 
@@ -10166,7 +11221,7 @@ function checkIncomingModuleAPI() {
 }
 
 var ASM_CONSTS = {
-  142304: $0 => {
+  268689172: $0 => {
     var str = UTF8ToString($0) + "\n\n" + "Abort/Retry/Ignore/AlwaysIgnore? [ariA] :";
     var reply = window.prompt(str, "i");
     if (reply === null) {
@@ -10174,7 +11229,7 @@ var ASM_CONSTS = {
     }
     return reply.length === 1 ? reply.charCodeAt(0) : -1;
   },
-  142519: () => {
+  268689387: () => {
     if (typeof (AudioContext) !== "undefined") {
       return true;
     } else if (typeof (webkitAudioContext) !== "undefined") {
@@ -10182,7 +11237,7 @@ var ASM_CONSTS = {
     }
     return false;
   },
-  142666: () => {
+  268689534: () => {
     if ((typeof (navigator.mediaDevices) !== "undefined") && (typeof (navigator.mediaDevices.getUserMedia) !== "undefined")) {
       return true;
     } else if (typeof (navigator.webkitGetUserMedia) !== "undefined") {
@@ -10190,7 +11245,7 @@ var ASM_CONSTS = {
     }
     return false;
   },
-  142900: $0 => {
+  268689768: $0 => {
     if (typeof (Module["SDL2"]) === "undefined") {
       Module["SDL2"] = {};
     }
@@ -10214,11 +11269,11 @@ var ASM_CONSTS = {
     }
     return SDL2.audioContext === undefined ? -1 : 0;
   },
-  143452: () => {
+  268690320: () => {
     var SDL2 = Module["SDL2"];
     return SDL2.audioContext.sampleRate;
   },
-  143520: ($0, $1, $2, $3) => {
+  268690388: ($0, $1, $2, $3) => {
     var SDL2 = Module["SDL2"];
     var have_microphone = function(stream) {
       if (SDL2.capture.silenceTimer !== undefined) {
@@ -10260,7 +11315,7 @@ var ASM_CONSTS = {
       }, have_microphone, no_microphone);
     }
   },
-  145213: ($0, $1, $2, $3) => {
+  268692081: ($0, $1, $2, $3) => {
     var SDL2 = Module["SDL2"];
     SDL2.audio.scriptProcessorNode = SDL2.audioContext["createScriptProcessor"]($1, 0, $0);
     SDL2.audio.scriptProcessorNode["onaudioprocess"] = function(e) {
@@ -10292,7 +11347,7 @@ var ASM_CONSTS = {
       SDL2.audio.silenceTimer = setInterval(silence_callback, ($1 / SDL2.audioContext.sampleRate) * 1e3);
     }
   },
-  146388: ($0, $1) => {
+  268693256: ($0, $1) => {
     var SDL2 = Module["SDL2"];
     var numChannels = SDL2.capture.currentCaptureBuffer.numberOfChannels;
     for (var c = 0; c < numChannels; ++c) {
@@ -10311,7 +11366,7 @@ var ASM_CONSTS = {
       }
     }
   },
-  146993: ($0, $1) => {
+  268693861: ($0, $1) => {
     var SDL2 = Module["SDL2"];
     var buf = $0 >>> 2;
     var numChannels = SDL2.audio.currentOutputBuffer["numberOfChannels"];
@@ -10325,7 +11380,7 @@ var ASM_CONSTS = {
       }
     }
   },
-  147482: $0 => {
+  268694350: $0 => {
     var SDL2 = Module["SDL2"];
     if ($0) {
       if (SDL2.capture.silenceTimer !== undefined) {
@@ -10359,7 +11414,7 @@ var ASM_CONSTS = {
       SDL2.audioContext = undefined;
     }
   },
-  148488: ($0, $1, $2) => {
+  268695356: ($0, $1, $2) => {
     var w = $0;
     var h = $1;
     var pixels = $2;
@@ -10430,7 +11485,7 @@ var ASM_CONSTS = {
     }
     SDL2.ctx.putImageData(SDL2.image, 0, 0);
   },
-  149954: ($0, $1, $2, $3, $4) => {
+  268696822: ($0, $1, $2, $3, $4) => {
     var w = $0;
     var h = $1;
     var hot_x = $2;
@@ -10467,24 +11522,26 @@ var ASM_CONSTS = {
     stringToUTF8(url, urlBuf, url.length + 1);
     return urlBuf;
   },
-  150942: $0 => {
+  268697810: $0 => {
     if (Module["canvas"]) {
       Module["canvas"].style["cursor"] = UTF8ToString($0);
     }
   },
-  151025: () => {
+  268697893: () => {
     if (Module["canvas"]) {
       Module["canvas"].style["cursor"] = "none";
     }
   },
-  151094: () => window.innerWidth,
-  151124: () => window.innerHeight
+  268697962: () => window.innerWidth,
+  268697992: () => window.innerHeight
 };
 
 // Imports from the Wasm binary.
 var _malloc = makeInvalidEarlyAccess("_malloc");
 
 var _free = makeInvalidEarlyAccess("_free");
+
+var _realloc = makeInvalidEarlyAccess("_realloc");
 
 var _strerror = makeInvalidEarlyAccess("_strerror");
 
@@ -10496,9 +11553,15 @@ var _emscripten_stack_get_end = makeInvalidEarlyAccess("_emscripten_stack_get_en
 
 var _emscripten_stack_get_base = makeInvalidEarlyAccess("_emscripten_stack_get_base");
 
+var _emscripten_builtin_memalign = makeInvalidEarlyAccess("_emscripten_builtin_memalign");
+
 var _sbrk = makeInvalidEarlyAccess("_sbrk");
 
 var _emscripten_get_sbrk_ptr = makeInvalidEarlyAccess("_emscripten_get_sbrk_ptr");
+
+var _setThrew = makeInvalidEarlyAccess("_setThrew");
+
+var __emscripten_tempret_set = makeInvalidEarlyAccess("__emscripten_tempret_set");
 
 var _emscripten_stack_init = makeInvalidEarlyAccess("_emscripten_stack_init");
 
@@ -10510,7 +11573,127 @@ var __emscripten_stack_alloc = makeInvalidEarlyAccess("__emscripten_stack_alloc"
 
 var _emscripten_stack_get_current = makeInvalidEarlyAccess("_emscripten_stack_get_current");
 
+var ___cxa_decrement_exception_refcount = makeInvalidEarlyAccess("___cxa_decrement_exception_refcount");
+
+var ___cxa_increment_exception_refcount = makeInvalidEarlyAccess("___cxa_increment_exception_refcount");
+
+var ___get_exception_message = makeInvalidEarlyAccess("___get_exception_message");
+
+var ___cxa_can_catch = makeInvalidEarlyAccess("___cxa_can_catch");
+
+var ___cxa_get_exception_ptr = makeInvalidEarlyAccess("___cxa_get_exception_ptr");
+
 var ___set_stack_limits = Module["___set_stack_limits"] = makeInvalidEarlyAccess("___set_stack_limits");
+
+var dynCall_ii = makeInvalidEarlyAccess("dynCall_ii");
+
+var dynCall_iii = makeInvalidEarlyAccess("dynCall_iii");
+
+var dynCall_viiii = makeInvalidEarlyAccess("dynCall_viiii");
+
+var dynCall_iiii = makeInvalidEarlyAccess("dynCall_iiii");
+
+var dynCall_viii = makeInvalidEarlyAccess("dynCall_viii");
+
+var dynCall_iiiii = makeInvalidEarlyAccess("dynCall_iiiii");
+
+var dynCall_vii = makeInvalidEarlyAccess("dynCall_vii");
+
+var dynCall_iiiiii = makeInvalidEarlyAccess("dynCall_iiiiii");
+
+var dynCall_vi = makeInvalidEarlyAccess("dynCall_vi");
+
+var dynCall_v = makeInvalidEarlyAccess("dynCall_v");
+
+var dynCall_iiiiiii = makeInvalidEarlyAccess("dynCall_iiiiiii");
+
+var dynCall_vifii = makeInvalidEarlyAccess("dynCall_vifii");
+
+var dynCall_dii = makeInvalidEarlyAccess("dynCall_dii");
+
+var dynCall_i = makeInvalidEarlyAccess("dynCall_i");
+
+var dynCall_viiiiii = makeInvalidEarlyAccess("dynCall_viiiiii");
+
+var dynCall_vij = makeInvalidEarlyAccess("dynCall_vij");
+
+var dynCall_viiiii = makeInvalidEarlyAccess("dynCall_viiiii");
+
+var dynCall_iiiiiiiiii = makeInvalidEarlyAccess("dynCall_iiiiiiiiii");
+
+var dynCall_viiiiiiii = makeInvalidEarlyAccess("dynCall_viiiiiiii");
+
+var dynCall_iiiiiiii = makeInvalidEarlyAccess("dynCall_iiiiiiii");
+
+var dynCall_jiji = makeInvalidEarlyAccess("dynCall_jiji");
+
+var dynCall_ji = makeInvalidEarlyAccess("dynCall_ji");
+
+var dynCall_vffff = makeInvalidEarlyAccess("dynCall_vffff");
+
+var dynCall_vf = makeInvalidEarlyAccess("dynCall_vf");
+
+var dynCall_viiiiiiiii = makeInvalidEarlyAccess("dynCall_viiiiiiiii");
+
+var dynCall_vff = makeInvalidEarlyAccess("dynCall_vff");
+
+var dynCall_viiiiiii = makeInvalidEarlyAccess("dynCall_viiiiiii");
+
+var dynCall_vfi = makeInvalidEarlyAccess("dynCall_vfi");
+
+var dynCall_viif = makeInvalidEarlyAccess("dynCall_viif");
+
+var dynCall_vif = makeInvalidEarlyAccess("dynCall_vif");
+
+var dynCall_viff = makeInvalidEarlyAccess("dynCall_viff");
+
+var dynCall_vifff = makeInvalidEarlyAccess("dynCall_vifff");
+
+var dynCall_viffff = makeInvalidEarlyAccess("dynCall_viffff");
+
+var dynCall_vfff = makeInvalidEarlyAccess("dynCall_vfff");
+
+var dynCall_viiiiiiiiii = makeInvalidEarlyAccess("dynCall_viiiiiiiiii");
+
+var dynCall_viiiiiiiiiii = makeInvalidEarlyAccess("dynCall_viiiiiiiiiii");
+
+var dynCall_viifi = makeInvalidEarlyAccess("dynCall_viifi");
+
+var dynCall_iiij = makeInvalidEarlyAccess("dynCall_iiij");
+
+var dynCall_viij = makeInvalidEarlyAccess("dynCall_viij");
+
+var dynCall_iidiiiii = makeInvalidEarlyAccess("dynCall_iidiiiii");
+
+var dynCall_viijii = makeInvalidEarlyAccess("dynCall_viijii");
+
+var dynCall_iiiiiiiiiiiii = makeInvalidEarlyAccess("dynCall_iiiiiiiiiiiii");
+
+var dynCall_fiii = makeInvalidEarlyAccess("dynCall_fiii");
+
+var dynCall_diii = makeInvalidEarlyAccess("dynCall_diii");
+
+var dynCall_iiiiiiiiiiii = makeInvalidEarlyAccess("dynCall_iiiiiiiiiiii");
+
+var dynCall_viiiiiiiiiiiiiii = makeInvalidEarlyAccess("dynCall_viiiiiiiiiiiiiii");
+
+var dynCall_iiiiiiiii = makeInvalidEarlyAccess("dynCall_iiiiiiiii");
+
+var dynCall_iiiiij = makeInvalidEarlyAccess("dynCall_iiiiij");
+
+var dynCall_iiiiid = makeInvalidEarlyAccess("dynCall_iiiiid");
+
+var dynCall_iiiiijj = makeInvalidEarlyAccess("dynCall_iiiiijj");
+
+var dynCall_iiiiiijj = makeInvalidEarlyAccess("dynCall_iiiiiijj");
+
+var _asyncify_start_unwind = makeInvalidEarlyAccess("_asyncify_start_unwind");
+
+var _asyncify_stop_unwind = makeInvalidEarlyAccess("_asyncify_stop_unwind");
+
+var _asyncify_start_rewind = makeInvalidEarlyAccess("_asyncify_start_rewind");
+
+var _asyncify_stop_rewind = makeInvalidEarlyAccess("_asyncify_stop_rewind");
 
 var memory = makeInvalidEarlyAccess("memory");
 
@@ -10523,44 +11706,179 @@ var wasmTable = makeInvalidEarlyAccess("wasmTable");
 function assignWasmExports(wasmExports) {
   assert(typeof wasmExports["malloc"] != "undefined", "missing Wasm export: malloc");
   assert(typeof wasmExports["free"] != "undefined", "missing Wasm export: free");
+  assert(typeof wasmExports["realloc"] != "undefined", "missing Wasm export: realloc");
   assert(typeof wasmExports["strerror"] != "undefined", "missing Wasm export: strerror");
   assert(typeof wasmExports["__main_argc_argv"] != "undefined", "missing Wasm export: __main_argc_argv");
   assert(typeof wasmExports["fflush"] != "undefined", "missing Wasm export: fflush");
   assert(typeof wasmExports["emscripten_stack_get_end"] != "undefined", "missing Wasm export: emscripten_stack_get_end");
   assert(typeof wasmExports["emscripten_stack_get_base"] != "undefined", "missing Wasm export: emscripten_stack_get_base");
+  assert(typeof wasmExports["emscripten_builtin_memalign"] != "undefined", "missing Wasm export: emscripten_builtin_memalign");
   assert(typeof wasmExports["sbrk"] != "undefined", "missing Wasm export: sbrk");
   assert(typeof wasmExports["emscripten_get_sbrk_ptr"] != "undefined", "missing Wasm export: emscripten_get_sbrk_ptr");
+  assert(typeof wasmExports["setThrew"] != "undefined", "missing Wasm export: setThrew");
+  assert(typeof wasmExports["_emscripten_tempret_set"] != "undefined", "missing Wasm export: _emscripten_tempret_set");
   assert(typeof wasmExports["emscripten_stack_init"] != "undefined", "missing Wasm export: emscripten_stack_init");
   assert(typeof wasmExports["emscripten_stack_get_free"] != "undefined", "missing Wasm export: emscripten_stack_get_free");
   assert(typeof wasmExports["_emscripten_stack_restore"] != "undefined", "missing Wasm export: _emscripten_stack_restore");
   assert(typeof wasmExports["_emscripten_stack_alloc"] != "undefined", "missing Wasm export: _emscripten_stack_alloc");
   assert(typeof wasmExports["emscripten_stack_get_current"] != "undefined", "missing Wasm export: emscripten_stack_get_current");
+  assert(typeof wasmExports["__cxa_decrement_exception_refcount"] != "undefined", "missing Wasm export: __cxa_decrement_exception_refcount");
+  assert(typeof wasmExports["__cxa_increment_exception_refcount"] != "undefined", "missing Wasm export: __cxa_increment_exception_refcount");
+  assert(typeof wasmExports["__get_exception_message"] != "undefined", "missing Wasm export: __get_exception_message");
+  assert(typeof wasmExports["__cxa_can_catch"] != "undefined", "missing Wasm export: __cxa_can_catch");
+  assert(typeof wasmExports["__cxa_get_exception_ptr"] != "undefined", "missing Wasm export: __cxa_get_exception_ptr");
   assert(typeof wasmExports["__set_stack_limits"] != "undefined", "missing Wasm export: __set_stack_limits");
+  assert(typeof wasmExports["dynCall_ii"] != "undefined", "missing Wasm export: dynCall_ii");
+  assert(typeof wasmExports["dynCall_iii"] != "undefined", "missing Wasm export: dynCall_iii");
+  assert(typeof wasmExports["dynCall_viiii"] != "undefined", "missing Wasm export: dynCall_viiii");
+  assert(typeof wasmExports["dynCall_iiii"] != "undefined", "missing Wasm export: dynCall_iiii");
+  assert(typeof wasmExports["dynCall_viii"] != "undefined", "missing Wasm export: dynCall_viii");
+  assert(typeof wasmExports["dynCall_iiiii"] != "undefined", "missing Wasm export: dynCall_iiiii");
+  assert(typeof wasmExports["dynCall_vii"] != "undefined", "missing Wasm export: dynCall_vii");
+  assert(typeof wasmExports["dynCall_iiiiii"] != "undefined", "missing Wasm export: dynCall_iiiiii");
+  assert(typeof wasmExports["dynCall_vi"] != "undefined", "missing Wasm export: dynCall_vi");
+  assert(typeof wasmExports["dynCall_v"] != "undefined", "missing Wasm export: dynCall_v");
+  assert(typeof wasmExports["dynCall_iiiiiii"] != "undefined", "missing Wasm export: dynCall_iiiiiii");
+  assert(typeof wasmExports["dynCall_vifii"] != "undefined", "missing Wasm export: dynCall_vifii");
+  assert(typeof wasmExports["dynCall_dii"] != "undefined", "missing Wasm export: dynCall_dii");
+  assert(typeof wasmExports["dynCall_i"] != "undefined", "missing Wasm export: dynCall_i");
+  assert(typeof wasmExports["dynCall_viiiiii"] != "undefined", "missing Wasm export: dynCall_viiiiii");
+  assert(typeof wasmExports["dynCall_vij"] != "undefined", "missing Wasm export: dynCall_vij");
+  assert(typeof wasmExports["dynCall_viiiii"] != "undefined", "missing Wasm export: dynCall_viiiii");
+  assert(typeof wasmExports["dynCall_iiiiiiiiii"] != "undefined", "missing Wasm export: dynCall_iiiiiiiiii");
+  assert(typeof wasmExports["dynCall_viiiiiiii"] != "undefined", "missing Wasm export: dynCall_viiiiiiii");
+  assert(typeof wasmExports["dynCall_iiiiiiii"] != "undefined", "missing Wasm export: dynCall_iiiiiiii");
+  assert(typeof wasmExports["dynCall_jiji"] != "undefined", "missing Wasm export: dynCall_jiji");
+  assert(typeof wasmExports["dynCall_ji"] != "undefined", "missing Wasm export: dynCall_ji");
+  assert(typeof wasmExports["dynCall_vffff"] != "undefined", "missing Wasm export: dynCall_vffff");
+  assert(typeof wasmExports["dynCall_vf"] != "undefined", "missing Wasm export: dynCall_vf");
+  assert(typeof wasmExports["dynCall_viiiiiiiii"] != "undefined", "missing Wasm export: dynCall_viiiiiiiii");
+  assert(typeof wasmExports["dynCall_vff"] != "undefined", "missing Wasm export: dynCall_vff");
+  assert(typeof wasmExports["dynCall_viiiiiii"] != "undefined", "missing Wasm export: dynCall_viiiiiii");
+  assert(typeof wasmExports["dynCall_vfi"] != "undefined", "missing Wasm export: dynCall_vfi");
+  assert(typeof wasmExports["dynCall_viif"] != "undefined", "missing Wasm export: dynCall_viif");
+  assert(typeof wasmExports["dynCall_vif"] != "undefined", "missing Wasm export: dynCall_vif");
+  assert(typeof wasmExports["dynCall_viff"] != "undefined", "missing Wasm export: dynCall_viff");
+  assert(typeof wasmExports["dynCall_vifff"] != "undefined", "missing Wasm export: dynCall_vifff");
+  assert(typeof wasmExports["dynCall_viffff"] != "undefined", "missing Wasm export: dynCall_viffff");
+  assert(typeof wasmExports["dynCall_vfff"] != "undefined", "missing Wasm export: dynCall_vfff");
+  assert(typeof wasmExports["dynCall_viiiiiiiiii"] != "undefined", "missing Wasm export: dynCall_viiiiiiiiii");
+  assert(typeof wasmExports["dynCall_viiiiiiiiiii"] != "undefined", "missing Wasm export: dynCall_viiiiiiiiiii");
+  assert(typeof wasmExports["dynCall_viifi"] != "undefined", "missing Wasm export: dynCall_viifi");
+  assert(typeof wasmExports["dynCall_iiij"] != "undefined", "missing Wasm export: dynCall_iiij");
+  assert(typeof wasmExports["dynCall_viij"] != "undefined", "missing Wasm export: dynCall_viij");
+  assert(typeof wasmExports["dynCall_iidiiiii"] != "undefined", "missing Wasm export: dynCall_iidiiiii");
+  assert(typeof wasmExports["dynCall_viijii"] != "undefined", "missing Wasm export: dynCall_viijii");
+  assert(typeof wasmExports["dynCall_iiiiiiiiiiiii"] != "undefined", "missing Wasm export: dynCall_iiiiiiiiiiiii");
+  assert(typeof wasmExports["dynCall_fiii"] != "undefined", "missing Wasm export: dynCall_fiii");
+  assert(typeof wasmExports["dynCall_diii"] != "undefined", "missing Wasm export: dynCall_diii");
+  assert(typeof wasmExports["dynCall_iiiiiiiiiiii"] != "undefined", "missing Wasm export: dynCall_iiiiiiiiiiii");
+  assert(typeof wasmExports["dynCall_viiiiiiiiiiiiiii"] != "undefined", "missing Wasm export: dynCall_viiiiiiiiiiiiiii");
+  assert(typeof wasmExports["dynCall_iiiiiiiii"] != "undefined", "missing Wasm export: dynCall_iiiiiiiii");
+  assert(typeof wasmExports["dynCall_iiiiij"] != "undefined", "missing Wasm export: dynCall_iiiiij");
+  assert(typeof wasmExports["dynCall_iiiiid"] != "undefined", "missing Wasm export: dynCall_iiiiid");
+  assert(typeof wasmExports["dynCall_iiiiijj"] != "undefined", "missing Wasm export: dynCall_iiiiijj");
+  assert(typeof wasmExports["dynCall_iiiiiijj"] != "undefined", "missing Wasm export: dynCall_iiiiiijj");
+  assert(typeof wasmExports["asyncify_start_unwind"] != "undefined", "missing Wasm export: asyncify_start_unwind");
+  assert(typeof wasmExports["asyncify_stop_unwind"] != "undefined", "missing Wasm export: asyncify_stop_unwind");
+  assert(typeof wasmExports["asyncify_start_rewind"] != "undefined", "missing Wasm export: asyncify_start_rewind");
+  assert(typeof wasmExports["asyncify_stop_rewind"] != "undefined", "missing Wasm export: asyncify_stop_rewind");
   assert(typeof wasmExports["memory"] != "undefined", "missing Wasm export: memory");
   assert(typeof wasmExports["__indirect_function_table"] != "undefined", "missing Wasm export: __indirect_function_table");
   _malloc = createExportWrapper("malloc", wasmExports["malloc"], 1);
   _free = createExportWrapper("free", wasmExports["free"], 1);
+  _realloc = createExportWrapper("realloc", wasmExports["realloc"], 2);
   _strerror = createExportWrapper("strerror", wasmExports["strerror"], 1);
   _main = Module["_main"] = createExportWrapper("__main_argc_argv", wasmExports["__main_argc_argv"], 2);
   _fflush = createExportWrapper("fflush", wasmExports["fflush"], 1);
   _emscripten_stack_get_end = wasmExports["emscripten_stack_get_end"];
   _emscripten_stack_get_base = wasmExports["emscripten_stack_get_base"];
+  _emscripten_builtin_memalign = createExportWrapper("emscripten_builtin_memalign", wasmExports["emscripten_builtin_memalign"], 2);
   _sbrk = createExportWrapper("sbrk", wasmExports["sbrk"], 1);
   _emscripten_get_sbrk_ptr = wasmExports["emscripten_get_sbrk_ptr"];
+  _setThrew = createExportWrapper("setThrew", wasmExports["setThrew"], 2);
+  __emscripten_tempret_set = createExportWrapper("_emscripten_tempret_set", wasmExports["_emscripten_tempret_set"], 1);
   _emscripten_stack_init = wasmExports["emscripten_stack_init"];
   _emscripten_stack_get_free = wasmExports["emscripten_stack_get_free"];
   __emscripten_stack_restore = wasmExports["_emscripten_stack_restore"];
   __emscripten_stack_alloc = wasmExports["_emscripten_stack_alloc"];
   _emscripten_stack_get_current = wasmExports["emscripten_stack_get_current"];
+  ___cxa_decrement_exception_refcount = createExportWrapper("__cxa_decrement_exception_refcount", wasmExports["__cxa_decrement_exception_refcount"], 1);
+  ___cxa_increment_exception_refcount = createExportWrapper("__cxa_increment_exception_refcount", wasmExports["__cxa_increment_exception_refcount"], 1);
+  ___get_exception_message = createExportWrapper("__get_exception_message", wasmExports["__get_exception_message"], 3);
+  ___cxa_can_catch = createExportWrapper("__cxa_can_catch", wasmExports["__cxa_can_catch"], 3);
+  ___cxa_get_exception_ptr = createExportWrapper("__cxa_get_exception_ptr", wasmExports["__cxa_get_exception_ptr"], 1);
   ___set_stack_limits = Module["___set_stack_limits"] = createExportWrapper("__set_stack_limits", wasmExports["__set_stack_limits"], 2);
+  dynCall_ii = dynCalls["ii"] = createExportWrapper("dynCall_ii", wasmExports["dynCall_ii"], 2);
+  dynCall_iii = dynCalls["iii"] = createExportWrapper("dynCall_iii", wasmExports["dynCall_iii"], 3);
+  dynCall_viiii = dynCalls["viiii"] = createExportWrapper("dynCall_viiii", wasmExports["dynCall_viiii"], 5);
+  dynCall_iiii = dynCalls["iiii"] = createExportWrapper("dynCall_iiii", wasmExports["dynCall_iiii"], 4);
+  dynCall_viii = dynCalls["viii"] = createExportWrapper("dynCall_viii", wasmExports["dynCall_viii"], 4);
+  dynCall_iiiii = dynCalls["iiiii"] = createExportWrapper("dynCall_iiiii", wasmExports["dynCall_iiiii"], 5);
+  dynCall_vii = dynCalls["vii"] = createExportWrapper("dynCall_vii", wasmExports["dynCall_vii"], 3);
+  dynCall_iiiiii = dynCalls["iiiiii"] = createExportWrapper("dynCall_iiiiii", wasmExports["dynCall_iiiiii"], 6);
+  dynCall_vi = dynCalls["vi"] = createExportWrapper("dynCall_vi", wasmExports["dynCall_vi"], 2);
+  dynCall_v = dynCalls["v"] = createExportWrapper("dynCall_v", wasmExports["dynCall_v"], 1);
+  dynCall_iiiiiii = dynCalls["iiiiiii"] = createExportWrapper("dynCall_iiiiiii", wasmExports["dynCall_iiiiiii"], 7);
+  dynCall_vifii = dynCalls["vifii"] = createExportWrapper("dynCall_vifii", wasmExports["dynCall_vifii"], 5);
+  dynCall_dii = dynCalls["dii"] = createExportWrapper("dynCall_dii", wasmExports["dynCall_dii"], 3);
+  dynCall_i = dynCalls["i"] = createExportWrapper("dynCall_i", wasmExports["dynCall_i"], 1);
+  dynCall_viiiiii = dynCalls["viiiiii"] = createExportWrapper("dynCall_viiiiii", wasmExports["dynCall_viiiiii"], 7);
+  dynCall_vij = dynCalls["vij"] = createExportWrapper("dynCall_vij", wasmExports["dynCall_vij"], 3);
+  dynCall_viiiii = dynCalls["viiiii"] = createExportWrapper("dynCall_viiiii", wasmExports["dynCall_viiiii"], 6);
+  dynCall_iiiiiiiiii = dynCalls["iiiiiiiiii"] = createExportWrapper("dynCall_iiiiiiiiii", wasmExports["dynCall_iiiiiiiiii"], 10);
+  dynCall_viiiiiiii = dynCalls["viiiiiiii"] = createExportWrapper("dynCall_viiiiiiii", wasmExports["dynCall_viiiiiiii"], 9);
+  dynCall_iiiiiiii = dynCalls["iiiiiiii"] = createExportWrapper("dynCall_iiiiiiii", wasmExports["dynCall_iiiiiiii"], 8);
+  dynCall_jiji = dynCalls["jiji"] = createExportWrapper("dynCall_jiji", wasmExports["dynCall_jiji"], 4);
+  dynCall_ji = dynCalls["ji"] = createExportWrapper("dynCall_ji", wasmExports["dynCall_ji"], 2);
+  dynCall_vffff = dynCalls["vffff"] = createExportWrapper("dynCall_vffff", wasmExports["dynCall_vffff"], 5);
+  dynCall_vf = dynCalls["vf"] = createExportWrapper("dynCall_vf", wasmExports["dynCall_vf"], 2);
+  dynCall_viiiiiiiii = dynCalls["viiiiiiiii"] = createExportWrapper("dynCall_viiiiiiiii", wasmExports["dynCall_viiiiiiiii"], 10);
+  dynCall_vff = dynCalls["vff"] = createExportWrapper("dynCall_vff", wasmExports["dynCall_vff"], 3);
+  dynCall_viiiiiii = dynCalls["viiiiiii"] = createExportWrapper("dynCall_viiiiiii", wasmExports["dynCall_viiiiiii"], 8);
+  dynCall_vfi = dynCalls["vfi"] = createExportWrapper("dynCall_vfi", wasmExports["dynCall_vfi"], 3);
+  dynCall_viif = dynCalls["viif"] = createExportWrapper("dynCall_viif", wasmExports["dynCall_viif"], 4);
+  dynCall_vif = dynCalls["vif"] = createExportWrapper("dynCall_vif", wasmExports["dynCall_vif"], 3);
+  dynCall_viff = dynCalls["viff"] = createExportWrapper("dynCall_viff", wasmExports["dynCall_viff"], 4);
+  dynCall_vifff = dynCalls["vifff"] = createExportWrapper("dynCall_vifff", wasmExports["dynCall_vifff"], 5);
+  dynCall_viffff = dynCalls["viffff"] = createExportWrapper("dynCall_viffff", wasmExports["dynCall_viffff"], 6);
+  dynCall_vfff = dynCalls["vfff"] = createExportWrapper("dynCall_vfff", wasmExports["dynCall_vfff"], 4);
+  dynCall_viiiiiiiiii = dynCalls["viiiiiiiiii"] = createExportWrapper("dynCall_viiiiiiiiii", wasmExports["dynCall_viiiiiiiiii"], 11);
+  dynCall_viiiiiiiiiii = dynCalls["viiiiiiiiiii"] = createExportWrapper("dynCall_viiiiiiiiiii", wasmExports["dynCall_viiiiiiiiiii"], 12);
+  dynCall_viifi = dynCalls["viifi"] = createExportWrapper("dynCall_viifi", wasmExports["dynCall_viifi"], 5);
+  dynCall_iiij = dynCalls["iiij"] = createExportWrapper("dynCall_iiij", wasmExports["dynCall_iiij"], 4);
+  dynCall_viij = dynCalls["viij"] = createExportWrapper("dynCall_viij", wasmExports["dynCall_viij"], 4);
+  dynCall_iidiiiii = dynCalls["iidiiiii"] = createExportWrapper("dynCall_iidiiiii", wasmExports["dynCall_iidiiiii"], 8);
+  dynCall_viijii = dynCalls["viijii"] = createExportWrapper("dynCall_viijii", wasmExports["dynCall_viijii"], 6);
+  dynCall_iiiiiiiiiiiii = dynCalls["iiiiiiiiiiiii"] = createExportWrapper("dynCall_iiiiiiiiiiiii", wasmExports["dynCall_iiiiiiiiiiiii"], 13);
+  dynCall_fiii = dynCalls["fiii"] = createExportWrapper("dynCall_fiii", wasmExports["dynCall_fiii"], 4);
+  dynCall_diii = dynCalls["diii"] = createExportWrapper("dynCall_diii", wasmExports["dynCall_diii"], 4);
+  dynCall_iiiiiiiiiiii = dynCalls["iiiiiiiiiiii"] = createExportWrapper("dynCall_iiiiiiiiiiii", wasmExports["dynCall_iiiiiiiiiiii"], 12);
+  dynCall_viiiiiiiiiiiiiii = dynCalls["viiiiiiiiiiiiiii"] = createExportWrapper("dynCall_viiiiiiiiiiiiiii", wasmExports["dynCall_viiiiiiiiiiiiiii"], 16);
+  dynCall_iiiiiiiii = dynCalls["iiiiiiiii"] = createExportWrapper("dynCall_iiiiiiiii", wasmExports["dynCall_iiiiiiiii"], 9);
+  dynCall_iiiiij = dynCalls["iiiiij"] = createExportWrapper("dynCall_iiiiij", wasmExports["dynCall_iiiiij"], 6);
+  dynCall_iiiiid = dynCalls["iiiiid"] = createExportWrapper("dynCall_iiiiid", wasmExports["dynCall_iiiiid"], 6);
+  dynCall_iiiiijj = dynCalls["iiiiijj"] = createExportWrapper("dynCall_iiiiijj", wasmExports["dynCall_iiiiijj"], 7);
+  dynCall_iiiiiijj = dynCalls["iiiiiijj"] = createExportWrapper("dynCall_iiiiiijj", wasmExports["dynCall_iiiiiijj"], 8);
+  _asyncify_start_unwind = createExportWrapper("asyncify_start_unwind", wasmExports["asyncify_start_unwind"], 1);
+  _asyncify_stop_unwind = createExportWrapper("asyncify_stop_unwind", wasmExports["asyncify_stop_unwind"], 0);
+  _asyncify_start_rewind = createExportWrapper("asyncify_start_rewind", wasmExports["asyncify_start_rewind"], 1);
+  _asyncify_stop_rewind = createExportWrapper("asyncify_stop_rewind", wasmExports["asyncify_stop_rewind"], 0);
   memory = wasmMemory = wasmExports["memory"];
   __indirect_function_table = wasmTable = wasmExports["__indirect_function_table"];
 }
 
 var wasmImports = {
   /** @export */ __assert_fail: ___assert_fail,
+  /** @export */ __cxa_begin_catch: ___cxa_begin_catch,
+  /** @export */ __cxa_end_catch: ___cxa_end_catch,
+  /** @export */ __cxa_find_matching_catch_2: ___cxa_find_matching_catch_2,
+  /** @export */ __cxa_find_matching_catch_3: ___cxa_find_matching_catch_3,
+  /** @export */ __cxa_rethrow: ___cxa_rethrow,
   /** @export */ __cxa_throw: ___cxa_throw,
+  /** @export */ __cxa_uncaught_exceptions: ___cxa_uncaught_exceptions,
   /** @export */ __handle_stack_overflow: ___handle_stack_overflow,
+  /** @export */ __resumeException: ___resumeException,
   /** @export */ __syscall_fcntl64: ___syscall_fcntl64,
   /** @export */ __syscall_fstat64: ___syscall_fstat64,
   /** @export */ __syscall_ioctl: ___syscall_ioctl,
@@ -10569,6 +11887,9 @@ var wasmImports = {
   /** @export */ __syscall_openat: ___syscall_openat,
   /** @export */ __syscall_stat64: ___syscall_stat64,
   /** @export */ _abort_js: __abort_js,
+  /** @export */ _emscripten_throw_longjmp: __emscripten_throw_longjmp,
+  /** @export */ _mmap_js: __mmap_js,
+  /** @export */ _munmap_js: __munmap_js,
   /** @export */ _tzset_js: __tzset_js,
   /** @export */ alignfault,
   /** @export */ clock_time_get: _clock_time_get,
@@ -10596,6 +11917,8 @@ var wasmImports = {
   /** @export */ emscripten_date_now: _emscripten_date_now,
   /** @export */ emscripten_exit_fullscreen: _emscripten_exit_fullscreen,
   /** @export */ emscripten_exit_pointerlock: _emscripten_exit_pointerlock,
+  /** @export */ emscripten_fetch_free: _emscripten_fetch_free,
+  /** @export */ emscripten_get_canvas_element_size: _emscripten_get_canvas_element_size,
   /** @export */ emscripten_get_device_pixel_ratio: _emscripten_get_device_pixel_ratio,
   /** @export */ emscripten_get_element_css_size: _emscripten_get_element_css_size,
   /** @export */ emscripten_get_gamepad_status: _emscripten_get_gamepad_status,
@@ -10881,6 +12204,7 @@ var wasmImports = {
   /** @export */ emscripten_glViewport: _emscripten_glViewport,
   /** @export */ emscripten_glWaitSync: _emscripten_glWaitSync,
   /** @export */ emscripten_has_asyncify: _emscripten_has_asyncify,
+  /** @export */ emscripten_is_main_browser_thread: _emscripten_is_main_browser_thread,
   /** @export */ emscripten_request_fullscreen_strategy: _emscripten_request_fullscreen_strategy,
   /** @export */ emscripten_request_pointerlock: _emscripten_request_pointerlock,
   /** @export */ emscripten_resize_heap: _emscripten_resize_heap,
@@ -10912,6 +12236,7 @@ var wasmImports = {
   /** @export */ emscripten_set_wheel_callback_on_thread: _emscripten_set_wheel_callback_on_thread,
   /** @export */ emscripten_set_window_title: _emscripten_set_window_title,
   /** @export */ emscripten_sleep: _emscripten_sleep,
+  /** @export */ emscripten_start_fetch: _emscripten_start_fetch,
   /** @export */ environ_get: _environ_get,
   /** @export */ environ_sizes_get: _environ_sizes_get,
   /** @export */ exit: _exit,
@@ -10919,8 +12244,309 @@ var wasmImports = {
   /** @export */ fd_read: _fd_read,
   /** @export */ fd_seek: _fd_seek,
   /** @export */ fd_write: _fd_write,
+  /** @export */ invoke_dii,
+  /** @export */ invoke_diii,
+  /** @export */ invoke_fiii,
+  /** @export */ invoke_i,
+  /** @export */ invoke_ii,
+  /** @export */ invoke_iii,
+  /** @export */ invoke_iiii,
+  /** @export */ invoke_iiiii,
+  /** @export */ invoke_iiiiii,
+  /** @export */ invoke_iiiiiii,
+  /** @export */ invoke_iiiiiiii,
+  /** @export */ invoke_iiiiiiiiiiii,
+  /** @export */ invoke_iiiiiiiiiiiii,
+  /** @export */ invoke_v,
+  /** @export */ invoke_vi,
+  /** @export */ invoke_vifii,
+  /** @export */ invoke_vii,
+  /** @export */ invoke_viii,
+  /** @export */ invoke_viiii,
+  /** @export */ invoke_viiiiii,
+  /** @export */ invoke_viiiiiii,
+  /** @export */ invoke_viiiiiiiii,
+  /** @export */ invoke_viiiiiiiiii,
+  /** @export */ invoke_viiiiiiiiiiiiiii,
+  /** @export */ invoke_vij,
+  /** @export */ llvm_eh_typeid_for: _llvm_eh_typeid_for,
   /** @export */ segfault
 };
+
+function invoke_ii(index, a1) {
+  var sp = stackSave();
+  try {
+    return dynCall_ii(index, a1);
+  } catch (e) {
+    stackRestore(sp);
+    if (!(e instanceof EmscriptenEH)) throw e;
+    _setThrew(1, 0);
+  }
+}
+
+function invoke_iii(index, a1, a2) {
+  var sp = stackSave();
+  try {
+    return dynCall_iii(index, a1, a2);
+  } catch (e) {
+    stackRestore(sp);
+    if (!(e instanceof EmscriptenEH)) throw e;
+    _setThrew(1, 0);
+  }
+}
+
+function invoke_viiii(index, a1, a2, a3, a4) {
+  var sp = stackSave();
+  try {
+    dynCall_viiii(index, a1, a2, a3, a4);
+  } catch (e) {
+    stackRestore(sp);
+    if (!(e instanceof EmscriptenEH)) throw e;
+    _setThrew(1, 0);
+  }
+}
+
+function invoke_i(index) {
+  var sp = stackSave();
+  try {
+    return dynCall_i(index);
+  } catch (e) {
+    stackRestore(sp);
+    if (!(e instanceof EmscriptenEH)) throw e;
+    _setThrew(1, 0);
+  }
+}
+
+function invoke_vii(index, a1, a2) {
+  var sp = stackSave();
+  try {
+    dynCall_vii(index, a1, a2);
+  } catch (e) {
+    stackRestore(sp);
+    if (!(e instanceof EmscriptenEH)) throw e;
+    _setThrew(1, 0);
+  }
+}
+
+function invoke_iiii(index, a1, a2, a3) {
+  var sp = stackSave();
+  try {
+    return dynCall_iiii(index, a1, a2, a3);
+  } catch (e) {
+    stackRestore(sp);
+    if (!(e instanceof EmscriptenEH)) throw e;
+    _setThrew(1, 0);
+  }
+}
+
+function invoke_viii(index, a1, a2, a3) {
+  var sp = stackSave();
+  try {
+    dynCall_viii(index, a1, a2, a3);
+  } catch (e) {
+    stackRestore(sp);
+    if (!(e instanceof EmscriptenEH)) throw e;
+    _setThrew(1, 0);
+  }
+}
+
+function invoke_iiiii(index, a1, a2, a3, a4) {
+  var sp = stackSave();
+  try {
+    return dynCall_iiiii(index, a1, a2, a3, a4);
+  } catch (e) {
+    stackRestore(sp);
+    if (!(e instanceof EmscriptenEH)) throw e;
+    _setThrew(1, 0);
+  }
+}
+
+function invoke_vi(index, a1) {
+  var sp = stackSave();
+  try {
+    dynCall_vi(index, a1);
+  } catch (e) {
+    stackRestore(sp);
+    if (!(e instanceof EmscriptenEH)) throw e;
+    _setThrew(1, 0);
+  }
+}
+
+function invoke_viiiiiiiii(index, a1, a2, a3, a4, a5, a6, a7, a8, a9) {
+  var sp = stackSave();
+  try {
+    dynCall_viiiiiiiii(index, a1, a2, a3, a4, a5, a6, a7, a8, a9);
+  } catch (e) {
+    stackRestore(sp);
+    if (!(e instanceof EmscriptenEH)) throw e;
+    _setThrew(1, 0);
+  }
+}
+
+function invoke_viiiiii(index, a1, a2, a3, a4, a5, a6) {
+  var sp = stackSave();
+  try {
+    dynCall_viiiiii(index, a1, a2, a3, a4, a5, a6);
+  } catch (e) {
+    stackRestore(sp);
+    if (!(e instanceof EmscriptenEH)) throw e;
+    _setThrew(1, 0);
+  }
+}
+
+function invoke_iiiiiii(index, a1, a2, a3, a4, a5, a6) {
+  var sp = stackSave();
+  try {
+    return dynCall_iiiiiii(index, a1, a2, a3, a4, a5, a6);
+  } catch (e) {
+    stackRestore(sp);
+    if (!(e instanceof EmscriptenEH)) throw e;
+    _setThrew(1, 0);
+  }
+}
+
+function invoke_v(index) {
+  var sp = stackSave();
+  try {
+    dynCall_v(index);
+  } catch (e) {
+    stackRestore(sp);
+    if (!(e instanceof EmscriptenEH)) throw e;
+    _setThrew(1, 0);
+  }
+}
+
+function invoke_vifii(index, a1, a2, a3, a4) {
+  var sp = stackSave();
+  try {
+    dynCall_vifii(index, a1, a2, a3, a4);
+  } catch (e) {
+    stackRestore(sp);
+    if (!(e instanceof EmscriptenEH)) throw e;
+    _setThrew(1, 0);
+  }
+}
+
+function invoke_dii(index, a1, a2) {
+  var sp = stackSave();
+  try {
+    return dynCall_dii(index, a1, a2);
+  } catch (e) {
+    stackRestore(sp);
+    if (!(e instanceof EmscriptenEH)) throw e;
+    _setThrew(1, 0);
+  }
+}
+
+function invoke_vij(index, a1, a2) {
+  var sp = stackSave();
+  try {
+    dynCall_vij(index, a1, a2);
+  } catch (e) {
+    stackRestore(sp);
+    if (!(e instanceof EmscriptenEH)) throw e;
+    _setThrew(1, 0);
+  }
+}
+
+function invoke_iiiiii(index, a1, a2, a3, a4, a5) {
+  var sp = stackSave();
+  try {
+    return dynCall_iiiiii(index, a1, a2, a3, a4, a5);
+  } catch (e) {
+    stackRestore(sp);
+    if (!(e instanceof EmscriptenEH)) throw e;
+    _setThrew(1, 0);
+  }
+}
+
+function invoke_iiiiiiii(index, a1, a2, a3, a4, a5, a6, a7) {
+  var sp = stackSave();
+  try {
+    return dynCall_iiiiiiii(index, a1, a2, a3, a4, a5, a6, a7);
+  } catch (e) {
+    stackRestore(sp);
+    if (!(e instanceof EmscriptenEH)) throw e;
+    _setThrew(1, 0);
+  }
+}
+
+function invoke_iiiiiiiiiiiii(index, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12) {
+  var sp = stackSave();
+  try {
+    return dynCall_iiiiiiiiiiiii(index, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12);
+  } catch (e) {
+    stackRestore(sp);
+    if (!(e instanceof EmscriptenEH)) throw e;
+    _setThrew(1, 0);
+  }
+}
+
+function invoke_fiii(index, a1, a2, a3) {
+  var sp = stackSave();
+  try {
+    return dynCall_fiii(index, a1, a2, a3);
+  } catch (e) {
+    stackRestore(sp);
+    if (!(e instanceof EmscriptenEH)) throw e;
+    _setThrew(1, 0);
+  }
+}
+
+function invoke_diii(index, a1, a2, a3) {
+  var sp = stackSave();
+  try {
+    return dynCall_diii(index, a1, a2, a3);
+  } catch (e) {
+    stackRestore(sp);
+    if (!(e instanceof EmscriptenEH)) throw e;
+    _setThrew(1, 0);
+  }
+}
+
+function invoke_viiiiiii(index, a1, a2, a3, a4, a5, a6, a7) {
+  var sp = stackSave();
+  try {
+    dynCall_viiiiiii(index, a1, a2, a3, a4, a5, a6, a7);
+  } catch (e) {
+    stackRestore(sp);
+    if (!(e instanceof EmscriptenEH)) throw e;
+    _setThrew(1, 0);
+  }
+}
+
+function invoke_iiiiiiiiiiii(index, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11) {
+  var sp = stackSave();
+  try {
+    return dynCall_iiiiiiiiiiii(index, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11);
+  } catch (e) {
+    stackRestore(sp);
+    if (!(e instanceof EmscriptenEH)) throw e;
+    _setThrew(1, 0);
+  }
+}
+
+function invoke_viiiiiiiiii(index, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10) {
+  var sp = stackSave();
+  try {
+    dynCall_viiiiiiiiii(index, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10);
+  } catch (e) {
+    stackRestore(sp);
+    if (!(e instanceof EmscriptenEH)) throw e;
+    _setThrew(1, 0);
+  }
+}
+
+function invoke_viiiiiiiiiiiiiii(index, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15) {
+  var sp = stackSave();
+  try {
+    dynCall_viiiiiiiiiiiiiii(index, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15);
+  } catch (e) {
+    stackRestore(sp);
+    if (!(e instanceof EmscriptenEH)) throw e;
+    _setThrew(1, 0);
+  }
+}
 
 // include: postamble.js
 // === Auto-generated postamble setup entry stuff ===

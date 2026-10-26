@@ -3,7 +3,6 @@
 #include "Object.hpp"
 #include <cstdio>
 #include <cstring>
-#include <winnt.h>
 #include "../platform/platform.h"
 #include "graphics.hpp"
 
@@ -24,7 +23,7 @@ void ui_manager_init(u32* window_width, u32* window_height)
 
 //	ui_manager.events.selected_ui_element = -1;
 	graphics_init(&ui_manager.graphics, *window_width, *window_height, false);
-	ui_manager.text_renderer = font_renderer_init((char*)"assets/ARIAL.ttf", 20, &ui_manager.graphics.projection);
+	ui_manager.text_renderer = font_renderer_init((char*)"assets/arial.ttf", 20, &ui_manager.graphics.projection);
 	glGenVertexArrays(1, &ui_manager.graphics.quad_vao);
 	glBindVertexArray(ui_manager.graphics.quad_vao);
 	glGenBuffers(1, &ui_manager.graphics.quad_vbo);

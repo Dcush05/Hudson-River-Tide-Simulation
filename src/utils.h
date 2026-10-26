@@ -1,7 +1,10 @@
 #pragma once
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+
+#include <cstdarg>
 #define ASSERT(_e, ...) if (!(_e)) { \
     fprintf(stderr, "Assertion failed: (%s), file %s, line %d: ", #_e, __FILE__, __LINE__); \
     fprintf(stderr, __VA_ARGS__); \
@@ -46,6 +49,26 @@ typedef struct {float x, y, w, h;} Vec4f;
 
 typedef Vec4f Color;
 
+#if defined(_WIN32) && !defined(__EMSCRIPTEN__)
+	#define WIN32_PLATFORM 1
+	#define thread_local_storage __declspec(thread)
+	#define WIN32_LEAN_AND_MEAN
+	#include <windows.h>
+	#pragma comment(lib, "user32.lib")
+
+	static u64 page_size = 0;
+	#define ALIGN_DOWN(n, a) ((n) & ~((a) - 1))
+	#define ALIGN_UP(n, a) ALIGN_DOWN((n) + (a) - 1, (a))
+    #define ALLOC_ALIGNMENT 16
+
+
+
+#else
+	#define NON_WIN32_ENABLED 1
+	#define thread_local_storage thread_local
+	#define min(a,b) (((a)<(b))?(a):(b))
+#endif
+
 
 
 #define MB(x) (x * 1000000)
@@ -65,12 +88,6 @@ typedef struct Arena
 
 
 
-//#define Array_Append(ptr, element, count, capacity) ptr[count] = element; count++;
-
-
-
-
-
 typedef struct
 {
 	Arena* arena;
@@ -79,50 +96,7 @@ typedef struct
 
 
 
-
-/*
-typedef struct 
-{
-	Temp_Arena arena;	
-	u64 depth;
-}Arena_Linked_List;
-
-
-extern Arena_Linked_List temp_arena_storage;
-
-
-void* temp_arena_begin(Arena* arena, u64 size);
-void temp_arena_end(Arena* arena);*/
-
-
-
-//NOTE:(Dylan)Non-OS based aligned arena for simd ops however in the future I would like to work with virtualalloc2
-typedef struct
-{
-	u8* data;
-	u64 length;
-	u64 offset;
-	u64 alignment;
-
-}Aligned_Arena;
-
-
-Aligned_Arena aligned_arena_alloc(u64 size, u64 alignment);
-void* aligned_arena_push(Aligned_Arena* arena, u64 size);
-void aligned_arena_free(Aligned_Arena* arena);
-
-
-#if defined(_WIN32)
-	#define WIN32_LEAN_AND_MEAN
-	#include <windows.h>
-	#pragma comment(lib, "user32.lib")
-
-	static u64 page_size = 0;
-	#define ALIGN_DOWN(n, a) ((n) & ~((a) - 1))
-	#define ALIGN_UP(n, a) ALIGN_DOWN((n) + (a) - 1, (a))
-    #define ALLOC_ALIGNMENT 16
-
-
+#ifdef WIN32_PLATFORM
 	Internal void* virtual_alloc_reserve(u64 size)
 	{
 
@@ -221,27 +195,6 @@ void aligned_arena_free(Aligned_Arena* arena);
 		return ptr;
 		
 	}
-
-
-	Internal void arena_pop(Arena* arena, u64 size)
-	{
-		size = size < arena->offset - sizeof(Arena) ? size : arena->offset - sizeof(Arena);
-		arena->offset -= size;
-
-	}
-
-
-	Internal void arena_pop_to(Arena* arena, u64 pos)
-	{
-		u64 size = pos < arena->offset ? arena->offset - pos : 0;
-		arena_pop(arena, size);
-	}
-
-
-	Internal void arena_clear(Arena* arena)
-	{
-		arena_pop_to(arena, sizeof(Arena));
-	}
 	Internal void arena_reset(Arena* arena)
 	{
 		if(arena)
@@ -250,6 +203,9 @@ void aligned_arena_free(Aligned_Arena* arena);
 		}
 
 	}
+
+
+
 
 	Internal void arena_free(Arena* arena)
 	{
@@ -270,83 +226,17 @@ void aligned_arena_free(Aligned_Arena* arena);
 	//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 
-	Internal Temp_Arena arena_temp_begin(Arena* arena)
-	{
-		Temp_Arena t_arena = 
-		{
-			.arena = arena,
-			.pos = arena->offset
-		};
-		return t_arena;
-	}
-
-
-	Internal void arena_temp_end(Temp_Arena temp)
-	{
-		arena_pop_to(temp.arena, temp.pos);
-	}
-
-	#define MAX_SCRATCH_ARENAS 2
-	//FIX: THIS IS NOT CROSS PLATFORM WHEN IT COMES TO COMPILATION (__thread for gcc)
-	static __declspec(thread) Arena scratch_arenas_d[MAX_SCRATCH_ARENAS] = {0, 0};
-	static __declspec(thread) u32 in_use = 0;
-
-
-	Internal Temp_Arena temp_arena_scratch_get(Arena** conflicts, u32 conflicts_count, u64 size)
-	{
-		s32 available_scratch_idx = -1;
-		for(s32 i = 0; i < MAX_SCRATCH_ARENAS; ++i)
-		{
-			b32 found = false;
-			for(u32 j = 0;  j < conflicts_count; ++j)
-			{
-				if(&scratch_arenas_d[i] == conflicts[j])
-				{
-					found = true;	
-					break;
-
-				}
-			}
-			if(!found)
-			{
-				available_scratch_idx = i;
-				break;
-			}
-		}	
-		if(available_scratch_idx == -1)
-		{
-			return (Temp_Arena){0};
-		}
-		
-		Arena* selected = &scratch_arenas_d[available_scratch_idx];
-		if(selected->offset == 0)
-		{
-			*selected = arena_alloc(size);
-			in_use++;
-		}
-		return arena_temp_begin(selected);
-			
-	}
-	Internal void temp_arena_scratch_end(Temp_Arena arena)
-	{
-		in_use--;
-		arena_temp_end(arena);
-	}
-
+	
 
 	
 
+#else
+#define ARENA_ALIGN 16
 
-
-	
-
-#elif defined(__linux__) || defined(__APPLE__)
-
-	#include <stdlib.h>
-	Arena arena_alloc(u64 size)
+	Internal Arena arena_alloc(u64 size)
 	{
 		Arena arena = {0};
-		arena.data = malloc(size);
+		arena.data = (u8*)malloc(size);
 
 		if(!arena.data)
 		{
@@ -354,48 +244,38 @@ void aligned_arena_free(Aligned_Arena* arena);
 			return (Arena){0};
 		}
 		arena.length = size;
+	//	arena.dptr = arena.data;
 		arena.offset = 0;
 		arena.alloc_count = 0;
 		return arena;
 	}
-	void* arena_push(Arena* arena, u64 size)
-	{
-		if(!arena || !arena->data)
-		{
-			fprintf(stderr, "Unable to allocate onto arena\n");
-			return NULL;
-		}
+	
+#define ARENA_ALIGN 16
 
+Internal void* arena_push(Arena* arena, u64 size)
+{
+    if (!arena || !arena->data) {
+        fprintf(stderr, "Unable to allocate onto arena\n");
+        return NULL;
+    }
 
-		if(arena->offset + size <= arena->length)
-		{
-			void* p = &arena->data[arena->offset];
-			arena->offset += size;
-			memset(p, 0, size);
-			arena->alloc_count++;
-			return p;
-		}else{
-			size_t new_length = arena->length * 2;
-			arena->data = realloc(arena->data, new_length);
-			if(!arena->data)
-			{
-				fprintf(stderr, "Arena memory re-allocation failed\n");
-				return NULL;
-			}
-			arena->length = new_length;
-			void* p = &arena->data[arena->offset];
-			arena->offset += size;
-			memset(p, 0, size);
-			arena->alloc_count++;
-			fprintf(stderr,"Arena too small, push + alloc, count is %zu\n",
-				  arena->alloc_count);
-			return p;
-		}
-		fprintf(stderr, "Ran out of memory\n");
-		return NULL;
-	}
+    u64 pos = (arena->offset + (ARENA_ALIGN - 1)) & ~(u64)(ARENA_ALIGN - 1);
 
-	void arena_reset(Arena* arena)
+    if (pos + size > arena->length) {
+        // Don't realloc: it moves the block and invalidates every earlier pointer.
+        fprintf(stderr, "Arena out of memory: need %llu, have %llu\n",
+                (unsigned long long)(pos + size),
+                (unsigned long long)(arena->length - pos));
+        return NULL;
+    }
+
+    void* p = &arena->data[pos];
+    arena->offset = pos + size;
+    memset(p, 0, size);
+    arena->alloc_count++;
+    return p;
+}
+	Internal void arena_reset(Arena* arena)
 	{
 		if(!arena || !arena->alloc_count)
 		{
@@ -404,7 +284,7 @@ void aligned_arena_free(Aligned_Arena* arena);
 		}
 		arena->offset = 0;
 	}
-	void arena_free(Arena* arena)
+	Internal void arena_free(Arena* arena)
 	{
 		if(!arena || !arena->data)
 		{
@@ -414,6 +294,7 @@ void aligned_arena_free(Aligned_Arena* arena);
 
 		free(arena->data);
 		arena->data = NULL;
+		arena->dptr = NULL;
 		arena->length = 0;
 		arena->offset = 0;
 
@@ -424,6 +305,96 @@ void aligned_arena_free(Aligned_Arena* arena);
 
 
 #endif
+
+
+Internal void arena_pop(Arena* arena, u64 size)
+{
+	size = size < arena->offset - sizeof(Arena) ? size : arena->offset - sizeof(Arena);
+	arena->offset -= size;
+
+}
+
+
+Internal void arena_pop_to(Arena* arena, u64 pos)
+{
+	u64 size = pos < arena->offset ? arena->offset - pos : 0;
+	arena_pop(arena, size);
+}
+
+
+Internal void arena_clear(Arena* arena)
+{
+	arena_pop_to(arena, sizeof(Arena));
+}
+
+
+
+Internal Temp_Arena arena_temp_begin(Arena* arena)
+{
+	Temp_Arena t_arena = 
+	{
+		.arena = arena,
+		.pos = arena->offset
+	};
+	return t_arena;
+}
+
+
+Internal void arena_temp_end(Temp_Arena temp)
+{
+	arena_pop_to(temp.arena, temp.pos);
+}
+
+#define MAX_SCRATCH_ARENAS 2
+static thread_local_storage Arena scratch_arenas_d[MAX_SCRATCH_ARENAS] = {0, 0};
+static thread_local_storage u32 in_use = 0;
+
+
+Internal Temp_Arena temp_arena_scratch_get(Arena** conflicts, u32 conflicts_count, u64 size)
+{
+	s32 available_scratch_idx = -1;
+	for(s32 i = 0; i < MAX_SCRATCH_ARENAS; ++i)
+	{
+		b32 found = false;
+		for(u32 j = 0;  j < conflicts_count; ++j)
+		{
+			if(&scratch_arenas_d[i] == conflicts[j])
+			{
+				found = true;	
+				break;
+
+			}
+		}
+		if(!found)
+		{
+			available_scratch_idx = i;
+			break;
+		}
+	}	
+	if(available_scratch_idx == -1)
+	{
+		return (Temp_Arena){0};
+	}
+	
+	Arena* selected = &scratch_arenas_d[available_scratch_idx];
+	if(selected->offset == 0)
+	{
+		*selected = arena_alloc(size);
+		in_use++;
+	}
+	return arena_temp_begin(selected);
+		
+}
+Internal void temp_arena_scratch_end(Temp_Arena arena)
+{
+	in_use--;
+	arena_temp_end(arena);
+}
+
+
+	
+
+
 
 typedef struct
 {

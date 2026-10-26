@@ -2,7 +2,6 @@
 #include "Object.hpp"
 #include "Ui.hpp"
 #include "graphics.hpp"
-#include <windows.h>
 
 
 
@@ -112,6 +111,7 @@ void screen_increment_time(Screen* screen, int multiplier)
 		screen->current_water_level_idx = screen->limit_water_levels - 1;
 		return;
 	}
+
 	screen->current_water_level_idx += (1 * multiplier);
 	
 }
@@ -126,7 +126,6 @@ void screen_update(Screen* screen, u64 current_water_level_idx, float dt)
 	//printf("screen object rotation x: %f\n", screen->object.rotation.x);
     model = glm::rotate(model, glm::radians(screen->object.rotation.x), glm::vec3(1.0f, 0.0f, 0.0f));
     screen->object.model = model;
-
 //	screen->last_height = screen->station.levels[screen->last_water_level_idx].value.value();
 //	screen->current_height = screen->station.levels[screen->current_water_level_idx].value.value();
    // screen->last_height = screen->station.levels[screen->last_water_level_idx].value;
@@ -160,7 +159,9 @@ void screen_render(Screen* screen, Graphics* graphics)
 		set_float(&graphics->shader, "uCurrentTide", screen->current_height);
 	}
 	glBindVertexArray(screen->object.mesh.vao);
+
 	glDrawArrays(GL_TRIANGLES, 0, screen->object.mesh.vertices.count);
+
 	glBindVertexArray(0);
 	
 	
@@ -318,6 +319,7 @@ void screen_manager_render(Screen_Manager* manager, Graphics* graphics, float cu
 		GLint open_gl_bottom_y = (GLint)(current_height - (top_y + vh));
 
 		glEnable(GL_SCISSOR_TEST);
+		printf("%d\n", vw);
 		glScissor(vx, open_gl_bottom_y, vw, vh);
 		glViewport(vx, open_gl_bottom_y, vw, vh);	
         glClearColor(0.05f, 0.08f, 0.12f, 1.0f);

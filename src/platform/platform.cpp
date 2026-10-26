@@ -10,7 +10,7 @@ void platform_window_initialize(Platform* platform, Application_Loop_Callback lo
 
 	event_initialize(&platform->platform_handle.platform_event);
 	#elif __EMSCRIPTEN__
-		window_initialize_web(&platform->platform_handle.platform_window, "Hudson River Tide Simulation", SDL_WINDOW_SHOWN | SDL_WINDOW_OPENGL, SDL_WINDOWPOS_CENTERED, 
+		window_initialize_web(&platform->platform_handle.platform_window, "Hudson River Tide Simulation", SDL_WINDOW_RESIZABLE | SDL_WINDOW_SHOWN | SDL_WINDOW_OPENGL, SDL_WINDOWPOS_CENTERED, 
 						SDL_WINDOWPOS_CENTERED, WINDOW_WIDTH, WINDOW_HEIGHT, true);
 
 		event_initialize(&platform->platform_handle.platform_event);
@@ -78,4 +78,6 @@ void platform_event_end(Platform* platform)
 {
 	event_end(&platform->platform_handle.platform_event);
 }
+
+
 

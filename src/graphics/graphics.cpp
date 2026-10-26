@@ -222,7 +222,7 @@ void graphics_init(Graphics* graphics,  u64 window_width, u64 window_height, boo
 	graphics->shader = shader_init("assets/shader.vs", "assets/shader.fs");
 	ASSERT(graphics->shader.shader_program != 0, "Failed to initialize shader program");
 	graphics->ui_shader = shader_init("assets/ui_shader.vs", "assets/ui_shader.fs");
-	ASSERT(graphics->shader.shader_program != 0, "Failed to initialize shader program");
+	ASSERT(graphics->ui_shader.shader_program != 0, "Failed to initialize shader program");
 	
 	/*if (graphics->shader.shader_program == 0)
 	
@@ -341,7 +341,7 @@ Font_Renderer font_renderer_init(char* path, unsigned int size, mat4* projection
 			glTexImage2D(
 				GL_TEXTURE_2D,
 				0,
-				GL_RED,
+				GL_R8,
 				new_font_renderer.ft_face->glyph->bitmap.width,
 				new_font_renderer.ft_face->glyph->bitmap.rows,
 				0,

@@ -49,6 +49,12 @@ inline void vertex_container_push(Vertex_Container* container, Vertex* v)
 
 	container->data[container->count] = *v;
 	container->count++;
+	/*fprintf(stderr, "data=%p mod16=%zu count=%llu cap=%llu sizeof(Vertex)=%zu alignof=%zu\n",
+        (void*)container->data,
+        (size_t)container->data % 16,
+        (unsigned long long)container->count,
+        (unsigned long long)container->capacity,
+        sizeof(Vertex), alignof(Vertex));*/
 }
 
 struct Mesh

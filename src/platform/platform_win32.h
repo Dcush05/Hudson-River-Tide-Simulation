@@ -1,11 +1,10 @@
 #pragma once
 
+#include "platform_language.h"
 #include <cstdint>
 #include <string>
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
-
-
 #include <wininet.h>
 #pragma comment(lib, "wininet.lib")
 #include <glad/glad_wgl.h>
@@ -102,12 +101,14 @@ struct Platform_Win32
 	PSTR lp_cmd_line;
 	int cmd_show;
 	u16 is_connected;
+	Language_ID_Type default_language;
 	
 };
 
 
 bool platform_win32_have_received_connection(Platform_Win32* platform);
-
+void make_network_request(String8* url, std::string* response);
+Language_ID_Type platform_win32_get_language();
 
 
 

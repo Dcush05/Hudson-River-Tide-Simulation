@@ -4,6 +4,7 @@
 #include <glad/glad.h>
 #include <cstdint>
 #include <string>
+#include "../utils.h"
 #include "platform_events.h"
 #include <emscripten.h>
 
@@ -28,9 +29,9 @@ struct Window_Web
 };
 
 
-void window_initialize_web(Window_Web* window, const char* window_name, uint64_t winow_flags, uint32_t x, uint32_t y, uint32_t w, uint32_t h, bool enable_vsync);
-int window_get_current_width(Window_Web* window);
-int window_get_current_height(Window_Web* window);
+void window_initialize_web(Window_Web* window, const char* window_name, uint64_t window_flags, uint32_t x, uint32_t y, uint32_t w, uint32_t h, bool enable_vsync);
+u32 window_get_current_width(Window_Web* window);
+u32 window_get_current_height(Window_Web* window);
 void window_set_vsync(Window_Web* window, bool enable_vsync);
 void window_start(Window_Web* window);
 void window_end(Window_Web* window);
@@ -63,6 +64,7 @@ struct Platform_Web
 };
 
 
+void make_network_request(String8* url, std::string* response);
 
 
 

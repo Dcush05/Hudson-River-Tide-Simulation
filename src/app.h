@@ -17,8 +17,8 @@ class App
 		App(Application_Loop_Callback app_loop)
 		{
 			global_app_arena = arena_alloc(MB(256));
-
 			platform_window_initialize(&_platform, app_loop);
+			//platform_win32_get_language();
 		}
 
 		~App() 
