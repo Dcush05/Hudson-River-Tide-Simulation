@@ -32,14 +32,14 @@ void text_manager_initialize(Language_Text_Manager* manager)
 							VERSION), LANGUAGE_TEXT_ENGLISH, TEXT_CATEGORY_VERSION_NOTE);
 	text_manager_push(manager, STR8_LIT("¡En proceso! No representa el aspecto final del producto."
 		
-		"Versión: "
+		" Versión: "
 		VERSION), LANGUAGE_TEXT_SPANISH, TEXT_CATEGORY_VERSION_NOTE);
 	text_manager_push(manager, STR8_LIT("Current timestamp"), LANGUAGE_TEXT_ENGLISH, TEXT_CATEGORY_TIMESTAMP_SLIDER);
 	text_manager_push(manager, STR8_LIT("Marca de tiempo actual"), LANGUAGE_TEXT_SPANISH, TEXT_CATEGORY_TIMESTAMP_SLIDER);
-	text_manager_push(manager, STR8_LIT("Location(Left)"), LANGUAGE_TEXT_ENGLISH, TEXT_CATEGORY_LOCATION_LEFT);
-	text_manager_push(manager, STR8_LIT("Ubicación(Izquierda)"), LANGUAGE_TEXT_SPANISH, TEXT_CATEGORY_LOCATION_LEFT);
-	text_manager_push(manager, STR8_LIT("Location(Right)"), LANGUAGE_TEXT_ENGLISH, TEXT_CATEGORY_LOCATION_RIGHT);
-	text_manager_push(manager, STR8_LIT("Ubicación(Derecha)"), LANGUAGE_TEXT_SPANISH, TEXT_CATEGORY_LOCATION_RIGHT);
+	text_manager_push(manager, STR8_LIT("Location (Left)"), LANGUAGE_TEXT_ENGLISH, TEXT_CATEGORY_LOCATION_LEFT);
+	text_manager_push(manager, STR8_LIT("Ubicación (Izquierda)"), LANGUAGE_TEXT_SPANISH, TEXT_CATEGORY_LOCATION_LEFT);
+	text_manager_push(manager, STR8_LIT("Location (Right)"), LANGUAGE_TEXT_ENGLISH, TEXT_CATEGORY_LOCATION_RIGHT);
+	text_manager_push(manager, STR8_LIT("Ubicación (Derecha)"), LANGUAGE_TEXT_SPANISH, TEXT_CATEGORY_LOCATION_RIGHT);
 	text_manager_push(manager, STR8_LIT("Water level"), LANGUAGE_TEXT_ENGLISH, TEXT_CATEGORY_WATER_LEVEL);
 	text_manager_push(manager, STR8_LIT("Nivel de agua"), LANGUAGE_TEXT_SPANISH, TEXT_CATEGORY_WATER_LEVEL);
 
