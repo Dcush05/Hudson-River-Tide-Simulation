@@ -47,5 +47,4 @@ void text_manager_initialize(Language_Text_Manager* manager);
 void text_manager_change_language(Language_Text_Manager* manager, Language_Text_Types language);
 void text_manager_push(Language_Text_Manager* manager, String8 text, Language_Text_Types language, Text_Category category);
 String8 text_manager_get_text(Language_Text_Manager* manager, Text_Category category);
-
 void text_manager_clear(Language_Text_Manager* manager);

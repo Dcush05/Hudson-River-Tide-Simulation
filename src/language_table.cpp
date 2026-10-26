@@ -13,14 +13,14 @@ void text_manager_initialize(Language_Text_Manager* manager)
 
 	//Get platforms current default langauge
 	//Find the default o.s language( only supporting english and spanish )
-	Language_ID_Type language_id = platform_win32_get_language();
+	Language_ID_Type language_id = platform_get_language();
 	if(language_id == LANGUAGE_ID_ENGISH)
 	{
 		manager->default_language = LANGUAGE_TEXT_ENGLISH;
 	}else if(language_id == LANGUAGE_ID_SPANISH){
 		manager->default_language = LANGUAGE_TEXT_SPANISH;
 	}else{
-   		 manager->default_language = LANGUAGE_TEXT_ENGLISH;
+		manager->default_language = LANGUAGE_TEXT_ENGLISH;
 	}
 	
 	//Set the current language to the default language at first
