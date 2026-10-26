@@ -19,6 +19,8 @@ void text_manager_initialize(Language_Text_Manager* manager)
 		manager->default_language = LANGUAGE_TEXT_ENGLISH;
 	}else if(language_id == LANGUAGE_ID_SPANISH){
 		manager->default_language = LANGUAGE_TEXT_SPANISH;
+	}else{
+   		 manager->default_language = LANGUAGE_TEXT_ENGLISH;
 	}
 	
 	//Set the current language to the default language at first
