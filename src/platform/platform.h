@@ -1,6 +1,7 @@
 #pragma once
 
 
+#include "platform_language.h"
 #if defined(_WIN32) && !defined(__EMSCRIPTEN__)
 	#include "platform_win32.h"
 	#include <glad/glad.h>
@@ -47,3 +48,4 @@ int platform_event_key_translate(Event_Key_Type key);
 bool platform_event_mouse_movement(Platform* platform);
 void platform_event_end(Platform* platform);
 
+Language_ID_Type platform_get_language();

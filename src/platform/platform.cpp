@@ -81,3 +81,12 @@ void platform_event_end(Platform* platform)
 
 
 
+Language_ID_Type platform_get_language()
+{
+
+	#ifdef WIN32_PLATFORM_ENABLED
+		return platform_win32_get_language();
+	#else
+		return platform_web_get_language();
+	#endif
+}

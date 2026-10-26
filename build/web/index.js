@@ -72,7 +72,7 @@ var ENVIRONMENT_IS_SHELL = !ENVIRONMENT_IS_WEB && !ENVIRONMENT_IS_NODE && !ENVIR
 
 // --pre-jses are emitted after the Module integration code, so that they can
 // refer to Module (if they choose; they can also define Module)
-// include: C:\Users\dcush\AppData\Local\Temp\tmpxaywusnk.js
+// include: C:\Users\dcush\AppData\Local\Temp\tmpjvd4qf01.js
 if (!Module["expectedDataFileDownloads"]) Module["expectedDataFileDownloads"] = 0;
 
 Module["expectedDataFileDownloads"]++;
@@ -329,23 +329,23 @@ Module["expectedDataFileDownloads"]++;
   });
 })();
 
-// end include: C:\Users\dcush\AppData\Local\Temp\tmpxaywusnk.js
-// include: C:\Users\dcush\AppData\Local\Temp\tmppvdflw7t.js
+// end include: C:\Users\dcush\AppData\Local\Temp\tmpjvd4qf01.js
+// include: C:\Users\dcush\AppData\Local\Temp\tmpilm24kzm.js
 // All the pre-js content up to here must remain later on, we need to run
 // it.
 if ((typeof ENVIRONMENT_IS_WASM_WORKER != "undefined" && ENVIRONMENT_IS_WASM_WORKER) || (typeof ENVIRONMENT_IS_PTHREAD != "undefined" && ENVIRONMENT_IS_PTHREAD) || (typeof ENVIRONMENT_IS_AUDIO_WORKLET != "undefined" && ENVIRONMENT_IS_AUDIO_WORKLET)) Module["preRun"] = [];
 
 var necessaryPreJSTasks = Module["preRun"].slice();
 
-// end include: C:\Users\dcush\AppData\Local\Temp\tmppvdflw7t.js
-// include: C:\Users\dcush\AppData\Local\Temp\tmpb45j275p.js
+// end include: C:\Users\dcush\AppData\Local\Temp\tmpilm24kzm.js
+// include: C:\Users\dcush\AppData\Local\Temp\tmpcaup0omv.js
 if (!Module["preRun"]) throw "Module.preRun should exist because file support used it; did a pre-js delete it?";
 
 necessaryPreJSTasks.forEach(task => {
   if (Module["preRun"].indexOf(task) < 0) throw "All preRun tasks that exist before user pre-js code should remain after; did you replace Module or modify Module.preRun?";
 });
 
-// end include: C:\Users\dcush\AppData\Local\Temp\tmpb45j275p.js
+// end include: C:\Users\dcush\AppData\Local\Temp\tmpcaup0omv.js
 var programArgs = [];
 
 var thisProgram = "./this.program";
@@ -11221,7 +11221,7 @@ function checkIncomingModuleAPI() {
 }
 
 var ASM_CONSTS = {
-  268689172: $0 => {
+  268689461: $0 => {
     var str = UTF8ToString($0) + "\n\n" + "Abort/Retry/Ignore/AlwaysIgnore? [ariA] :";
     var reply = window.prompt(str, "i");
     if (reply === null) {
@@ -11229,7 +11229,7 @@ var ASM_CONSTS = {
     }
     return reply.length === 1 ? reply.charCodeAt(0) : -1;
   },
-  268689387: () => {
+  268689676: () => {
     if (typeof (AudioContext) !== "undefined") {
       return true;
     } else if (typeof (webkitAudioContext) !== "undefined") {
@@ -11237,7 +11237,7 @@ var ASM_CONSTS = {
     }
     return false;
   },
-  268689534: () => {
+  268689823: () => {
     if ((typeof (navigator.mediaDevices) !== "undefined") && (typeof (navigator.mediaDevices.getUserMedia) !== "undefined")) {
       return true;
     } else if (typeof (navigator.webkitGetUserMedia) !== "undefined") {
@@ -11245,7 +11245,7 @@ var ASM_CONSTS = {
     }
     return false;
   },
-  268689768: $0 => {
+  268690057: $0 => {
     if (typeof (Module["SDL2"]) === "undefined") {
       Module["SDL2"] = {};
     }
@@ -11269,11 +11269,11 @@ var ASM_CONSTS = {
     }
     return SDL2.audioContext === undefined ? -1 : 0;
   },
-  268690320: () => {
+  268690609: () => {
     var SDL2 = Module["SDL2"];
     return SDL2.audioContext.sampleRate;
   },
-  268690388: ($0, $1, $2, $3) => {
+  268690677: ($0, $1, $2, $3) => {
     var SDL2 = Module["SDL2"];
     var have_microphone = function(stream) {
       if (SDL2.capture.silenceTimer !== undefined) {
@@ -11315,7 +11315,7 @@ var ASM_CONSTS = {
       }, have_microphone, no_microphone);
     }
   },
-  268692081: ($0, $1, $2, $3) => {
+  268692370: ($0, $1, $2, $3) => {
     var SDL2 = Module["SDL2"];
     SDL2.audio.scriptProcessorNode = SDL2.audioContext["createScriptProcessor"]($1, 0, $0);
     SDL2.audio.scriptProcessorNode["onaudioprocess"] = function(e) {
@@ -11347,7 +11347,7 @@ var ASM_CONSTS = {
       SDL2.audio.silenceTimer = setInterval(silence_callback, ($1 / SDL2.audioContext.sampleRate) * 1e3);
     }
   },
-  268693256: ($0, $1) => {
+  268693545: ($0, $1) => {
     var SDL2 = Module["SDL2"];
     var numChannels = SDL2.capture.currentCaptureBuffer.numberOfChannels;
     for (var c = 0; c < numChannels; ++c) {
@@ -11366,7 +11366,7 @@ var ASM_CONSTS = {
       }
     }
   },
-  268693861: ($0, $1) => {
+  268694150: ($0, $1) => {
     var SDL2 = Module["SDL2"];
     var buf = $0 >>> 2;
     var numChannels = SDL2.audio.currentOutputBuffer["numberOfChannels"];
@@ -11380,7 +11380,7 @@ var ASM_CONSTS = {
       }
     }
   },
-  268694350: $0 => {
+  268694639: $0 => {
     var SDL2 = Module["SDL2"];
     if ($0) {
       if (SDL2.capture.silenceTimer !== undefined) {
@@ -11414,7 +11414,7 @@ var ASM_CONSTS = {
       SDL2.audioContext = undefined;
     }
   },
-  268695356: ($0, $1, $2) => {
+  268695645: ($0, $1, $2) => {
     var w = $0;
     var h = $1;
     var pixels = $2;
@@ -11485,7 +11485,7 @@ var ASM_CONSTS = {
     }
     SDL2.ctx.putImageData(SDL2.image, 0, 0);
   },
-  268696822: ($0, $1, $2, $3, $4) => {
+  268697111: ($0, $1, $2, $3, $4) => {
     var w = $0;
     var h = $1;
     var hot_x = $2;
@@ -11522,19 +11522,27 @@ var ASM_CONSTS = {
     stringToUTF8(url, urlBuf, url.length + 1);
     return urlBuf;
   },
-  268697810: $0 => {
+  268698099: $0 => {
     if (Module["canvas"]) {
       Module["canvas"].style["cursor"] = UTF8ToString($0);
     }
   },
-  268697893: () => {
+  268698182: () => {
     if (Module["canvas"]) {
       Module["canvas"].style["cursor"] = "none";
     }
   },
-  268697962: () => window.innerWidth,
-  268697992: () => window.innerHeight
+  268698251: () => window.innerWidth,
+  268698281: () => window.innerHeight
 };
+
+function get_browser_language() {
+  var lang = window.navigator.language || "en-US";
+  var lengthBytes = lengthBytesUTF8(lang) + 1;
+  var stringOnWasmHeap = _malloc(lengthBytes);
+  stringToUTF8(lang, stringOnWasmHeap, lengthBytes);
+  return stringOnWasmHeap;
+}
 
 // Imports from the Wasm binary.
 var _malloc = makeInvalidEarlyAccess("_malloc");
@@ -12244,6 +12252,7 @@ var wasmImports = {
   /** @export */ fd_read: _fd_read,
   /** @export */ fd_seek: _fd_seek,
   /** @export */ fd_write: _fd_write,
+  /** @export */ get_browser_language,
   /** @export */ invoke_dii,
   /** @export */ invoke_diii,
   /** @export */ invoke_fiii,

@@ -6,6 +6,7 @@
 #include <string>
 #include "../utils.h"
 #include "platform_events.h"
+#include "platform_language.h"
 #include <emscripten.h>
 
 
@@ -65,6 +66,8 @@ struct Platform_Web
 
 
 void make_network_request(String8* url, std::string* response);
+
+Language_ID_Type platform_web_get_language();
 
 
 

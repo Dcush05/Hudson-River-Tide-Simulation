@@ -7,7 +7,6 @@
 #include "graphics/graphics.hpp"
 #include "platform/platform_events.h"
 #include "graphics/screen.hpp"
-#include "platform/platform_win32.h"
 #include "utils.h"
 #include "config.h"
 #include <cstdint>

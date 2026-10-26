@@ -5,6 +5,7 @@
 #include "SDL_video.h"
 #include "platform_events.h"
 #include <cstdint>
+#include <cstdlib>
 #include <emscripten/html5.h>
 #include <emscripten/fetch.h>
 #include <cassert>
@@ -13,14 +14,41 @@
 struct Event_Glob
 {
 	bool is_mouse_down;
+	Event_State mouse_key_event;
+	
 };
 Event_Glob global_events;
 
 
-EM_BOOL on_mouse_down(int eventType, const EmscriptenMouseEvent *e, void *userData) {
-    fprintf(stderr, "Mouse down at: %d, %d", e->canvasX, e->canvasY);
-	global_events.is_mouse_down = true;
-    return EM_TRUE; // Return true if event was handled
+EM_BOOL mouse_callback(int eventType, const EmscriptenMouseEvent *e, void *userData) {
+    fprintf(stderr, "Mouse down at: %d, %d\n", e->canvasX, e->canvasY);
+
+	if (eventType == EMSCRIPTEN_EVENT_MOUSEDOWN) 
+	{
+		if (e->button == 0) {
+			global_events.mouse_key_event = MOUSE_KEY_LPRESS;
+			global_events.is_mouse_down = true;
+		} else if (e->button == 2) {
+			global_events.mouse_key_event = MOUSE_KEY_RPRESS;
+			global_events.is_mouse_down = true;
+			return EM_TRUE;
+		}
+	} 
+	else if (eventType == EMSCRIPTEN_EVENT_MOUSEUP) 
+	{
+		if (e->button == 0) {
+			global_events.mouse_key_event = MOUSE_KEY_LRELEASED;
+			global_events.is_mouse_down = false;
+		} else if (e->button == 2) {
+			global_events.mouse_key_event = MOUSE_KEY_RRELEASED;
+			global_events.is_mouse_down = false;
+			return EM_TRUE;
+		}
+	}
+
+	
+
+    return EM_FALSE; // Return true if event was handled
 }
 
 void window_initialize_web(Window_Web* window, const char* window_name, uint64_t window_flags, uint32_t x, uint32_t y, uint32_t w, uint32_t h, bool enable_vsync)
@@ -45,6 +73,10 @@ void window_initialize_web(Window_Web* window, const char* window_name, uint64_t
 
 	emscripten_set_keydown_callback(EMSCRIPTEN_EVENT_TARGET_DOCUMENT, nullptr, 1, nullptr);
 	emscripten_set_keyup_callback(EMSCRIPTEN_EVENT_TARGET_DOCUMENT, nullptr, 1, nullptr);
+
+
+	emscripten_set_mousedown_callback("#canvas", NULL, EM_FALSE, mouse_callback);
+	emscripten_set_mouseup_callback("#canvas", NULL, EM_FALSE, mouse_callback);
 
 
 	SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 3);
@@ -290,7 +322,7 @@ bool event_key_handle(Event_Web* event, Event_Key_Type type, Event_State state)
 	{
 		if(state == MOUSE_KEY_LPRESS || state == MOUSE_KEY_LRELEASED)
 		{ //the case if it is a mouse button being pressed
-			if(event->event_handle.button.button == event_key_translate(type))
+			if(global_events.mouse_key_event == state)
 			{
 				event->keys[type].key_state = state; 
 				is_active = true;
@@ -354,4 +386,44 @@ void make_network_request(String8* url, std::string* response)
         emscripten_sleep(10);
 
     if (!ctx.done) fprintf(stderr, "Fetch timed out: %s\n", u.c_str());
+
+
+
+}
+
+
+EM_JS(char*, get_browser_language, (), {
+    var lang = window.navigator.language || 'en-US';
+    var lengthBytes = lengthBytesUTF8(lang) + 1;
+    var stringOnWasmHeap = _malloc(lengthBytes);
+    stringToUTF8(lang, stringOnWasmHeap, lengthBytes);
+    return stringOnWasmHeap;
+});
+
+
+
+Language_ID_Type platform_web_get_language()
+{
+	//NOTE: (Dylan) This gives a iso 639-1 code that is stored in str, it is formatted as [LANGUAGE]-[REGION], language is stored as two 
+	//letters, if it doesnt have a two letter code it will fall back to iso 639-2/T which is a 3 letter code
+	char* language_local_code_cstr = get_browser_language();
+	Temp_Arena scratch = temp_arena_scratch_get(NULL, 0, 4097);
+	String8 language_local_code = string8_lit_fmt(scratch.arena, (char*)"%s", language_local_code_cstr);
+	String8* language_code_buffer = string8_split(scratch.arena, language_local_code.string_data, '-');
+	printf("Language_id: %s\n", language_code_buffer[0].string_data);
+	Language_ID_Type language_id = LANGUAGE_ID_NONE;	
+	if (strncmp((char*)language_code_buffer[0].string_data, LANGUAGE_TEXT_ID_ENGLISH, language_code_buffer[0].size) == 0 && LANGUAGE_TEXT_ID_ENGLISH[language_code_buffer[0].size] == '\0')
+	{
+		language_id = LANGUAGE_ID_ENGISH;
+	}if (strncmp((char*)language_code_buffer[0].string_data, LANGUAGE_TEXT_ID_SPANISH, language_code_buffer[0].size) == 0 && LANGUAGE_TEXT_ID_SPANISH[language_code_buffer[0].size] == '\0')
+	{
+		language_id = LANGUAGE_ID_SPANISH;
+		printf("THE LANGUAGE IS SPANISH\n");
+	}
+	
+	temp_arena_scratch_end(scratch);
+	free(language_local_code_cstr);
+	language_local_code_cstr = NULL;
+	return language_id;
+
 }
