@@ -26,6 +26,12 @@
 #define UI_COLOR_LIGHT_BLUE      (Color){ 0.4,  0.7,  1.0,  1.0 }
 #define UI_COLOR_DARK_BLUE       (Color){ 0.0,  0.0,  0.6,  1.0 }
 
+
+
+#define UI_COLOR_BACKGROUND (Color){0.864, 0.953. 1.0, 1.0}
+#define UI_COLOR_PANEL UI_COLOR_WHITE
+#define UI_BORDER_COLOR_PANEL (Color){0.749, 0.878, 0.969, 1.0}
+
 enum Ui_Type
 {
 	UI_NIL = 0,
@@ -53,18 +59,19 @@ enum Ui_Flags
 	UI_SIBLING_FLAG					= (1 << 5),
 	UI_CHILD_FLAG					= (1 << 6),
 	UI_PANEL_STATIC_FLAG			= (1 << 7),
-	UI_PANEL_MOVABLE_FLAG			= (1 << 8),
-	UI_PANEL_OPENGL_SURFACE_FLAG	= (1 << 9),
-	UI_SLIDER_AT_START_FLAG			= (1 << 10),
-	UI_SLIDER_AT_MIDDLE_FLAG		= (1 << 11),
-	UI_SLIDER_AT_END_FLAG			= (1 << 12),
-	UI_SLIDER_SLIDING_FLAG			= (1 << 13)
+	UI_PANEL_SET_BORDER_FLAG		= (1 << 8),
+	UI_PANEL_MOVABLE_FLAG			= (1 << 9),
+	UI_PANEL_OPENGL_SURFACE_FLAG	= (1 << 10),
+	UI_SLIDER_AT_START_FLAG			= (1 << 11),
+	UI_SLIDER_AT_MIDDLE_FLAG		= (1 << 12),
+	UI_SLIDER_AT_END_FLAG			= (1 << 13),
+	UI_SLIDER_SLIDING_FLAG			= (1 << 14)
 
 };
 
 enum Ui_Alignment
 {
-	UI_ALIGNMENT_STATIC = 0,
+	UI_ALIGNMENT_NIL = 0,
 	UI_ALIGNMENT_AUTO,
 	UI_ALIGNMENT_RIGHT,
 	UI_ALIGNMENT_CENTER,
@@ -96,7 +103,7 @@ struct Ui_Panel
 	Vec4f rect[2]; //Inner and border data
 	Color color[2]; 
 	const char* panel_name;
-	u16 panel_flags;
+	u32 panel_flags;
 };
 
 
@@ -171,6 +178,16 @@ struct Ui_Event
 	bool mouse_click;
 
 };
+
+struct Row_Data
+{
+	Vec2f position;
+	Vec2f size;
+	float margin = 0.0f;
+	float current_row_item_margin = 0.0f;
+	u32 item_count;
+	Ui_Alignment row_alignment;
+};
 #define MAX_VERTICES (MAX_ELEMENTS * 4)
 
 
@@ -185,17 +202,19 @@ struct Ui_Manager
 	Font_Renderer text_renderer;
 	Graphics graphics;
 	Ui_Event events;
-	u64 vertex_count;
-
-	u64 text_count;
-	u64 element_count;
-	u64 events_to_track;
-	u64 element_capacity;
-	u64 last_active;
+	Row_Data row_data;
+	u32 row_count;
+	u32 vertex_count;
+	u32 panel_count;
+	u32 text_count;
+	u32 element_count;
+	u32 events_to_track;
+	u32 element_capacity;
+	u32 last_active;
+	u32 current_panel_idx;
 	u32* window_width;
 	u32* window_height;
 	Ui_Alignment row_alignment;
-	Ui_Alignment col_alignment;
 
 
 };
@@ -206,12 +225,13 @@ struct Ui_Manager
 extern Ui_Manager ui_manager;
 
 void ui_manager_init(u32* window_width, u32* window_height);
-void ui_init_panel(const char* name,  Vec2f position, Vec2f size, float border_thickness = 10.0f, Color color = UI_COLOR_GRAY, u32 flags = UI_PANEL_STATIC_FLAG);
+void ui_init_panel(const char* name,  Vec2f position, Vec2f size, float border_thickness = 10.0f, Color color = UI_COLOR_GRAY, u32 flags = UI_PANEL_STATIC_FLAG, Color border_color = UI_COLOR_GRAY);
 void ui_panel_end();
 
 void ui_events(Platform* platform);
-void ui_row_set(Ui_Alignment alignment, Vec2f position, Vec2f size);
+void ui_row_set(Ui_Alignment alignment, Vec2f position, float height, float margin);
 void ui_row_end();
+void ui_row_set_item_margin(float item_margin);
 bool ui_push_button(const char* tag, Vec2f position, Vec2f size, Color inner_color);
 void ui_button_end();
 s64 ui_push_slider(const char* tag, Vec2f position, Vec2f size, Color color, Vec2i ranges, u32 flags = UI_SLIDER_AT_START_FLAG);

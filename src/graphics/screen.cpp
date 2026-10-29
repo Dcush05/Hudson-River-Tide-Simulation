@@ -304,7 +304,7 @@ void screen_manager_render(Screen_Manager* manager, Graphics* graphics, float cu
         ui_init_panel((char*)panel_name.string_data,
                       (Vec2f){d->x, d->y},
                       (Vec2f){d->w, d->h},
-                      bt, UI_COLOR_LIGHT_GRAY, UI_PANEL_OPENGL_SURFACE_FLAG);
+                      bt, UI_BORDER_COLOR_PANEL, UI_PANEL_OPENGL_SURFACE_FLAG | UI_PANEL_SET_BORDER_FLAG, UI_BORDER_COLOR_PANEL);
         ui_panel_end();
         ui_render();
 

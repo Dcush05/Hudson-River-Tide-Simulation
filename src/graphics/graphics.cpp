@@ -306,6 +306,7 @@ Font_Renderer font_renderer_init(char* path, unsigned int size, mat4* projection
 	new_font_renderer.path = strdup(path);
 
 	new_font_renderer.projection = *projection;
+	new_font_renderer.character_count = 0;
 
 	if(FT_Init_FreeType(&new_font_renderer.ft_lib))
 	{
@@ -326,7 +327,7 @@ Font_Renderer font_renderer_init(char* path, unsigned int size, mat4* projection
 
 	glPixelStorei(GL_UNPACK_ALIGNMENT, 1); // disable byte-alignment restriction
 
-	for(u8 c = 0; c < MAX_CHARACTERS; ++c)
+	for(u16 c = 0; c < MAX_CHARACTERS; ++c)
 	{
 		if(FT_Load_Char(new_font_renderer.ft_face, c, FT_LOAD_RENDER))
 			{
@@ -369,6 +370,7 @@ Font_Renderer font_renderer_init(char* path, unsigned int size, mat4* projection
 			if (c < MAX_CHARACTERS) 
 			{
 				new_font_renderer.characters[c] = character;
+				new_font_renderer.character_count++;
 			}
 		
 
@@ -407,46 +409,91 @@ void render_text(Font_Renderer* renderer, const u8* text, float x, float y, floa
 //	float xpos = x;
 //	float ypos = y;
 	float start_x = x;
-	//NOTE: Account fo rnew for font rendering
-    for (const u8* p = text; *p; ++p)
+
+	for (const u8* p = text; *p; ) // Removed ++p from here so we control the step size
+	{
+    u32 codepoint = 0;
+    int bytes_to_advance = 1;
+
+    // Decode UTF-8 on the fly
+    if ((*p & 0x80) == 0) 
     {
-        u8 c = *p;
-        character ch = renderer->characters[c];
-		if(c == '\n')
-		{
-			x = start_x;
-			y += renderer->line_height * scale;
-			continue;
-		}
-
-        float xpos = x + ch.bearing[0] * scale;
-		float ypos = y + (renderer->ascent - ch.bearing[1]) * scale;
-
-        float w = ch.size[0] * scale;
-        float h = ch.size[1] * scale;
-
-        float vertices[6][4] = {
-            { xpos,     ypos + h,   0.0f, 0.0f },
-            { xpos,     ypos,       0.0f, 1.0f },
-            { xpos + w, ypos,       1.0f, 1.0f },
-
-            { xpos,     ypos + h,   0.0f, 0.0f },
-            { xpos + w, ypos,       1.0f, 1.0f },
-            { xpos + w, ypos + h,   1.0f, 0.0f }
-        };
-
-
-        glBindTexture(GL_TEXTURE_2D,  ch.texture_id);
-
-        glBindBuffer(GL_ARRAY_BUFFER, renderer->font_VBO);
-        glBufferSubData(GL_ARRAY_BUFFER, 0, sizeof(vertices), vertices);
-		glBindBuffer(GL_ARRAY_BUFFER, 0);
-
-
-        glDrawArrays(GL_TRIANGLES, 0, 6);
-
-        x += (ch.advance >> 6) * scale;  // Bitshift by 6 to get pixels from 1/64 pixels
+        // 1-byte standard ASCII (0x00 to 0x7F)
+        codepoint = *p;
+        bytes_to_advance = 1;
     }
+    else if ((*p & 0xE0) == 0xC0) 
+    {
+        // 2-byte Spanish character (e.g., ñ, á, é)
+        codepoint = ((*p & 0x1F) << 6) | (*(p + 1) & 0x3F);
+        bytes_to_advance = 2;
+    }
+    else if ((*p & 0xF0) == 0xE0) 
+    {
+        // 3-byte character (just in case)
+        codepoint = ((*p & 0x0F) << 12) | ((*(p + 1) & 0x3F) << 6) | (*(p + 2) & 0x3F);
+        bytes_to_advance = 3;
+    }
+    else 
+    {
+        // Invalid byte, skip safely
+        p++;
+        continue;
+    }
+
+    // Handle newline using the decoded codepoint
+    if (codepoint == '\n')
+    {
+        x = start_x;
+        y += renderer->line_height * scale;
+        p += bytes_to_advance;
+        continue;
+    }
+
+    // Safety check against your MAX_CHARACTERS array size
+    if (codepoint >= MAX_CHARACTERS) 
+    {
+        p += bytes_to_advance;
+        continue;
+    }
+
+    character ch = renderer->characters[codepoint];
+
+   // float xpos = x + ch.bearing[0] * scale;
+    //float ypos = y + (renderer->ascent - ch.bearing[1]) * scale;
+
+    //float w = ch.size[0] * scale;
+    //float h = ch.size[1] * scale;
+	// Inside render_text loop, modify position calculations:
+	float xpos = roundf(x + ch.bearing[0] * scale);
+	float ypos = roundf(y + (renderer->ascent - ch.bearing[1]) * scale);
+
+	float w = roundf(ch.size[0] * scale);
+	float h = roundf(ch.size[1] * scale);
+
+    float vertices[6][4] = {
+        { xpos,     ypos + h,   0.0f, 0.0f },
+        { xpos,     ypos,       0.0f, 1.0f },
+        { xpos + w, ypos,       1.0f, 1.0f },
+
+        { xpos,     ypos + h,   0.0f, 0.0f },
+        { xpos + w, ypos,       1.0f, 1.0f },
+        { xpos + w, ypos + h,   1.0f, 0.0f }
+    };
+
+    glBindTexture(GL_TEXTURE_2D, ch.texture_id);
+
+    glBindBuffer(GL_ARRAY_BUFFER, renderer->font_VBO);
+    glBufferSubData(GL_ARRAY_BUFFER, 0, sizeof(vertices), vertices);
+    glBindBuffer(GL_ARRAY_BUFFER, 0);
+
+    glDrawArrays(GL_TRIANGLES, 0, 6);
+
+    x += (ch.advance >> 6) * scale;  // Bitshift by 6 to get pixels from 1/64 pixels
+
+    // Advance pointer by the exact number of bytes this character took up (1 or 2)
+    p += bytes_to_advance;
+}
 
     glBindVertexArray(0);
     glBindTexture(GL_TEXTURE_2D, 0);
@@ -462,6 +509,7 @@ void destroy_font_renderer(Font_Renderer* renderer)
 	memset((void*)&renderer->font_shader,0, sizeof(Shader));
 	FT_Done_Face(renderer->ft_face);
 	FT_Done_FreeType(renderer->ft_lib);
+	arena_free(&renderer->arena);
 	glDeleteVertexArrays(1, &renderer->font_VAO);
 	glDeleteBuffers(1,&renderer->font_VBO);
 

@@ -27,21 +27,31 @@ void text_manager_initialize(Language_Text_Manager* manager)
 	
 	manager->current_language = manager->default_language;
 
-	text_manager_push(manager, STR8_LIT("Work in progress! Does not represent the final look of the product."
+	text_manager_push(manager, STR16_LIT("Work in progress! Does not represent the final look of the product."
 							" Version: "
 							VERSION), LANGUAGE_TEXT_ENGLISH, TEXT_CATEGORY_VERSION_NOTE);
-	text_manager_push(manager, STR8_LIT("¡En proceso! No representa el aspecto final del producto."
+	text_manager_push(manager, STR16_LIT("¡En proceso! No representa el aspecto final del producto."
 		
 		" Versión: "
 		VERSION), LANGUAGE_TEXT_SPANISH, TEXT_CATEGORY_VERSION_NOTE);
-	text_manager_push(manager, STR8_LIT("Current timestamp"), LANGUAGE_TEXT_ENGLISH, TEXT_CATEGORY_TIMESTAMP_SLIDER);
-	text_manager_push(manager, STR8_LIT("Marca de tiempo actual"), LANGUAGE_TEXT_SPANISH, TEXT_CATEGORY_TIMESTAMP_SLIDER);
-	text_manager_push(manager, STR8_LIT("Location (Left)"), LANGUAGE_TEXT_ENGLISH, TEXT_CATEGORY_LOCATION_LEFT);
-	text_manager_push(manager, STR8_LIT("Ubicación (Izquierda)"), LANGUAGE_TEXT_SPANISH, TEXT_CATEGORY_LOCATION_LEFT);
-	text_manager_push(manager, STR8_LIT("Location (Right)"), LANGUAGE_TEXT_ENGLISH, TEXT_CATEGORY_LOCATION_RIGHT);
-	text_manager_push(manager, STR8_LIT("Ubicación (Derecha)"), LANGUAGE_TEXT_SPANISH, TEXT_CATEGORY_LOCATION_RIGHT);
-	text_manager_push(manager, STR8_LIT("Water level"), LANGUAGE_TEXT_ENGLISH, TEXT_CATEGORY_WATER_LEVEL);
-	text_manager_push(manager, STR8_LIT("Nivel de agua"), LANGUAGE_TEXT_SPANISH, TEXT_CATEGORY_WATER_LEVEL);
+	text_manager_push(manager, STR16_LIT("Current timestamp"), LANGUAGE_TEXT_ENGLISH, TEXT_CATEGORY_TIMESTAMP_SLIDER);
+	text_manager_push(manager, STR16_LIT("Marca de tiempo actual"), LANGUAGE_TEXT_SPANISH, TEXT_CATEGORY_TIMESTAMP_SLIDER);
+	text_manager_push(manager, STR16_LIT("Location (Left)"), LANGUAGE_TEXT_ENGLISH, TEXT_CATEGORY_LOCATION_LEFT);
+	text_manager_push(manager, STR16_LIT("Ubicación (Izquierda)"), LANGUAGE_TEXT_SPANISH, TEXT_CATEGORY_LOCATION_LEFT);
+	text_manager_push(manager, STR16_LIT("Location (Right)"), LANGUAGE_TEXT_ENGLISH, TEXT_CATEGORY_LOCATION_RIGHT);
+	text_manager_push(manager, STR16_LIT("Ubicación (Derecha)"), LANGUAGE_TEXT_SPANISH, TEXT_CATEGORY_LOCATION_RIGHT);
+	text_manager_push(manager, STR16_LIT("Water level"), LANGUAGE_TEXT_ENGLISH, TEXT_CATEGORY_WATER_LEVEL);
+	text_manager_push(manager, STR16_LIT("Nivel de agua"), LANGUAGE_TEXT_SPANISH, TEXT_CATEGORY_WATER_LEVEL);
+
+	text_manager_push(manager, STR16_LIT("English"), LANGUAGE_TEXT_ENGLISH, TEXT_CATEGORY_SELECTED_LANGUAGE_LEFT);
+//	text_manager_push(manager, STR16_LIT("inglés"), LANGUAGE_TEXT_SPANISH, TEXT_CATEGORY_SELECTED_LANGUAGE_LEFT);
+
+	text_manager_push(manager, STR16_LIT("Espanol"), LANGUAGE_TEXT_ENGLISH, TEXT_CATEGORY_SELECTED_LANGUAGE_RIGHT);
+//	text_manager_push(manager, STR16_LIT("Spanish"), LANGUAGE_TEXT_SPANISH, TEXT_CATEGORY_SELECTED_LANGUAGE_RIGHT);
+
+
+
+
 
 
 
@@ -56,7 +66,7 @@ void text_manager_change_language(Language_Text_Manager* manager, Language_Text_
 	
 	manager->current_language = language;
 }
-void text_manager_push(Language_Text_Manager* manager, String8 text, Language_Text_Types language, Text_Category category)
+void text_manager_push(Language_Text_Manager* manager, String16 text, Language_Text_Types language, Text_Category category)
 {
 	if(manager->text_count >= TEXT_TABLE_COUNT)
 		return;
@@ -67,9 +77,9 @@ void text_manager_push(Language_Text_Manager* manager, String8 text, Language_Te
 	manager->text_count++;
 
 }
-String8 text_manager_get_text(Language_Text_Manager* manager, Text_Category category)
+String16 text_manager_get_text(Language_Text_Manager* manager, Text_Category category)
 {
-	String8 str;
+	String16 str;
 	for(u64 idx = 0; idx < manager->text_count; ++idx)
 	{
 		if(manager->text_manager[idx].language == manager->current_language)

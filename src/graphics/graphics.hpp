@@ -81,7 +81,7 @@ void graphics_update(Graphics* graphics);
 void graphics_render(Graphics* graphics);
 
 
-#define MAX_CHARACTERS 128
+#define MAX_CHARACTERS 256
 typedef struct
 {
 	ivec2 size;
@@ -92,17 +92,19 @@ typedef struct
 
 typedef struct
 {
-
+	
 	Shader font_shader;
 	character characters[MAX_CHARACTERS];
 	mat4 projection;
 	FT_Library ft_lib;
 	FT_Face ft_face;
+	Arena arena;
 	char* path;
 	unsigned int font_VAO;
 	unsigned int font_VBO;
 	unsigned int texture;
 	int ascent;
+	u32 character_count;
 	f32 line_height;
 		
 

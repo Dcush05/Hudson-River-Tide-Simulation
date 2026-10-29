@@ -15,6 +15,9 @@ void ui_manager_init(u32* window_width, u32* window_height)
 
 //	ui_manager = (Ui_Manager){};
 	ui_manager.element_count = 0;	
+	ui_manager.panel_count = 0;
+	ui_manager.row_count = 0;
+	ui_manager.current_panel_idx = 0;
 	ui_manager.element_capacity = MAX_ELEMENTS;
 	memset(ui_manager.parent_stack, -1, sizeof(s32) * MAX_ELEMENTS);
 	memset(ui_manager.elements, 0, sizeof(Ui_Element) * MAX_ELEMENTS);
@@ -23,7 +26,7 @@ void ui_manager_init(u32* window_width, u32* window_height)
 
 //	ui_manager.events.selected_ui_element = -1;
 	graphics_init(&ui_manager.graphics, *window_width, *window_height, false);
-	ui_manager.text_renderer = font_renderer_init((char*)"assets/arial.ttf", 20, &ui_manager.graphics.projection);
+	ui_manager.text_renderer = font_renderer_init((char*)"assets/baloo2.ttf", 20, &ui_manager.graphics.projection);
 	glGenVertexArrays(1, &ui_manager.graphics.quad_vao);
 	glBindVertexArray(ui_manager.graphics.quad_vao);
 	glGenBuffers(1, &ui_manager.graphics.quad_vbo);
@@ -155,7 +158,7 @@ void ui_events(Platform* platform)
 #define INNER_RECT 0
 #define BORDER_RECT 1
 
-void ui_init_panel(const char* name,  Vec2f position, Vec2f size, float border_thickness, Color color, u32 flags)
+void ui_init_panel(const char* name,  Vec2f position, Vec2f size, float border_thickness, Color color, u32 flags, Color border_color)
 {
 
 	Ui_Element ui{};
@@ -227,30 +230,35 @@ void ui_init_panel(const char* name,  Vec2f position, Vec2f size, float border_t
 
 	}
 
+
+	if((flags & UI_PANEL_SET_BORDER_FLAG))
+	{
+		ui.panel.color[BORDER_RECT] = border_color;
+	}
+	else{
+		ui.panel.color[BORDER_RECT] = (Color){ color.x * 0.5f, color.y * 0.5f, color.w * 0.5f, color.h};
+	}
+
 	if((*loaded_state.state_flags) & UI_HOVER_FLAG)
 	{
-	
-		ui.panel.color[BORDER_RECT] = (Color){ color.x + 0.5f, color.y + 0.5f, color.w + 0.5f, color.w };
-	}else{
-		ui.panel.color[BORDER_RECT] = (Color){ color.x * 0.5f, color.y * 0.5f, color.w * 0.5f, color.w };
+		ui.panel.color[BORDER_RECT] = (Color){ color.x + 0.5f, color.y + 0.5f, color.w + 0.5f, color.h};
 	}
+	push_rect(
+        ui.panel.rect[BORDER_RECT].x, ui.panel.rect[BORDER_RECT].y, 
+        ui.panel.rect[BORDER_RECT].w, ui.panel.rect[BORDER_RECT].h, 
+        ui.panel.color[BORDER_RECT], border_size
+    ); 
 
 
     if (!(flags & UI_PANEL_OPENGL_SURFACE_FLAG))
     {
 	
-			
         push_rect(
             ui.panel.rect[INNER_RECT].x, ui.panel.rect[INNER_RECT].y, 
             ui.panel.rect[INNER_RECT].w, ui.panel.rect[INNER_RECT].h, 
             ui.panel.color[INNER_RECT], inner_size
         ); 
     }
-	push_rect(
-        ui.panel.rect[BORDER_RECT].x, ui.panel.rect[BORDER_RECT].y, 
-        ui.panel.rect[BORDER_RECT].w, ui.panel.rect[BORDER_RECT].h, 
-        ui.panel.color[BORDER_RECT], border_size
-    ); 
 
 
 	
@@ -262,8 +270,9 @@ void ui_init_panel(const char* name,  Vec2f position, Vec2f size, float border_t
 	ui_manager.elements[ui_manager.element_count] = ui;
 	ui_manager.parent_stack[ui_manager.element_count] = ui_manager.element_count;
 
-
+	ui_manager.current_panel_idx = ui_manager.element_count;
 	ui_manager.element_count++;
+	ui_manager.panel_count++;
 
 }
 void ui_panel_end()
@@ -277,8 +286,35 @@ void ui_panel_end()
 	ui_manager.element_count--;
 
 }
-void ui_row_set(Ui_Alignment alignment, Vec2f position, Vec2f size);
-void ui_row_end();
+
+
+void ui_row_set(Ui_Alignment alignment, Vec2f position, float height, float margin)
+{
+	if(ui_manager.elements[ui_manager.current_panel_idx].type != UI_PANEL)
+		return;
+	ui_manager.row_data.row_alignment = alignment;
+	ui_manager.row_data.size.x = ui_manager.elements[ui_manager.current_panel_idx].panel.rect[INNER_RECT].w;
+	ui_manager.row_data.size.y = height;
+	ui_manager.row_data.position = position;
+	ui_manager.row_data.position.y += height * ui_manager.row_count;
+	ui_manager.row_data.margin = margin; //Applies the margin for the next row Y positional values
+	ui_manager.row_data.position.y += margin;
+	ui_manager.row_count++;
+	
+}
+
+
+void ui_row_end()
+{
+
+	ui_manager.row_data = (Row_Data){0};
+}
+
+
+void ui_row_set_item_margin(float item_margin)
+{
+	ui_manager.row_data.current_row_item_margin = item_margin;
+}
 void ui_set_element_alignment(Ui_Alignment alignment);
 
 
@@ -311,7 +347,26 @@ bool ui_push_button(const char* tag, Vec2f position, Vec2f size, Color inner_col
     float w = size.x;
     float h = size.y;
 	
-	
+
+	if(ui_manager.row_data.row_alignment == UI_ALIGNMENT_AUTO || ui_manager.row_data.row_alignment == UI_ALIGNMENT_LEFT)
+	{
+		
+		x += ui_manager.row_data.position.x + ((ui_manager.row_data.item_count * w) + (ui_manager.row_data.item_count * ui_manager.row_data.current_row_item_margin));
+		y += ui_manager.row_data.position.y;
+		ui_manager.row_data.item_count++;
+		
+	}else if(ui_manager.row_data.row_alignment == UI_ALIGNMENT_CENTER)
+	{
+		x += (ui_manager.row_data.position.x + ((ui_manager.row_data.size.x * 0.5f) - w) + ((ui_manager.row_data.item_count * w) + (ui_manager.row_data.item_count * ui_manager.row_data.current_row_item_margin))) + ui_manager.row_data.current_row_item_margin;
+		y += ui_manager.row_data.position.y;
+		ui_manager.row_data.item_count++;
+	}else if(ui_manager.row_data.row_alignment == UI_ALIGNMENT_RIGHT)
+	{
+		x += ((ui_manager.row_data.size.x - w) - ((ui_manager.row_data.item_count * w) + (ui_manager.row_data.item_count * ui_manager.row_data.current_row_item_margin))) + ui_manager.row_data.current_row_item_margin;
+		y += ui_manager.row_data.position.y;
+		ui_manager.row_data.item_count++;
+	}
+		
 
     ui.button.rect[BORDER_RECT].x = x;
     ui.button.rect[BORDER_RECT].y = y;
@@ -423,8 +478,27 @@ s64 ui_push_slider(const char* tag, Vec2f position, Vec2f size, Color color, Vec
     float y = position.y;
     float w = size.x;
     float h = size.y;
+	if(ui_manager.row_data.row_alignment == UI_ALIGNMENT_AUTO || ui_manager.row_data.row_alignment == UI_ALIGNMENT_LEFT)
+	{
+		
+		x += ui_manager.row_data.position.x + ((ui_manager.row_data.item_count * w) + (ui_manager.row_data.item_count * ui_manager.row_data.current_row_item_margin));
+		y += ui_manager.row_data.position.y;
+		ui_manager.row_data.item_count++;
+		
+	}else if(ui_manager.row_data.row_alignment == UI_ALIGNMENT_CENTER)
+	{
+		x += (ui_manager.row_data.position.x + ((ui_manager.row_data.size.x * 0.5f) - w) + ((ui_manager.row_data.item_count * w) + (ui_manager.row_data.item_count * ui_manager.row_data.current_row_item_margin))) + ui_manager.row_data.current_row_item_margin;
+		y += ui_manager.row_data.position.y;
+		ui_manager.row_data.item_count++;
+	}else if(ui_manager.row_data.row_alignment == UI_ALIGNMENT_RIGHT)
+	{
+		x += ((ui_manager.row_data.size.x - w) - ((ui_manager.row_data.item_count * w) + (ui_manager.row_data.item_count * ui_manager.row_data.current_row_item_margin))) + ui_manager.row_data.current_row_item_margin;
+		y += ui_manager.row_data.position.y;
+		ui_manager.row_data.item_count++;
+	}
+	
 
-	  ui.slider.slide_rect[BORDER_RECT].x = x;
+	ui.slider.slide_rect[BORDER_RECT].x = x;
     ui.slider.slide_rect[BORDER_RECT].y = y;
     ui.slider.slide_rect[BORDER_RECT].w = x + w;
     ui.slider.slide_rect[BORDER_RECT].h = y + h;
@@ -548,6 +622,25 @@ void ui_push_text(const char* text, Vec2f position, f32 scale, Color color)
             position.y += ui_manager.elements[parent_idx].panel.rect[INNER_RECT].y;
         }
     }
+	if(ui_manager.row_data.row_alignment == UI_ALIGNMENT_AUTO || ui_manager.row_data.row_alignment == UI_ALIGNMENT_LEFT)
+	{
+		
+		position.x += ui_manager.row_data.position.x + ((ui_manager.row_data.item_count * scale ) + (ui_manager.row_data.item_count * ui_manager.row_data.current_row_item_margin));
+		position.y += ui_manager.row_data.position.y;
+		ui_manager.row_data.item_count++;
+		
+	}else if(ui_manager.row_data.row_alignment == UI_ALIGNMENT_CENTER)
+	{
+		position.x += (ui_manager.row_data.position.x + ((ui_manager.row_data.size.x * 0.5f) - scale) + ((ui_manager.row_data.item_count * scale) + (ui_manager.row_data.item_count * ui_manager.row_data.current_row_item_margin))) + ui_manager.row_data.current_row_item_margin;
+		position.y += ui_manager.row_data.position.y;
+		ui_manager.row_data.item_count++;
+	}else if(ui_manager.row_data.row_alignment == UI_ALIGNMENT_RIGHT)
+	{
+		position.x += ((ui_manager.row_data.size.x - scale) - ((ui_manager.row_data.item_count * scale) + (ui_manager.row_data.item_count * ui_manager.row_data.current_row_item_margin))) + ui_manager.row_data.current_row_item_margin;
+		position.y += ui_manager.row_data.position.y;
+		ui_manager.row_data.item_count++;
+	}
+	
 	Ui_Element ui;
 	ui.type = UI_TEXT;
 	ui.parent_idx = parent_idx;
@@ -621,6 +714,10 @@ void ui_render()
     ui_manager.text_count   = 0;
     ui_manager.vertex_count = 0;
     ui_manager.element_count = 0;
+	ui_manager.panel_count = 0;
+	ui_manager.row_count = 0;
+
+	ui_manager.current_panel_idx = 0;
 }
 
 

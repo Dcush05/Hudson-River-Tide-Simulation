@@ -542,3 +542,41 @@ Internal b32 string8_match(String8* str_a, String8* str_b)
 
 
 }
+
+
+typedef struct
+{
+	u16* string_data;
+	u64 size;
+
+}String16;
+
+#define U16_STR_LIT(s)  { (u16*)s } 
+#define STR16_LIT(s) (String16){ (u16*)(s), strlen(s) }
+Internal String16 string16_lit_fmt(Arena* arena, char* fmt, ...)
+{
+	if(!arena || !fmt)
+		return (String16){0};
+
+	String16 str = {0};
+	va_list args;
+	va_start(args, fmt);
+	va_list args_copy;
+	va_copy(args_copy, args);
+	u32 needed_bytes = vsnprintf(0,0,fmt, args_copy) + 1;
+
+	va_end(args_copy);
+
+
+	str.string_data = (u16*)arena_push(arena, needed_bytes);
+	str.size = vsnprintf((char*)str.string_data, needed_bytes, fmt, args);
+
+	va_end(args);
+	return str;
+
+
+}
+
+
+
+

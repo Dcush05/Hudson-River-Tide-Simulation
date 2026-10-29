@@ -19,14 +19,16 @@ enum Text_Category
 	TEXT_CATEGORY_LOCATION_RIGHT,
 	TEXT_CATEGORY_WATER_LEVEL, 
 	TEXT_CATEGORY_VERSION_NOTE,
-	TEXT_CATEGORY_AMOUNT = TEXT_CATEGORY_VERSION_NOTE
+	TEXT_CATEGORY_SELECTED_LANGUAGE_LEFT,
+	TEXT_CATEGORY_SELECTED_LANGUAGE_RIGHT,
+	TEXT_CATEGORY_AMOUNT = TEXT_CATEGORY_SELECTED_LANGUAGE_RIGHT,
 };
 
 
 #define TEXT_TABLE_COUNT (TEXT_CATEGORY_AMOUNT * LANGUAGE_TEXT_AMOUNT)
 struct Language_Text
 {
-	String8 text;	
+	String16 text;	
 	Text_Category category;
 	Language_Text_Types language;
 
@@ -45,6 +47,6 @@ struct Language_Text_Manager
 
 void text_manager_initialize(Language_Text_Manager* manager);
 void text_manager_change_language(Language_Text_Manager* manager, Language_Text_Types language);
-void text_manager_push(Language_Text_Manager* manager, String8 text, Language_Text_Types language, Text_Category category);
-String8 text_manager_get_text(Language_Text_Manager* manager, Text_Category category);
+void text_manager_push(Language_Text_Manager* manager, String16 text, Language_Text_Types language, Text_Category category);
+String16 text_manager_get_text(Language_Text_Manager* manager, Text_Category category);
 void text_manager_clear(Language_Text_Manager* manager);
