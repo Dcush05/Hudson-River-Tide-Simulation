@@ -8,6 +8,7 @@
 #define UI_STARTER_WIDTH 100
 
 
+String16 test[MAX_TIMESTAMP_STR_COUNT] = {[0] = STR16_LIT("Midnight"),[1] = STR16_LIT("6am"),[2] = STR16_LIT("Noon"),[3] = STR16_LIT("6pm"), [4] = STR16_LIT("Midnight") };
 
 Screen screen_create(Arena* arena, Station_Tag tag)
 {
@@ -21,7 +22,7 @@ Screen screen_create(Arena* arena, Station_Tag tag)
 	new_screen.initial_height = 0.25;
 	if(tag.is_live)
 	{
-		new_screen.station = noaa::get_water_levels(arena, (char*)tag.id.string_data, "recent");
+		new_screen.station = noaa::get_water_levels(arena, (char*)tag.id.string_data, "today");
 		new_screen.limit_water_levels = new_screen.station.water_levels.count - 1;
 		new_screen.current_water_level_idx = new_screen.station.water_levels.count - 1;
 
@@ -32,14 +33,43 @@ Screen screen_create(Arena* arena, Station_Tag tag)
 		//	new_screen.initial_height = new_screen.station.levels[new_screen.current_water_level_idx].value.value();
 			//
 		    new_screen.initial_height = new_screen.station.water_levels.levels[new_screen.current_water_level_idx].value;
-			//NOTE: (Dylan) Starting at the back index for now
-			//new_screen.initial_height = new_screen.station.levels.back().value.value();
 		}
 	}
 	new_screen.current_height = new_screen.initial_height;
+
+
+
+	//NOTE: This is only for our demo, we should want a better implementation in future versions of this application
+	if(tag.is_live)
+	{
+		if(new_screen.station.water_levels.count >= 5)
+		{
+			for(u64 idx = 0; idx < new_screen.station.water_levels.count; ++idx)
+			{
+				u32 val = idx;
+				if(val % 60 == 0)
+				{
+					new_screen.timestamp_manager.timestamp_str[new_screen.timestamp_manager.count] = STR16_LIT((char*)test[new_screen.timestamp_manager.count].string_data);
+					new_screen.timestamp_manager.count++;
+				}else
+				{
+					if(new_screen.station.water_levels.count < MAX_TIMESTAMP_STR_COUNT)
+					{
+							new_screen.timestamp_manager.timestamp_str[new_screen.timestamp_manager.count] = STR16_LIT("...");
+							new_screen.timestamp_manager.count++;
+					}
+					
+				}
+			}
+		}else
+		{
+
+				//new_screen.timestamp_manager.timestamp_str[new_screen.timestamp_manager.count] = STR16_LIT("Midnight");
+		}
+	}
+	
 	
 	//NOTE: Generate water based on initial height
-	
 	object_generate_water(&new_screen.object, new_screen.initial_height, 64, 64);
 
 	

@@ -2,6 +2,7 @@
 #include "Graphics.hpp"
 #include "Object.hpp"
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
 #include "../platform/platform.h"
 #include "graphics.hpp"
@@ -14,6 +15,8 @@ void ui_manager_init(u32* window_width, u32* window_height)
 {
 
 //	ui_manager = (Ui_Manager){};
+	printf("Size of element is: %zu\n", sizeof(Ui_Element));
+	
 	ui_manager.element_count = 0;	
 	ui_manager.panel_count = 0;
 	ui_manager.row_count = 0;
@@ -170,7 +173,6 @@ void ui_init_panel(const char* name,  Vec2f position, Vec2f size, float border_t
 	ui.panel.panel_flags |= flags;
 	Ui_State_View loaded_state = ui_get_or_set_state(name);
 
-	//NOTE:(Dylan)Mkae ai code more efficient	
 	float x = position.x;
     float y = position.y;
     float w = size.x;
@@ -282,7 +284,9 @@ void ui_panel_end()
 	if(ui_manager.elements[idx].type != UI_PANEL
 	 || ui_manager.elements[idx].type == UI_NIL)
 		return;
+	
 
+	ui_manager.row_count = 0;
 	ui_manager.element_count--;
 
 }
@@ -296,7 +300,9 @@ void ui_row_set(Ui_Alignment alignment, Vec2f position, float height, float marg
 	ui_manager.row_data.size.x = ui_manager.elements[ui_manager.current_panel_idx].panel.rect[INNER_RECT].w;
 	ui_manager.row_data.size.y = height;
 	ui_manager.row_data.position = position;
-	ui_manager.row_data.position.y += height * ui_manager.row_count;
+	ui_manager.row_data.position.x += ui_manager.elements[ui_manager.current_panel_idx].panel.rect[INNER_RECT].x;
+
+	ui_manager.row_data.position.y += ui_manager.elements[ui_manager.current_panel_idx].panel.rect[INNER_RECT].y + (height * ui_manager.row_count);
 	ui_manager.row_data.margin = margin; //Applies the margin for the next row Y positional values
 	ui_manager.row_data.position.y += margin;
 	ui_manager.row_count++;
@@ -319,7 +325,7 @@ void ui_set_element_alignment(Ui_Alignment alignment);
 
 
 #define BUTTON_THICKNESS 5.0f
-bool ui_push_button(const char* tag, Vec2f position, Vec2f size, Color inner_color)
+bool ui_push_button(const char* tag, Vec2f position, Vec2f size, Color inner_color, Color outer_color, u32 flags,float border_thickness)
 {
 	bool is_pressed = false;
 
@@ -339,6 +345,7 @@ bool ui_push_button(const char* tag, Vec2f position, Vec2f size, Color inner_col
 	ui.child_idx = -1; // -1 means no children yet
 	ui.next_sibling_idx = 0; 
 	ui.parent_idx = parent_idx; // Its immediate parent
+	ui.button.button_flags |= flags;
 	
 	Ui_State_View loaded_state = ui_get_or_set_state(tag);
 
@@ -351,40 +358,55 @@ bool ui_push_button(const char* tag, Vec2f position, Vec2f size, Color inner_col
 	if(ui_manager.row_data.row_alignment == UI_ALIGNMENT_AUTO || ui_manager.row_data.row_alignment == UI_ALIGNMENT_LEFT)
 	{
 		
-		x += ui_manager.row_data.position.x + ((ui_manager.row_data.item_count * w) + (ui_manager.row_data.item_count * ui_manager.row_data.current_row_item_margin));
-		y += ui_manager.row_data.position.y;
+		x = ui_manager.row_data.position.x + ((ui_manager.row_data.item_count * w) + (ui_manager.row_data.item_count * ui_manager.row_data.current_row_item_margin));
+		y = ui_manager.row_data.position.y;
 		ui_manager.row_data.item_count++;
 		
 	}else if(ui_manager.row_data.row_alignment == UI_ALIGNMENT_CENTER)
 	{
-		x += (ui_manager.row_data.position.x + ((ui_manager.row_data.size.x * 0.5f) - w) + ((ui_manager.row_data.item_count * w) + (ui_manager.row_data.item_count * ui_manager.row_data.current_row_item_margin))) + ui_manager.row_data.current_row_item_margin;
-		y += ui_manager.row_data.position.y;
+		x = (ui_manager.row_data.position.x + ((ui_manager.row_data.size.x * 0.5f) - w) + ((ui_manager.row_data.item_count * w) + (ui_manager.row_data.item_count * ui_manager.row_data.current_row_item_margin))) + ui_manager.row_data.current_row_item_margin;
+		y = ui_manager.row_data.position.y;
 		ui_manager.row_data.item_count++;
 	}else if(ui_manager.row_data.row_alignment == UI_ALIGNMENT_RIGHT)
 	{
-		x += ((ui_manager.row_data.size.x - w) - ((ui_manager.row_data.item_count * w) + (ui_manager.row_data.item_count * ui_manager.row_data.current_row_item_margin))) + ui_manager.row_data.current_row_item_margin;
-		y += ui_manager.row_data.position.y;
+		x = ((ui_manager.row_data.size.x - w) - ((ui_manager.row_data.item_count * w) + (ui_manager.row_data.item_count * ui_manager.row_data.current_row_item_margin))) + ui_manager.row_data.current_row_item_margin;
+		y = ui_manager.row_data.position.y;
 		ui_manager.row_data.item_count++;
 	}
 		
+	if((ui.button.button_flags & UI_BUTTON_BORDER_SHADOWED_FLAG))
+	{
+	    ui.button.rect[BORDER_RECT].x = x;
+		ui.button.rect[BORDER_RECT].y = y;
+		ui.button.rect[BORDER_RECT].w = x + w; 
+		ui.button.rect[BORDER_RECT].h = (y + h) + border_thickness; 
+		ui.button.rect[INNER_RECT].x = x;
+		ui.button.rect[INNER_RECT].y = y;
+		ui.button.rect[INNER_RECT].w = (x + w); 
+		ui.button.rect[INNER_RECT].h = (y + h); 
 
-    ui.button.rect[BORDER_RECT].x = x;
-    ui.button.rect[BORDER_RECT].y = y;
-    ui.button.rect[BORDER_RECT].w = x + w; 
-    ui.button.rect[BORDER_RECT].h = y + h; 
 
-	
 
-	ui.button.color[BORDER_RECT] = (Vec4f){inner_color.x * 0.5f, inner_color.y * 0.5f, inner_color.w * 0.5f
-	, inner_color.h};
 
-    ui.button.rect[INNER_RECT].x = x + BUTTON_THICKNESS;
-    ui.button.rect[INNER_RECT].y = y + BUTTON_THICKNESS;
-    ui.button.rect[INNER_RECT].w = (x + w) - BUTTON_THICKNESS; 
-    ui.button.rect[INNER_RECT].h = (y + h) - BUTTON_THICKNESS; 
+	}else{
+		ui.button.rect[BORDER_RECT].x = x;
+		ui.button.rect[BORDER_RECT].y = y;
+		ui.button.rect[BORDER_RECT].w = x + w; 
+		ui.button.rect[BORDER_RECT].h = y + h; 
+		ui.button.rect[INNER_RECT].x = x + border_thickness;
+		ui.button.rect[INNER_RECT].y = y + border_thickness;
+		ui.button.rect[INNER_RECT].w = (x + w) - border_thickness; 
+		ui.button.rect[INNER_RECT].h = (y + h) - border_thickness; 
+
+
+
+
+	}
+    	
+	ui.button.color[BORDER_RECT] = outer_color;
 
     glm::vec3 border_size = glm::vec3(w, h, 0.0f);
-    glm::vec3 inner_size  = glm::vec3(w - (BUTTON_THICKNESS * 2.0f), h - (BUTTON_THICKNESS * 2.0f), 0.0f);
+    glm::vec3 inner_size  = glm::vec3(w - (border_thickness * 2.0f), h - (border_thickness * 2.0f), 0.0f);
 	bool mouse_in = is_mouse_in_rect(ui.button.rect[INNER_RECT]);	
 
   	if(ui_manager.events.mouse_click && mouse_in)
@@ -481,19 +503,19 @@ s64 ui_push_slider(const char* tag, Vec2f position, Vec2f size, Color color, Vec
 	if(ui_manager.row_data.row_alignment == UI_ALIGNMENT_AUTO || ui_manager.row_data.row_alignment == UI_ALIGNMENT_LEFT)
 	{
 		
-		x += ui_manager.row_data.position.x + ((ui_manager.row_data.item_count * w) + (ui_manager.row_data.item_count * ui_manager.row_data.current_row_item_margin));
-		y += ui_manager.row_data.position.y;
+		x = ui_manager.row_data.position.x + ((ui_manager.row_data.item_count * w) + (ui_manager.row_data.item_count * ui_manager.row_data.current_row_item_margin));
+		y = ui_manager.row_data.position.y;
 		ui_manager.row_data.item_count++;
 		
 	}else if(ui_manager.row_data.row_alignment == UI_ALIGNMENT_CENTER)
 	{
-		x += (ui_manager.row_data.position.x + ((ui_manager.row_data.size.x * 0.5f) - w) + ((ui_manager.row_data.item_count * w) + (ui_manager.row_data.item_count * ui_manager.row_data.current_row_item_margin))) + ui_manager.row_data.current_row_item_margin;
-		y += ui_manager.row_data.position.y;
+		x = (ui_manager.row_data.position.x + ((ui_manager.row_data.size.x * 0.5f) - w) + ((ui_manager.row_data.item_count * w) + (ui_manager.row_data.item_count * ui_manager.row_data.current_row_item_margin))) + ui_manager.row_data.current_row_item_margin;
+		y = ui_manager.row_data.position.y;
 		ui_manager.row_data.item_count++;
 	}else if(ui_manager.row_data.row_alignment == UI_ALIGNMENT_RIGHT)
 	{
-		x += ((ui_manager.row_data.size.x - w) - ((ui_manager.row_data.item_count * w) + (ui_manager.row_data.item_count * ui_manager.row_data.current_row_item_margin))) + ui_manager.row_data.current_row_item_margin;
-		y += ui_manager.row_data.position.y;
+		x = ((ui_manager.row_data.size.x - w) - ((ui_manager.row_data.item_count * w) + (ui_manager.row_data.item_count * ui_manager.row_data.current_row_item_margin))) + ui_manager.row_data.current_row_item_margin;
+		y = ui_manager.row_data.position.y;
 		ui_manager.row_data.item_count++;
 	}
 	
@@ -602,8 +624,9 @@ void ui_slider_end()
 
 
 }
+#define DEFAULT_SLIDER_TEXT_OFFSET_Y 25
 
-void ui_push_text(const char* text, Vec2f position, f32 scale, Color color)
+void ui_push_text(const char* text, Vec2f position, f32 scale, Color color, u32 flags,  Vec2f rect_size, Vec2f text_padding, Color rect_color)
 {
     if (ui_manager.element_count >= ui_manager.element_capacity)
     {
@@ -612,6 +635,8 @@ void ui_push_text(const char* text, Vec2f position, f32 scale, Color color)
     }
 
     s32 parent_idx = -1;
+	bool parent_is_slider = false;
+	u32 current_sub_text_count = 0;
     if (ui_manager.element_count > 0)
     {
         s32 last_idx = ui_manager.element_count - 1;
@@ -620,26 +645,58 @@ void ui_push_text(const char* text, Vec2f position, f32 scale, Color color)
             parent_idx = last_idx;
             position.x += ui_manager.elements[parent_idx].panel.rect[INNER_RECT].x;
             position.y += ui_manager.elements[parent_idx].panel.rect[INNER_RECT].y;
-        }
+        }else if(ui_manager.elements[last_idx].type == UI_CONTAINER)
+		{
+			parent_idx = last_idx;
+            position.x += ui_manager.elements[parent_idx].container.rect[INNER_RECT].x;
+            position.y += ui_manager.elements[parent_idx].container.rect[INNER_RECT].y;
+
+		}else if(ui_manager.elements[last_idx].type == UI_SLIDER){
+			parent_idx = last_idx;
+			parent_is_slider = true;
+			current_sub_text_count = ui_manager.elements[parent_idx].slider.sub_text_count;
+			fprintf(stderr, "Slider is the parent of this text\n");
+			if(ui_manager.elements[parent_idx].slider.slider_flags & UI_SLIDER_BOTTOM_SUBTEXT_FLAG)
+			{
+				position.x += ui_manager.elements[parent_idx].slider.slide_rect[BORDER_RECT].x + (rect_size.x * current_sub_text_count);
+				position.y += ui_manager.elements[parent_idx].slider.slide_rect[BORDER_RECT].y + DEFAULT_SLIDER_TEXT_OFFSET_Y;
+				
+			}
+			++ui_manager.elements[parent_idx].slider.sub_text_count;
+
+		}else if(ui_manager.elements[last_idx].type == UI_BUTTON){
+			position.x += ui_manager.elements[parent_idx].button.rect[INNER_RECT].x + text_padding.x;
+			position.y += ui_manager.elements[parent_idx].button.rect[INNER_RECT].y + text_padding.y;
+			
+		}
+
     }
-	if(ui_manager.row_data.row_alignment == UI_ALIGNMENT_AUTO || ui_manager.row_data.row_alignment == UI_ALIGNMENT_LEFT)
+	if(!parent_is_slider)
 	{
-		
-		position.x += ui_manager.row_data.position.x + ((ui_manager.row_data.item_count * scale ) + (ui_manager.row_data.item_count * ui_manager.row_data.current_row_item_margin));
-		position.y += ui_manager.row_data.position.y;
-		ui_manager.row_data.item_count++;
-		
-	}else if(ui_manager.row_data.row_alignment == UI_ALIGNMENT_CENTER)
-	{
-		position.x += (ui_manager.row_data.position.x + ((ui_manager.row_data.size.x * 0.5f) - scale) + ((ui_manager.row_data.item_count * scale) + (ui_manager.row_data.item_count * ui_manager.row_data.current_row_item_margin))) + ui_manager.row_data.current_row_item_margin;
-		position.y += ui_manager.row_data.position.y;
-		ui_manager.row_data.item_count++;
-	}else if(ui_manager.row_data.row_alignment == UI_ALIGNMENT_RIGHT)
-	{
-		position.x += ((ui_manager.row_data.size.x - scale) - ((ui_manager.row_data.item_count * scale) + (ui_manager.row_data.item_count * ui_manager.row_data.current_row_item_margin))) + ui_manager.row_data.current_row_item_margin;
-		position.y += ui_manager.row_data.position.y;
-		ui_manager.row_data.item_count++;
+		if(ui_manager.row_data.row_alignment == UI_ALIGNMENT_AUTO || ui_manager.row_data.row_alignment == UI_ALIGNMENT_LEFT)
+		{
+			
+			position.x = ui_manager.row_data.position.x + ((ui_manager.row_data.item_count * scale ) + (ui_manager.row_data.item_count * ui_manager.row_data.current_row_item_margin));
+			position.y = ui_manager.row_data.position.y;
+			ui_manager.row_data.item_count++;
+			
+		}else if(ui_manager.row_data.row_alignment == UI_ALIGNMENT_CENTER)
+		{
+			position.x = (ui_manager.row_data.position.x + ((ui_manager.row_data.size.x * 0.5f) - scale) + ((ui_manager.row_data.item_count * scale) + (ui_manager.row_data.item_count * ui_manager.row_data.current_row_item_margin))) + ui_manager.row_data.current_row_item_margin;
+			position.y = ui_manager.row_data.position.y;
+			ui_manager.row_data.item_count++;
+		}else if(ui_manager.row_data.row_alignment == UI_ALIGNMENT_RIGHT)
+		{
+			position.x = ((ui_manager.row_data.size.x - scale) - ((ui_manager.row_data.item_count * scale) + (ui_manager.row_data.item_count * ui_manager.row_data.current_row_item_margin))) + ui_manager.row_data.current_row_item_margin;
+			position.y = ui_manager.row_data.position.y;
+			ui_manager.row_data.item_count++;
+		}
 	}
+
+	
+
+
+	
 	
 	Ui_Element ui;
 	ui.type = UI_TEXT;
@@ -648,6 +705,28 @@ void ui_push_text(const char* text, Vec2f position, f32 scale, Color color)
 	ui.text.pos.y = position.y;
 	ui.text.color = color;
 	ui.text.scale = scale;
+
+	if((flags & UI_TEXT_INCLUDE_RECT_FLAG))
+	{
+		ui.text.text_rect.x = position.x;
+		ui.text.text_rect.y = position.y;
+		ui.text.text_rect.w = position.x + rect_size.x;
+		ui.text.text_rect.h = position.y + rect_size.y;
+		ui.text.text_rect_color = rect_color;
+
+		ui.text.pos.x += text_padding.x;
+		ui.text.pos.y += text_padding.y;
+
+		glm::vec3 size = glm::vec3(rect_size.x,rect_size.y, 0.0f);
+		 push_rect(
+			ui.text.text_rect.x, ui.text.text_rect.y,
+			ui.text.text_rect.w, ui.text.text_rect.h,
+			ui.text.text_rect_color, size
+		 );
+
+	}
+
+
 	ui.text.text = text;
 	ui_manager.elements[ui_manager.element_count] = ui;
 	ui_manager.text[ui_manager.text_count] = ui.text;
@@ -674,6 +753,136 @@ void ui_text_end()
 
 
 }
+
+
+void ui_container_init(const char* name, Vec2f position, Vec2f size, Color color, Color border_color, float border_thickness, u32 flags)
+{
+	s32 parent_idx = -1;
+	if (ui_manager.element_count > 0)
+    {
+        s32 last_idx = ui_manager.element_count - 1;
+        if (ui_manager.elements[last_idx].type == UI_PANEL)
+        {
+            parent_idx = last_idx;
+            position.x += ui_manager.elements[parent_idx].panel.rect[INNER_RECT].x;
+            position.y += ui_manager.elements[parent_idx].panel.rect[INNER_RECT].y;
+        }
+	}
+	Ui_Element ui{};
+	ui.type = UI_CONTAINER;
+
+	ui.container.container_flags |= flags;
+	Ui_State_View loaded_state = ui_get_or_set_state(name);
+	
+
+
+	float x = position.x;
+    float y = position.y;
+    float w = size.x;
+    float h = size.y;
+	if(ui_manager.row_data.row_alignment == UI_ALIGNMENT_AUTO || ui_manager.row_data.row_alignment == UI_ALIGNMENT_LEFT)
+	{
+		
+		x = ui_manager.row_data.position.x + ((ui_manager.row_data.item_count * w) + (ui_manager.row_data.item_count * ui_manager.row_data.current_row_item_margin));
+		y = ui_manager.row_data.position.y;
+		ui_manager.row_data.item_count++;
+		
+	}else if(ui_manager.row_data.row_alignment == UI_ALIGNMENT_CENTER)
+	{
+		x = (ui_manager.row_data.position.x + ((ui_manager.row_data.size.x * 0.5f) - w) + ((ui_manager.row_data.item_count * w) + (ui_manager.row_data.item_count * ui_manager.row_data.current_row_item_margin))) + ui_manager.row_data.current_row_item_margin;
+		y = ui_manager.row_data.position.y;
+		ui_manager.row_data.item_count++;
+	}else if(ui_manager.row_data.row_alignment == UI_ALIGNMENT_RIGHT)
+	{
+		x = ((ui_manager.row_data.size.x - w) - ((ui_manager.row_data.item_count * w) + (ui_manager.row_data.item_count * ui_manager.row_data.current_row_item_margin))) + ui_manager.row_data.current_row_item_margin;
+		y = ui_manager.row_data.position.y;
+		ui_manager.row_data.item_count++;
+	}
+	
+
+
+	
+	
+
+    ui.container.rect[BORDER_RECT].x = x;
+    ui.container.rect[BORDER_RECT].y = y;
+    ui.container.rect[BORDER_RECT].w = x + w; 
+    ui.container.rect[BORDER_RECT].h = y + h; 
+	
+
+    ui.container.color[BORDER_RECT] = border_color;
+
+    ui.container.rect[INNER_RECT].x = x + border_thickness;
+    ui.container.rect[INNER_RECT].y = y + border_thickness;
+    ui.container.rect[INNER_RECT].w = (x + w) - border_thickness; 
+    ui.container.rect[INNER_RECT].h = (y + h) - border_thickness; 
+
+
+	
+    ui.container.color[INNER_RECT] = color;
+
+
+
+
+    glm::vec3 border_size = glm::vec3(w, h, 0.0f);
+    glm::vec3 inner_size  = glm::vec3(w - (border_thickness * 2.0f), h - (border_thickness * 2.0f), 0.0f);
+	//printf("Mouse pos x: %f\n", ui_manager.events.mouse_pos.x);
+	//
+	//Flip y if its a UI_PANEL_OPENGL_SURFACE_FLAG
+	
+	Vec4f bounding_box = ui.panel.rect[BORDER_RECT];
+
+	
+
+	bool mouse_in = is_mouse_in_rect(ui.panel.rect[BORDER_RECT]);
+
+   	push_rect(
+        ui.container.rect[BORDER_RECT].x, ui.container.rect[BORDER_RECT].y, 
+        ui.container.rect[BORDER_RECT].w, ui.container.rect[BORDER_RECT].h, 
+        ui.container.color[BORDER_RECT], border_size
+    ); 
+
+
+	
+	push_rect(
+		ui.container.rect[INNER_RECT].x, ui.container.rect[INNER_RECT].y, 
+		ui.container.rect[INNER_RECT].w, ui.container.rect[INNER_RECT].h, 
+		ui.container.color[INNER_RECT], inner_size
+	); 
+
+
+	
+	if(ui_manager.element_count >= ui_manager.element_capacity)
+	{
+		fprintf(stderr, "Reached max vertices in ui\n");
+		return;
+	}
+	ui_manager.elements[ui_manager.element_count] = ui;
+	ui_manager.parent_stack[ui_manager.element_count] = ui_manager.element_count;
+
+	ui_manager.row_count++;
+	ui_manager.element_count++;
+
+
+}
+
+
+void ui_container_end()
+{
+	
+	s64 idx = ui_manager.element_count - 1;
+	if(ui_manager.elements[idx].type != UI_CONTAINER
+	 || ui_manager.elements[idx].type == UI_NIL)
+		return;
+	
+
+	//ui_manager.row_count = 0;
+	ui_manager.element_count--;
+
+}
+
+
+
 
 void ui_render()
 {

@@ -31,7 +31,18 @@
 #define UI_COLOR_BACKGROUND (Color){0.864, 0.953. 1.0, 1.0}
 #define UI_COLOR_PANEL UI_COLOR_WHITE
 #define UI_BORDER_COLOR_PANEL (Color){0.749, 0.878, 0.969, 1.0}
+#define	UI_COLOR_MAIN_TEXT (Color){0.071f, 0.196f, 0.290f, 1.0}
 
+#define UI_COLOR_RECT_HIGHLIGHT_TIMESTAMP (Color){1.0, 0.870f, 0.0, 0.25}
+#define UI_COLOR_TEXT_HIGHLIGHT_TIMESTAMP (Color){0.420, 0.275, 0.0, 0.75}
+
+
+#define UI_COLOR_PLAY_BUTTON (Color){0.1137f, 0.4353f, 0.6471f, 1.0f}
+#define UI_COLOR_PLAY_BUTTON_SHADOW (Color){ 0.070588f, 0.305882f, 0.470588f, 1.0f }
+
+
+#define UI_COLOR_SUB_TEXT (Color){0.3098f, 0.4196f, 0.5020f, 1.0f}
+#define UI_COLOR_CHANGE_TEXT (Color){0.1137f, 0.4353f, 0.6471f, 1.0f}
 enum Ui_Type
 {
 	UI_NIL = 0,
@@ -65,7 +76,10 @@ enum Ui_Flags
 	UI_SLIDER_AT_START_FLAG			= (1 << 11),
 	UI_SLIDER_AT_MIDDLE_FLAG		= (1 << 12),
 	UI_SLIDER_AT_END_FLAG			= (1 << 13),
-	UI_SLIDER_SLIDING_FLAG			= (1 << 14)
+	UI_SLIDER_SLIDING_FLAG			= (1 << 14),
+	UI_SLIDER_BOTTOM_SUBTEXT_FLAG	= (1 << 15),
+	UI_TEXT_INCLUDE_RECT_FLAG		= (1 << 16),
+	UI_BUTTON_BORDER_SHADOWED_FLAG	= (1 << 17)
 
 };
 
@@ -83,7 +97,7 @@ struct Ui_Button
 {
 	Vec4f rect[2]; //Inner and outer rect
 	Color color[2]; //Inner and outer color
-	u16 button_flags;
+	u32 button_flags;
 };
 
 
@@ -93,7 +107,8 @@ struct Ui_Slider
 //	Color button_color[2]; //Inner and outer color
 	Vec4f slide_rect[2];
 	Color slide_color[2];
-	u16 slider_flags;
+	u32 sub_text_count;
+	u32 slider_flags;
 //	Vertex vertex[4];
 };
 
@@ -107,13 +122,27 @@ struct Ui_Panel
 };
 
 
-struct Ui_Text
+struct Ui_Container
 {
 
+	Vec4f rect[2]; //Inner and border data
+	Color color[2]; 
+	const char* container_name;
+	u32 container_flags;
+};
+
+
+
+
+struct Ui_Text
+{
+	Vec4f text_rect;
+	Color text_rect_color;
 	Color color;
 	Vec2f pos;
 	const char* text;
 	f32 scale;
+	u32 text_flags;
 };
 
 
@@ -131,15 +160,17 @@ struct Ui_Text
 struct Ui_Element
 {
 
-	Ui_Type type;
-	Ui_Alignment alignment;
 	union{
 		
 		Ui_Panel panel;
+		Ui_Container container;
 		Ui_Slider slider;
-		Ui_Panel button;
+		Ui_Button button;
 		Ui_Text text;
 	};
+
+	Ui_Alignment alignment;
+	Ui_Type type;
 	s32 parent_idx;
 	s32 child_idx;
 	s32 next_sibling_idx;
@@ -232,12 +263,17 @@ void ui_events(Platform* platform);
 void ui_row_set(Ui_Alignment alignment, Vec2f position, float height, float margin);
 void ui_row_end();
 void ui_row_set_item_margin(float item_margin);
-bool ui_push_button(const char* tag, Vec2f position, Vec2f size, Color inner_color);
+bool ui_push_button(const char* tag, Vec2f position, Vec2f size, Color inner_color, Color outer_color, u32 flags, float border_thickness = 0.0f);
 void ui_button_end();
 s64 ui_push_slider(const char* tag, Vec2f position, Vec2f size, Color color, Vec2i ranges, u32 flags = UI_SLIDER_AT_START_FLAG);
 void ui_slider_end();
-void ui_push_text(const char* text, Vec2f position, f32 scale, Color color);
+void ui_push_text(const char* text, Vec2f position, f32 scale, Color color, u32 flags = UI_NIL_FLAG,Vec2f rect_size = {0}, Vec2f text_padding = {0}, Color rect_color = UI_COLOR_GRAY);
 void ui_text_end();
+
+
+void ui_container_init(const char* name, Vec2f position, Vec2f size, Color color, Color border_color, float border_thickness, u32 flags);
+void ui_container_end();
+
 void ui_render();
 void ui_flush();
 

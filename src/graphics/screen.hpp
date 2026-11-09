@@ -4,6 +4,9 @@
 #include "../utils.h"
 #include "graphics.hpp"
 
+
+
+
 enum Station_Type
 {
 	STATION_THE_BATTERY = 0,
@@ -59,10 +62,20 @@ enum Screen_Status_Flags
 };
 
 
+
+#define MAX_TIMESTAMP_STR_COUNT 5
+typedef struct
+{
+	String16 timestamp_str[MAX_TIMESTAMP_STR_COUNT];
+	u16 count;
+}Timestamp_Manager;
+
+
 struct Screen
 {
 	Object object;
 	Station station;
+	Timestamp_Manager timestamp_manager;
 	Station_Tag tag;
 	Vec4f screen_dimensions;
 	double initial_height;

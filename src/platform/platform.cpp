@@ -1,11 +1,13 @@
 #include "platform.h"
+#include <winuser.h>
 
 
 void platform_window_initialize(Platform* platform, Application_Loop_Callback loop_callback)
 {
 	#ifdef _WIN32
 		//TODO:(Dylan): Too lazy but in the future Properly have the window centered  
-		window_initialize_win32(&platform->platform_handle.platform_window, "Hudson River Tide Simulation", 500,250, WINDOW_WIDTH, WINDOW_HEIGHT, true, 
+		window_initialize_win32(&platform->platform_handle.platform_window, "Hudson River Tide Simulation", 0,0, GetSystemMetrics(SM_CXSCREEN), GetSystemMetrics
+						  (SM_CYSCREEN),true, 
 						  platform->platform_handle.h_instance);
 
 	event_initialize(&platform->platform_handle.platform_event);

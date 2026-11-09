@@ -203,7 +203,7 @@ void window_initialize_win32(Window_Win32* window, const char* window_name, uint
 	ReleaseDC(fake_wnd, fake_dc);
 	DestroyWindow(fake_wnd);
 
-	window->window_handle = CreateWindowEx(0, CLASS_NAME,(LPCSTR)window->window_name.c_str(), WS_OVERLAPPEDWINDOW | WS_CLIPSIBLINGS | WS_CLIPCHILDREN, 
+	window->window_handle = CreateWindowEx(0, CLASS_NAME,(LPCSTR)window->window_name.c_str(), WS_OVERLAPPEDWINDOW | WS_CLIPCHILDREN | WS_CLIPSIBLINGS, 
 									 window->x, window->y, window->width, window->height, NULL, NULL, instance, NULL);
 
 	if(!window->window_handle)
@@ -250,7 +250,7 @@ void window_initialize_win32(Window_Win32* window, const char* window_name, uint
 	pfd.nVersion = 1;
 	pfd.dwFlags = PFD_DRAW_TO_WINDOW | PFD_SUPPORT_OPENGL;
 	pfd.iPixelType = PFD_TYPE_RGBA;
-	pfd.cColorBits = 32;
+	pfd.cColorBits = 16;
 	DescribePixelFormat(window->device_context, pfid, sizeof(PIXELFORMATDESCRIPTOR), &pfd);
 	int spf = SetPixelFormat(window->device_context, pfid, &pfd);
 	if(!spf)

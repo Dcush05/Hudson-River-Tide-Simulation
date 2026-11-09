@@ -18,7 +18,7 @@ struct WaterLevel {
   double value;
 };
 
-#define MAX_WATER_LEVEL_COUNT 720 //we get timestamps for 6 minute intervals over 3 days. 10 * 72 (amount of hours in days)
+#define MAX_WATER_LEVEL_COUNT 240 //we get timestamps for 6 minute intervals over 3 days. 10 * 24hr
 struct WaterLevel_Container
 {
   WaterLevel levels[MAX_WATER_LEVEL_COUNT];

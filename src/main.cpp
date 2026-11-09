@@ -13,8 +13,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <sys/stat.h>
-#define ICON_FA_FLOPPY_DISK "\xef\x83\x87"
-
+#define	SLIDER_SUB_TEXT_COUNT 4 
 App* app = nullptr;
 
 Screen_Manager screen_manager{};
@@ -22,6 +21,7 @@ Graphics graphics;
 Language_Text_Manager text_manager;
 uint32_t current_window_width = 0;
 
+s32 value = 0;
 uint32_t current_window_height = 0;
 Application_Loop_Callback_Func_Handle application_loop()
 {
@@ -30,8 +30,9 @@ Application_Loop_Callback_Func_Handle application_loop()
 	float current_rotation_y =  0.0f;
 	static float test = 0.0;
 	test += 0.25;
-	s32 value = 0;
 
+	s32 last_value = value;
+	value = 0;
 	while(platform_event_poll(app->get_platform()))
 	{
 
@@ -46,7 +47,7 @@ Application_Loop_Callback_Func_Handle application_loop()
 {
 			current_window_width = window_get_current_width(&app->get_platform()->platform_handle.platform_window);	
 			current_window_height = window_get_current_height(&app->get_platform()->platform_handle.platform_window);	
-			ui_manager.text_renderer.projection = glm::ortho(0.0f, (float)current_window_width, (float)current_window_height, 0.0f, -1.0f, 1.0f);
+		//	ui_manager.text_renderer.projection = glm::ortho(0.0f, (float)current_window_width, (float)current_window_height, 0.0f, -1.0f, 1.0f);
 
 		}
 
@@ -129,22 +130,85 @@ Application_Loop_Callback_Func_Handle application_loop()
 	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 	glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 	glViewport(0, 0, current_window_width, current_window_height);
-	//FIX: We dont need to do tis calc every frame - I tink
+	//FIX: We dont need to do tis calc every frame - I think
 	ui_manager.graphics.projection = glm::ortho(0.0f, (float)current_window_width, (float)current_window_height, 0.0f, -1.0f, 1.0f);
+	ui_manager.text_renderer.projection = ui_manager.graphics.projection;
 	float time_line_panel_w = (float)current_window_width * 0.5f;
 	float time_line_panel_h = ((float)current_window_height * 0.5f) - 50;
 	float time_line_panel_x = 0.0f;
 	float time_line_panel_y = (float)current_window_height - (((float) current_window_height * 0.5f));
-	float sx = time_line_panel_w / 785.0f;
-	float sy = time_line_panel_h / 262.0f;
+//	printf("Current window width: %u\n", current_window_width);
+//	printf("Current window height: %u\n", current_window_height);
+	float sx = time_line_panel_w / current_window_width;
+	float sy = time_line_panel_h / current_window_height;
 	float st = sx < sy ? sx : sy;
 	float border_thickness = 3.65f;
 	ui_init_panel("Control panel", (Vec2f){
 	time_line_panel_x, time_line_panel_y }, (Vec2f){(float)time_line_panel_w, time_line_panel_h}, border_thickness, UI_COLOR_PANEL, UI_PANEL_SET_BORDER_FLAG | UI_PANEL_STATIC_FLAG, UI_BORDER_COLOR_PANEL);
 
-		ui_row_set(UI_ALIGNMENT_LEFT, (Vec2f){0, 0}, 64, 0.5f);
-			ui_push_text("Time travel", (Vec2f){5,10}, st * 2.0, UI_COLOR_DARK_BLUE);
+		ui_row_set(UI_ALIGNMENT_LEFT, (Vec2f){5, 10}, 64, 0.5f);
+			String16 row1txt = string16_lit_fmt(&app->global_app_arena, "%s: %s", text_manager_get_text(&text_manager, TEXT_CATEGORY_TIMESTAMP_SLIDER).string_data,
+										  screen_manager.screens[STATION_TURKEY_POINT_NEERS_HR].station.water_levels.levels[last_value].time.string_data);
+
+			//TODO: Change to a thicker version of the font
+			//Needs to be semi bold
+			ui_push_text("Time travel", (Vec2f){0,0}, st * 2.0f, UI_COLOR_MAIN_TEXT);
 			ui_text_end();
+
+			ui_row_set_item_margin(st * 1437.0f);
+			ui_push_text((char*)row1txt.string_data, (Vec2f){5,10}, st * 1.8f, UI_COLOR_TEXT_HIGHLIGHT_TIMESTAMP, UI_TEXT_INCLUDE_RECT_FLAG,(Vec2f){280, 32},(Vec2f){10.0f, 0.75}, UI_COLOR_RECT_HIGHLIGHT_TIMESTAMP);
+			ui_text_end();
+		
+		ui_row_end();
+		ui_row_set(UI_ALIGNMENT_LEFT, (Vec2f){5, 0}, 64, 0.5f);
+			//TODO: Instead of returning the value, just have it has a paramter that requires a pointer 
+			value = ui_push_slider("slider1", (Vec2f){5,0}, (Vec2f){(float)time_line_panel_w - 20, 25},(Color){UI_COLOR_LIGHT_BLUE}, (Vec2i){0, (int)screen_manager.max_water_level_count}, UI_SLIDER_AT_START_FLAG | UI_SLIDER_BOTTOM_SUBTEXT_FLAG);
+
+			for(u64 idx = 0; idx < screen_manager.screens[STATION_THE_BATTERY].timestamp_manager.count; ++idx)
+			{
+				
+				ui_push_text((const char*)screen_manager.screens[STATION_THE_BATTERY].timestamp_manager.timestamp_str[idx].string_data, (Vec2f){0, 0}, st * 2.0f, UI_COLOR_MAIN_TEXT, UI_NIL_FLAG, (Vec2f){256,0});
+				ui_text_end();
+
+			}
+			
+		ui_slider_end();
+			
+
+		ui_row_end();
+
+
+	//	ui_push_text("Play", (Vec2f){0}, st * 1.8f, UI_COLOR_BLACK, UI_NIL_FLAG, (Vec2f){0});
+	//	ui_text_end();
+
+		ui_row_set(UI_ALIGNMENT_LEFT, (Vec2f){5, 0}, 64, 0.5f);
+
+			ui_push_button("backwards", (Vec2f){5,0}, (Vec2f){64,64}, UI_COLOR_PANEL, UI_BORDER_COLOR_PANEL, UI_NIL_FLAG, 1.8);
+				//TODO:: icon setup in here
+			ui_button_end();
+			ui_row_set_item_margin(-57);
+			
+			ui_push_button("play", (Vec2f){5,0}, (Vec2f){135, 70}, UI_COLOR_PLAY_BUTTON, UI_COLOR_PLAY_BUTTON_SHADOW, UI_BUTTON_BORDER_SHADOWED_FLAG, 10.0f);
+			
+			ui_button_end();
+
+			ui_row_set_item_margin(50);
+
+			ui_push_button("forwards", (Vec2f){5,0}, (Vec2f){64,64}, UI_COLOR_PANEL, UI_BORDER_COLOR_PANEL, UI_NIL_FLAG, 1.8);
+				//TODO:: icon setup in here
+			ui_button_end();
+
+
+
+	
+			/*ui_row_set_item_margin(65);
+			ui_push_text("Speed", (Vec2f){5,0}, st  * 1.8f, UI_COLOR_DARK_BLUE, UI_NIL_FLAG);
+			ui_text_end();*/
+
+
+		ui_row_end();
+
+
 		
 			/*ui_row_set_item_margin(10.0f);
 		
@@ -171,43 +235,9 @@ Application_Loop_Callback_Func_Handle application_loop()
 			ui_button_end();*/
 
 
-		ui_row_end();
 
 
-		ui_row_set(UI_ALIGNMENT_LEFT, (Vec2f){0,0}, 64, 0.0);
-
-			ui_row_set_item_margin(10.0f);
 		
-			if(ui_push_button("Button5", (Vec2f){0,0}, (Vec2f){32, 32}, UI_COLOR_BLUE))
-			{
-
-				fprintf(stderr, "Button has been pressed in row: %u, item-> %u\n", ui_manager.row_count, ui_manager.row_data.item_count);	
-			}
-			ui_button_end();
-			if(ui_push_button("Button6", (Vec2f){0,0}, (Vec2f){32, 32}, UI_COLOR_BLUE))
-			{
-				fprintf(stderr, "Button has been pressed in row: %u, item-> %u\n", ui_manager.row_count, ui_manager.row_data.item_count);	
-			}
-			ui_button_end();
-			if(ui_push_button("Button7", (Vec2f){0,0}, (Vec2f){32, 32}, UI_COLOR_BLUE))
-			{
-				fprintf(stderr, "Button has been pressed in row: %u, item-> %u\n", ui_manager.row_count, ui_manager.row_data.item_count);	
-			}
-			ui_button_end();
-
-			if(ui_push_button("Button8", (Vec2f){0,0}, (Vec2f){32, 32}, UI_COLOR_BLUE))
-			{
-				fprintf(stderr, "Button has been pressed in row: %u, item-> %u\n", ui_manager.row_count, ui_manager.row_data.item_count);	
-			}
-			ui_button_end();
-
-
-
-
-
-		ui_row_end();
-
-
 
 	/*	value = ui_push_slider("slider1", (Vec2f){100 * sx, 100 * sy}, (Vec2f){565 * sx, 50 * sy},(Color){UI_COLOR_LIGHT_BLUE}, (Vec2i){0, (int)screen_manager.max_water_level_count}, UI_SLIDER_AT_START_FLAG);
 		ui_slider_end();
@@ -257,6 +287,44 @@ Application_Loop_Callback_Func_Handle application_loop()
 
 	ui_init_panel("Places panel", (Vec2f){places_panel_x, places_panel_y}, (Vec2f){places_panel_w, places_panel_h}, border_thickness, UI_COLOR_PANEL, 
 			   UI_PANEL_STATIC_FLAG | UI_PANEL_SET_BORDER_FLAG, UI_BORDER_COLOR_PANEL);
+		//TODO: Debug why the rows position isnt set properly
+		ui_row_set(UI_ALIGNMENT_LEFT, (Vec2f){5,10}, 64, 0.5f);
+
+
+			ui_push_text("Places", (Vec2f){5,0}, st * 2.0f, UI_COLOR_MAIN_TEXT);
+			ui_text_end();
+
+		
+		ui_row_end();
+
+
+
+		ui_container_init("Leftview", {15, 75}, (Vec2f){places_panel_w - 48,0.25f * places_panel_h}, UI_COLOR_PANEL, UI_BORDER_COLOR_PANEL, 2.0f, UI_NIL_FLAG);
+			ui_push_text("Left View", (Vec2f){20,0}, st * 1.5f, UI_COLOR_SUB_TEXT);
+			ui_text_end();
+
+			ui_push_text("The Battery", (Vec2f){20,50}, st * 3.0f, UI_COLOR_MAIN_TEXT);
+			ui_text_end();
+
+			ui_push_text("Change", (Vec2f){places_panel_w - 200.0f,25}, st * 3.0f, UI_COLOR_CHANGE_TEXT);
+			ui_text_end();
+
+
+
+
+
+
+
+		ui_container_end();
+
+		ui_container_init("Rightview", {15, 225}, (Vec2f){places_panel_w - 48,0.25f * places_panel_h}, UI_COLOR_PANEL, UI_BORDER_COLOR_PANEL, 2.0f, UI_NIL_FLAG);
+
+		ui_container_end();
+		
+		
+
+
+
 
 	ui_panel_end();
 
@@ -286,11 +354,11 @@ Application_Loop_Callback_Func_Handle application_loop()
 			   UI_PANEL_STATIC_FLAG | UI_PANEL_SET_BORDER_FLAG, UI_BORDER_COLOR_PANEL);
 
 	String16 status_txt = string16_lit_fmt(&app->global_app_arena, "%s", text_manager_get_text(&text_manager, TEXT_CATEGORY_SELECTED_LANGUAGE_LEFT).string_data);
-	ui_push_text((const char*)status_txt.string_data, (Vec2f){status_text_scalar_x + 5.0f,0}, 3.0f * status_text_scale, UI_COLOR_BLACK);
+	ui_push_text((const char*)status_txt.string_data, (Vec2f){status_text_scalar_x + 5.0f,0}, 3.0f * status_text_scale, UI_COLOR_MAIN_TEXT);
 	ui_text_end();
 
 	status_txt = string16_lit_fmt(&app->global_app_arena, "%s", text_manager_get_text(&text_manager, TEXT_CATEGORY_SELECTED_LANGUAGE_RIGHT).string_data);
-	ui_push_text((const char*)status_txt.string_data, (Vec2f){status_text_scalar_x + 62.5f ,0}, 3.0 * status_text_scale, UI_COLOR_BLACK);
+	ui_push_text((const char*)status_txt.string_data, (Vec2f){status_text_scalar_x + 62.5f ,0}, 3.0 * status_text_scale, UI_COLOR_MAIN_TEXT);
 	ui_text_end();
 
 		
@@ -354,8 +422,8 @@ entry_point
 	}*/
 	//graphics = new Graphics(app->get_platform()->platform_handle.platform_window.width, app->get_platform()->platform_handle.platform_window.height);
 	graphics_init(&graphics, app->get_platform()->platform_handle.platform_window.width, app->get_platform()->platform_handle.platform_window.height);
-	uint32_t current_window_width = app->get_platform()->platform_handle.platform_window.client_width;
-	uint32_t current_window_height = app->get_platform()->platform_handle.platform_window.client_height;
+	current_window_width = app->get_platform()->platform_handle.platform_window.client_width;
+    current_window_height = app->get_platform()->platform_handle.platform_window.client_height;
 	//graphics_setup(&graphics);
 	/*Station test = noaa::get_water_levels();
 	printf("Size of levels: %zu\n", test.levels.size());

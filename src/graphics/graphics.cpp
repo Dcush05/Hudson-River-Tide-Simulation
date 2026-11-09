@@ -299,6 +299,7 @@ void graphics_render(Graphics* graphics)
 
 
 }
+
 Font_Renderer font_renderer_init(char* path, unsigned int size, mat4* projection)
 {
 	Font_Renderer new_font_renderer{};
