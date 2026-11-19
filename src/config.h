@@ -1,4 +1,4 @@
-#define VERSION "[0.0.3]"
+#define VERSION "[0.0.31]"
 //	VERSION 0.0.2 NOTES:
 //		-Optimizations
 //		-Steps towards cross-platform compatibility
@@ -16,6 +16,9 @@
 //		-Added win32 platform specific code for getting time, so right now the code is not compaitble at its current state with web
 //		Current Identified Bugs:
 //			-Interacting the slider with the mouse while also using the play/control buttons causes unintended behavior
+//
+//	VERSION 0.0.31 NOTES:
+//		-Fixed bug with slider time travel interaction
 
 #define DEBUG_BUILD 0
 #define RELEASE_BUILD 1

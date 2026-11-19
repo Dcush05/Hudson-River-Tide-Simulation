@@ -105,9 +105,10 @@ enum Ui_Flags
 	UI_SLIDER_BOTTOM_SUBTEXT_FLAG	= (1 << 15),
 	UI_TEXT_INCLUDE_RECT_FLAG		= (1 << 16),
 	UI_BUTTON_BORDER_SHADOWED_FLAG	= (1 << 17),
-	UI_TOGGLE_LABLED_FLAG			= (1 << 18),
-	UI_TOGGLE_SWITCHED_ON_FLAG		= (1 << 19),
-	UI_TOGGLE_SWITCHED_OFF_FLAG		= (1 << 20),
+	UI_BUTTON_LABLED_FLAG			= (1 << 18),
+	UI_TOGGLE_LABLED_FLAG			= (1 << 19),
+	UI_TOGGLE_SWITCHED_ON_FLAG		= (1 << 20),
+	UI_TOGGLE_SWITCHED_OFF_FLAG		= (1 << 21),
 
 };
 
@@ -179,6 +180,7 @@ struct Ui_Text
 	const char* text;
 	f32 scale;
 	u32 text_flags;
+
 };
 
 
@@ -321,6 +323,10 @@ Internal float my_lerp(float a, float b, float t, float speed)
 	return (b - a) * ( 1 - pow(M_E, (-speed * t)));
 }
 
+static inline float smooth_toward(float current, float target, float rate, float dt)
+{
+    return current + (target - current) * (1.0f - expf(-rate * dt));
+}
 
 void ui_manager_init(u32* window_width, u32* window_height, float* delta_time);
 void ui_init_panel(const char* name,  Vec2f position, Vec2f size, float border_thickness = 10.0f, Color color = UI_COLOR_GRAY, u32 flags = UI_PANEL_STATIC_FLAG, Color border_color = UI_COLOR_GRAY);
@@ -332,7 +338,7 @@ void ui_row_end();
 void ui_row_set_item_margin(float item_margin);
 bool ui_push_button(const char* tag, Vec2f position, Vec2f size, Color inner_color, Color outer_color, u32 flags, float border_thickness = 0.0f);
 void ui_button_end();
-s64 ui_push_slider(const char* tag, Vec2f position, Vec2f size, Color color, Vec2i ranges, bool auto_play, s64* new_val,u32 flags = UI_SLIDER_AT_START_FLAG);
+s64 ui_push_slider(const char* tag, Vec2f position, Vec2f size, Color color, Vec2i ranges, bool auto_play, s64* new_val,u32 flags = UI_SLIDER_AT_START_FLAG, float slider_speed = 0.0003f);
 void ui_slider_end();
 void ui_push_text(const char* text, Vec2f position, f32 scale, Color color, u32 flags = UI_NIL_FLAG,Vec2f rect_size = {0}, Vec2f text_padding = {0}, Color rect_color = UI_COLOR_GRAY);
 void ui_text_end();

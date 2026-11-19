@@ -512,7 +512,7 @@ void ui_button_end()
 
 #define SLIDER_THICKNESS 10.0f
 
-s64 ui_push_slider(const char* tag, Vec2f position, Vec2f size, Color color, Vec2i ranges, bool auto_play, s64* new_val, u32 flags)
+s64 ui_push_slider(const char* tag, Vec2f position, Vec2f size, Color color, Vec2i ranges, bool auto_play, s64* new_val, u32 flags, float slider_speed)
 {
 
     if (ui_manager.element_count >= ui_manager.element_capacity)
@@ -585,8 +585,6 @@ s64 ui_push_slider(const char* tag, Vec2f position, Vec2f size, Color color, Vec
 	float travel = (track_right - track_left) - knob_w;	
     if (travel < 1.0f) travel = 1.0f;
 
-    // saved_rect.x = knob position as 0..1 along the track (survives panel moves)
-    // saved_rect.w = "initialized" marker (state memory starts zeroed)
     Vec4f* saved = loaded_state.saved_rect;
     if (saved->w == 0.0f)
     {
@@ -630,14 +628,18 @@ s64 ui_push_slider(const char* tag, Vec2f position, Vec2f size, Color color, Vec
 
     if ((*state_flags) & UI_SLIDER_SLIDING_FLAG && !auto_play)
     {
+		
         float t = (ui_manager.events.mouse_pos.x - (knob_w * 0.5f) - track_left) / travel;
         if (t < 0.0f) t = 0.0f;
         if (t > 1.0f) t = 1.0f;
-        saved->x = t;
+
+		ui_manager.events.knob_current_travel_time = t;
+		const float DAMPING_EFFECT = 100.0f;
+		saved->x = smooth_toward(saved->x, t, DAMPING_EFFECT, (*ui_manager.events.delta_time));
         knob_left = track_left + t * travel;
+
     }else if(auto_play){
-		float lerp_speed = 0.0003f;
-		ui_manager.events.knob_current_travel_time += my_lerp(saved->x, travel, (*ui_manager.events.delta_time), lerp_speed);
+		ui_manager.events.knob_current_travel_time += my_lerp(saved->x, travel, (*ui_manager.events.delta_time), slider_speed);
 		float t = ui_manager.events.knob_current_travel_time;
         if (t < 0.0f) t = 0.0f;
         if (t >= 1.0f) 
@@ -645,6 +647,7 @@ s64 ui_push_slider(const char* tag, Vec2f position, Vec2f size, Color color, Vec
 			t = 0.0f;
 			ui_manager.events.knob_current_travel_time = 0.0f;
 		}
+		ui_manager.events.knob_current_travel_time = t;
         saved->x = t;
         knob_left = track_left + t * travel;
 
@@ -677,16 +680,20 @@ s64 ui_push_slider(const char* tag, Vec2f position, Vec2f size, Color color, Vec
     ui_manager.element_count++;
     current_val = ranges.x + (s64)((float)(ranges.y - ranges.x) * saved->x + 0.5f);
 
-	if(current_val != (*new_val) && !auto_play)
+    if ((*state_flags) & UI_SLIDER_SLIDING_FLAG && !auto_play)
+	{ 
+		(*new_val) = current_val; 
+	} 
+
+	if((current_val != (*new_val) && !auto_play))
 	{
-		float lerp_speed = 0.0003f;
 		if((*new_val) < 0)
 			(*new_val) = 0;
 	
 		if(current_val > (*new_val))
-			ui_manager.events.knob_current_travel_time -= my_lerp(saved->x, travel, (*ui_manager.events.delta_time), lerp_speed);
+			ui_manager.events.knob_current_travel_time -= my_lerp(saved->x, travel, (*ui_manager.events.delta_time), slider_speed);
 		if(current_val < (*new_val))
-			ui_manager.events.knob_current_travel_time += my_lerp(saved->x, travel, (*ui_manager.events.delta_time), lerp_speed);
+			ui_manager.events.knob_current_travel_time += my_lerp(saved->x, travel, (*ui_manager.events.delta_time), slider_speed);
 
 
 		float t = ui_manager.events.knob_current_travel_time;
@@ -697,11 +704,13 @@ s64 ui_push_slider(const char* tag, Vec2f position, Vec2f size, Color color, Vec
 			ui_manager.events.knob_current_travel_time = 0.0f;
 		}
         saved->x = t;
+		ui_manager.events.knob_current_travel_time = t;
         knob_left = track_left + t * travel;
-		*new_val = ranges.x + (s64)((float)(ranges.y - ranges.x) * saved->x + 0.5f);
+		(*new_val) = ranges.x + (s64)((float)(ranges.y - ranges.x) * saved->x + 0.5f);
 
-		current_val = *new_val;
+		current_val = (*new_val);
 	}
+
     return current_val;
 }
 

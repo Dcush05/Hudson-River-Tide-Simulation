@@ -26,7 +26,7 @@ s64 current_value = 0;
 uint32_t current_window_height = 0;
 
 bool toggle_state = true;
-
+bool speed_toggle = false;
 bool auto_play = false;
 Texture icons_texture;
 Application_Loop_Callback_Func_Handle application_loop()
@@ -98,39 +98,12 @@ Application_Loop_Callback_Func_Handle application_loop()
 
 		if(platform_event_key_handle(app->get_platform(), KEY_Q, KEY_PRESSED))
 		{
-			
 			text_manager_change_language(&text_manager, LANGUAGE_TEXT_ENGLISH);
-			/*screen_decrement_time(&screen_manager.screens[STATION_THE_BATTERY], 1);
-			Station station = screen_manager.screens[STATION_THE_BATTERY].station;
-			printf("The Battery NY\n");
-			printf("New time: %s, New water level: %f, last water level: %f\n", station.water_levels.levels[screen_manager.screens[STATION_THE_BATTERY].current_water_level_idx].time.string_data,
-			screen_manager.screens[STATION_THE_BATTERY].current_height, screen_manager.screens[STATION_THE_BATTERY].last_height);
-
-			screen_decrement_time(&screen_manager.screens[STATION_TURKEY_POINT_NEERS_HR], 1);
-			station = screen_manager.screens[STATION_TURKEY_POINT_NEERS_HR].station;
-
-			printf("Turkey point NY\n");
-			printf("New time: %s, New water level: %f, last water level: %f\n", station.water_levels.levels[screen_manager.screens[STATION_TURKEY_POINT_NEERS_HR].current_water_level_idx].time.string_data,
-			screen_manager.screens[STATION_TURKEY_POINT_NEERS_HR].current_height, screen_manager.screens[STATION_TURKEY_POINT_NEERS_HR].last_height);*/
 		}
 
 		if(platform_event_key_handle(app->get_platform(), KEY_E, KEY_PRESSED))
 		{
-
 			text_manager_change_language(&text_manager, LANGUAGE_TEXT_SPANISH);
-
-			/*screen_increment_time(&screen_manager.screens[STATION_THE_BATTERY], 1);
-			Station station = screen_manager.screens[STATION_THE_BATTERY].station;
-
-			printf("The Battery NY\n");
-			printf("New time: %s, New water level: %f, last water level: %f\n", station.water_levels.levels[screen_manager.screens[STATION_THE_BATTERY].current_water_level_idx].time.string_data,
-			screen_manager.screens[STATION_THE_BATTERY].current_height, screen_manager.screens[STATION_THE_BATTERY].last_height);
-			screen_increment_time(&screen_manager.screens[STATION_TURKEY_POINT_NEERS_HR], 1);
-			station = screen_manager.screens[STATION_TURKEY_POINT_NEERS_HR].station;
-
-			printf("Turkey point NY\n");
-			printf("New time: %s, New water level: %f, last water level: %f\n", station.water_levels.levels[screen_manager.screens[STATION_TURKEY_POINT_NEERS_HR].current_water_level_idx].time.string_data,
-			screen_manager.screens[STATION_TURKEY_POINT_NEERS_HR].current_height, screen_manager.screens[STATION_TURKEY_POINT_NEERS_HR].last_height);*/
 
 		}
 		platform_event_end(app->get_platform());
@@ -166,6 +139,8 @@ Application_Loop_Callback_Func_Handle application_loop()
 	float border_thickness = 3.65f;
 	static float posx = 0;
 	posx += 0.01f;
+
+	Color text_colors[2] = {[0] = UI_COLOR_WHITE, [1] = UI_COLOR_MAIN_TEXT};
 	ui_init_panel("Control panel", (Vec2f){
 	time_line_panel_x, time_line_panel_y }, (Vec2f){(float)time_line_panel_w, time_line_panel_h}, border_thickness, UI_COLOR_PANEL, UI_PANEL_SET_BORDER_FLAG | UI_PANEL_STATIC_FLAG, UI_BORDER_COLOR_PANEL);
 
@@ -208,7 +183,7 @@ Application_Loop_Callback_Func_Handle application_loop()
 			if(ui_push_button("backwards", (Vec2f){5,0}, (Vec2f){64,64}, UI_COLOR_PANEL, UI_BORDER_COLOR_PANEL, UI_NIL_FLAG, 1.8))
 			{
 				current_value--;
-				printf("Current value: %d\n", current_value);
+				printf("Current value: %lld\n", current_value);
 
 			}
 				//TODO:: icon setup in here
@@ -236,8 +211,6 @@ Application_Loop_Callback_Func_Handle application_loop()
 			}
 			play_was_down = play_is_pressed;
 
-			//	ui_push_text((const char*)play_str.string_data, (Vec2f){40,10}, 1.5f, UI_COLOR_WHITE);
-			//	ui_text_end();
 				
 			Vec4f play_pause_src{};
 			if(!auto_play)
@@ -258,25 +231,21 @@ Application_Loop_Callback_Func_Handle application_loop()
 			if(ui_push_button("forwards", (Vec2f){5,0}, (Vec2f){64,64}, UI_COLOR_PANEL, UI_BORDER_COLOR_PANEL, UI_NIL_FLAG, 1.8))
 			{
 				current_value++;
-				printf("Current value: %d\n", current_value);
+				printf("Current value: %lld\n", current_value);
 			}
 			
 				//TODO:: icon setup in here
 				ui_push_icon(&icons_texture, UI_ICON_FORWARD_RECT, (Vec2f){0,0}, 1.0f, UI_NIL_FLAG, UI_COLOR_BLACK);
 				ui_icon_end();
 
-				
-			
-
 			ui_button_end();
 
+			ui_row_set_item_margin(50);
 
-
-	
-			/*ui_row_set_item_margin(65);
-			ui_push_text("Speed", (Vec2f){5,0}, st  * 1.8f, UI_COLOR_DARK_BLUE, UI_NIL_FLAG);
-			ui_text_end();*/
-
+			/*String16 speed_labels[2] = {STR16_LIT("Fast"), STR16_LIT("Slow")};
+			ui_push_toggle("Speed toggle", (Vec2f){5,0}, (Vec2f){64, 32}, UI_COLOR_PLAY_BUTTON, UI_COLOR_HIGHEST_TIDE, &speed_toggle, UI_TOGGLE_LABLED_FLAG, 0.0f,
+				  speed_labels, text_colors);
+			ui_toggle_end();*/
 
 		ui_row_end();
 
@@ -394,7 +363,6 @@ Application_Loop_Callback_Func_Handle application_loop()
 
 	ui_panel_end();
 
-//	float status_panel_y = (current_window_height * 0.5f) + 232.0f;
 
 
 	float status_text_scalar_x = status_panel_w;
@@ -405,30 +373,16 @@ Application_Loop_Callback_Func_Handle application_loop()
 	ui_init_panel("Status panel", (Vec2f){status_panel_x, status_panel_y}, (Vec2f){status_panel_w, status_panel_h}, border_thickness, UI_COLOR_PANEL, 
 			   UI_PANEL_STATIC_FLAG | UI_PANEL_SET_BORDER_FLAG, UI_BORDER_COLOR_PANEL);
 
-/*	String16 status_txt = string16_lit_fmt(&app->global_app_arena, "%s", text_manager_get_text(&text_manager, TEXT_CATEGORY_SELECTED_LANGUAGE_LEFT).string_data);
-	ui_push_text((const char*)status_txt.string_data, (Vec2f){status_text_scalar_x + 5.0f,0}, 3.0f * status_text_scale, UI_COLOR_MAIN_TEXT);
-	ui_text_end();
-
-	status_txt = string16_lit_fmt(&app->global_app_arena, "%s", text_manager_get_text(&text_manager, TEXT_CATEGORY_SELECTED_LANGUAGE_RIGHT).string_data);
-	ui_push_text((const char*)status_txt.string_data, (Vec2f){status_text_scalar_x + 62.5f ,0}, 3.0 * status_text_scale, UI_COLOR_MAIN_TEXT);
-	ui_text_end();*/
-
-		
-	String16 labels[2] = {[0] = STR16_LIT("English"), [1] = STR16_LIT("Español")};
-	Color text_colors[2] = {[0] = UI_COLOR_WHITE, [1] = UI_COLOR_MAIN_TEXT};
-	ui_push_toggle("Language", (Vec2f){10,10}, (Vec2f){128, 32}, UI_COLOR_PLAY_BUTTON, UI_COLOR_HIGHEST_TIDE, &toggle_state, UI_TOGGLE_LABLED_FLAG, 0.0f,labels, text_colors);
-	ui_toggle_end();
-	ui_push_text((const char*)platform_get_time(&app->global_app_arena).string_data, (Vec2f){status_text_scalar_x - 275.0f, 10 }, 1.0, UI_COLOR_MAIN_TEXT, UI_NIL_FLAG);
-	ui_text_end();
+		String16 labels[2] = {[0] = STR16_LIT("English"), [1] = STR16_LIT("Español")};
+		ui_push_toggle("Language", (Vec2f){10,10}, (Vec2f){128, 32}, UI_COLOR_PLAY_BUTTON, UI_COLOR_HIGHEST_TIDE, &toggle_state, UI_TOGGLE_LABLED_FLAG, 0.0f,labels, text_colors);
+		ui_toggle_end();
+		ui_push_text((const char*)platform_get_time(&app->global_app_arena).string_data, (Vec2f){status_text_scalar_x - 275.0f, 10 }, 1.0, UI_COLOR_MAIN_TEXT, UI_NIL_FLAG);
+		ui_text_end();
 
 
 
-	ui_push_text((const char*)text_manager_get_text(&text_manager, TEXT_CATEGORY_VERSION_NOTE).string_data, (Vec2f){status_text_scalar_x - 200.0f, 15}, 0.7, UI_COLOR_MAIN_TEXT, UI_NIL_FLAG);
-	ui_text_end();
-
-
-
-
+		ui_push_text((const char*)text_manager_get_text(&text_manager, TEXT_CATEGORY_VERSION_NOTE).string_data, (Vec2f){status_text_scalar_x - 200.0f, 15}, 0.7, UI_COLOR_MAIN_TEXT, UI_NIL_FLAG);
+		ui_text_end();
 	
 
 	ui_panel_end();
@@ -440,25 +394,11 @@ Application_Loop_Callback_Func_Handle application_loop()
 
 	
 	ui_render();
-	//	graphics_update(&graphics);
-//	graphics_render(&graphics);
 	screen_manager_update(&screen_manager, value,app->get_platform()->platform_handle.platform_window.delta_time);
     screen_manager_render(&screen_manager, &graphics, current_window_width, current_window_height);
-
 	ui_flush();
-
-/*	platform_start_window(app->get_platform());
-	glClearColor(0.0, 0.0,0,1.0);
-	glEnable(GL_BLEND);
-	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
-	
-
-	glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);*/
-
 	platform_end_window(app->get_platform());
-
 	printf("DELTA TIME: %f\n", app->get_platform()->platform_handle.platform_window.delta_time);
-//	arena_reset(&app->global_app_arena);
 		
 	
 }
