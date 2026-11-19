@@ -1,4 +1,5 @@
 #include "platform.h"
+#include "platform_win32.h"
 #include <winuser.h>
 
 
@@ -91,4 +92,40 @@ Language_ID_Type platform_get_language()
 	#else
 		return platform_web_get_language();
 	#endif
+}
+
+
+String16 platform_get_time(Arena* arena)
+{
+	#ifdef WIN32_PLATFORM_ENABLED
+		return platform_win32_get_time(arena);
+	#else
+		fprintf(stderr, "Function not implemented\n");
+		return STR16_LIT("Function not implemented for non win32 programs");
+	#endif
+
+
+}
+
+float platform_get_delta_time(Platform* platform)
+{
+	#ifdef WIN32_PLATFORM_ENABLED
+		return platform_win32_get_delta_time(&platform->platform_handle);
+	#else
+		fprintf(stderr, "Function not implemented\n");
+		return 0.16;
+	#endif
+
+
+}
+float platform_get_fps(Platform* platform)
+{
+	#ifdef WIN32_PLATFORM_ENABLED
+		return platform_win32_get_fps(&platform->platform_handle);
+	#else
+		fprintf(stderr, "Function not implemented\n");
+		return 1234.5678f;
+	#endif
+
+
 }

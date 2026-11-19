@@ -1,9 +1,22 @@
-#define VERSION "0.0.2"
+#define VERSION "[0.0.3]"
 //	VERSION 0.0.2 NOTES:
 //		-Optimizations
 //		-Steps towards cross-platform compatibility
 //		-Language localization
 //		-Fixed UI position in window offset
+//
+//
+//
+//	VERSION 0.0.3 NOTES:
+//		-UI getting closer to the final product
+//		-Added Texture rendering functionality to render corresponding to icons to buttons 
+//		or to different elements
+//		-Added new Ui_Element primitives - Icon, Toggle and Containers
+//		-Recording delta time and fps data so that ui and water movement is framerate independent based on delta time scaling
+//		-Added win32 platform specific code for getting time, so right now the code is not compaitble at its current state with web
+//		Current Identified Bugs:
+//			-Interacting the slider with the mouse while also using the play/control buttons causes unintended behavior
+
 #define DEBUG_BUILD 0
 #define RELEASE_BUILD 1
 #ifdef DEBUG

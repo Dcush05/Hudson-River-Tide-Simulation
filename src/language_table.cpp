@@ -27,12 +27,11 @@ void text_manager_initialize(Language_Text_Manager* manager)
 	
 	manager->current_language = manager->default_language;
 
-	text_manager_push(manager, STR16_LIT("Work in progress! Does not represent the final look of the product."
-							" Version: "
+	text_manager_push(manager, STR16_LIT("Work in progress"
+							" V"
 							VERSION), LANGUAGE_TEXT_ENGLISH, TEXT_CATEGORY_VERSION_NOTE);
-	text_manager_push(manager, STR16_LIT("¡En proceso! No representa el aspecto final del producto."
-		
-		" Versión: "
+	text_manager_push(manager, STR16_LIT("¡En proceso!"
+		" V"
 		VERSION), LANGUAGE_TEXT_SPANISH, TEXT_CATEGORY_VERSION_NOTE);
 	text_manager_push(manager, STR16_LIT("Current timestamp"), LANGUAGE_TEXT_ENGLISH, TEXT_CATEGORY_TIMESTAMP_SLIDER);
 	text_manager_push(manager, STR16_LIT("Marca de tiempo actual"), LANGUAGE_TEXT_SPANISH, TEXT_CATEGORY_TIMESTAMP_SLIDER);
@@ -48,6 +47,50 @@ void text_manager_initialize(Language_Text_Manager* manager)
 
 	text_manager_push(manager, STR16_LIT("Espanol"), LANGUAGE_TEXT_ENGLISH, TEXT_CATEGORY_SELECTED_LANGUAGE_RIGHT);
 //	text_manager_push(manager, STR16_LIT("Spanish"), LANGUAGE_TEXT_SPANISH, TEXT_CATEGORY_SELECTED_LANGUAGE_RIGHT);
+
+
+	text_manager_push(manager, STR16_LIT("Time Travel"), LANGUAGE_TEXT_ENGLISH, TEXT_CATEGORY_TIME_TRAVEL_PANEL);
+	text_manager_push(manager, STR16_LIT("Viajes en el tiempo"), LANGUAGE_TEXT_SPANISH, TEXT_CATEGORY_TIME_TRAVEL_PANEL);
+
+
+	text_manager_push(manager, STR16_LIT("Places"), LANGUAGE_TEXT_ENGLISH, TEXT_CATEGORY_PLACES_PANEL);
+	text_manager_push(manager, STR16_LIT("Lugares"), LANGUAGE_TEXT_SPANISH, TEXT_CATEGORY_PLACES_PANEL);
+
+	text_manager_push(manager, STR16_LIT("Tidal Data"), LANGUAGE_TEXT_ENGLISH, TEXT_CATEGORY_TIDAL_DATA_PANEL);
+	text_manager_push(manager, STR16_LIT("Datos de mareas"), LANGUAGE_TEXT_SPANISH, TEXT_CATEGORY_TIDAL_DATA_PANEL);
+
+	text_manager_push(manager, STR16_LIT("Change"), LANGUAGE_TEXT_ENGLISH, TEXT_CATEGORY_CHANGE);
+	text_manager_push(manager, STR16_LIT("Cambiar"), LANGUAGE_TEXT_SPANISH, TEXT_CATEGORY_CHANGE);
+
+
+	text_manager_push(manager, STR16_LIT("Left View"), LANGUAGE_TEXT_ENGLISH, TEXT_CATEGORY_LEFT_VIEW_CONTAINER);
+	text_manager_push(manager, STR16_LIT("Vista izquierda"), LANGUAGE_TEXT_SPANISH, TEXT_CATEGORY_LEFT_VIEW_CONTAINER);
+
+
+	text_manager_push(manager, STR16_LIT("Right View"), LANGUAGE_TEXT_ENGLISH, TEXT_CATEGORY_RIGHT_VIEW_CONTAINER);
+	text_manager_push(manager, STR16_LIT("Visión correcta"), LANGUAGE_TEXT_SPANISH, TEXT_CATEGORY_RIGHT_VIEW_CONTAINER);
+
+
+	text_manager_push(manager, STR16_LIT("Play"), LANGUAGE_TEXT_ENGLISH, TEXT_CATEGORY_PLAY);
+	text_manager_push(manager, STR16_LIT("Jugar"), LANGUAGE_TEXT_SPANISH, TEXT_CATEGORY_PLAY);
+
+
+	text_manager_push(manager, STR16_LIT("Stop"), LANGUAGE_TEXT_ENGLISH, TEXT_CATEGORY_STOP);
+	text_manager_push(manager, STR16_LIT("Detener"), LANGUAGE_TEXT_SPANISH, TEXT_CATEGORY_STOP);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -66,6 +109,7 @@ void text_manager_change_language(Language_Text_Manager* manager, Language_Text_
 	
 	manager->current_language = language;
 }
+
 void text_manager_push(Language_Text_Manager* manager, String16 text, Language_Text_Types language, Text_Category category)
 {
 	if(manager->text_count >= TEXT_TABLE_COUNT)

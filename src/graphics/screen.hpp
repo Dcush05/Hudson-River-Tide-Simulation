@@ -116,13 +116,13 @@ struct Screen_Manager
 	u32 capacity;
 	u32 initial_capacity;
 	u32 active_count;
+	bool is_live;
 };
 
 
 
-void screen_manager_init(Arena* arena, Screen_Manager* manager, float window_width, float window_height);
-
+void screen_manager_init(Arena* arena, Screen_Manager* manager, float window_width, float window_height, bool is_live);
+void screen_manager_set_live(Screen_Manager* manager, bool live);
 void screen_manager_update(Screen_Manager* manager, u64 current_water_level_idx, float dt);
-
 void screen_manager_render(Screen_Manager* manager, Graphics* graphics, float current_width, float current_height);
 

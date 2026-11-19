@@ -5,6 +5,13 @@
 #define TINYOBJ_LOADER_C_IMPLEMENTATION
 #include "tinyobj_loader_c.h"
 
+#define STB_IMAGE_IMPLEMENTATION
+#include "stb_image.h"
+
+
+#define NOT_WATER_FLAG 0
+
+#define IS_WATER_FLAG 1
 inline void calc_norms(float N[3], float v0[3], float v1[3], float v2[3])
 {
 	  float v10[3];
@@ -298,7 +305,7 @@ void object_generate_from_file(Arena* arena, Object* obj, const char* filepath)
 				
 			  } 
 
-				vert.is_water_vertex = 0;
+				vert.flags = NOT_WATER_FLAG;
 
 				vertex_container_push(&obj->mesh.vertices, &vert);
 			}
@@ -321,7 +328,7 @@ void object_generate_water(Object* obj, float water_level_ratio, uint32_t grid_r
     float mx[3] = {-FLT_MAX, -FLT_MAX, -FLT_MAX};
     for (u64 idx = 0; idx < obj->mesh.vertices.count; idx++) {
 		Vertex* v = &obj->mesh.vertices.data[idx];
-        if (v->is_water_vertex) continue;
+        if (v->flags) continue;
         for (int k = 0; k < 3; ++k) {
             mn[k] = fminf(mn[k], v->position[k]);
             mx[k] = fmaxf(mx[k], v->position[k]);
@@ -398,4 +405,62 @@ void object_set_rotation_x(Object* obj, f32 x);
 void object_set_rotation_y(Object* obj, f32 x);
 void object_set_rotation_z(Object* obj, f32 x);
 
+
+int path_exists(const char* path)
+{
+	struct stat sb;
+	return (stat(path, &sb) == 0);
+}
+
+
+
+Texture texture_init(const char* path, Texture_Type type)
+{
+	Texture texture{};
+
+	if(path_exists(path) == 0)
+	{
+		fprintf(stderr, "Path to texture does not exist");
+		return texture;
+	}
+	texture.path = STR8_LIT(path);
+	texture.type = type;
+		
+	generate(&texture);
+	
+	return texture;
+}
+
+void generate(Texture* texture)
+{
+	stbi_set_flip_vertically_on_load(false);
+	
+	GLenum type = GL_TEXTURE_2D;
+
+	unsigned char* data = stbi_load((char*)texture->path.string_data, (int*)&texture->width, (int*)&texture->height, (int*)&texture->channel_count, 0);	
+	ASSERT(data, "Unable to load texture(Null) -> %s", texture->path.string_data);
+	GLenum format = GL_RGB;
+	GLenum internal_format = GL_RGB8;
+	switch (texture->channel_count)
+	{
+		case 1: format = GL_RED;  internal_format = GL_R8;    break;
+		case 2: format = GL_RG;   internal_format = GL_RG8;   break;
+		case 3: format = GL_RGB;  internal_format = GL_RGB8;  break;
+		case 4: format = GL_RGBA; internal_format = GL_RGBA8; break;
+	}
+	glGenTextures(1, &texture->texture_id);
+	glBindTexture(type, texture->texture_id);
+
+
+	glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
+
+	glTexParameteri(type, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);	
+	glTexParameteri(type, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+	glTexParameteri(type, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+	glTexParameteri(type, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+
+	glTexImage2D(type, 0, internal_format, texture->width, texture->height, 0, format, GL_UNSIGNED_BYTE, data);
+
+	stbi_image_free(data);
+}
 

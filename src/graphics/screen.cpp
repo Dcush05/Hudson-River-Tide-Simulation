@@ -8,9 +8,10 @@
 #define UI_STARTER_WIDTH 100
 
 
-String16 test[MAX_TIMESTAMP_STR_COUNT] = {[0] = STR16_LIT("Midnight"),[1] = STR16_LIT("6am"),[2] = STR16_LIT("Noon"),[3] = STR16_LIT("6pm"), [4] = STR16_LIT("Midnight") };
+//TODO: Implement live vs static calculations at some point
+String16 test[MAX_TIMESTAMP_STR_COUNT] = {[0] = STR16_LIT("12am"),[1] = STR16_LIT("6am"),[2] = STR16_LIT("12pm"),[3] = STR16_LIT("6pm"), [4] = STR16_LIT("12am") };
 
-Screen screen_create(Arena* arena, Station_Tag tag)
+Screen screen_create(Arena* arena, Station_Tag tag, bool is_live)
 {
 	Screen new_screen{};
 	
@@ -20,20 +21,24 @@ Screen screen_create(Arena* arena, Station_Tag tag)
 	new_screen.tag = tag;
 
 	new_screen.initial_height = 0.25;
-	if(tag.is_live)
+	if(is_live)
 	{
-		new_screen.station = noaa::get_water_levels(arena, (char*)tag.id.string_data, "today");
-		new_screen.limit_water_levels = new_screen.station.water_levels.count - 1;
-		new_screen.current_water_level_idx = new_screen.station.water_levels.count - 1;
-
-		if(!new_screen.station.water_levels.levels[new_screen.station.water_levels.count - 1].value)
+		if(tag.is_live)
 		{
-			fprintf(stderr, "Failed to retrieve height value data from station...defaulting\n");
-		}else {
-		//	new_screen.initial_height = new_screen.station.levels[new_screen.current_water_level_idx].value.value();
-			//
-		    new_screen.initial_height = new_screen.station.water_levels.levels[new_screen.current_water_level_idx].value;
+			new_screen.station = noaa::get_water_levels(arena, (char*)tag.id.string_data, "today");
+			new_screen.limit_water_levels = new_screen.station.water_levels.count - 1;
+			new_screen.current_water_level_idx = new_screen.station.water_levels.count - 1;
+
+			if(!new_screen.station.water_levels.levels[new_screen.station.water_levels.count - 1].value)
+			{
+				fprintf(stderr, "Failed to retrieve height value data from station...defaulting\n");
+			}else {
+			//	new_screen.initial_height = new_screen.station.levels[new_screen.current_water_level_idx].value.value();
+				//
+				new_screen.initial_height = new_screen.station.water_levels.levels[new_screen.current_water_level_idx].value;
+			}
 		}
+
 	}
 	new_screen.current_height = new_screen.initial_height;
 
@@ -103,7 +108,7 @@ void screen_obj_init(Screen* screen)
 	glVertexAttribPointer(3, 2, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)offsetof(Vertex, tex_coords));
 
 	glEnableVertexAttribArray(4);
-	glVertexAttribIPointer(4, 1, GL_UNSIGNED_INT, sizeof(Vertex), (void*)offsetof(Vertex, is_water_vertex));
+	glVertexAttribIPointer(4, 1, GL_UNSIGNED_INT, sizeof(Vertex), (void*)offsetof(Vertex, flags));
 
 
 
@@ -144,6 +149,12 @@ void screen_increment_time(Screen* screen, int multiplier)
 
 	screen->current_water_level_idx += (1 * multiplier);
 	
+}
+
+
+void screen_manager_set_live(Screen_Manager* manager, bool live)
+{
+	manager->is_live = live;
 }
 void screen_update(Screen* screen, u64 current_water_level_idx, float dt)
 {
@@ -206,12 +217,12 @@ static void screen_layout(Screen* screen, u64 idx, float window_w, float window_
     const float panel_h = window_h / 2.0f;
 
 
-    screen->screen_dimensions.w = panel_w;
-    screen->screen_dimensions.h = panel_h;
+    screen->screen_dimensions.w = panel_w - 3.5f;
+    screen->screen_dimensions.h = panel_h -  4.0f;
     screen->screen_dimensions.y = 0.0f;
     screen->screen_dimensions.x = (idx == STATION_THE_BATTERY)
         ? 0
-        : panel_w;
+        : panel_w + 3.5f;
 
     screen->current_window_width  = window_w;
     screen->current_window_height = window_h;
@@ -219,7 +230,7 @@ static void screen_layout(Screen* screen, u64 idx, float window_w, float window_
 
 
 //TODO: Multithread this code
-void screen_manager_init(Arena* arena,Screen_Manager* manager, float window_width, float window_height)
+void screen_manager_init(Arena* arena,Screen_Manager* manager, float window_width, float window_height, bool is_live)
 {
 	manager->initial_capacity = INITIAL_CAPACITY;
 	manager->max_water_level_count = 0;
@@ -227,7 +238,7 @@ void screen_manager_init(Arena* arena,Screen_Manager* manager, float window_widt
 	//manager->screens =;
 	for(u64 idx = 0; idx < manager->initial_capacity; ++idx)
 	{
-		manager->screens[idx] = screen_create(arena, station_tag_map[idx]);
+		manager->screens[idx] = screen_create(arena, station_tag_map[idx], is_live);
 		u64 max_water_level_count = manager->screens[idx].limit_water_levels;
 		screen_obj_init(&manager->screens[idx]);
 		//printf("STATION name: %s\n,", manager->screens[idx].tag.name.c_str());

@@ -8,10 +8,12 @@
 #include "graphics.hpp"
 
 
+#define NOT_CIRCLE_FLAG (1 << 0)
+#define IS_CIRCLE_FLAG  (1 << 1)
 
 Ui_Manager ui_manager{};
 
-void ui_manager_init(u32* window_width, u32* window_height)
+void ui_manager_init(u32* window_width, u32* window_height, float* delta_time)
 {
 
 //	ui_manager = (Ui_Manager){};
@@ -26,6 +28,9 @@ void ui_manager_init(u32* window_width, u32* window_height)
 	memset(ui_manager.elements, 0, sizeof(Ui_Element) * MAX_ELEMENTS);
 	ui_manager.window_width = window_width;
 	ui_manager.window_height = window_height;
+	ui_manager.events.delta_time = delta_time; 
+	ui_manager.icon_vertex_count = 0;
+	ui_manager.events.knob_current_travel_time = 0.0f; 
 
 //	ui_manager.events.selected_ui_element = -1;
 	graphics_init(&ui_manager.graphics, *window_width, *window_height, false);
@@ -55,6 +60,15 @@ void ui_manager_init(u32* window_width, u32* window_height)
 	glEnableVertexAttribArray(3);
 	glVertexAttribPointer(3, 2, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)offsetof(Vertex, tex_coords));
 
+	glEnableVertexAttribArray(5);
+	glVertexAttribPointer(5, 1, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)offsetof(Vertex, radius));
+
+	glEnableVertexAttribArray(6);
+	glVertexAttribIPointer(6, 1, GL_UNSIGNED_INT, sizeof(Vertex), (void*)offsetof(Vertex, flags));
+
+
+
+	//TODO: Maybe use flags to determine what ui can or cant by rounded or can just be a straight circle
 
 	glBindBuffer(GL_ARRAY_BUFFER, 0);
 	glBindVertexArray(0);
@@ -69,7 +83,7 @@ Ui_State_View ui_get_or_set_state(const char* name)
 {
 	
 
-	u16* state_flag = NULL;
+	u32* state_flag = NULL;
 	Ui_State_View state;
 	state.state_flags = NULL;
 	state.saved_rect = NULL;
@@ -92,7 +106,7 @@ Ui_State_View ui_get_or_set_state(const char* name)
 	//BUG:
 	strncpy(ui_manager.events.state.name[ui_manager.events.state.state_count], name, 64);
 
-
+	ui_manager.events.state.state_flags[ui_manager.events.state.state_count] = UI_NIL_FLAG;
 	state.state_flags = &ui_manager.events.state.state_flags[ui_manager.events.state.state_count];
 	state.saved_rect = &ui_manager.events.state.saved_rect[ui_manager.events.state.state_count];
 	ui_manager.events.state.state_count++;
@@ -109,19 +123,21 @@ bool is_mouse_in_rect(Vec4f rect)
 
 }
 
-Vertex build_ui_vertex(float x, float y, float u, float v_coord, Color c, glm::vec3 size) 
+Vertex build_ui_vertex(float x, float y, float u, float v_coord, Color c, glm::vec3 size, float roundedness, u32 flags) 
 {
     Vertex v{};
-    v.position   = glm::vec3(x, y, 0.0f);
-    v.color      = glm::vec4(c.x, c.y, c.w, c.h); 
-    v.normals    = glm::vec3(0.0f, 0.0f, 1.0f);   
-    v.tex_coords = glm::vec2(u, v_coord);
-    v.size       = size; 
+    v.position    = glm::vec3(x, y, 0.0f);
+    v.color       = glm::vec4(c.x, c.y, c.w, c.h); 
+    v.normals     = glm::vec3(0.0f, 0.0f, 1.0f);   
+    v.tex_coords  = glm::vec2(u, v_coord);
+    v.size        = size; 
+	v.radius	  = roundedness;
+	v.flags		  = flags;
     return v;
 }
 
 
-void push_rect(float x0, float y0, float x1, float y1, Color color, glm::vec3 size)
+void push_rect(float x0, float y0, float x1, float y1, Color color, glm::vec3 size, float roundedness, u32 flags)
 {
     if(ui_manager.vertex_count + 6 > MAX_VERTICES)
     {
@@ -130,16 +146,39 @@ void push_rect(float x0, float y0, float x1, float y1, Color color, glm::vec3 si
     }
     u64 vc = ui_manager.vertex_count;
 
-    ui_manager.vertex_buffer[vc + 0] = build_ui_vertex(x0, y0, 0.0f, 0.0f, color, size);
-    ui_manager.vertex_buffer[vc + 1] = build_ui_vertex(x0, y1, 0.0f, 1.0f, color, size);
-    ui_manager.vertex_buffer[vc + 2] = build_ui_vertex(x1, y0, 1.0f, 0.0f, color, size);
+    ui_manager.vertex_buffer[vc + 0] = build_ui_vertex(x0, y0, 0.0f, 0.0f, color, size, roundedness, flags);
+    ui_manager.vertex_buffer[vc + 1] = build_ui_vertex(x0, y1, 0.0f, 1.0f, color, size, roundedness, flags);
+    ui_manager.vertex_buffer[vc + 2] = build_ui_vertex(x1, y0, 1.0f, 0.0f, color, size, roundedness, flags);
 
-    ui_manager.vertex_buffer[vc + 3] = build_ui_vertex(x1, y0, 1.0f, 0.0f, color, size);
-    ui_manager.vertex_buffer[vc + 4] = build_ui_vertex(x0, y1, 0.0f, 1.0f, color, size);
-    ui_manager.vertex_buffer[vc + 5] = build_ui_vertex(x1, y1, 1.0f, 1.0f, color, size);
+    ui_manager.vertex_buffer[vc + 3] = build_ui_vertex(x1, y0, 1.0f, 0.0f, color, size, roundedness, flags);
+    ui_manager.vertex_buffer[vc + 4] = build_ui_vertex(x0, y1, 0.0f, 1.0f, color, size, roundedness, flags);
+    ui_manager.vertex_buffer[vc + 5] = build_ui_vertex(x1, y1, 1.0f, 1.0f, color, size, roundedness, flags);
 
     ui_manager.vertex_count += 6;
 }
+
+
+void push_text_rect(float x0, float y0, float x1, float y1, float u0, float v0, float u1, float v1, Color color, glm::vec3 size, float roundedness, u32 flags)
+{
+    if(ui_manager.icon_vertex_count + 6 > MAX_VERTICES)
+    {
+        fprintf(stderr, "Unable to push rect\n");
+        return;
+    }
+    u64 vc = ui_manager.icon_vertex_count;
+
+    ui_manager.icon_vertex_buffer[vc + 0] = build_ui_vertex(x0, y0, u0, v0, color, size, roundedness, flags);
+    ui_manager.icon_vertex_buffer[vc + 1] = build_ui_vertex(x0, y1, u0, v1, color, size, roundedness, flags);
+    ui_manager.icon_vertex_buffer[vc + 2] = build_ui_vertex(x1, y0, u1, v0, color, size, roundedness, flags);
+
+    ui_manager.icon_vertex_buffer[vc + 3] = build_ui_vertex(x1, y0, u1, v0, color, size, roundedness, flags);
+    ui_manager.icon_vertex_buffer[vc + 4] = build_ui_vertex(x0, y1, u0, v1, color, size, roundedness, flags);
+    ui_manager.icon_vertex_buffer[vc + 5] = build_ui_vertex(x1, y1, u1, v1, color, size, roundedness, flags);
+
+    ui_manager.icon_vertex_count += 6;
+}
+
+
 
 
 void ui_events(Platform* platform)
@@ -248,7 +287,7 @@ void ui_init_panel(const char* name,  Vec2f position, Vec2f size, float border_t
 	push_rect(
         ui.panel.rect[BORDER_RECT].x, ui.panel.rect[BORDER_RECT].y, 
         ui.panel.rect[BORDER_RECT].w, ui.panel.rect[BORDER_RECT].h, 
-        ui.panel.color[BORDER_RECT], border_size
+        ui.panel.color[BORDER_RECT], border_size, 0.0f, NOT_CIRCLE_FLAG
     ); 
 
 
@@ -258,7 +297,7 @@ void ui_init_panel(const char* name,  Vec2f position, Vec2f size, float border_t
         push_rect(
             ui.panel.rect[INNER_RECT].x, ui.panel.rect[INNER_RECT].y, 
             ui.panel.rect[INNER_RECT].w, ui.panel.rect[INNER_RECT].h, 
-            ui.panel.color[INNER_RECT], inner_size
+            ui.panel.color[INNER_RECT], inner_size, 0.0f, NOT_CIRCLE_FLAG
         ); 
     }
 
@@ -338,7 +377,13 @@ bool ui_push_button(const char* tag, Vec2f position, Vec2f size, Color inner_col
             parent_idx = last_idx;
             position.x += ui_manager.elements[parent_idx].panel.rect[INNER_RECT].x;
             position.y += ui_manager.elements[parent_idx].panel.rect[INNER_RECT].y;
-        }
+        }else if(ui_manager.elements[last_idx].type == UI_CONTAINER){
+			parent_idx = last_idx;
+            position.x += ui_manager.elements[parent_idx].container.rect[INNER_RECT].x;
+            position.y += ui_manager.elements[parent_idx].container.rect[INNER_RECT].y;
+
+		}
+
     }	
 	Ui_Element ui{};
 	ui.type = UI_BUTTON;
@@ -411,8 +456,8 @@ bool ui_push_button(const char* tag, Vec2f position, Vec2f size, Color inner_col
 
   	if(ui_manager.events.mouse_click && mouse_in)
 	{
-		ui.panel.panel_flags |= UI_PRESSED_FLAG;
-		(*loaded_state.state_flags) |= ui.panel.panel_flags;
+		ui.button.button_flags |= UI_PRESSED_FLAG;
+		(*loaded_state.state_flags) |= ui.button.button_flags;
 		is_pressed = true;
 			
 	}else{
@@ -424,22 +469,22 @@ bool ui_push_button(const char* tag, Vec2f position, Vec2f size, Color inner_col
 	if((*loaded_state.state_flags) & UI_PRESSED_FLAG)
 	{
 
-		ui.panel.color[INNER_RECT] = (Color){inner_color.x * 1.5f, inner_color.y * 1.5f, inner_color.w * 1.5f, inner_color.h};
+		ui.button.color[INNER_RECT] = (Color){inner_color.x * 1.5f, inner_color.y * 1.5f, inner_color.w * 1.5f, inner_color.h};
 	}else{
 
-		ui.panel.color[INNER_RECT] = inner_color;
+		ui.button.color[INNER_RECT] = inner_color;
 	}
 
 	push_rect(
-        ui.panel.rect[BORDER_RECT].x, ui.panel.rect[BORDER_RECT].y, 
-        ui.panel.rect[BORDER_RECT].w, ui.panel.rect[BORDER_RECT].h, 
-        ui.panel.color[BORDER_RECT], border_size
+        ui.button.rect[BORDER_RECT].x, ui.button.rect[BORDER_RECT].y, 
+        ui.button.rect[BORDER_RECT].w, ui.button.rect[BORDER_RECT].h, 
+        ui.button.color[BORDER_RECT], border_size, 0.0f, NOT_CIRCLE_FLAG
     ); 
 
 	push_rect(
-            ui.panel.rect[INNER_RECT].x, ui.panel.rect[INNER_RECT].y, 
-            ui.panel.rect[INNER_RECT].w, ui.panel.rect[INNER_RECT].h, 
-            ui.panel.color[INNER_RECT], inner_size
+            ui.button.rect[INNER_RECT].x, ui.button.rect[INNER_RECT].y, 
+            ui.button.rect[INNER_RECT].w, ui.button.rect[INNER_RECT].h, 
+            ui.button.color[INNER_RECT], inner_size, 0.0f, NOT_CIRCLE_FLAG
         );
 
 
@@ -467,7 +512,7 @@ void ui_button_end()
 
 #define SLIDER_THICKNESS 10.0f
 
-s64 ui_push_slider(const char* tag, Vec2f position, Vec2f size, Color color, Vec2i ranges, u32 flags)
+s64 ui_push_slider(const char* tag, Vec2f position, Vec2f size, Color color, Vec2i ranges, bool auto_play, s64* new_val, u32 flags)
 {
 
     if (ui_manager.element_count >= ui_manager.element_capacity)
@@ -525,14 +570,19 @@ s64 ui_push_slider(const char* tag, Vec2f position, Vec2f size, Color color, Vec
     ui.slider.slide_rect[BORDER_RECT].w = x + w;
     ui.slider.slide_rect[BORDER_RECT].h = y + h;
 
-    float track_left   = x + SLIDER_THICKNESS;
-    float track_right  = (x + w) - SLIDER_THICKNESS;
-    float inner_top    = y + SLIDER_THICKNESS;
-    float inner_bottom = (y + h) - SLIDER_THICKNESS;
 
-    float knob_w = (track_right - track_left) * 0.065f;
-    float knob_h = inner_bottom - inner_top;
-    float travel = (track_right - track_left) - knob_w;   // how far the knob can move
+
+	float track_left  = x + SLIDER_THICKNESS;
+	float track_right = (x + w) - SLIDER_THICKNESS;
+
+	float knob_h = h * 0.75f;
+	float knob_w = knob_h; // Keep 1:1 square ratio
+
+	float center_y     = y + (h * 0.5f);
+	float inner_top    = center_y - (knob_h * 0.5f);
+	float inner_bottom = center_y + (knob_h * 0.5f);
+
+	float travel = (track_right - track_left) - knob_w;	
     if (travel < 1.0f) travel = 1.0f;
 
     // saved_rect.x = knob position as 0..1 along the track (survives panel moves)
@@ -551,35 +601,54 @@ s64 ui_push_slider(const char* tag, Vec2f position, Vec2f size, Color color, Vec
     Vec4f knob_rect = { knob_left, inner_top, knob_left + knob_w, inner_bottom };
     bool mouse_in = is_mouse_in_rect(knob_rect);
 
-    u16* state_flags = loaded_state.state_flags;
+    u32* state_flags = loaded_state.state_flags;
 
-    if (ui_manager.events.mouse_click)
-    {
-        if (mouse_in)
+
+	if(!auto_play)
+	{
+		if (ui_manager.events.mouse_click)
 		{
-            (*state_flags) |= UI_SLIDER_SLIDING_FLAG;
+			if (mouse_in)
+			{
+				(*state_flags) |= UI_SLIDER_SLIDING_FLAG;
+			}
+		}else{
+
+			(*state_flags) &= ~UI_SLIDER_SLIDING_FLAG;
+
 		}
-	}else{
-
-        (*state_flags) &= ~UI_SLIDER_SLIDING_FLAG;
-
 	}
+    
 
 
 	
 
 
 
-    
+	//static float test_val = saved->x;
+	//test_val += 0.01f;
 
-    if ((*state_flags) & UI_SLIDER_SLIDING_FLAG)
+    if ((*state_flags) & UI_SLIDER_SLIDING_FLAG && !auto_play)
     {
         float t = (ui_manager.events.mouse_pos.x - (knob_w * 0.5f) - track_left) / travel;
         if (t < 0.0f) t = 0.0f;
         if (t > 1.0f) t = 1.0f;
         saved->x = t;
         knob_left = track_left + t * travel;
-    }
+    }else if(auto_play){
+		float lerp_speed = 0.0003f;
+		ui_manager.events.knob_current_travel_time += my_lerp(saved->x, travel, (*ui_manager.events.delta_time), lerp_speed);
+		float t = ui_manager.events.knob_current_travel_time;
+        if (t < 0.0f) t = 0.0f;
+        if (t >= 1.0f) 
+		{
+			t = 0.0f;
+			ui_manager.events.knob_current_travel_time = 0.0f;
+		}
+        saved->x = t;
+        knob_left = track_left + t * travel;
+
+	}
 
     ui.slider.slide_rect[INNER_RECT].x = knob_left;
     ui.slider.slide_rect[INNER_RECT].y = inner_top;
@@ -595,19 +664,44 @@ s64 ui_push_slider(const char* tag, Vec2f position, Vec2f size, Color color, Vec
     push_rect(
         ui.slider.slide_rect[BORDER_RECT].x, ui.slider.slide_rect[BORDER_RECT].y,
         ui.slider.slide_rect[BORDER_RECT].w, ui.slider.slide_rect[BORDER_RECT].h,
-        ui.slider.slide_color[BORDER_RECT], border_size
+        ui.slider.slide_color[BORDER_RECT], border_size, 0.0f, NOT_CIRCLE_FLAG
     );
 
     push_rect(
         ui.slider.slide_rect[INNER_RECT].x, ui.slider.slide_rect[INNER_RECT].y,
         ui.slider.slide_rect[INNER_RECT].w, ui.slider.slide_rect[INNER_RECT].h,
-        ui.slider.slide_color[INNER_RECT], inner_size
+        ui.slider.slide_color[INNER_RECT], inner_size, 0.5f, IS_CIRCLE_FLAG
     ); 
 
     ui_manager.elements[ui_manager.element_count] = ui;
     ui_manager.element_count++;
     current_val = ranges.x + (s64)((float)(ranges.y - ranges.x) * saved->x + 0.5f);
 
+	if(current_val != (*new_val) && !auto_play)
+	{
+		float lerp_speed = 0.0003f;
+		if((*new_val) < 0)
+			(*new_val) = 0;
+	
+		if(current_val > (*new_val))
+			ui_manager.events.knob_current_travel_time -= my_lerp(saved->x, travel, (*ui_manager.events.delta_time), lerp_speed);
+		if(current_val < (*new_val))
+			ui_manager.events.knob_current_travel_time += my_lerp(saved->x, travel, (*ui_manager.events.delta_time), lerp_speed);
+
+
+		float t = ui_manager.events.knob_current_travel_time;
+        if (t < 0.0f) t = 0.0f;
+        if (t >= 1.0f) 
+		{
+			t = 0.0f;
+			ui_manager.events.knob_current_travel_time = 0.0f;
+		}
+        saved->x = t;
+        knob_left = track_left + t * travel;
+		*new_val = ranges.x + (s64)((float)(ranges.y - ranges.x) * saved->x + 0.5f);
+
+		current_val = *new_val;
+	}
     return current_val;
 }
 
@@ -636,6 +730,7 @@ void ui_push_text(const char* text, Vec2f position, f32 scale, Color color, u32 
 
     s32 parent_idx = -1;
 	bool parent_is_slider = false;
+	bool parent_is_button = false;
 	u32 current_sub_text_count = 0;
     if (ui_manager.element_count > 0)
     {
@@ -655,7 +750,7 @@ void ui_push_text(const char* text, Vec2f position, f32 scale, Color color, u32 
 			parent_idx = last_idx;
 			parent_is_slider = true;
 			current_sub_text_count = ui_manager.elements[parent_idx].slider.sub_text_count;
-			fprintf(stderr, "Slider is the parent of this text\n");
+		//	fprintf(stderr, "Slider is the parent of this text\n");
 			if(ui_manager.elements[parent_idx].slider.slider_flags & UI_SLIDER_BOTTOM_SUBTEXT_FLAG)
 			{
 				position.x += ui_manager.elements[parent_idx].slider.slide_rect[BORDER_RECT].x + (rect_size.x * current_sub_text_count);
@@ -665,13 +760,20 @@ void ui_push_text(const char* text, Vec2f position, f32 scale, Color color, u32 
 			++ui_manager.elements[parent_idx].slider.sub_text_count;
 
 		}else if(ui_manager.elements[last_idx].type == UI_BUTTON){
-			position.x += ui_manager.elements[parent_idx].button.rect[INNER_RECT].x + text_padding.x;
-			position.y += ui_manager.elements[parent_idx].button.rect[INNER_RECT].y + text_padding.y;
-			
-		}
 
-    }
-	if(!parent_is_slider)
+			parent_idx = last_idx;
+			parent_is_button = true;
+			position.x += ui_manager.elements[parent_idx].button.rect[INNER_RECT].x;
+			position.y += ui_manager.elements[parent_idx].button.rect[INNER_RECT].y;
+			
+		}else if(ui_manager.elements[last_idx].type == UI_TOGGLE){
+
+			parent_idx = last_idx;
+			position.x += ui_manager.elements[parent_idx].toggle.rect[BORDER_RECT].x;
+			position.y += ui_manager.elements[parent_idx].toggle.rect[BORDER_RECT].y;
+		}
+	}
+	if(!parent_is_slider && !parent_is_button )
 	{
 		if(ui_manager.row_data.row_alignment == UI_ALIGNMENT_AUTO || ui_manager.row_data.row_alignment == UI_ALIGNMENT_LEFT)
 		{
@@ -721,7 +823,7 @@ void ui_push_text(const char* text, Vec2f position, f32 scale, Color color, u32 
 		 push_rect(
 			ui.text.text_rect.x, ui.text.text_rect.y,
 			ui.text.text_rect.w, ui.text.text_rect.h,
-			ui.text.text_rect_color, size
+			ui.text.text_rect_color, size, 0.0f, NOT_CIRCLE_FLAG
 		 );
 
 	}
@@ -753,6 +855,187 @@ void ui_text_end()
 
 
 }
+
+
+
+void ui_push_toggle(const char* tag, Vec2f position, Vec2f size, Color inner_color, Color outer_color, bool* state,  u32 flags, float border_thickness, 
+					const String16 labels[2], Color text_colors[2])
+{
+	s32 parent_idx = -1;
+	if (ui_manager.element_count > 0)
+    {
+        s32 last_idx = ui_manager.element_count - 1;
+        if (ui_manager.elements[last_idx].type == UI_PANEL)
+        {
+            parent_idx = last_idx;
+            position.x += ui_manager.elements[parent_idx].panel.rect[INNER_RECT].x;
+            position.y += ui_manager.elements[parent_idx].panel.rect[INNER_RECT].y;
+        }else if(ui_manager.elements[last_idx].type == UI_CONTAINER)
+		{
+			parent_idx = last_idx;
+            position.x += ui_manager.elements[parent_idx].container.rect[INNER_RECT].x;
+            position.y += ui_manager.elements[parent_idx].container.rect[INNER_RECT].y;
+		}
+    }
+
+
+	Ui_Element ui;
+	ui.type = UI_TOGGLE;
+	ui.parent_idx = parent_idx; // Its immediate parent
+	ui.toggle.toggle_flags |= flags;
+	
+	Ui_State_View loaded_state = ui_get_or_set_state(tag);
+
+	if((*loaded_state.state_flags) & UI_NIL_FLAG)
+	{
+		*loaded_state.state_flags |= (*state == true) ? UI_TOGGLE_SWITCHED_ON_FLAG : UI_TOGGLE_SWITCHED_OFF_FLAG;
+	}
+
+	float x = position.x;
+    float y = position.y;
+    float w = size.x;
+    float h = size.y;
+	
+
+	if(ui_manager.row_data.row_alignment == UI_ALIGNMENT_AUTO || ui_manager.row_data.row_alignment == UI_ALIGNMENT_LEFT)
+	{
+		
+		x = ui_manager.row_data.position.x + ((ui_manager.row_data.item_count * w) + (ui_manager.row_data.item_count * ui_manager.row_data.current_row_item_margin));
+		y = ui_manager.row_data.position.y;
+		ui_manager.row_data.item_count++;
+		
+	}else if(ui_manager.row_data.row_alignment == UI_ALIGNMENT_CENTER)
+	{
+		x = (ui_manager.row_data.position.x + ((ui_manager.row_data.size.x * 0.5f) - w) + ((ui_manager.row_data.item_count * w) + (ui_manager.row_data.item_count * ui_manager.row_data.current_row_item_margin))) + ui_manager.row_data.current_row_item_margin;
+		y = ui_manager.row_data.position.y;
+		ui_manager.row_data.item_count++;
+	}else if(ui_manager.row_data.row_alignment == UI_ALIGNMENT_RIGHT)
+	{
+		x = ((ui_manager.row_data.size.x - w) - ((ui_manager.row_data.item_count * w) + (ui_manager.row_data.item_count * ui_manager.row_data.current_row_item_margin))) + ui_manager.row_data.current_row_item_margin;
+		y = ui_manager.row_data.position.y;
+		ui_manager.row_data.item_count++;
+	}
+
+
+	ui.toggle.rect[BORDER_RECT].x = x;
+	ui.toggle.rect[BORDER_RECT].y = y;
+	ui.toggle.rect[BORDER_RECT].w = x + w; 
+	ui.toggle.rect[BORDER_RECT].h = y + h; 
+	ui.toggle.color[BORDER_RECT] = outer_color;
+
+	
+	ui.toggle.color[INNER_RECT] = inner_color;
+		
+	float inner_left = x + border_thickness;
+	float inner_right = (x + w) - border_thickness;
+	float handle_width = (inner_right - inner_left) * 0.5f;
+
+
+
+	if ((*loaded_state.state_flags) & UI_TOGGLE_SWITCHED_ON_FLAG)
+	{
+	// ON: Handle sits on the left side of the track
+		ui.toggle.rect[INNER_RECT].x = inner_left;
+		ui.toggle.rect[INNER_RECT].w = inner_left + handle_width; // Right vertex
+	}
+	else if ((*loaded_state.state_flags) & UI_TOGGLE_SWITCHED_OFF_FLAG)
+	{
+	// OFF: Handle sits on the right side of the track
+		ui.toggle.rect[INNER_RECT].x = inner_right - handle_width; // Left vertex
+		ui.toggle.rect[INNER_RECT].w = inner_right;               // Right vertex
+	}
+	ui.toggle.rect[INNER_RECT].y = y + border_thickness;
+	ui.toggle.rect[INNER_RECT].h = (y + h) - border_thickness; 
+
+	glm::vec3 border_size = glm::vec3(w, h, 0.0f);
+    glm::vec3 inner_size  = glm::vec3(w - (border_thickness * 2.0f), h - (border_thickness * 2.0f), 0.0f);
+
+	 push_rect(
+        ui.toggle.rect[BORDER_RECT].x, ui.toggle.rect[BORDER_RECT].y,
+        ui.toggle.rect[BORDER_RECT].w, ui.toggle.rect[BORDER_RECT].h,
+        ui.toggle.color[BORDER_RECT], border_size, 0.0, NOT_CIRCLE_FLAG
+    );
+
+    push_rect(
+        ui.toggle.rect[INNER_RECT].x, ui.toggle.rect[INNER_RECT].y,
+        ui.toggle.rect[INNER_RECT].w, ui.toggle.rect[INNER_RECT].h,
+        ui.toggle.color[INNER_RECT], inner_size, 0.0, NOT_CIRCLE_FLAG
+    ); 
+	bool toggle_button_state = *state;
+	
+
+
+	ui_manager.elements[ui_manager.element_count] = ui;
+    ui_manager.element_count++;
+
+
+	//Render text
+	if(flags & UI_TOGGLE_LABLED_FLAG)
+	{
+		Color toggled_color = text_colors[0];
+		Color untoggled_color = text_colors[1];
+
+		if(toggle_button_state)
+		{
+			ui_push_text((const char*)labels[0].string_data, (Vec2f){6.0f,3.0f}, 0.8f, toggled_color, UI_NIL_FLAG);
+			ui_text_end();
+			ui_push_text((const char*)labels[1].string_data, (Vec2f){handle_width + 3.0f,3.0f}, 0.8f, untoggled_color, UI_NIL_FLAG);
+			ui_text_end();
+
+		}else{
+			ui_push_text((const char*)labels[0].string_data, (Vec2f){6.0f,3.0f}, 0.8f, untoggled_color, UI_NIL_FLAG);
+			ui_text_end();
+			ui_push_text((const char*)labels[1].string_data, (Vec2f){handle_width + 3.0f,3.0f}, 0.8f, toggled_color, UI_NIL_FLAG);
+			ui_text_end();
+
+
+		
+			
+		}
+	}
+	if (is_mouse_in_rect(ui.toggle.rect[INNER_RECT]))
+	{
+		if (ui_manager.events.mouse_click)
+		{
+			*loaded_state.state_flags |= UI_PRESSED_FLAG;
+			*loaded_state.state_flags &= ~UI_RELEASED_FLAG;
+
+			if (((*loaded_state.state_flags) & UI_TOGGLE_SWITCHED_ON_FLAG) && toggle_button_state)
+			{
+				*loaded_state.state_flags &= ~UI_TOGGLE_SWITCHED_ON_FLAG;
+				*loaded_state.state_flags |= UI_TOGGLE_SWITCHED_OFF_FLAG;
+			}
+			else
+			{
+				*loaded_state.state_flags &= ~UI_TOGGLE_SWITCHED_OFF_FLAG;
+				*loaded_state.state_flags |= UI_TOGGLE_SWITCHED_ON_FLAG;
+			}
+
+			*state = !(*state);
+		}
+		else
+		{
+			*loaded_state.state_flags &= ~UI_PRESSED_FLAG;
+			*loaded_state.state_flags |= UI_RELEASED_FLAG;
+		}
+	}
+
+
+
+}
+
+void ui_toggle_end()
+{
+	s64 idx = ui_manager.element_count - 1;
+	if(ui_manager.elements[idx].type != UI_TOGGLE
+	 || ui_manager.elements[idx].type == UI_NIL)
+		return;
+
+	ui_manager.element_count--;
+
+
+}
+
 
 
 void ui_container_init(const char* name, Vec2f position, Vec2f size, Color color, Color border_color, float border_thickness, u32 flags)
@@ -839,7 +1122,7 @@ void ui_container_init(const char* name, Vec2f position, Vec2f size, Color color
    	push_rect(
         ui.container.rect[BORDER_RECT].x, ui.container.rect[BORDER_RECT].y, 
         ui.container.rect[BORDER_RECT].w, ui.container.rect[BORDER_RECT].h, 
-        ui.container.color[BORDER_RECT], border_size
+        ui.container.color[BORDER_RECT], border_size, 0.0, NOT_CIRCLE_FLAG
     ); 
 
 
@@ -847,7 +1130,7 @@ void ui_container_init(const char* name, Vec2f position, Vec2f size, Color color
 	push_rect(
 		ui.container.rect[INNER_RECT].x, ui.container.rect[INNER_RECT].y, 
 		ui.container.rect[INNER_RECT].w, ui.container.rect[INNER_RECT].h, 
-		ui.container.color[INNER_RECT], inner_size
+		ui.container.color[INNER_RECT], inner_size, 0.0, NOT_CIRCLE_FLAG
 	); 
 
 
@@ -883,6 +1166,93 @@ void ui_container_end()
 
 
 
+void ui_push_icon(Texture* texture, Vec4f texture_rect, Vec2f position, float scale, u32 flags, Color color)
+{
+	s32 parent_idx = -1;
+	bool parent_is_button = false;
+	if (ui_manager.element_count > 0)
+    {
+        s32 last_idx = ui_manager.element_count - 1;
+        if (ui_manager.elements[last_idx].type == UI_PANEL)
+        {
+            parent_idx = last_idx;
+            position.x += ui_manager.elements[parent_idx].panel.rect[INNER_RECT].x;
+            position.y += ui_manager.elements[parent_idx].panel.rect[INNER_RECT].y;
+        }else if(ui_manager.elements[last_idx].type == UI_BUTTON){
+
+			parent_idx = last_idx;
+			parent_is_button = true;
+			position.x += ui_manager.elements[parent_idx].button.rect[INNER_RECT].x;
+			position.y += ui_manager.elements[parent_idx].button.rect[INNER_RECT].y;
+		}else if(ui_manager.elements[last_idx].type == UI_CONTAINER)
+		{
+			parent_idx = last_idx;
+            position.x += ui_manager.elements[parent_idx].container.rect[INNER_RECT].x;
+            position.y += ui_manager.elements[parent_idx].container.rect[INNER_RECT].y;
+
+
+		}
+		
+	}
+	Ui_Element ui{};
+	ui.parent_idx = parent_idx;
+	ui.type = UI_ICON;
+	ui.icon.position = position;
+
+
+	ui.icon.rect.x = position.x;
+	ui.icon.rect.y = position.y;
+	ui.icon.rect.w = position.x + (texture_rect.w * scale);
+	ui.icon.rect.h = position.y + (texture_rect.h * scale);
+
+
+
+	ui.icon.texture_rect.x = texture_rect.x / texture->width;
+	ui.icon.texture_rect.y = texture_rect.y / texture->height;
+	ui.icon.texture_rect.w = (texture_rect.x + texture_rect.w) / texture->width;
+	ui.icon.texture_rect.h = (texture_rect.y + texture_rect.h) / texture->height;
+
+
+
+	ui.icon.texture = *texture;
+
+    glm::vec3 size = glm::vec3(scale, scale, 0.0f);
+	push_text_rect(ui.icon.rect.x, ui.icon.rect.y, ui.icon.rect.w, ui.icon.rect.h, 
+				ui.icon.texture_rect.x, ui.icon.texture_rect.y, ui.icon.texture_rect.w, ui.icon.texture_rect.h, color,size, 0.0f, NOT_CIRCLE_FLAG);
+
+	ui_manager.elements[ui_manager.element_count] = ui;
+    ui_manager.element_count++;
+
+
+	ui_manager.icon_buffer[ui_manager.icon_count] = ui.icon;
+    ui_manager.icon_count++;
+
+
+
+
+
+}
+
+
+
+
+void ui_icon_end()
+{
+	s64 idx = ui_manager.element_count - 1;
+	if(ui_manager.elements[idx].type != UI_ICON
+	 || ui_manager.elements[idx].type == UI_NIL)
+		return;
+	
+
+	//ui_manager.row_count = 0;
+	ui_manager.element_count--;
+
+
+}
+
+
+
+
 
 void ui_render()
 {
@@ -902,10 +1272,50 @@ void ui_render()
         use(&ui_manager.graphics.ui_shader);
         set_matrix4(&ui_manager.graphics.ui_shader, "projection",
                     ui_manager.graphics.projection);
+		set_int(&ui_manager.graphics.ui_shader, "is_texture",
+                0);
+
+
+		/*set_vec2f(&ui_manager.graphics.ui_shader, "u_resolution",
+                    (glm::vec2){(float)(*ui_manager.window_width), (float)(*ui_manager.window_height)});*/
+
+
 
         glDrawArrays(GL_TRIANGLES, 0, (GLsizei)ui_manager.vertex_count);
         glBindVertexArray(0);
     }
+	if(ui_manager.icon_vertex_count > 0)
+	{
+		glBindVertexArray(ui_manager.graphics.quad_vao);
+        glBindBuffer(GL_ARRAY_BUFFER, ui_manager.graphics.quad_vbo);
+        glBufferSubData(GL_ARRAY_BUFFER, 0,
+                        ui_manager.icon_vertex_count * sizeof(Vertex),
+                        ui_manager.icon_vertex_buffer);
+
+        use(&ui_manager.graphics.ui_shader);
+		set_matrix4(&ui_manager.graphics.ui_shader, "projection",
+                    ui_manager.graphics.projection);
+	/*	set_int(&ui_manager.graphics.ui_shader, "u_texture",
+                0);*/
+		set_int(&ui_manager.graphics.ui_shader, "is_texture",
+                1);
+
+		glActiveTexture(GL_TEXTURE0);
+		for(u64 idx = 0; idx < ui_manager.icon_count; ++idx)
+		{
+			glBindTexture(GL_TEXTURE_2D, ui_manager.icon_buffer[idx].texture.texture_id);
+			glDrawArrays(GL_TRIANGLES, idx * 6, 6);
+		}
+
+		glBindVertexArray(0);
+
+		/*set_vec2f(&ui_manager.graphics.ui_shader, "u_resolution",
+                    (glm::vec2){(float)(*ui_manager.window_width), (float)(*ui_manager.window_height)});*/
+
+
+
+
+	}
 
     for (u64 idx = 0; idx < ui_manager.text_count; ++idx)
     {
@@ -925,8 +1335,10 @@ void ui_render()
     ui_manager.element_count = 0;
 	ui_manager.panel_count = 0;
 	ui_manager.row_count = 0;
-
+	ui_manager.icon_count = 0;
+	ui_manager.icon_vertex_count = 0;
 	ui_manager.current_panel_idx = 0;
+	ui_manager.row_data.item_count = 0;
 }
 
 

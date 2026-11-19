@@ -2,7 +2,8 @@
 #include "../utils.h"
 #include "Object.hpp"
 #include "graphics.hpp"
-
+#include <corecrt_math_defines.h>
+#include <math.h>
 
 
 #define UI_COLOR_BLACK			 (Color){ 0.0,  0.0,  0.0,  1.0 }
@@ -43,6 +44,29 @@
 
 #define UI_COLOR_SUB_TEXT (Color){0.3098f, 0.4196f, 0.5020f, 1.0f}
 #define UI_COLOR_CHANGE_TEXT (Color){0.1137f, 0.4353f, 0.6471f, 1.0f}
+
+
+
+
+
+#define UI_COLOR_LOWEST_TIDE  (Color){0.955f, 0.905f, 0.750f, 1.0f}
+#define UI_COLOR_HIGHEST_TIDE (Color){0.840f, 0.900f, 0.955f, 1.0f}
+
+
+#define UI_COLOR_DIFFERENT_DAY_BUTTON (Color){0.835f, 0.439f, 0.145f, 1.0f}
+
+#define UI_COLOR_DIFFERENT_DAY_BUTTON_SHADOW (Color){0.659f, 0.325f, 0.082f, 1.0f}
+#define UI_COLOR_CHANGE_BUTTON        (Color){0.827f, 0.957f, 0.949f, 1.0f} // #D3F4F2
+#define UI_COLOR_RIVER_TEAL        (Color){0.059f, 0.478f, 0.522f, 1.0f} // #0F7A85
+
+
+#define UI_ICON_PLAY_RECT (Vec4f){128, 0, 64, 64}
+#define UI_ICON_PAUSE_RECT (Vec4f){192, 0, 64, 64}
+#define UI_ICON_FORWARD_RECT (Vec4f){64, 0, 64, 64}
+#define UI_ICON_BACKWARD_RECT (Vec4f){0, 0, 64, 64}
+#define UI_ICON_CALENDAR_RECT (Vec4f){0, 64, 64, 64}
+#define UI_ICON_DOT_RECT (Vec4f){64,64,64,64}
+
 enum Ui_Type
 {
 	UI_NIL = 0,
@@ -54,6 +78,7 @@ enum Ui_Type
 	UI_LIST,
 	UI_BORDER,
 	UI_TEXT,
+	UI_ICON, 
 };
 
 
@@ -79,7 +104,10 @@ enum Ui_Flags
 	UI_SLIDER_SLIDING_FLAG			= (1 << 14),
 	UI_SLIDER_BOTTOM_SUBTEXT_FLAG	= (1 << 15),
 	UI_TEXT_INCLUDE_RECT_FLAG		= (1 << 16),
-	UI_BUTTON_BORDER_SHADOWED_FLAG	= (1 << 17)
+	UI_BUTTON_BORDER_SHADOWED_FLAG	= (1 << 17),
+	UI_TOGGLE_LABLED_FLAG			= (1 << 18),
+	UI_TOGGLE_SWITCHED_ON_FLAG		= (1 << 19),
+	UI_TOGGLE_SWITCHED_OFF_FLAG		= (1 << 20),
 
 };
 
@@ -132,7 +160,15 @@ struct Ui_Container
 };
 
 
-
+struct Ui_Toggle
+{
+	String16 labels[2];
+	Vec4f rect[2]; //Inner rect (The handle rect that shifts position based on toggle), outer rect/track (where the hadle rect is going to slide against)
+	Color color[2];
+	const char* toggle_name;
+	u32 toggle_flags;
+	
+};
 
 struct Ui_Text
 {
@@ -143,6 +179,16 @@ struct Ui_Text
 	const char* text;
 	f32 scale;
 	u32 text_flags;
+};
+
+
+struct Ui_Icon
+{
+	Vec4f rect;
+	Vec4f texture_rect;
+	Vec2f position;
+	Texture texture;
+
 };
 
 
@@ -162,11 +208,13 @@ struct Ui_Element
 
 	union{
 		
+		Ui_Toggle toggle;
 		Ui_Panel panel;
 		Ui_Container container;
 		Ui_Slider slider;
 		Ui_Button button;
 		Ui_Text text;
+		Ui_Icon icon;
 	};
 
 	Ui_Alignment alignment;
@@ -185,7 +233,7 @@ struct Ui_States
 
 	//s32 state_idx[MAX_ELEMENTS];
 	char name[MAX_ELEMENTS][64];
-	u16 state_flags[MAX_ELEMENTS];
+	u32 state_flags[MAX_ELEMENTS];
 	Vec4f saved_rect[MAX_ELEMENTS];
 	u32 state_count;
 
@@ -194,7 +242,7 @@ struct Ui_States
 
 struct Ui_State_View
 {
-	u16* state_flags;
+	u32* state_flags;
 	Vec4f* saved_rect;
 
 };
@@ -206,6 +254,8 @@ struct Ui_Event
 	Ui_States state;
 	Vec2f mouse_pos;
 	s32 selected_ui_element;
+	float* delta_time;
+	float knob_current_travel_time;
 	bool mouse_click;
 
 };
@@ -227,7 +277,9 @@ struct Ui_Manager
 {
 	Ui_Element elements[MAX_ELEMENTS];
 //	Ui_Element free_elements[MAX_ELEMENTS];
+	Ui_Icon icon_buffer[MAX_ELEMENTS];
 	Vertex vertex_buffer[MAX_VERTICES];
+	Vertex icon_vertex_buffer[MAX_VERTICES];
 	Ui_Text text[MAX_ELEMENTS];
 	s32 parent_stack[MAX_ELEMENTS];
 	Font_Renderer text_renderer;
@@ -236,6 +288,8 @@ struct Ui_Manager
 	Row_Data row_data;
 	u32 row_count;
 	u32 vertex_count;
+	u32 icon_vertex_count;
+	u32 icon_count;
 	u32 panel_count;
 	u32 text_count;
 	u32 element_count;
@@ -255,7 +309,20 @@ struct Ui_Manager
 
 extern Ui_Manager ui_manager;
 
-void ui_manager_init(u32* window_width, u32* window_height);
+
+//NOTE: (Dylan) This is a true smooth lerp solution, this is framerate independent meaning that it will look the same no matter the difference in time between frames
+//This solution is better than the naive approach
+//Credited to gingerBills talk on tools of the trade
+
+Internal float my_lerp(float a, float b, float t, float speed)
+{
+
+	//NOTE: M_E is eulers number
+	return (b - a) * ( 1 - pow(M_E, (-speed * t)));
+}
+
+
+void ui_manager_init(u32* window_width, u32* window_height, float* delta_time);
 void ui_init_panel(const char* name,  Vec2f position, Vec2f size, float border_thickness = 10.0f, Color color = UI_COLOR_GRAY, u32 flags = UI_PANEL_STATIC_FLAG, Color border_color = UI_COLOR_GRAY);
 void ui_panel_end();
 
@@ -265,14 +332,21 @@ void ui_row_end();
 void ui_row_set_item_margin(float item_margin);
 bool ui_push_button(const char* tag, Vec2f position, Vec2f size, Color inner_color, Color outer_color, u32 flags, float border_thickness = 0.0f);
 void ui_button_end();
-s64 ui_push_slider(const char* tag, Vec2f position, Vec2f size, Color color, Vec2i ranges, u32 flags = UI_SLIDER_AT_START_FLAG);
+s64 ui_push_slider(const char* tag, Vec2f position, Vec2f size, Color color, Vec2i ranges, bool auto_play, s64* new_val,u32 flags = UI_SLIDER_AT_START_FLAG);
 void ui_slider_end();
 void ui_push_text(const char* text, Vec2f position, f32 scale, Color color, u32 flags = UI_NIL_FLAG,Vec2f rect_size = {0}, Vec2f text_padding = {0}, Color rect_color = UI_COLOR_GRAY);
 void ui_text_end();
 
 
+
+void ui_push_toggle(const char* tag, Vec2f position, Vec2f size, Color inner_color, Color outer_color, bool* state,  u32 flags, float border_thickness, const String16 labels[2], Color text_colors[2]);
+void ui_toggle_end();
 void ui_container_init(const char* name, Vec2f position, Vec2f size, Color color, Color border_color, float border_thickness, u32 flags);
 void ui_container_end();
+
+
+void ui_push_icon(Texture* texture, Vec4f texture_rect, Vec2f postion, float scale, u32 flags, Color color = UI_COLOR_WHITE);
+void ui_icon_end();
 
 void ui_render();
 void ui_flush();

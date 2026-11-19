@@ -49,3 +49,8 @@ bool platform_event_mouse_movement(Platform* platform);
 void platform_event_end(Platform* platform);
 
 Language_ID_Type platform_get_language();
+
+String16 platform_get_time(Arena* arena);
+
+float platform_get_delta_time(Platform* platform);
+float platform_get_fps(Platform* platform);

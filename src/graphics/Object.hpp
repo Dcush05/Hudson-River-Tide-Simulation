@@ -21,7 +21,8 @@ struct Vertex
     glm::vec3 size{1.0f};
     glm::vec3 rotation{0.0f};
     glm::vec2 tex_coords{0.0f};
-	u32 is_water_vertex;
+	u32 flags;
+	float radius;
 };
 struct Vertex_Container
 {
@@ -56,6 +57,28 @@ inline void vertex_container_push(Vertex_Container* container, Vertex* v)
         (unsigned long long)container->capacity,
         sizeof(Vertex), alignof(Vertex));*/
 }
+
+
+enum Texture_Type
+{
+	TEXTURE_NIL,
+	TEXTURE_2D,
+};
+
+
+
+struct Texture
+{
+	String8 path;
+	GLuint texture_id;
+	Texture_Type type;
+	u32 width, height, channel_count;
+
+};
+
+
+Texture texture_init(const char* path, Texture_Type type);
+void generate(Texture* texture);
 
 struct Mesh
 {

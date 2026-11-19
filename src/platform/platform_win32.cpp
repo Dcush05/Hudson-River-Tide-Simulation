@@ -2,6 +2,7 @@
 #include "platform_events.h"
 #include "platform_language.h"
 #include <consoleapi.h>
+#include <profileapi.h>
 #include <winerror.h>
 #include <winnls.h>
 #include <winnt.h>
@@ -11,7 +12,6 @@
 #include <windowsx.h> 
 #include <cassert>
 #include <curl/curl.h>
-#include <stdexcept>
 #include "platform_language.h"
 extern global_win32_event_state global_events;
 LRESULT CALLBACK WindowProc(HWND hwnd, UINT u_msg, WPARAM w_param, LPARAM l_param)
@@ -289,6 +289,13 @@ void window_initialize_win32(Window_Win32* window, const char* window_name, uint
 	window->client_width  = (float)(client_rect.right - client_rect.left);
 	window->client_height = (float)(client_rect.bottom - client_rect.top);
 
+	window->delta_time = 0.0f;
+	window->frame_count = 0;
+	window->fps_timer = 0.0f;
+	window->fps = 0.0f;
+	QueryPerformanceFrequency(&window->frequency);
+	QueryPerformanceCounter(&window->start_time);
+
 	
 
 	
@@ -326,6 +333,18 @@ void window_start(Window_Win32* window)
 }
 void window_end(Window_Win32* window)
 {
+	
+	QueryPerformanceCounter(&window->end_time);
+	window->delta_time = ((float)(window->end_time.QuadPart - window->start_time.QuadPart) / window->frequency.QuadPart);
+	window->start_time = window->end_time;
+	window->frame_count++;
+	window->fps_timer += window->delta_time;
+	if(window->fps_timer >= 1.0)
+	{
+		window->fps = window->frame_count;
+		window->frame_count = 0;
+		window->fps_timer -= 1.0f;
+	}
 	SwapBuffers(window->device_context);
 }
 void window_destroy(Window_Win32* window)
@@ -669,3 +688,26 @@ Language_ID_Type platform_win32_get_language()
 	temp_arena_scratch_end(scratch);
 	return language_id;
 }
+
+
+
+String16 platform_win32_get_time(Arena* arena)
+{
+	SYSTEMTIME lt;
+    GetLocalTime(&lt);
+	
+	String16 time = string16_lit_fmt(arena, "[%d:%d]", lt.wHour, lt.wMinute);
+	return time;
+}
+
+
+float platform_win32_get_delta_time(Platform_Win32* platform)
+{
+	return platform->platform_window.delta_time;
+}
+float platform_win32_get_fps(Platform_Win32* platform)
+{
+	return platform->platform_window.fps;
+}
+
+

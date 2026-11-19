@@ -51,11 +51,19 @@ struct Window_Win32
 {
 
 	std::string window_name;
+	LARGE_INTEGER start_time;
+	LARGE_INTEGER end_time;
+	LARGE_INTEGER frequency;
+//		QueryPerformanceCounter(&start);
 	Window_Handle window_handle;
 	GL_Context_Handle gl_context;
 	Device_Context device_context;
 	uint32_t x,y,width,height;
 	uint32_t client_width, client_height;
+	float delta_time;
+	s32 frame_count;
+	float fps;
+	float fps_timer;
 	bool is_window_open;
 	bool enable_vsync;
 };
@@ -106,9 +114,16 @@ struct Platform_Win32
 };
 
 
+
+float platform_win32_get_delta_time(Platform_Win32* platform);
+float platform_win32_get_fps(Platform_Win32* platform);
+
 bool platform_win32_have_received_connection(Platform_Win32* platform);
 void make_network_request(String8* url, std::string* response);
+
 Language_ID_Type platform_win32_get_language();
+
+String16 platform_win32_get_time(Arena* arena);
 
 
 
