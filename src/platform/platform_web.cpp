@@ -376,16 +376,14 @@ void make_network_request(String8* url, std::string* response)
     emscripten_fetch_attr_init(&attr);
     strcpy(attr.requestMethod, "GET");
     attr.attributes = EMSCRIPTEN_FETCH_LOAD_TO_MEMORY;   // required, or fetch->data is null
+    attr.timeoutMS = 10000;
     attr.onsuccess  = on_fetch_success;
     attr.onerror    = on_fetch_failure;
     attr.userData   = &ctx;                              // ctx outlives the request: we wait below
-    emscripten_fetch(&attr, u.c_str());
-
-    // block until a callback fires (10 s timeout)
-    for (int i = 0; !ctx.done && i < 1000; i++)
+    if (!emscripten_fetch(&attr, u.c_str()))
+        return;
+    while (!ctx.done)
         emscripten_sleep(10);
-
-    if (!ctx.done) fprintf(stderr, "Fetch timed out: %s\n", u.c_str());
 
 
 

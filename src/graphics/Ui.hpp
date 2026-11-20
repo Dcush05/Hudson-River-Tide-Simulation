@@ -255,10 +255,12 @@ struct Ui_Event
 {
 	Ui_States state;
 	Vec2f mouse_pos;
+	Vec2f press_pos;
 	s32 selected_ui_element;
 	float* delta_time;
 	float knob_current_travel_time;
 	bool mouse_click;
+	bool mouse_pressed;
 
 };
 

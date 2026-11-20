@@ -5,83 +5,17 @@
 
 
 
-#define UI_STARTER_WIDTH 100
-
-
-//TODO: Implement live vs static calculations at some point
-String16 test[MAX_TIMESTAMP_STR_COUNT] = {[0] = STR16_LIT("12am"),[1] = STR16_LIT("6am"),[2] = STR16_LIT("12pm"),[3] = STR16_LIT("6pm"), [4] = STR16_LIT("12am") };
-
-Screen screen_create(Arena* arena, Station_Tag tag, bool is_live)
+static Screen screen_create(Arena* arena, Station_Tag tag)
 {
-	Screen new_screen{};
-	
-	new_screen.object = object_init();;
-	object_generate_from_file(arena,&new_screen.object, (char*)tag.model_path.string_data);
-
-	new_screen.tag = tag;
-
-	new_screen.initial_height = 0.25;
-	if(is_live)
-	{
-		if(tag.is_live)
-		{
-			new_screen.station = noaa::get_water_levels(arena, (char*)tag.id.string_data, "today");
-			new_screen.limit_water_levels = new_screen.station.water_levels.count - 1;
-			new_screen.current_water_level_idx = new_screen.station.water_levels.count - 1;
-
-			if(!new_screen.station.water_levels.levels[new_screen.station.water_levels.count - 1].value)
-			{
-				fprintf(stderr, "Failed to retrieve height value data from station...defaulting\n");
-			}else {
-			//	new_screen.initial_height = new_screen.station.levels[new_screen.current_water_level_idx].value.value();
-				//
-				new_screen.initial_height = new_screen.station.water_levels.levels[new_screen.current_water_level_idx].value;
-			}
-		}
-
-	}
-	new_screen.current_height = new_screen.initial_height;
-
-
-
-	//NOTE: This is only for our demo, we should want a better implementation in future versions of this application
-	if(tag.is_live)
-	{
-		if(new_screen.station.water_levels.count >= 5)
-		{
-			for(u64 idx = 0; idx < new_screen.station.water_levels.count; ++idx)
-			{
-				u32 val = idx;
-				if(val % 60 == 0)
-				{
-					new_screen.timestamp_manager.timestamp_str[new_screen.timestamp_manager.count] = STR16_LIT((char*)test[new_screen.timestamp_manager.count].string_data);
-					new_screen.timestamp_manager.count++;
-				}else
-				{
-					if(new_screen.station.water_levels.count < MAX_TIMESTAMP_STR_COUNT)
-					{
-							new_screen.timestamp_manager.timestamp_str[new_screen.timestamp_manager.count] = STR16_LIT("...");
-							new_screen.timestamp_manager.count++;
-					}
-					
-				}
-			}
-		}else
-		{
-
-				//new_screen.timestamp_manager.timestamp_str[new_screen.timestamp_manager.count] = STR16_LIT("Midnight");
-		}
-	}
-	
-	
-	//NOTE: Generate water based on initial height
-	object_generate_water(&new_screen.object, new_screen.initial_height, 64, 64);
-
-	
-	new_screen.screen_flag |= SCREEN_ACTIVE;
-	return new_screen;
+    Screen screen{};
+    screen.object = object_init();
+    object_generate_from_file(arena, &screen.object, (char*)tag.model_path.string_data);
+    screen.tag = tag;
+    screen.object.rotation.x = 28.0f;
+    object_generate_water(&screen.object, 0.25f, 64, 64);
+    screen.screen_flag |= SCREEN_ACTIVE;
+    return screen;
 }
-
 
 void screen_obj_init(Screen* screen)
 {
@@ -122,92 +56,32 @@ void screen_obj_init(Screen* screen)
 
 
 
-void screen_decrement_time(Screen* screen, int multiplier)
+static void screen_update(Screen* screen)
 {
-
-	screen->last_water_level_idx = screen->current_water_level_idx;
-	if(screen->current_water_level_idx - (1 * multiplier) < 0)
-	{
-		fprintf(stderr, "Unable to decrement past this point\n");
-		screen->current_water_level_idx = 0;
-		return;
-	}
-	screen->current_water_level_idx -= (1 * multiplier);
-	
-}
-
-
-void screen_increment_time(Screen* screen, int multiplier)
-{
-	screen->last_water_level_idx = screen->current_water_level_idx;
-	if(screen->current_water_level_idx + (1 * multiplier) >= screen->limit_water_levels )
-	{
-		fprintf(stderr, "Unable to increment past this point\n");
-		screen->current_water_level_idx = screen->limit_water_levels - 1;
-		return;
-	}
-
-	screen->current_water_level_idx += (1 * multiplier);
-	
-}
-
-
-void screen_manager_set_live(Screen_Manager* manager, bool live)
-{
-	manager->is_live = live;
-}
-void screen_update(Screen* screen, u64 current_water_level_idx, float dt)
-{
-
-
-	glm::mat4 model = glm::mat4(1.0f);
+    glm::mat4 model(1.0f);
     model = glm::translate(model, glm::vec3(0.0f, -0.6f, -35.0f));
     model = glm::rotate(model, glm::radians(screen->object.rotation.z), glm::vec3(0.0f, 0.0f, 1.0f));
     model = glm::rotate(model, glm::radians(screen->object.rotation.y), glm::vec3(0.0f, 1.0f, 0.0f));
-	//printf("screen object rotation x: %f\n", screen->object.rotation.x);
     model = glm::rotate(model, glm::radians(screen->object.rotation.x), glm::vec3(1.0f, 0.0f, 0.0f));
     screen->object.model = model;
-//	screen->last_height = screen->station.levels[screen->last_water_level_idx].value.value();
-//	screen->current_height = screen->station.levels[screen->current_water_level_idx].value.value();
-   // screen->last_height = screen->station.levels[screen->last_water_level_idx].value;
-	screen->current_height = screen->station.water_levels.levels[current_water_level_idx].value;
-
-
-
-
 }
 
-void screen_set_flag(u32 flag);
-void screen_render(Screen* screen, Graphics* graphics)
+static void screen_render(Screen* screen, Graphics* graphics, const noaa::TideFrame& frame,
+                          int reach, bool available)
 {
-	static float time_elasped = 0.0f;
-	time_elasped += 0.1f;
     use(&graphics->shader);
-	glEnable(GL_DEPTH_TEST);
-	set_matrix4(&graphics->shader, "projection", graphics->projection);
-    //set_matrix4(&gr, "view", view);
+    glEnable(GL_DEPTH_TEST);
+    set_matrix4(&graphics->shader, "projection", graphics->projection);
     set_matrix4(&graphics->shader, "model", screen->object.model);
-    set_float(&graphics->shader, "uTime", time_elasped);
-	
+    set_bool(&graphics->shader, "uHasForecast", available);
+    set_float(&graphics->shader, "uCrest", frame.crest[reach]);
+    glUniform1fv(glGetUniformLocation(graphics->shader.shader_program, "uTide[0]"),
+                 noaa::tide_profile_samples, frame.surface[reach].data());
 
-
-
-	//TODO: (Dylan) Lerp between the last height and the current height in the shader!!! -- MAYBE??
-	if(screen->last_height != screen->current_height)
-	{
-		set_float(&graphics->shader, "uCurrentTide", screen->current_height);
-	}else{
-		set_float(&graphics->shader, "uCurrentTide", screen->current_height);
-	}
-	glBindVertexArray(screen->object.mesh.vao);
-
-	glDrawArrays(GL_TRIANGLES, 0, screen->object.mesh.vertices.count);
-
-	glBindVertexArray(0);
-	
-	
+    glBindVertexArray(screen->object.mesh.vao);
+    glDrawArrays(GL_TRIANGLES, 0, screen->object.mesh.vertices.count);
+    glBindVertexArray(0);
 }
-
 
 //FIX: 
 static void screen_layout(Screen* screen, u64 idx, float window_w, float window_h)
@@ -217,12 +91,12 @@ static void screen_layout(Screen* screen, u64 idx, float window_w, float window_
     const float panel_h = window_h / 2.0f;
 
 
-    screen->screen_dimensions.w = panel_w - 3.5f;
-    screen->screen_dimensions.h = panel_h -  4.0f;
+    screen->screen_dimensions.w = panel_w;
+    screen->screen_dimensions.h = panel_h;
     screen->screen_dimensions.y = 0.0f;
     screen->screen_dimensions.x = (idx == STATION_THE_BATTERY)
         ? 0
-        : panel_w + 3.5f;
+        : panel_w;
 
     screen->current_window_width  = window_w;
     screen->current_window_height = window_h;
@@ -230,103 +104,36 @@ static void screen_layout(Screen* screen, u64 idx, float window_w, float window_
 
 
 //TODO: Multithread this code
-void screen_manager_init(Arena* arena,Screen_Manager* manager, float window_width, float window_height, bool is_live)
+void screen_manager_init(Arena* arena, Screen_Manager* manager, float window_width, float window_height)
 {
-	manager->initial_capacity = INITIAL_CAPACITY;
-	manager->max_water_level_count = 0;
-	manager->arena = arena;
-	//manager->screens =;
-	for(u64 idx = 0; idx < manager->initial_capacity; ++idx)
-	{
-		manager->screens[idx] = screen_create(arena, station_tag_map[idx], is_live);
-		u64 max_water_level_count = manager->screens[idx].limit_water_levels;
-		screen_obj_init(&manager->screens[idx]);
-		//printf("STATION name: %s\n,", manager->screens[idx].tag.name.c_str());
+    try {
+        noaa::load_tide_forecast(manager->forecast);
+    } catch (const std::exception& error) {
+        fprintf(stderr, "NOAA forecast unavailable: %s\n", error.what());
+    }
 
-		//printf("STATION tidelevel: %f\n,", manager->screens[idx].initial_height);
-		manager->active_count++;
-		manager->screens[idx].current_window_width = window_width;
-
-		manager->screens[idx].current_window_height = window_width;
-		if(max_water_level_count > manager->max_water_level_count)
-			manager->max_water_level_count = max_water_level_count;
-
-	}
-	//TEST:
-	screen_layout(&manager->screens[STATION_THE_BATTERY], STATION_THE_BATTERY, window_width, window_height);
-	screen_layout(&manager->screens[STATION_TURKEY_POINT_NEERS_HR], STATION_TURKEY_POINT_NEERS_HR, window_width, window_height);
-
-
-
-	printf("Data for The Battery NY\n");
-	for(u64 idx = 0; idx < manager->screens[STATION_THE_BATTERY].limit_water_levels + 1; ++idx)
-	{
-	//	printf("Timestamp: %s\n", manager->screens[STATION_THE_BATTERY].station.water_levels.levels[idx].time.string_data);
-	// printf("Water level: %f\n", manager->screens[STATION_THE_BATTERY].station.levels[idx].value.value());
-	//	printf("Water level: %f\n", manager->screens[STATION_THE_BATTERY].station.water_levels.levels[idx].value);
-		
-	}
-
-	printf("Data for The Turkey Point NY\n");
-	for(u64 idx = 0; idx < manager->screens[STATION_TURKEY_POINT_NEERS_HR].limit_water_levels + 1; ++idx)
-	{
-	///	printf("Timestamp: %s\n", manager->screens[STATION_TURKEY_POINT_NEERS_HR].station.water_levels.levels[idx].time.string_data);
-		//printf("Water level: %f\n", manager->screens[STATION_TURKEY_POINT_NEERS_HR].station.levels[idx].value.value());
-
-	//	printf("Water level: %f\n", manager->screens[STATION_TURKEY_POINT_NEERS_HR].station.water_levels.levels[idx].value);
-
-		
-	}
-//	exit(0);
-
-
-
-
-
-
-/*	manager->screens[STATION_THE_BATTERY].screen_dimensions.x = 0;
-	manager->screens[STATION_THE_BATTERY].screen_dimensions.w = window_width;
-	manager->screens[STATION_THE_BATTERY].screen_dimensions.h = window_height;
-	manager->screens[STATION_THE_BATTERY].screen_dimensions.y = 0;*/
-
-
-	//manager->next_screen = manager->screens[0];
-	//manager->last_last = manager->screens[1];
+    for (const auto station : {STATION_THE_BATTERY, STATION_TURKEY_POINT_NEERS_HR}) {
+        Screen* screen = &manager->screens[station];
+        *screen = screen_create(arena, station_tag_map[station]);
+        screen_obj_init(screen);
+        screen_layout(screen, station, window_width, window_height);
+    }
 }
 
-void screen_manager_update(Screen_Manager* manager, u64 current_water_level_idx, float dt)
+void screen_manager_update(Screen_Manager* manager, u64 step, float)
 {
-	
-
-	
-	for(u64 idx = 0; idx < manager->active_count; ++idx)
-	{
-		if(!manager->screens[idx].tag.is_live)
-			continue;
-		if(idx == STATION_THE_BATTERY || idx == STATION_TURKEY_POINT_NEERS_HR)
-		{
-
-			screen_update(&manager->screens[idx], current_water_level_idx, dt);
-		}
-	}
+    manager->selected_step = static_cast<int>(std::min<u64>(step, noaa::tide_steps));
+    screen_update(&manager->screens[STATION_THE_BATTERY]);
+    screen_update(&manager->screens[STATION_TURKEY_POINT_NEERS_HR]);
 }
-
 
 void screen_manager_render(Screen_Manager* manager, Graphics* graphics, float current_width, float current_height)
 {
     const float bt = 10.0f; // border thickness
-	static float test = 0.0;
-	test += 0.2;
-    for (u64 idx = 0; idx < manager->active_count; ++idx)
+    for (const auto idx : {STATION_THE_BATTERY, STATION_TURKEY_POINT_NEERS_HR})
     {
         Screen* screen = &manager->screens[idx];
-
-        if (!screen->tag.is_live)
-            continue;
-
-        if (idx != STATION_TURKEY_POINT_NEERS_HR && idx != STATION_THE_BATTERY)
-            continue;
-
+        const int reach = idx == STATION_THE_BATTERY ? 0 : 1;
         if (current_width  != screen->current_window_width ||
             current_height != screen->current_window_height)
         {
@@ -334,15 +141,11 @@ void screen_manager_render(Screen_Manager* manager, Graphics* graphics, float cu
         }
 
         Vec4f* d = &screen->screen_dimensions;
-		float offset_y = 40;
-
-		float offset_x = 15;
 
         glViewport(0, 0, (GLsizei)current_width, (GLsizei)current_height);
         glDisable(GL_DEPTH_TEST);
-		String8 panel_name = string8_lit_fmt(manager->arena, (char*)"Screen %zu", idx);
 		//ui_manager.graphics.projection = glm::ortho(0.0f, current_width, 0.0f, current_height, -1.0f, 1.0f);
-        ui_init_panel((char*)panel_name.string_data,
+        ui_init_panel(reach == 0 ? "Lower Hudson view" : "Upriver view",
                       (Vec2f){d->x, d->y},
                       (Vec2f){d->w, d->h},
                       bt, UI_BORDER_COLOR_PANEL, UI_PANEL_OPENGL_SURFACE_FLAG | UI_PANEL_SET_BORDER_FLAG, UI_BORDER_COLOR_PANEL);
@@ -360,7 +163,6 @@ void screen_manager_render(Screen_Manager* manager, Graphics* graphics, float cu
 		GLint open_gl_bottom_y = (GLint)(current_height - (top_y + vh));
 
 		glEnable(GL_SCISSOR_TEST);
-		printf("%d\n", vw);
 		glScissor(vx, open_gl_bottom_y, vw, vh);
 		glViewport(vx, open_gl_bottom_y, vw, vh);	
         glClearColor(0.05f, 0.08f, 0.12f, 1.0f);
@@ -372,7 +174,7 @@ void screen_manager_render(Screen_Manager* manager, Graphics* graphics, float cu
         graphics->projection = glm::perspective(glm::radians(45.0f),
                                                 (float)vw / (float)vh, 0.1f, 1000.0f);
 
-        screen_render(screen, graphics);
+        screen_render(screen, graphics, manager->forecast.frames[manager->selected_step], reach, manager->forecast.available);
 
         glDisable(GL_SCISSOR_TEST);
         glViewport(0, 0, (GLsizei)current_width, (GLsizei)current_height);

@@ -1,6 +1,7 @@
 #include "Ui.hpp"
 #include "Graphics.hpp"
 #include "Object.hpp"
+#include <algorithm>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -81,46 +82,26 @@ void ui_manager_init(u32* window_width, u32* window_height, float* delta_time)
 
 Ui_State_View ui_get_or_set_state(const char* name)
 {
-	
+    auto& states = ui_manager.events.state;
+    for (u64 idx = 0; idx < states.state_count; ++idx) {
+        if (strncmp(name, states.name[idx], sizeof(states.name[idx])) == 0)
+            return {&states.state_flags[idx], &states.saved_rect[idx]};
+    }
 
-	u32* state_flag = NULL;
-	Ui_State_View state;
-	state.state_flags = NULL;
-	state.saved_rect = NULL;
-	for(u64 idx = 0; idx < MAX_ELEMENTS; ++idx)
-	{
-		if(strncmp((char*)name, ui_manager.events.state.name[idx], 64) == 0)
-		{
-			state.state_flags = &ui_manager.events.state.state_flags[idx];
-			state.saved_rect = &ui_manager.events.state.saved_rect[idx];
-			return state;
-		}
-	}
+    ASSERT(states.state_count < MAX_ELEMENTS, "Allocated too many UI states");
+    const auto idx = states.state_count++;
+    strncpy(states.name[idx], name, sizeof(states.name[idx]));
+    return {&states.state_flags[idx], &states.saved_rect[idx]};
+}
 
-	if(ui_manager.events.state.state_count >= MAX_ELEMENTS)
-	{
-		fprintf(stderr, "Allocated too many states\n");
-		return state;
-	}
-	//UNSAFE
-	//BUG:
-	strncpy(ui_manager.events.state.name[ui_manager.events.state.state_count], name, 64);
-
-	ui_manager.events.state.state_flags[ui_manager.events.state.state_count] = UI_NIL_FLAG;
-	state.state_flags = &ui_manager.events.state.state_flags[ui_manager.events.state.state_count];
-	state.saved_rect = &ui_manager.events.state.saved_rect[ui_manager.events.state.state_count];
-	ui_manager.events.state.state_count++;
-	return state;
-
-
+static bool point_in_rect(Vec2f point, Vec4f rect)
+{
+    return point.x >= rect.x && point.x <= rect.w && point.y >= rect.y && point.y <= rect.h;
 }
 
 bool is_mouse_in_rect(Vec4f rect)
 {
-	float mx = ui_manager.events.mouse_pos.x;
-	float my = ui_manager.events.mouse_pos.y;
-	return mx >= rect.x && mx <= rect.w && my >= rect.y && my <= rect.h;	
-
+    return point_in_rect(ui_manager.events.mouse_pos, rect);
 }
 
 Vertex build_ui_vertex(float x, float y, float u, float v_coord, Color c, glm::vec3 size, float roundedness, u32 flags) 
@@ -183,19 +164,19 @@ void push_text_rect(float x0, float y0, float x1, float y1, float u0, float v0, 
 
 void ui_events(Platform* platform)
 {
-	if(platform_event_key_handle(platform, MOUSE_KEY_LBUTTON, MOUSE_KEY_LPRESS))
-	{
-		ui_manager.events.mouse_click = true;
+    auto& events = ui_manager.events;
+    auto& platform_event = platform->platform_handle.platform_event;
+    event_mouse_movement(&platform_event);
+    events.mouse_pos = {static_cast<float>(platform_event.mouse_pos_x),
+                        static_cast<float>(platform_event.mouse_pos_y)};
 
-	}else if(platform_event_key_handle(platform, MOUSE_KEY_LBUTTON, MOUSE_KEY_LRELEASED)){
-		ui_manager.events.mouse_click = false;
-
-	}
-	event_mouse_movement(&platform->platform_handle.platform_event);
-	ui_manager.events.mouse_pos.x = platform->platform_handle.platform_event.mouse_pos_x;
-	ui_manager.events.mouse_pos.y = platform->platform_handle.platform_event.mouse_pos_y;
+    const bool down = platform_event_key_handle(platform, MOUSE_KEY_LBUTTON, MOUSE_KEY_LPRESS);
+    if (down && !events.mouse_click) {
+        events.mouse_pressed = true;
+        events.press_pos = events.mouse_pos;
+    }
+    events.mouse_click = down;
 }
-
 
 #define INNER_RECT 0
 #define BORDER_RECT 1
@@ -452,9 +433,9 @@ bool ui_push_button(const char* tag, Vec2f position, Vec2f size, Color inner_col
 
     glm::vec3 border_size = glm::vec3(w, h, 0.0f);
     glm::vec3 inner_size  = glm::vec3(w - (border_thickness * 2.0f), h - (border_thickness * 2.0f), 0.0f);
-	bool mouse_in = is_mouse_in_rect(ui.button.rect[INNER_RECT]);	
+	bool mouse_in = point_in_rect(ui_manager.events.press_pos, ui.button.rect[BORDER_RECT]);
 
-  	if(ui_manager.events.mouse_click && mouse_in)
+	if (ui_manager.events.mouse_pressed && mouse_in)
 	{
 		ui.button.button_flags |= UI_PRESSED_FLAG;
 		(*loaded_state.state_flags) |= ui.button.button_flags;
@@ -594,64 +575,34 @@ s64 ui_push_slider(const char* tag, Vec2f position, Vec2f size, Color color, Vec
         saved->w = 1.0f;
     }
 
-    // current knob rect from saved t (used for hit test)
+    const float span = static_cast<float>(ranges.y - ranges.x);
+    if (span > 0 && *new_val != ranges.x + static_cast<s64>(std::round(saved->x * span)))
+        saved->x = std::clamp((*new_val - ranges.x) / span, 0.0f, 1.0f);
     float knob_left = track_left + saved->x * travel;
-    Vec4f knob_rect = { knob_left, inner_top, knob_left + knob_w, inner_bottom };
-    bool mouse_in = is_mouse_in_rect(knob_rect);
+    const auto& events = ui_manager.events;
+    u32& state_flags = *loaded_state.state_flags;
 
-    u32* state_flags = loaded_state.state_flags;
+    if (events.mouse_pressed && point_in_rect(events.press_pos, ui.slider.slide_rect[BORDER_RECT])) {
+        const Vec4f knob_rect{knob_left, inner_top, knob_left + knob_w, inner_bottom};
+        saved->y = point_in_rect(events.press_pos, knob_rect)
+            ? events.press_pos.x - knob_left
+            : knob_w * 0.5f;
+        saved->x = std::clamp((events.press_pos.x - saved->y - track_left) / travel, 0.0f, 1.0f);
+        state_flags |= UI_SLIDER_SLIDING_FLAG;
+    }
 
+    if (state_flags & UI_SLIDER_SLIDING_FLAG) {
+        if (events.mouse_click)
+            saved->x = std::clamp((events.mouse_pos.x - saved->y - track_left) / travel, 0.0f, 1.0f);
+        else
+            state_flags &= ~UI_SLIDER_SLIDING_FLAG;
+        knob_left = track_left + saved->x * travel;
+    }
 
-	if(!auto_play)
-	{
-		if (ui_manager.events.mouse_click)
-		{
-			if (mouse_in)
-			{
-				(*state_flags) |= UI_SLIDER_SLIDING_FLAG;
-			}
-		}else{
-
-			(*state_flags) &= ~UI_SLIDER_SLIDING_FLAG;
-
-		}
-	}
-    
-
-
-	
-
-
-
-	//static float test_val = saved->x;
-	//test_val += 0.01f;
-
-    if ((*state_flags) & UI_SLIDER_SLIDING_FLAG && !auto_play)
-    {
-		
-        float t = (ui_manager.events.mouse_pos.x - (knob_w * 0.5f) - track_left) / travel;
-        if (t < 0.0f) t = 0.0f;
-        if (t > 1.0f) t = 1.0f;
-
-		ui_manager.events.knob_current_travel_time = t;
-		const float DAMPING_EFFECT = 100.0f;
-		saved->x = smooth_toward(saved->x, t, DAMPING_EFFECT, (*ui_manager.events.delta_time));
-        knob_left = track_left + t * travel;
-
-    }else if(auto_play){
-		ui_manager.events.knob_current_travel_time += my_lerp(saved->x, travel, (*ui_manager.events.delta_time), slider_speed);
-		float t = ui_manager.events.knob_current_travel_time;
-        if (t < 0.0f) t = 0.0f;
-        if (t >= 1.0f) 
-		{
-			t = 0.0f;
-			ui_manager.events.knob_current_travel_time = 0.0f;
-		}
-		ui_manager.events.knob_current_travel_time = t;
-        saved->x = t;
-        knob_left = track_left + t * travel;
-
-	}
+    if (auto_play && !events.mouse_click && !events.mouse_pressed) {
+        saved->x = std::fmod(saved->x + *ui_manager.events.delta_time * slider_speed, 1.0f);
+        knob_left = track_left + saved->x * travel;
+    }
 
     ui.slider.slide_rect[INNER_RECT].x = knob_left;
     ui.slider.slide_rect[INNER_RECT].y = inner_top;
@@ -680,37 +631,7 @@ s64 ui_push_slider(const char* tag, Vec2f position, Vec2f size, Color color, Vec
     ui_manager.element_count++;
     current_val = ranges.x + (s64)((float)(ranges.y - ranges.x) * saved->x + 0.5f);
 
-    if ((*state_flags) & UI_SLIDER_SLIDING_FLAG && !auto_play)
-	{ 
-		(*new_val) = current_val; 
-	} 
-
-	if((current_val != (*new_val) && !auto_play))
-	{
-		if((*new_val) < 0)
-			(*new_val) = 0;
-	
-		if(current_val > (*new_val))
-			ui_manager.events.knob_current_travel_time -= my_lerp(saved->x, travel, (*ui_manager.events.delta_time), slider_speed);
-		if(current_val < (*new_val))
-			ui_manager.events.knob_current_travel_time += my_lerp(saved->x, travel, (*ui_manager.events.delta_time), slider_speed);
-
-
-		float t = ui_manager.events.knob_current_travel_time;
-        if (t < 0.0f) t = 0.0f;
-        if (t >= 1.0f) 
-		{
-			t = 0.0f;
-			ui_manager.events.knob_current_travel_time = 0.0f;
-		}
-        saved->x = t;
-		ui_manager.events.knob_current_travel_time = t;
-        knob_left = track_left + t * travel;
-		(*new_val) = ranges.x + (s64)((float)(ranges.y - ranges.x) * saved->x + 0.5f);
-
-		current_val = (*new_val);
-	}
-
+    *new_val = current_val;
     return current_val;
 }
 
@@ -1002,9 +923,9 @@ void ui_push_toggle(const char* tag, Vec2f position, Vec2f size, Color inner_col
 			
 		}
 	}
-	if (is_mouse_in_rect(ui.toggle.rect[INNER_RECT]))
+	if (point_in_rect(ui_manager.events.press_pos, ui.toggle.rect[INNER_RECT]))
 	{
-		if (ui_manager.events.mouse_click)
+		if (ui_manager.events.mouse_pressed)
 		{
 			*loaded_state.state_flags |= UI_PRESSED_FLAG;
 			*loaded_state.state_flags &= ~UI_RELEASED_FLAG;
@@ -1355,10 +1276,5 @@ void ui_render()
 
 void ui_flush()
 {
-//	ui_manager.vertex_count = 0;
-//	ui_manager.element_count = 0;
-	ui_manager.events.state.state_count = 0;
-
+    ui_manager.events.mouse_pressed = false;
 }
-
-

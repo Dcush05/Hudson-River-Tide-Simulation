@@ -1,29 +1,18 @@
-# Hudson-River-Tide-Simulation
+# Hudson River Tide Simulation
 
-Build the native app with `build.bat native` (requires Clang, CMake and Ninja).
+Run `run-native.bat --build` with Clang and the Windows C++ build tools.
+This builds the app and launches it only after a successful build. For the browser build, activate the Emscripten SDK, run
+`bbuild.bat web`, then run `run-web.bat`.
 
-The NOAA API returns observed water levels from The Battery (station 8518750)
-by default. Heights are metres above MLLW and timestamps are UTC. Missing
-heights are represented by `std::nullopt`; quality codes and flags are preserved.
+Click or drag the NOAA tide prediction slider from launch time to 24 hours ahead in
+six-minute steps. Play or pause the forecast, step forward or backward, or switch between 1x and 2x playback. The left view covers The Battery to Beacon via Spuyten Duyvil.
+The right view covers Beacon to Turkey Point. The light band marks where the
+predicted high tide is passing through a reach. The station panel shows predicted
+heights for the selected time and the latest NOAA observations retrieved at
+launch for The Battery and Turkey Point.
 
-```cpp
-#include "api/api.hpp"
-
-Station station = noaa::get_water_levels();
-// Or request a specific station and day (YYYYMMDD):
-Station historical = noaa::get_water_levels("8518750", "20261006");
-```
-
-Transport failures, NOAA API errors, and malformed responses throw exceptions.
-These are water-height observations; the API does not fetch current velocities.
-
-Run the parser tests and an optional live NOAA request:
-
-```powershell
-cmake --build build/native --target noaa_test
-ctest --test-dir build/native --output-on-failure
-./build/native/noaa_test.exe --live
-```
-
-The live check requires internet access. Native fetching has been verified;
-browser fetching still requires an Emscripten-compatible networking path.
+The simulation uses [NOAA CO-OPS predictions and water-level observations](https://api.tidesandcurrents.noaa.gov/api/prod/).
+Heights are in metres above each station's local mean lower low water (MLLW).
+The views use schematic terrain and station positions. Between gauges, the
+simulation interpolates the timing and height of NOAA high and low tides, then
+fits a smooth curve between those turning points.
