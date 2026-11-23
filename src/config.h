@@ -19,9 +19,12 @@
 //
 //	VERSION 0.0.31 NOTES:
 //		-Fixed bug with slider time travel interaction
+//
 //	VERSION 0.0.32 NOTES:
 //		-New models
 //		-Fixed bugs
+//		
+//
 
 #define DEBUG_BUILD 0
 #define RELEASE_BUILD 1
