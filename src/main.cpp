@@ -33,7 +33,8 @@ Application_Loop_Callback_Func_Handle application_loop()
 {
 	
 	float current_rotation_x = 0.0f;
-	float current_rotation_y =  0.0f;
+	float current_rotation_z =  0.0f;
+	float test_z = 0.0f;
 	static float test = 0.0;
 	test += 0.25;
 
@@ -67,45 +68,57 @@ Application_Loop_Callback_Func_Handle application_loop()
 
 		}
 
+		const float yaw_speed   = 0.03f;
+const float pitch_speed = 0.03f;
+const float zoom_speed  = 0.35f;
 
-		if(platform_event_key_handle(app->get_platform(), KEY_A, KEY_PRESSED))
-		{
-			current_rotation_x -= 0.02f;
-		}
-		if(platform_event_key_handle(app->get_platform(), KEY_D, KEY_PRESSED))
-		{
-				
-			current_rotation_x += 0.20f;
+float delta_yaw   = 0.0f;
+float delta_pitch = 0.0f;
+float zoom_delta  = 0.0f;
 
-			printf("HELLO PRESSING D\n");
-		}
+// A / D: orbit left / right (yaw)
+if (platform_event_key_handle(app->get_platform(), KEY_A, KEY_PRESSED))
+{
+	delta_yaw -= yaw_speed;
+}
+if (platform_event_key_handle(app->get_platform(), KEY_D, KEY_PRESSED))
+{
+	delta_yaw += yaw_speed;
+}
 
-		if(platform_event_key_handle(app->get_platform(), KEY_W, KEY_PRESSED))
-		{
-			current_rotation_x += 0.5f;
-			screen_manager.screens[STATION_THE_BATTERY].object.rotation.x += current_rotation_x;
-			screen_manager.screens[STATION_TURKEY_POINT_NEERS_HR].object.rotation.x += current_rotation_x;
+// Q / E: pitch up / down
+if (platform_event_key_handle(app->get_platform(), KEY_Q, KEY_PRESSED))
+{
+	delta_pitch += pitch_speed;
+}
+if (platform_event_key_handle(app->get_platform(), KEY_E, KEY_PRESSED))
+{
+	delta_pitch -= pitch_speed;
+}
 
-		}
+// W / S: zoom in / out toward/away from target
+if (platform_event_key_handle(app->get_platform(), KEY_W, KEY_PRESSED))
+{
+	zoom_delta -= zoom_speed;
+}
+if (platform_event_key_handle(app->get_platform(), KEY_S, KEY_PRESSED))
+{
+	zoom_delta += zoom_speed;
+}
 
-		if(platform_event_key_handle(app->get_platform(), KEY_S, KEY_PRESSED))
-		{
-			current_rotation_x -= 0.50f;
-			screen_manager.screens[STATION_THE_BATTERY].object.rotation.x += current_rotation_x;
-			screen_manager.screens[STATION_TURKEY_POINT_NEERS_HR].object.rotation.x += current_rotation_x;
+if (delta_yaw != 0.0f || delta_pitch != 0.0f || zoom_delta != 0.0f)
+{
+	const int station_indices[] = { STATION_THE_BATTERY, STATION_TURKEY_POINT_NEERS_HR };
+	for (int i = 0; i < 2; ++i)
+	{
+		Screen* scr = &screen_manager.screens[station_indices[i]];
+		vec3 target(scr->object.middle_point.x,
+		            scr->object.middle_point.y,
+		            scr->object.middle_point.z);
+		camera_orbit_delta(&scr->camera, target, delta_yaw, delta_pitch, zoom_delta);
+	}
+}
 
-		}
-
-		if(platform_event_key_handle(app->get_platform(), KEY_Q, KEY_PRESSED))
-		{
-			text_manager_change_language(&text_manager, LANGUAGE_TEXT_ENGLISH);
-		}
-
-		if(platform_event_key_handle(app->get_platform(), KEY_E, KEY_PRESSED))
-		{
-			text_manager_change_language(&text_manager, LANGUAGE_TEXT_SPANISH);
-
-		}
 		platform_event_end(app->get_platform());
 	}
 	ui_events(app->get_platform());
@@ -398,7 +411,7 @@ Application_Loop_Callback_Func_Handle application_loop()
     screen_manager_render(&screen_manager, &graphics, current_window_width, current_window_height);
 	ui_flush();
 	platform_end_window(app->get_platform());
-	printf("DELTA TIME: %f\n", app->get_platform()->platform_handle.platform_window.delta_time);
+//	printf("DELTA TIME: %f\n", app->get_platform()->platform_handle.platform_window.delta_time);
 		
 	
 }
@@ -425,21 +438,12 @@ entry_point
 		// we should plan on doing a loop that checks for an available connection every couple seconds 
 		
 	}*/
-	//graphics = new Graphics(app->get_platform()->platform_handle.platform_window.width, app->get_platform()->platform_handle.platform_window.height);
 	graphics_init(&graphics, app->get_platform()->platform_handle.platform_window.width, app->get_platform()->platform_handle.platform_window.height);
 	current_window_width = app->get_platform()->platform_handle.platform_window.client_width;
     current_window_height = app->get_platform()->platform_handle.platform_window.client_height;
-	//graphics_setup(&graphics);
-	/*Station test = noaa::get_water_levels();
-	printf("Size of levels: %zu\n", test.levels.size());
 
-	for(u64 idx = 0; idx < test.levels.size(); ++idx)
-	{
-		printf("Timestamps: %s\n", test.levels[idx].time.c_str());
-	}
-	printf("Test: %f", test.latitude);*/
 	ui_manager_init(&app->get_platform()->platform_handle.platform_window.client_width, &app->get_platform()->platform_handle.platform_window.client_height, &app->get_platform()->platform_handle.platform_window.delta_time);
-	screen_manager_init(&app->global_app_arena, &screen_manager,app->get_platform()->platform_handle.platform_window.client_width, app->get_platform()->platform_handle.platform_window.client_height, true);
+	screen_manager_init(&screen_manager,app->get_platform()->platform_handle.platform_window.client_width, app->get_platform()->platform_handle.platform_window.client_height, &graphics.projection, true);
 	
 
 	icons_texture = texture_init("assets/icons.png", TEXTURE_2D);

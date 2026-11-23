@@ -214,7 +214,7 @@ void graphics_init(Graphics* graphics,  u64 window_width, u64 window_height, boo
 	if(is_3d)
 	{
 
-		graphics->projection = glm::perspective(glm::radians(45.0f), (float)window_width / (float)window_height, 0.1f, 300.0f);
+		graphics->projection = glm::perspective(glm::radians(45.0f), (float)window_width / (float)window_height, 0.1f, 1000.0f);
 	}else{
 		graphics->projection = glm::ortho(0.0f, (float)window_width, (float)window_height, 0.0f, -1.0f, 1.0f);
 

@@ -110,6 +110,8 @@ struct Object
 	glm::vec3 position;
 	glm::vec3 size;
 	glm::vec3 rotation;
+	Vec3f middle_point;
+	float max_water_height;
 	Object_Type type;
 };
 
@@ -117,10 +119,8 @@ struct Object
 
 Object object_init();
 void object_generate_from_file(Arena* arena, Object* obj, const char* filepath);
-void object_generate_water(Object* obj,
-                           float water_level_ratio = 0.25f,
-                           uint32_t grid_res_x = 128,
-                           uint32_t grid_res_z = 128);
+
+void object_generate_water_limits(Object* obj);
 void object_set_position(Object* obj, glm::vec3 position);
 void object_set_rotation_x(Object* obj, f32 x);
 void object_set_rotation_y(Object* obj, f32 x);

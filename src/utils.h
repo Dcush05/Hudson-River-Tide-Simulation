@@ -71,7 +71,7 @@ typedef Vec4f Color;
 
 
 
-#define MB(x) (x * 1000000)
+#define MB(x) ((u64)x * 1000000)
 typedef struct Arena
 {
 	u8* data;
@@ -173,10 +173,13 @@ typedef struct
 			u64 adjusted_size = ALIGN_UP(end_offset, arena->page_size);
 
 				
-			if(arena->dptr + adjusted_size > arena->data + arena->length){
-				fprintf(stderr, "Arena overflow D: requested %zu but reserve only %zu", adjusted_size, arena->length);
+			size_t used = (size_t)(arena->dptr - arena->data);
+			size_t avail = (size_t)((arena->data + arena->length) - arena->dptr);
+			if ((size_t)((arena->data + arena->length) - arena->dptr) < adjusted_size) {
+				fprintf(stderr, "Arena overflow D: used=%zu, requested=%zu, avail=%zu, reserved=%zu\n",
+				used, adjusted_size, avail, arena->length);
 				return NULL;
-			}
+			}	
 			
 			size_t new_size = arena->end - arena->data + adjusted_size; 
 			bool res = virtual_commit(arena->data, new_size /*, NOTE: not accounting for adjusted additional byte size on windows*/); 

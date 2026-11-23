@@ -66,8 +66,8 @@ struct Graphics
 	Shader shader;
 	Shader ui_shader;
 	Object object;
+	Orbit_Camera camera;
 	glm::mat4 projection;
-	glm::mat4 view;
 	GLuint quad_vao;
 	GLuint quad_vbo;
 	GLuint quad_ebo;

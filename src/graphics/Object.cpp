@@ -1,4 +1,5 @@
 #include "Object.hpp"
+#include "glm/ext/vector_float4.hpp"
 #include <cfloat>
 #include <cstdio>
 
@@ -177,7 +178,7 @@ void object_generate_from_file(Arena* arena, Object* obj, const char* filepath)
 	ASSERT(check == TINYOBJ_SUCCESS, "Unable to load model at path: %s", filepath)
 
 	obj->mesh.triangle_count = attrib.num_face_num_verts;	
-	vertex_container_init(arena, &obj->mesh.vertices, (obj->mesh.triangle_count * 3) * 5);
+	vertex_container_init(arena, &obj->mesh.vertices, (obj->mesh.triangle_count * 3) * 50);
 
 	s64 face_offset = 0;
 	float bmin[3], bmax[3];
@@ -304,10 +305,14 @@ void object_generate_from_file(Arena* arena, Object* obj, const char* filepath)
 				vert.color[2]= materials[matidx].diffuse[2];
 				
 			  } 
+			  const float blue_margin = 0.15f;
+			  bool is_blue = (vert.color[2] > vert.color[0] + blue_margin) &&
+			                 (vert.color[2] > vert.color[1] + blue_margin);
 
-				vert.flags = NOT_WATER_FLAG;
+			  vert.flags = is_blue ? IS_WATER_FLAG : NOT_WATER_FLAG;
 
-				vertex_container_push(&obj->mesh.vertices, &vert);
+
+			  vertex_container_push(&obj->mesh.vertices, &vert);
 			}
 
 		}
@@ -321,8 +326,63 @@ void object_generate_from_file(Arena* arena, Object* obj, const char* filepath)
 
 }
 
+void object_generate_water_limits(Object* obj)
+{
+    float mn[3] = { FLT_MAX,  FLT_MAX,  FLT_MAX };
+    float mx[3] = { -FLT_MAX, -FLT_MAX, -FLT_MAX };
 
-void object_generate_water(Object* obj, float water_level_ratio, uint32_t grid_res_x, uint32_t grid_res_z)
+    const float grass_r = 0.201555f;
+    const float grass_g = 0.665388f;
+    const float grass_b = 0.090842f;
+    const float color_tol = 0.01f;
+
+    bool found_grass = false;
+    float grass_max_y = -FLT_MAX;
+
+    for (u64 idx = 0; idx < obj->mesh.vertices.count; idx++)
+    {
+        Vertex* v = &obj->mesh.vertices.data[idx];
+        if (v->flags) continue;
+
+        for (int k = 0; k < 3; ++k)
+        {
+            mn[k] = fminf(mn[k], v->position[k]);
+            mx[k] = fmaxf(mx[k], v->position[k]);
+        }
+
+        if (fabsf(v->color[0] - grass_r) <= color_tol &&
+            fabsf(v->color[1] - grass_g) <= color_tol &&
+            fabsf(v->color[2] - grass_b) <= color_tol)
+        {
+            found_grass = true;
+            grass_max_y = fmaxf(grass_max_y, v->position[1]);
+        }
+    }
+
+		printf("found_grass=%d grass_max_y=%.3f mx_y=%.3f\n",
+           found_grass ? 1 : 0, grass_max_y, mx[1]);
+
+    if (mn[0] == FLT_MAX) return;
+
+    obj->middle_point.x = mn[0] + (mx[0] - mn[0]) * 0.5f;
+    obj->middle_point.y = mn[1] + (mx[1] - mn[1]) * 0.5f;
+    obj->middle_point.z = mn[2] + (mx[2] - mn[2]) * 0.5f;
+
+
+	obj->max_water_height = grass_max_y;
+
+
+    /*float min_expected_tide = -1.0f;
+    float max_expected_tide =  5.0f;
+    float normalized_tide = (min_expected_tide) / (max_expected_tide - min_expected_tide);
+    normalized_tide = std::clamp(normalized_tide, 0.0f, 1.0f);*/
+
+   // const float bottom_y = mn[1];
+    //const float max_water_y = found_grass ? grass_max_y : mx[1];
+    //const float top_y = bottom_y + (max_water_y - bottom_y) * normalized_tide;
+
+}
+/*void object_generate_water(Object* obj, float water_level_ratio, uint32_t grid_res_x, uint32_t grid_res_z)
 {
     float mn[3] = { FLT_MAX,  FLT_MAX,  FLT_MAX};
     float mx[3] = {-FLT_MAX, -FLT_MAX, -FLT_MAX};
@@ -335,10 +395,10 @@ void object_generate_water(Object* obj, float water_level_ratio, uint32_t grid_r
         }
     }
 
-/*	if(water_level_ratio > mx[1])
+	if(water_level_ratio > mx[1])
 	{
 		water_level_ratio = mx[1];
-	}*/
+	}
 		// Map station tide to a 0.0 - 1.0 ratio
 	float min_expected_tide = -1.0f; // Lower datum (e.g. MLLW)
 	float max_expected_tide =  5.0f; // High tide limit
@@ -350,6 +410,11 @@ void object_generate_water(Object* obj, float water_level_ratio, uint32_t grid_r
 	float mesh_min_y = mn[1];
 	float mesh_max_y = mx[1];
 
+
+	obj->middle_point.x = mn[0] + (mx[0] - mn[0]) * 0.5f;
+	obj->middle_point.y = mn[1] + (mx[1] - mn[1]) * 0.5f;
+	obj->middle_point.z = mn[2] + (mx[2] - mn[2]) * 0.5f;
+// Note: you computed `target_water_y` above it, while `water_y` uses raw `water_level_ratio`
 	// This guarantees low tide sits near the bottom and high tide reaches the peak:
 	float target_water_y = mesh_min_y + (mesh_max_y - mesh_min_y) * normalized_tide;
 
@@ -385,8 +450,8 @@ void object_generate_water(Object* obj, float water_level_ratio, uint32_t grid_r
 		vertex_container_push(&obj->mesh.vertices, &v01);
 		vertex_container_push(&obj->mesh.vertices, &v11);
 
-        // back (-Y), temporary: remove once you confirm it renders
-        //obj->mesh.vertices.insert(obj->mesh.vertices.end(), {v00, v10, v01, v10, v11, v01});
+         back (-Y), temporary: remove once you confirm it renders
+        obj->mesh.vertices.insert(obj->mesh.vertices.end(), {v00, v10, v01, v10, v11, v01});
 		vertex_container_push(&obj->mesh.vertices, &v00);
 		vertex_container_push(&obj->mesh.vertices, &v10);
 		vertex_container_push(&obj->mesh.vertices, &v01);
@@ -397,9 +462,9 @@ void object_generate_water(Object* obj, float water_level_ratio, uint32_t grid_r
 
     }
 
-    //obj->mesh.vertex_count = (s64)obj->mesh.vertices.size();
+    obj->mesh.vertex_count = (s64)obj->mesh.vertices.size();
 
-}
+}*/
 void object_set_position(Object* obj, glm::vec3 position);
 void object_set_rotation_x(Object* obj, f32 x);
 void object_set_rotation_y(Object* obj, f32 x);

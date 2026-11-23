@@ -1,4 +1,5 @@
 #pragma once
+#include "Camera.hpp"
 #include "Object.hpp"
 #include "../api/api.hpp"
 #include "../utils.h"
@@ -39,13 +40,13 @@ struct Station_Tag
 //NOTE: (Dylan) I am aware, I can use a hash-map, however that is overkill
 const Station_Tag station_tag_map[STATION_AMOUNT]  = 
 { 
-	[STATION_THE_BATTERY] = {STR8_LIT("8518750"), STR16_LIT("The Battery, NY"), STR8_LIT("assets/low-polytestterrain.obj"), true},
-	[STATION_SPUYTEN_DUYVIL] = {STR8_LIT("8518903"), STR16_LIT("Spuyten Duyvil, NY"), STR8_LIT("assets/low-polytestterrain.obj"), false},
+	[STATION_THE_BATTERY] = {STR8_LIT("8518750"), STR16_LIT("The Battery, NY"), STR8_LIT("assets/TheBattery.obj"), true},
+	[STATION_SPUYTEN_DUYVIL] = {STR8_LIT("8518903"), STR16_LIT("Spuyten Duyvil, NY"), STR8_LIT("assets/TheBattery.obj"), false},
 	[STATION_RIVERDALE_HR] = {STR8_LIT("8518905"), STR16_LIT("Riverdale Hudson River, NY"), STR8_LIT("assets/low-polytestterrain.obj"), false},
 	[STATION_ALPINE_HR] = {STR8_LIT("8530095"), STR16_LIT("Alpine Hudson River, NY"), STR8_LIT("assets/low-polytestterrain.obj"), false},
 	[STATION_BEACON_HR] = {STR8_LIT("8518934"), STR16_LIT("Beacon Hudson River, NY"), STR8_LIT("assets/low-polytestterrain.obj"), false},
 	[STATION_HYDE_PARK] = {STR8_LIT("8518951"), STR16_LIT("Hyde Park, NY"), STR8_LIT("assets/low-polytestterrain.obj"), false},
-	[STATION_TURKEY_POINT_NEERS_HR] = {STR8_LIT("8518962"), STR16_LIT("Turkey Point NEERS Hudson River, NY"), STR8_LIT("assets/low-polytestterrain.obj"), true},
+	[STATION_TURKEY_POINT_NEERS_HR] = {STR8_LIT("8518962"), STR16_LIT("Turkey Point NEERS Hudson River, NY"), STR8_LIT("assets/TheBattery.obj"), true},
 	[STATION_COXSACKIE_HR] = {STR8_LIT("8518979"), STR16_LIT("Coxsackie Hudson River, NY"), STR8_LIT("assets/low-polytestterrain.obj"), false}, //NOTE: (Dylan) Can show data for data, but cant show recent??
 	[STATION_UNION_CITY_HR] = {STR8_LIT("8530645"), STR16_LIT("Union city, NY"), STR8_LIT("assets/low-polytestterrain.obj"), false},
 };
@@ -76,6 +77,7 @@ struct Screen
 	Object object;
 	Station station;
 	Timestamp_Manager timestamp_manager;
+	Orbit_Camera camera;
 	Station_Tag tag;
 	Vec4f screen_dimensions;
 	double initial_height;
@@ -110,7 +112,7 @@ struct Screen_Manager
 	Screen screens[MAX_SCREENS];
 	Screen next_screen;
 	Screen last_last;
-	Arena* arena;
+	Arena arena;
 	u64 max_water_level_count;
 	u32 current_selected;
 	u32 capacity;
@@ -120,8 +122,7 @@ struct Screen_Manager
 };
 
 
-
-void screen_manager_init(Arena* arena, Screen_Manager* manager, float window_width, float window_height, bool is_live);
+void screen_manager_init(Screen_Manager* manager, float window_width, float window_height, mat4* projection, bool is_live);
 void screen_manager_set_live(Screen_Manager* manager, bool live);
 void screen_manager_update(Screen_Manager* manager, u64 current_water_level_idx, float dt);
 void screen_manager_render(Screen_Manager* manager, Graphics* graphics, float current_width, float current_height);
