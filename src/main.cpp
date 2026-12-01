@@ -32,7 +32,7 @@ bool left_popup = false;
 bool right_popup = false;
 
 bool toggle_state = true;
-bool speed_toggle = false;
+bool speed_toggle = true;
 bool auto_play = false;
 
 Texture icons_texture;
@@ -181,13 +181,15 @@ Application_Loop_Callback_Func_Handle application_loop()
 			ui_text_end();
 
 			ui_row_set_item_margin(st * 1700.0f);
+
 			ui_push_text((const char*)text_format_timestamp(&text_manager, &app->global_app_arena,(const char*)screen_manager.left_screens[screen_manager.left_idx].station.water_levels.levels[last_value].time.string_data).string_data, (Vec2f){5,10}, st * 1.8f, UI_COLOR_TEXT_HIGHLIGHT_TIMESTAMP, UI_TEXT_INCLUDE_RECT_FLAG | UI_TEXT_RENDER_BOLD_FLAG,0, 32,(Vec2f){10.0f, 0.75}, UI_COLOR_RECT_HIGHLIGHT_TIMESTAMP);
 			ui_text_end();
 		
 		ui_row_end();
+	
 		ui_row_set(UI_ALIGNMENT_LEFT, (Vec2f){5, 0}, 64, 0.5f);
 			//TODO: Instead of returning the value, just have it has a paramter that requires a pointer 
-			value = ui_push_slider("slider1", (Vec2f){5,0}, (Vec2f){(float)time_line_panel_w - 20, 25},(Color){UI_COLOR_LIGHT_BLUE}, (Vec2i){0, (int)screen_manager.max_water_level_count}, auto_play, &current_value,UI_SLIDER_AT_START_FLAG | UI_SLIDER_BOTTOM_SUBTEXT_FLAG);
+			value = ui_push_slider("slider1", (Vec2f){5,0}, (Vec2f){(float)time_line_panel_w - 20, 25},(Color){UI_COLOR_LIGHT_BLUE}, (Vec2i){0, (int)screen_manager.max_water_level_count}, auto_play, &current_value,UI_SLIDER_AT_START_FLAG | UI_SLIDER_BOTTOM_SUBTEXT_FLAG, !speed_toggle ? 0.0003 : 0.00006);
 			if(!is_popup_active())
 			{
 				for(u64 idx = 0; idx < screen_manager.left_screens[screen_manager.left_idx].timestamp_manager.count; ++idx)
@@ -204,7 +206,6 @@ Application_Loop_Callback_Func_Handle application_loop()
 		ui_slider_end();
 		
 			
-
 		ui_row_end();
 
 		ui_row_set(UI_ALIGNMENT_LEFT, (Vec2f){5, 0}, 64, 0.5f);
@@ -283,7 +284,15 @@ Application_Loop_Callback_Func_Handle application_loop()
 
 			ui_button_end();
 
-			ui_row_set_item_margin(50);
+			ui_row_set_item_margin(135);
+			String16 speed_labels[2] = {STR16_LIT("Slow"), STR16_LIT("Fast")};
+			ui_push_toggle("speedtoggle", (Vec2f){0, 5}, (Vec2f){128, 32}, UI_COLOR_PLAY_BUTTON, UI_COLOR_HIGHEST_TIDE, &speed_toggle, UI_TOGGLE_LABLED_FLAG, 0.0f, speed_labels, text_colors);
+			ui_toggle_end();
+
+			ui_row_set_item_margin(180);
+			ui_push_text("Speed", (Vec2f){0,0.65}, st * 2.1, UI_COLOR_MAIN_TEXT, UI_TEXT_RENDER_BOLD_FLAG);
+			ui_text_end();
+
 
 			ui_row_end();
 

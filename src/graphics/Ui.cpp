@@ -764,6 +764,7 @@ void ui_push_text(const char* text, Vec2f position, f32 scale, Color color, u32 
     s32 parent_idx = -1;
 	bool parent_is_slider = false;
 	bool parent_is_button = false;
+	bool parent_is_toggle = false;
 	u32 current_sub_text_count = 0;
 	float rect_width = 0;
 
@@ -818,11 +819,12 @@ void ui_push_text(const char* text, Vec2f position, f32 scale, Color color, u32 
 		}else if(ui_manager.elements[last_idx].type == UI_TOGGLE){
 
 			parent_idx = last_idx;
+			parent_is_toggle = true;
 			position.x += ui_manager.elements[parent_idx].toggle.rect[BORDER_RECT].x;
 			position.y += ui_manager.elements[parent_idx].toggle.rect[BORDER_RECT].y;
 		}
 	}
-	if(!parent_is_slider && !parent_is_button )
+	if(!parent_is_slider && !parent_is_button && !parent_is_toggle)
 	{
 		if(ui_manager.row_data.row_alignment == UI_ALIGNMENT_AUTO || ui_manager.row_data.row_alignment == UI_ALIGNMENT_LEFT)
 		{
@@ -1028,15 +1030,15 @@ void ui_push_toggle(const char* tag, Vec2f position, Vec2f size, Color inner_col
 
 		if(toggle_button_state)
 		{
-			ui_push_text((const char*)labels[0].string_data, (Vec2f){6.0f,3.0f}, 0.8f, toggled_color, UI_NIL_FLAG);
+			ui_push_text((const char*)labels[0].string_data, (Vec2f){6.0f,3.0f}, 0.8f, toggled_color, UI_TEXT_RENDER_BOLD_FLAG);
 			ui_text_end();
-			ui_push_text((const char*)labels[1].string_data, (Vec2f){handle_width + 3.0f,3.0f}, 0.8f, untoggled_color, UI_NIL_FLAG);
+			ui_push_text((const char*)labels[1].string_data, (Vec2f){handle_width + 3.0f,3.0f}, 0.8f, untoggled_color, UI_TEXT_RENDER_BOLD_FLAG);
 			ui_text_end();
 
 		}else{
-			ui_push_text((const char*)labels[0].string_data, (Vec2f){6.0f,3.0f}, 0.8f, untoggled_color, UI_NIL_FLAG);
+			ui_push_text((const char*)labels[0].string_data, (Vec2f){6.0f,3.0f}, 0.8f, untoggled_color, UI_TEXT_RENDER_BOLD_FLAG);
 			ui_text_end();
-			ui_push_text((const char*)labels[1].string_data, (Vec2f){handle_width + 3.0f,3.0f}, 0.8f, toggled_color, UI_NIL_FLAG);
+			ui_push_text((const char*)labels[1].string_data, (Vec2f){handle_width + 3.0f,3.0f}, 0.8f, toggled_color, UI_TEXT_RENDER_BOLD_FLAG);
 			ui_text_end();
 
 
@@ -1559,6 +1561,7 @@ void ui_render()
 
 
 	}
+	ui_manager.bold_text_renderer.projection = ui_manager.text_renderer.projection;
 
     for (u64 idx = 0; idx < ui_manager.text_count; ++idx)
     {

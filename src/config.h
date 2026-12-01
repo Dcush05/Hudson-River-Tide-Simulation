@@ -1,4 +1,4 @@
-#define VERSION "[0.0.43]"
+#define VERSION "[0.0.44]"
 //	VERSION 0.0.2 NOTES:
 //		-Optimizations
 //		-Steps towards cross-platform compatibility
@@ -43,6 +43,12 @@
 //		-Added quirks to the models such as a turkey and the statue of liberty, each model that i make should have a quirk
 //		related to the place the model represents
 //		-Bug fixes
+//	VERSION 0.0.44 NOTES:
+//		-Fixed projection matrix not matching when window changes
+//		-Speed toggle
+//		-Bug fixes 
+
+
 
 
 
