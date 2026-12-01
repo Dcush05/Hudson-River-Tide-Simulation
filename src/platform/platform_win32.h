@@ -42,6 +42,7 @@ struct global_win32_event_state
 	b32 rmouse_pressed;
 	b32 rmouse_released;
 	Vec2i mouse_pos;
+	int mouse_wheel_delta;
 };
 
 static global_win32_event_state global_events;
@@ -85,6 +86,7 @@ struct Event_Win32
 	Event_Handle event_handle;
 	int mouse_pos_x, mouse_pos_y; //TODO: (Dylan) When the math utility libaries are created make sure to replace this code with a vector
 	int mouse_delta_x, mouse_delta_y;
+	int mouse_wheel_delta;
 };
 
 
@@ -95,6 +97,7 @@ bool event_key_handle(Event_Win32* event, Event_Key_Type type, Event_State state
 int event_state_translate(Event_State state);
 int event_key_translate(Event_Key_Type key);
 void event_mouse_movement(Event_Win32* event);
+int event_get_mouse_wheel_delta(Event_Win32* event);
 void event_end(Event_Win32* event);
 
 

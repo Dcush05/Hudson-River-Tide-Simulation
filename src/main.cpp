@@ -23,11 +23,18 @@ uint32_t current_window_width = 0;
 
 s64 value = 0;
 s64 current_value = 0;
+s32 left_change_container_val = -1;
+
+s32 right_change_container_val = -1;
 uint32_t current_window_height = 0;
+
+bool left_popup = false;
+bool right_popup = false;
 
 bool toggle_state = true;
 bool speed_toggle = false;
 bool auto_play = false;
+
 Texture icons_texture;
 Application_Loop_Callback_Func_Handle application_loop()
 {
@@ -69,55 +76,63 @@ Application_Loop_Callback_Func_Handle application_loop()
 		}
 
 		const float yaw_speed   = 0.03f;
-const float pitch_speed = 0.03f;
-const float zoom_speed  = 0.35f;
+		const float pitch_speed = 0.03f;
+		const float zoom_speed  = 0.35f;
 
-float delta_yaw   = 0.0f;
-float delta_pitch = 0.0f;
-float zoom_delta  = 0.0f;
+		float delta_yaw   = 0.0f;
+		float delta_pitch = 0.0f;
+		float zoom_delta  = 0.0f;
 
-// A / D: orbit left / right (yaw)
-if (platform_event_key_handle(app->get_platform(), KEY_A, KEY_PRESSED))
-{
-	delta_yaw -= yaw_speed;
-}
-if (platform_event_key_handle(app->get_platform(), KEY_D, KEY_PRESSED))
-{
-	delta_yaw += yaw_speed;
-}
-
-// Q / E: pitch up / down
-if (platform_event_key_handle(app->get_platform(), KEY_Q, KEY_PRESSED))
-{
-	delta_pitch += pitch_speed;
-}
-if (platform_event_key_handle(app->get_platform(), KEY_E, KEY_PRESSED))
-{
-	delta_pitch -= pitch_speed;
-}
-
-// W / S: zoom in / out toward/away from target
-if (platform_event_key_handle(app->get_platform(), KEY_W, KEY_PRESSED))
-{
-	zoom_delta -= zoom_speed;
-}
-if (platform_event_key_handle(app->get_platform(), KEY_S, KEY_PRESSED))
-{
-	zoom_delta += zoom_speed;
-}
-
-if (delta_yaw != 0.0f || delta_pitch != 0.0f || zoom_delta != 0.0f)
-{
-	const int station_indices[] = { STATION_THE_BATTERY, STATION_TURKEY_POINT_NEERS_HR };
-	for (int i = 0; i < 2; ++i)
+	// A / D: orbit left / right (yaw)
+	if (platform_event_key_handle(app->get_platform(), KEY_A, KEY_PRESSED))
 	{
-		Screen* scr = &screen_manager.screens[station_indices[i]];
-		vec3 target(scr->object.middle_point.x,
-		            scr->object.middle_point.y,
-		            scr->object.middle_point.z);
-		camera_orbit_delta(&scr->camera, target, delta_yaw, delta_pitch, zoom_delta);
+		delta_yaw -= yaw_speed;
 	}
-}
+	if (platform_event_key_handle(app->get_platform(), KEY_D, KEY_PRESSED))
+	{
+		delta_yaw += yaw_speed;
+	}
+
+	// Q / E: pitch up / down
+	if (platform_event_key_handle(app->get_platform(), KEY_Q, KEY_PRESSED))
+	{
+		delta_pitch += pitch_speed;
+	}
+	if (platform_event_key_handle(app->get_platform(), KEY_E, KEY_PRESSED))
+	{
+		delta_pitch -= pitch_speed;
+	}
+
+	// W / S: zoom in / out toward/away from target
+	if (platform_event_key_handle(app->get_platform(), KEY_W, KEY_PRESSED))
+	{
+		zoom_delta -= zoom_speed;
+	}
+	if (platform_event_key_handle(app->get_platform(), KEY_S, KEY_PRESSED))
+	{
+		zoom_delta += zoom_speed;
+	}
+	
+
+	if (delta_yaw != 0.0f || delta_pitch != 0.0f || zoom_delta != 0.0f)
+	{
+		const int station_indices[] = { STATION_THE_BATTERY, STATION_TURKEY_POINT_NEERS_HR };
+		for (int i = 0; i < 2; ++i)
+		{
+			Screen* left_scr = &screen_manager.left_screens[station_indices[i]];
+
+			Screen* right_scr = &screen_manager.right_screens[station_indices[i]];
+			vec3 left_target(left_scr->object.middle_point.x,
+						left_scr->object.middle_point.y,
+						left_scr->object.middle_point.z);
+			vec3 right_target(right_scr->object.middle_point.x,
+						right_scr->object.middle_point.y,
+						right_scr->object.middle_point.z);
+
+			camera_orbit_delta(&left_scr->camera, left_target, delta_yaw, delta_pitch, zoom_delta);
+			camera_orbit_delta(&right_scr->camera, right_target, delta_yaw, delta_pitch, zoom_delta);
+		}
+	}
 
 		platform_event_end(app->get_platform());
 	}
@@ -161,7 +176,7 @@ if (delta_yaw != 0.0f || delta_pitch != 0.0f || zoom_delta != 0.0f)
 	
 		ui_row_set(UI_ALIGNMENT_LEFT, (Vec2f){5, 10}, 64, 0.5f);
 			String16 row1txt = string16_lit_fmt(&app->global_app_arena, "%s: %s", text_manager_get_text(&text_manager, TEXT_CATEGORY_TIMESTAMP_SLIDER).string_data,
-										  screen_manager.screens[STATION_TURKEY_POINT_NEERS_HR].station.water_levels.levels[last_value].time.string_data);
+										  screen_manager.left_screens[STATION_TURKEY_POINT_NEERS_HR].station.water_levels.levels[last_value].time.string_data);
 
 			//TODO: Change to a thicker version of the font
 			//Needs to be semi bold
@@ -176,14 +191,18 @@ if (delta_yaw != 0.0f || delta_pitch != 0.0f || zoom_delta != 0.0f)
 		ui_row_set(UI_ALIGNMENT_LEFT, (Vec2f){5, 0}, 64, 0.5f);
 			//TODO: Instead of returning the value, just have it has a paramter that requires a pointer 
 			value = ui_push_slider("slider1", (Vec2f){5,0}, (Vec2f){(float)time_line_panel_w - 20, 25},(Color){UI_COLOR_LIGHT_BLUE}, (Vec2i){0, (int)screen_manager.max_water_level_count}, auto_play, &current_value,UI_SLIDER_AT_START_FLAG | UI_SLIDER_BOTTOM_SUBTEXT_FLAG);
-
-			for(u64 idx = 0; idx < screen_manager.screens[STATION_THE_BATTERY].timestamp_manager.count; ++idx)
+			if(!is_popup_active())
 			{
-				
-				ui_push_text((const char*)screen_manager.screens[STATION_THE_BATTERY].timestamp_manager.timestamp_str[idx].string_data, (Vec2f){0, 0}, st * 2.0f, UI_COLOR_MAIN_TEXT, UI_NIL_FLAG, (Vec2f){256,0});
-				ui_text_end();
+				for(u64 idx = 0; idx < screen_manager.left_screens[STATION_THE_BATTERY].timestamp_manager.count; ++idx)
+				{
+					
+					ui_push_text((const char*)screen_manager.left_screens[STATION_THE_BATTERY].timestamp_manager.timestamp_str[idx].string_data, (Vec2f){0, 0}, st * 2.0f, UI_COLOR_MAIN_TEXT, UI_NIL_FLAG, (Vec2f){256,0});
+					ui_text_end();
 
+				}
 			}
+
+		
 			
 		ui_slider_end();
 		
@@ -196,6 +215,8 @@ if (delta_yaw != 0.0f || delta_pitch != 0.0f || zoom_delta != 0.0f)
 			if(ui_push_button("backwards", (Vec2f){5,0}, (Vec2f){64,64}, UI_COLOR_PANEL, UI_BORDER_COLOR_PANEL, UI_NIL_FLAG, 1.8))
 			{
 				current_value--;
+				right_popup = false;
+				left_popup = false;
 				printf("Current value: %lld\n", current_value);
 
 			}
@@ -218,13 +239,23 @@ if (delta_yaw != 0.0f || delta_pitch != 0.0f || zoom_delta != 0.0f)
 			//HACK: This makes it so that the button can only b toggled once per click
 			static bool play_was_down = false;			
 			bool play_is_pressed = ui_push_button("play", (Vec2f){5,0}, (Vec2f){135, 70}, UI_COLOR_PLAY_BUTTON, UI_COLOR_PLAY_BUTTON_SHADOW, UI_BUTTON_BORDER_SHADOWED_FLAG, 10.0f);
-			if(play_is_pressed && !play_was_down)
+			if(play_is_pressed)
 			{
-				auto_play = !auto_play;
-			}
-			play_was_down = play_is_pressed;
 
+				right_popup = false;
+				left_popup = false;
+			}
 				
+			if(!is_popup_active())
+			{
+				if(play_is_pressed && !play_was_down)
+				{
+					auto_play = !auto_play;
+				}
+				play_was_down = play_is_pressed;
+
+			}
+						
 			Vec4f play_pause_src{};
 			if(!auto_play)
 			{
@@ -244,6 +275,8 @@ if (delta_yaw != 0.0f || delta_pitch != 0.0f || zoom_delta != 0.0f)
 			if(ui_push_button("forwards", (Vec2f){5,0}, (Vec2f){64,64}, UI_COLOR_PANEL, UI_BORDER_COLOR_PANEL, UI_NIL_FLAG, 1.8))
 			{
 				current_value++;
+				right_popup = false;
+				left_popup = false;
 				printf("Current value: %lld\n", current_value);
 			}
 			
@@ -293,13 +326,31 @@ if (delta_yaw != 0.0f || delta_pitch != 0.0f || zoom_delta != 0.0f)
 			ui_push_icon(&icons_texture, UI_ICON_DOT_RECT, (Vec2f){0, 37}, 0.5, UI_NIL_FLAG, UI_COLOR_PLAY_BUTTON);
 			ui_icon_end();
 
-			ui_push_text("The Battery", (Vec2f){27,33}, st * 3.0f, UI_COLOR_MAIN_TEXT);
+			ui_push_text((char*)screen_manager.left_screens[screen_manager.left_idx].tag.name.string_data, (Vec2f){27,33}, st * 3.0f, UI_COLOR_MAIN_TEXT);
 			ui_text_end();
 
 	//FIX: button code, so that if you use a lable flag it will auto adjust the size of the button to the size of the text
-			ui_push_button("Changebtn1", (Vec2f){places_panel_w - 175.0f, 35}, (Vec2f){86, 32}, UI_COLOR_CHANGE_BUTTON, UI_COLOR_CHANGE_BUTTON, UI_NIL_FLAG);
+	
+			static bool change_was_down = false;			
+			bool change_is_pressed = ui_push_button("Changebtn1", (Vec2f){places_panel_w - 175.0f, 35}, (Vec2f){86, 32}, UI_COLOR_CHANGE_BUTTON, UI_COLOR_CHANGE_BUTTON, UI_NIL_FLAG);
 				ui_push_text((const char*)text_manager_get_text(&text_manager, TEXT_CATEGORY_CHANGE).string_data, (Vec2f){15,5}, st * 1.8f, UI_COLOR_RIVER_TEAL);
 				ui_text_end();
+
+			if(change_is_pressed &&  !change_was_down)
+			{
+				left_popup = !left_popup;
+				right_popup = false;
+			}
+			change_was_down = change_is_pressed;
+		//	String16 popup_text[2] = {STR16_LIT("The Battery"), STR16_LIT("Turkey_Point")};
+			Ui_List list = create_list();
+			s32 last_val = left_change_container_val;
+			ui_push_popup_container("popup1", list, (Vec2f){300,time_line_panel_y + 50},(Vec2f){places_panel_w - 48,places_panel_h - 55}, 10, st * 1.8f, 7, &left_popup, &left_change_container_val, UI_COLOR_CHANGE_BUTTON);
+			printf("Item that got selected for the left view: %d\n", left_change_container_val);
+			screen_change_left_selected(&screen_manager, left_change_container_val);
+
+
+				
 			ui_button_end();
 
 		ui_container_end();
@@ -311,13 +362,25 @@ if (delta_yaw != 0.0f || delta_pitch != 0.0f || zoom_delta != 0.0f)
 			ui_icon_end();
 
 
-	//TODO: Set data that is going to determine the string data to show for the left view and right view for both containers
-			ui_push_text("Turkey point", (Vec2f){27,33}, st * 3.0f, UI_COLOR_MAIN_TEXT);
+			ui_push_text((char*)screen_manager.right_screens[screen_manager.right_idx].tag.name.string_data, (Vec2f){27,33}, st * 3.0f, UI_COLOR_MAIN_TEXT);
 			ui_text_end();
 			
-			ui_push_button("Changebtn2", (Vec2f){places_panel_w - 175.0f, 35}, (Vec2f){86, 32}, UI_COLOR_CHANGE_BUTTON, UI_COLOR_CHANGE_BUTTON, UI_NIL_FLAG);
+			static bool change_was_down2 = false;			
+			bool change_is_pressed2 = ui_push_button("Changebtn2", (Vec2f){places_panel_w - 175.0f, 35}, (Vec2f){86, 32}, UI_COLOR_CHANGE_BUTTON, UI_COLOR_CHANGE_BUTTON, UI_NIL_FLAG);
 				ui_push_text((const char*)text_manager_get_text(&text_manager, TEXT_CATEGORY_CHANGE).string_data, (Vec2f){15,5}, st * 1.8f, UI_COLOR_RIVER_TEAL);
 				ui_text_end();
+				if(change_is_pressed2 &&  !change_was_down2)
+				{
+				//	ui_manager.active_popup = !ui_manager.active_popup;
+		//	
+					right_popup = !right_popup;
+					left_popup = false;
+				}
+				change_was_down2 = change_is_pressed2;
+				ui_push_popup_container("popup2", list, (Vec2f){300,time_line_panel_y + 50},(Vec2f){places_panel_w - 48,places_panel_h - 55}, 10, st * 1.8f, 7, &right_popup, &right_change_container_val, UI_COLOR_CHANGE_BUTTON);
+				printf("Item that got selected for the right view: %d\n", right_change_container_val);
+				screen_change_right_selected(&screen_manager, right_change_container_val);
+
 			ui_button_end();
 
 
@@ -399,6 +462,13 @@ if (delta_yaw != 0.0f || delta_pitch != 0.0f || zoom_delta != 0.0f)
 	
 
 	ui_panel_end();
+
+
+
+	
+
+
+
 
 
 

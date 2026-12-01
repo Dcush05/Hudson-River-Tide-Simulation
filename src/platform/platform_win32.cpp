@@ -85,6 +85,8 @@ LRESULT CALLBACK WindowProc(HWND hwnd, UINT u_msg, WPARAM w_param, LPARAM l_para
 			global_events.mouse_pos.x = p.x;
 			global_events.mouse_pos.y = p.y;
 		break;
+		case WM_MOUSEWHEEL:
+			global_events.mouse_wheel_delta = GET_WHEEL_DELTA_WPARAM(w_param);
 
 		default:
 			return DefWindowProc(hwnd, u_msg, w_param, l_param);
@@ -582,6 +584,13 @@ void event_mouse_movement(Event_Win32* event)
 
 //ui_manager.events.mouse_pos.x = (float)p.x;
 //ui_manager.events.mouse_pos.y = (float)p.y;
+}
+
+
+int event_get_mouse_wheel_delta(Event_Win32* event)
+{
+	event->mouse_wheel_delta = global_events.mouse_wheel_delta;
+	return event->mouse_wheel_delta;
 }
 void event_end(Event_Win32* event)
 {

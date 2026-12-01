@@ -1,10 +1,9 @@
-#define VERSION "[0.0.32]"
+#define VERSION "[0.0.4]"
 //	VERSION 0.0.2 NOTES:
 //		-Optimizations
 //		-Steps towards cross-platform compatibility
 //		-Language localization
 //		-Fixed UI position in window offset
-//
 //
 //
 //	VERSION 0.0.3 NOTES:
@@ -25,6 +24,12 @@
 //		-Fixed bugs
 //		
 //
+//	VERSION 0.0.4 NOTES:
+//		-Able to switch between different stations and show it on each view
+//		-Fixed bugs
+//		-More stable screen system
+//		-Added new ui element primitive
+//		
 
 #define DEBUG_BUILD 0
 #define RELEASE_BUILD 1

@@ -6,6 +6,7 @@
 #include <cstring>
 #include "../platform/platform.h"
 #include "graphics.hpp"
+#include "screen.hpp"
 
 
 #define NOT_CIRCLE_FLAG (1 << 0)
@@ -23,14 +24,17 @@ void ui_manager_init(u32* window_width, u32* window_height, float* delta_time)
 	ui_manager.panel_count = 0;
 	ui_manager.row_count = 0;
 	ui_manager.current_panel_idx = 0;
+	ui_manager.active_popup = NULL;
 	ui_manager.element_capacity = MAX_ELEMENTS;
 	memset(ui_manager.parent_stack, -1, sizeof(s32) * MAX_ELEMENTS);
 	memset(ui_manager.elements, 0, sizeof(Ui_Element) * MAX_ELEMENTS);
+
 	ui_manager.window_width = window_width;
 	ui_manager.window_height = window_height;
 	ui_manager.events.delta_time = delta_time; 
 	ui_manager.icon_vertex_count = 0;
 	ui_manager.events.knob_current_travel_time = 0.0f; 
+	ui_manager.active_icon = texture_init("assets/icons.png", TEXTURE_2D);
 
 //	ui_manager.events.selected_ui_element = -1;
 	graphics_init(&ui_manager.graphics, *window_width, *window_height, false);
@@ -77,7 +81,18 @@ void ui_manager_init(u32* window_width, u32* window_height, float* delta_time)
 
 }
 
+static u64 get_hashed_val(const char* str)
+{
+	u64 hash = 5361;
+	u64 str_val = 0;
+	u8 c;
 
+	while((c = (u8)*str++))
+	{
+		hash = ((hash << 5) + hash) + c;
+	}
+	return hash;
+}
 
 Ui_State_View ui_get_or_set_state(const char* name)
 {
@@ -87,12 +102,14 @@ Ui_State_View ui_get_or_set_state(const char* name)
 	Ui_State_View state;
 	state.state_flags = NULL;
 	state.saved_rect = NULL;
+	u64 val = get_hashed_val(name);
 	for(u64 idx = 0; idx < MAX_ELEMENTS; ++idx)
 	{
-		if(strncmp((char*)name, ui_manager.events.state.name[idx], 64) == 0)
+		if(val == ui_manager.events.state.event_id[idx])
 		{
 			state.state_flags = &ui_manager.events.state.state_flags[idx];
 			state.saved_rect = &ui_manager.events.state.saved_rect[idx];
+			state.event_id = &ui_manager.events.state.event_id[idx];
 			return state;
 		}
 	}
@@ -107,8 +124,10 @@ Ui_State_View ui_get_or_set_state(const char* name)
 	strncpy(ui_manager.events.state.name[ui_manager.events.state.state_count], name, 64);
 
 	ui_manager.events.state.state_flags[ui_manager.events.state.state_count] = UI_NIL_FLAG;
+	ui_manager.events.state.event_id[ui_manager.events.state.state_count] = get_hashed_val(ui_manager.events.state.name[ui_manager.events.state.state_count]);
 	state.state_flags = &ui_manager.events.state.state_flags[ui_manager.events.state.state_count];
 	state.saved_rect = &ui_manager.events.state.saved_rect[ui_manager.events.state.state_count];
+	state.event_id = &ui_manager.events.state.event_id[ui_manager.events.state.state_count];
 	ui_manager.events.state.state_count++;
 	return state;
 
@@ -191,7 +210,9 @@ void ui_events(Platform* platform)
 		ui_manager.events.mouse_click = false;
 
 	}
+
 	event_mouse_movement(&platform->platform_handle.platform_event);
+	ui_manager.events.mouse_wheel_delta = event_get_mouse_wheel_delta(&platform->platform_handle.platform_event);
 	ui_manager.events.mouse_pos.x = platform->platform_handle.platform_event.mouse_pos_x;
 	ui_manager.events.mouse_pos.y = platform->platform_handle.platform_event.mouse_pos_y;
 }
@@ -208,6 +229,7 @@ void ui_init_panel(const char* name,  Vec2f position, Vec2f size, float border_t
 	ui.child_idx = -1; // -1 means no children yet
 	ui.next_sibling_idx = 0; 
 	ui.parent_idx = -1; // -1 means in this case panels are always parents and they will never be children
+	ui.panel.panel_thickness = border_thickness;
 
 	ui.panel.panel_flags |= flags;
 	Ui_State_View loaded_state = ui_get_or_set_state(name);
@@ -1050,7 +1072,8 @@ void ui_toggle_end()
 void ui_container_init(const char* name, Vec2f position, Vec2f size, Color color, Color border_color, float border_thickness, u32 flags)
 {
 	s32 parent_idx = -1;
-	if (ui_manager.element_count > 0)
+	
+	if (ui_manager.element_count > 0 && !(flags & UI_CONTAINER_POPUP_FLAG))
     {
         s32 last_idx = ui_manager.element_count - 1;
         if (ui_manager.elements[last_idx].type == UI_PANEL)
@@ -1058,7 +1081,13 @@ void ui_container_init(const char* name, Vec2f position, Vec2f size, Color color
             parent_idx = last_idx;
             position.x += ui_manager.elements[parent_idx].panel.rect[INNER_RECT].x;
             position.y += ui_manager.elements[parent_idx].panel.rect[INNER_RECT].y;
-        }
+        }else if (ui_manager.elements[last_idx].type == UI_CONTAINER)
+		{
+			parent_idx = last_idx;
+            position.x += ui_manager.elements[parent_idx].container.rect[INNER_RECT].x;
+            position.y += ui_manager.elements[parent_idx].container.rect[INNER_RECT].y;
+
+		}
 	}
 	Ui_Element ui{};
 	ui.type = UI_CONTAINER;
@@ -1260,7 +1289,192 @@ void ui_icon_end()
 }
 
 
+Ui_List create_list()
+{
+	Ui_List list{};
 
+	for(u64 idx = 0; idx < STATION_AMOUNT; ++idx)
+	{
+		list.items[list.item_count] = station_tag_map[idx].name;
+		list.is_live_stations[list.item_count] = station_tag_map[idx].is_live;
+		list.item_count++;
+	}
+
+	return list;
+}
+
+// Scroll wheel hook: return this frame's wheel delta (+ = up) from your platform layer.
+static float ui_popup_get_wheel_delta()
+{
+	return ui_manager.events.mouse_wheel_delta;
+}
+
+#define POPUP_SCROLLBAR_W    8.0f
+#define POPUP_WHEEL_STEP     20.0f
+
+
+
+void ui_push_popup_container(const char* tag, Ui_List list, Vec2f position, Vec2f size, float spacing, float scale, u16 visible_rows, bool* is_active, s32* val, Color button_color)
+{
+	//NOTE: (Dylan) Go based on the color scheme and properties of the main panel it comes from
+	Color inner_color = ui_manager.elements[ui_manager.current_panel_idx].panel.color[0];
+	Color border_color = ui_manager.elements[ui_manager.current_panel_idx].panel.color[1];
+	float border_thickness = ui_manager.elements[ui_manager.current_panel_idx].panel.panel_thickness;
+	Temp_Arena scratch = temp_arena_scratch_get(NULL, 0, MB(3));
+
+	Vec2f inner_container_size;
+	inner_container_size.x = size.x - 25;
+	// fixed row height (was size.y / item_count, which made every item always fit so nothing could scroll)
+	inner_container_size.y = (size.y / visible_rows) * 0.85;
+	Vec2f button_size;
+	button_size.x = inner_container_size.x * 0.15;
+	button_size.y = inner_container_size.y * 0.5;
+	s32 selected_item = -1;
+
+	// total height of all rows, and how far we can scroll
+	float total_ui_element_height = (list.item_count * (inner_container_size.y + spacing)) + spacing;
+	float visible_height = size.y - (border_thickness * 2.0f);
+	float max_scroll = total_ui_element_height - visible_height;
+	if(max_scroll < 0.0f) max_scroll = 0.0f;
+
+	printf("Item count: %u\n", list.item_count);
+
+	if((*is_active))
+	{
+
+		ui_manager.active_popup = is_active;
+
+		printf("This pop up is up: %s\n", tag);
+		// scroll offset lives in state: x = scroll px, y = dragging (0/1), w = grab offset inside thumb
+		Ui_State_View scroll_state = ui_get_or_set_state("popup_scroll");
+		Vec4f* scroll = scroll_state.saved_rect;
+
+		ui_container_init("popup", position, size, inner_color, border_color, border_thickness, UI_CONTAINER_POPUP_FLAG);
+
+		// actual rect of the popup (row alignment can override `position`)
+		Vec4f popup_rect = ui_manager.elements[ui_manager.element_count - 1].container.rect[BORDER_RECT];
+
+		// scrollbar geometry
+		float track_x0 = popup_rect.w - border_thickness - POPUP_SCROLLBAR_W - 2.0f;
+		float track_x1 = track_x0 + POPUP_SCROLLBAR_W;
+		float track_top = popup_rect.y + border_thickness;
+		float track_h = (popup_rect.h - popup_rect.y) - (border_thickness * 2.0f);
+
+		float thumb_h = track_h * (visible_height / total_ui_element_height);
+		if(thumb_h < 20.0f) thumb_h = 20.0f;
+		if(thumb_h > track_h) thumb_h = track_h;
+		float thumb_travel = track_h - thumb_h;
+
+		// wheel (only while hovering the popup)
+		if(is_mouse_in_rect(popup_rect))
+		{
+			scroll->x -= ui_popup_get_wheel_delta() * POPUP_WHEEL_STEP;
+		}
+
+		
+
+		// thumb drag
+		float thumb_y = track_top + (max_scroll > 0.0f ? (scroll->x / max_scroll) * thumb_travel : 0.0f);
+		Vec4f thumb_rect = { track_x0, thumb_y, track_x1, thumb_y + thumb_h };
+
+		if(ui_manager.events.mouse_click)
+		{
+			if(scroll->y == 0.0f && is_mouse_in_rect(thumb_rect))
+			{
+				scroll->y = 1.0f;
+				scroll->w = ui_manager.events.mouse_pos.y - thumb_y;
+			}
+			if(scroll->y == 1.0f && thumb_travel > 0.0f)
+			{
+				float new_thumb_y = ui_manager.events.mouse_pos.y - scroll->w;
+				scroll->x = ((new_thumb_y - track_top) / thumb_travel) * max_scroll;
+			}
+		}else{
+			scroll->y = 0.0f;
+		}
+
+		if(scroll->x < 0.0f) scroll->x = 0.0f;
+		if(scroll->x > max_scroll) scroll->x = max_scroll;
+		
+
+		for(u64 idx = 0; idx < list.item_count; ++idx)
+		{
+
+			Vec2f container_pos;
+			container_pos.x = 5;
+			container_pos.y = (idx * (inner_container_size.y + spacing)) + spacing - scroll->x;
+
+			// no scissor in the batched ui, so cull rows that aren't fully inside the popup
+			if(container_pos.y < 0.0f)
+				continue;
+			if(container_pos.y + inner_container_size.y > visible_height)
+				break;
+
+			String16 label = string16_lit_fmt(scratch.arena, (char*)"container %u", idx);
+
+			printf("Label: %s, pos.y -> %f, size.y -> %f\n", (char*)label.string_data, container_pos.y, size.y);
+
+			ui_container_init((char*)label.string_data, (Vec2f){container_pos.x, container_pos.y}, inner_container_size, inner_color, border_color, border_thickness * 0.85, UI_NIL_FLAG);	
+				label = string16_lit_fmt(scratch.arena, (char*)"button %ul", idx);
+				bool row_clicked = ui_push_button((char*)label.string_data,(Vec2f){(inner_container_size.x - button_size.x) - 15.0f, 1.0}, button_size,  button_color, UI_COLOR_WHITE, UI_NIL_FLAG, 0.0);
+				if(row_clicked && scroll->y == 0.0f)
+				{
+					(*is_active) = false;
+					scroll->x = 0.0f;
+					if((*val) != idx)
+					{
+						(*val) = (s32)idx;
+					}
+				}				
+
+				ui_button_end();
+				
+				if(list.is_live_stations[idx])
+				{
+					ui_push_icon(&ui_manager.active_icon, UI_ICON_DOT_RECT, (Vec2f){0,0}, 0.5, UI_NIL_FLAG, UI_COLOR_LIGHT_GREEN);
+					ui_icon_end();
+				}else{
+
+					ui_push_icon(&ui_manager.active_icon, UI_ICON_DOT_RECT, (Vec2f){0,0}, 0.5, UI_NIL_FLAG, UI_COLOR_GRAY);
+					ui_icon_end();
+
+				}
+				label = string16_lit_fmt(scratch.arena, (char*)"text %u", idx);
+				ui_push_text((char*)list.items[idx].string_data, (Vec2f){(inner_container_size.x * 0.25f), 1.0}, scale, UI_COLOR_MAIN_TEXT, UI_NIL_FLAG);
+				ui_text_end();
+				
+			ui_container_end();
+		}
+
+		// scrollbar (pushed after the rows so it draws on top), only if there's something to scroll
+		
+		if(max_scroll > 0.0f)
+		{
+			thumb_y = track_top + (scroll->x / max_scroll) * thumb_travel;
+			Color track_color = (Color){ border_color.x * 0.5f, border_color.y * 0.5f, border_color.w * 0.5f, border_color.h };
+
+			push_rect(track_x0, track_top, track_x1, track_top + track_h,
+					  track_color, glm::vec3(POPUP_SCROLLBAR_W, track_h, 0.0f), 0.0f, NOT_CIRCLE_FLAG);
+			push_rect(track_x0, thumb_y, track_x1, thumb_y + thumb_h,
+					  button_color, glm::vec3(POPUP_SCROLLBAR_W, thumb_h, 0.0f), 0.0f, NOT_CIRCLE_FLAG);
+		}
+
+		if(!(*is_active) && ui_manager.active_popup == is_active)
+		{
+			ui_manager.active_popup = NULL;
+		}
+		ui_container_end();
+
+	}else if(ui_manager.active_popup == is_active)
+	{
+		ui_manager.active_popup = NULL;
+	}
+
+
+
+	temp_arena_scratch_end(scratch);
+
+}
 
 
 void ui_render()
