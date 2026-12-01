@@ -1,4 +1,4 @@
-#define VERSION "[0.0.42]"
+#define VERSION "[0.0.43]"
 //	VERSION 0.0.2 NOTES:
 //		-Optimizations
 //		-Steps towards cross-platform compatibility
@@ -33,9 +33,18 @@
 //	VERSION 0.0.41 NOTES:
 //		-Models for turkey point, using default models for other places i havent implemented yet
 //		-Ui rendering icons in the individual screens to let the user know what screen is what
+//		
 //	VERSION 0.0.42 NOTES:
 //		-Better timestamp and clock string representation
 //		-Bug fixes
+//
+//	VERSION 0.0.43 NOTES:
+//		-Differentiate between bold and non bolded fonts for better text visibility
+//		-Added quirks to the models such as a turkey and the statue of liberty, each model that i make should have a quirk
+//		related to the place the model represents
+//		-Bug fixes
+
+
 
 
 

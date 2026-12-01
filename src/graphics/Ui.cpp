@@ -39,6 +39,8 @@ void ui_manager_init(u32* window_width, u32* window_height, float* delta_time)
 //	ui_manager.events.selected_ui_element = -1;
 	graphics_init(&ui_manager.graphics, *window_width, *window_height, false);
 	ui_manager.text_renderer = font_renderer_init((char*)"assets/baloo2.ttf", 20, &ui_manager.graphics.projection);
+
+	ui_manager.bold_text_renderer = font_renderer_init((char*)"assets/baloo2_bold.ttf", 20, &ui_manager.graphics.projection);
 	glGenVertexArrays(1, &ui_manager.graphics.quad_vao);
 	glBindVertexArray(ui_manager.graphics.quad_vao);
 	glGenBuffers(1, &ui_manager.graphics.quad_vbo);
@@ -751,7 +753,7 @@ void ui_slider_end()
 }
 #define DEFAULT_SLIDER_TEXT_OFFSET_Y 25
 
-void ui_push_text(const char* text, Vec2f position, f32 scale, Color color, u32 flags,  float height, Vec2f text_padding, Color rect_color)
+void ui_push_text(const char* text, Vec2f position, f32 scale, Color color, u32 flags, float width, float height, Vec2f text_padding, Color rect_color)
 {
     if (ui_manager.element_count >= ui_manager.element_capacity)
     {
@@ -763,8 +765,22 @@ void ui_push_text(const char* text, Vec2f position, f32 scale, Color color, u32 
 	bool parent_is_slider = false;
 	bool parent_is_button = false;
 	u32 current_sub_text_count = 0;
+	float rect_width = 0;
 
-	float rect_width = measure_text_width(&ui_manager.text_renderer, (const u8*)text, scale);
+
+	if(width == 0)
+	{
+		rect_width = measure_text_width(&ui_manager.text_renderer, (const u8*)text, scale);
+	}else{
+		rect_width = width;
+	}
+
+
+
+
+
+	
+
     if (ui_manager.element_count > 0)
     {
         s32 last_idx = ui_manager.element_count - 1;
@@ -786,7 +802,7 @@ void ui_push_text(const char* text, Vec2f position, f32 scale, Color color, u32 
 		//	fprintf(stderr, "Slider is the parent of this text\n");
 			if(ui_manager.elements[parent_idx].slider.slider_flags & UI_SLIDER_BOTTOM_SUBTEXT_FLAG)
 			{
-				position.x += ui_manager.elements[parent_idx].slider.slide_rect[BORDER_RECT].x + (rect_width * current_sub_text_count);
+				position.x += ui_manager.elements[parent_idx].slider.slide_rect[BORDER_RECT].x + (width * current_sub_text_count);
 				position.y += ui_manager.elements[parent_idx].slider.slide_rect[BORDER_RECT].y + DEFAULT_SLIDER_TEXT_OFFSET_Y;
 				
 			}
@@ -840,12 +856,13 @@ void ui_push_text(const char* text, Vec2f position, f32 scale, Color color, u32 
 	ui.text.pos.y = position.y;
 	ui.text.color = color;
 	ui.text.scale = scale;
-
+	ui.text.text_flags |= flags;
 	if((flags & UI_TEXT_INCLUDE_RECT_FLAG))
 	{
 		ui.text.text_rect.x = position.x;
 		ui.text.text_rect.y = position.y;
-		ui.text.text_rect.w = position.x + rect_width + (text_padding.x * 2);
+		float offset = flags & UI_TEXT_RENDER_BOLD_FLAG ? 2.5 : 2;
+		ui.text.text_rect.w = position.x + rect_width + (text_padding.x * offset);
 		ui.text.text_rect.h = position.y + height;
 		ui.text.text_rect_color = rect_color;
 
@@ -861,8 +878,9 @@ void ui_push_text(const char* text, Vec2f position, f32 scale, Color color, u32 
 
 	}
 
-
+	
 	ui.text.text = text;
+	
 	ui_manager.elements[ui_manager.element_count] = ui;
 	ui_manager.text[ui_manager.text_count] = ui.text;
 	ui_manager.text_count++;	
@@ -1544,12 +1562,24 @@ void ui_render()
 
     for (u64 idx = 0; idx < ui_manager.text_count; ++idx)
     {
-        render_text(&ui_manager.text_renderer,
+		if(ui_manager.text[idx].text_flags & UI_TEXT_RENDER_BOLD_FLAG)
+		{
+			render_text(&ui_manager.bold_text_renderer,
                     (const u8*)ui_manager.text[idx].text,
                     ui_manager.text[idx].pos.x,
                     ui_manager.text[idx].pos.y,
                     ui_manager.text[idx].scale,
                     ui_manager.text[idx].color);
+
+		}else{
+		render_text(&ui_manager.text_renderer,
+                    (const u8*)ui_manager.text[idx].text,
+                    ui_manager.text[idx].pos.x,
+                    ui_manager.text[idx].pos.y,
+                    ui_manager.text[idx].scale,
+                    ui_manager.text[idx].color);
+		}
+        
     }
 
     if (depth_was_on) glEnable(GL_DEPTH_TEST); else glDisable(GL_DEPTH_TEST);

@@ -177,11 +177,11 @@ Application_Loop_Callback_Func_Handle application_loop()
 
 			//TODO: Change to a thicker version of the font
 			//Needs to be semi bold
-			ui_push_text((const char*)text_manager_get_text(&text_manager, TEXT_CATEGORY_TIME_TRAVEL_PANEL).string_data, (Vec2f){0,0}, st * 2.0f, UI_COLOR_MAIN_TEXT);
+			ui_push_text((const char*)text_manager_get_text(&text_manager, TEXT_CATEGORY_TIME_TRAVEL_PANEL).string_data, (Vec2f){0,0}, st * 2.0f, UI_COLOR_MAIN_TEXT, UI_TEXT_RENDER_BOLD_FLAG);
 			ui_text_end();
 
 			ui_row_set_item_margin(st * 1700.0f);
-			ui_push_text((const char*)text_format_timestamp(&text_manager, &app->global_app_arena,(const char*)screen_manager.left_screens[screen_manager.left_idx].station.water_levels.levels[last_value].time.string_data).string_data, (Vec2f){5,10}, st * 1.8f, UI_COLOR_TEXT_HIGHLIGHT_TIMESTAMP, UI_TEXT_INCLUDE_RECT_FLAG, 32,(Vec2f){10.0f, 0.75}, UI_COLOR_RECT_HIGHLIGHT_TIMESTAMP);
+			ui_push_text((const char*)text_format_timestamp(&text_manager, &app->global_app_arena,(const char*)screen_manager.left_screens[screen_manager.left_idx].station.water_levels.levels[last_value].time.string_data).string_data, (Vec2f){5,10}, st * 1.8f, UI_COLOR_TEXT_HIGHLIGHT_TIMESTAMP, UI_TEXT_INCLUDE_RECT_FLAG | UI_TEXT_RENDER_BOLD_FLAG,0, 32,(Vec2f){10.0f, 0.75}, UI_COLOR_RECT_HIGHLIGHT_TIMESTAMP);
 			ui_text_end();
 		
 		ui_row_end();
@@ -193,7 +193,7 @@ Application_Loop_Callback_Func_Handle application_loop()
 				for(u64 idx = 0; idx < screen_manager.left_screens[screen_manager.left_idx].timestamp_manager.count; ++idx)
 				{
 					
-					ui_push_text((const char*)screen_manager.left_screens[screen_manager.left_idx].timestamp_manager.timestamp_str[idx].string_data, (Vec2f){0, 0}, st * 2.0f, UI_COLOR_MAIN_TEXT, UI_NIL_FLAG);
+					ui_push_text((const char*)screen_manager.left_screens[screen_manager.left_idx].timestamp_manager.timestamp_str[idx].string_data, (Vec2f){0, 0}, st * 2.0f, UI_COLOR_MAIN_TEXT, UI_NIL_FLAG, 256.0f);
 					ui_text_end();
 
 				}
@@ -304,7 +304,7 @@ Application_Loop_Callback_Func_Handle application_loop()
 		ui_row_set(UI_ALIGNMENT_LEFT, (Vec2f){5,10}, 64, 0.5f);
 
 
-			ui_push_text((const char*)text_manager_get_text(&text_manager, TEXT_CATEGORY_PLACES_PANEL).string_data, (Vec2f){5,0}, st * 2.0f, UI_COLOR_MAIN_TEXT);
+			ui_push_text((const char*)text_manager_get_text(&text_manager, TEXT_CATEGORY_PLACES_PANEL).string_data, (Vec2f){5,0}, st * 2.0f, UI_COLOR_MAIN_TEXT, UI_TEXT_RENDER_BOLD_FLAG);
 			ui_text_end();
 
 		
@@ -313,19 +313,19 @@ Application_Loop_Callback_Func_Handle application_loop()
 
 
 		ui_container_init("Leftview", {15, 75}, (Vec2f){places_panel_w - 48,0.25f * places_panel_h}, UI_COLOR_PANEL, UI_BORDER_COLOR_PANEL, 2.0f, UI_NIL_FLAG);
-			ui_push_text((const char*)text_manager_get_text(&text_manager, TEXT_CATEGORY_LEFT_VIEW_CONTAINER).string_data, (Vec2f){10,0}, st * 1.5f, UI_COLOR_SUB_TEXT);
+			ui_push_text((const char*)text_manager_get_text(&text_manager, TEXT_CATEGORY_LEFT_VIEW_CONTAINER).string_data, (Vec2f){10,0}, st * 1.8f, UI_COLOR_SUB_TEXT);
 			ui_text_end();
 			ui_push_icon(&icons_texture, UI_ICON_DOT_RECT, (Vec2f){0, 37}, 0.5, UI_NIL_FLAG, UI_COLOR_PLAY_BUTTON);
 			ui_icon_end();
 
-			ui_push_text((char*)screen_manager.left_screens[screen_manager.left_idx].tag.name.string_data, (Vec2f){27,33}, st * 3.0f, UI_COLOR_MAIN_TEXT);
+			ui_push_text((char*)screen_manager.left_screens[screen_manager.left_idx].tag.name.string_data, (Vec2f){27,33}, st * 2.7, UI_COLOR_MAIN_TEXT, UI_TEXT_RENDER_BOLD_FLAG);
 			ui_text_end();
 
 	//FIX: button code, so that if you use a lable flag it will auto adjust the size of the button to the size of the text
 	
 			static bool change_was_down = false;			
 			bool change_is_pressed = ui_push_button("Changebtn1", (Vec2f){places_panel_w - 175.0f, 35}, (Vec2f){86, 32}, UI_COLOR_CHANGE_BUTTON, UI_COLOR_CHANGE_BUTTON, UI_NIL_FLAG);
-				ui_push_text((const char*)text_manager_get_text(&text_manager, TEXT_CATEGORY_CHANGE).string_data, (Vec2f){15,5}, st * 1.8f, UI_COLOR_RIVER_TEAL);
+				ui_push_text((const char*)text_manager_get_text(&text_manager, TEXT_CATEGORY_CHANGE).string_data, (Vec2f){15,5}, st * 1.8f, UI_COLOR_RIVER_TEAL, UI_TEXT_RENDER_BOLD_FLAG);
 				ui_text_end();
 
 			if(change_is_pressed &&  !change_was_down)
@@ -348,18 +348,18 @@ Application_Loop_Callback_Func_Handle application_loop()
 		ui_container_end();
 
 		ui_container_init("Rightview", {15, 225}, (Vec2f){places_panel_w - 48,0.25f * places_panel_h}, UI_COLOR_PANEL, UI_BORDER_COLOR_PANEL, 2.0f, UI_NIL_FLAG);
-			ui_push_text((const char*)text_manager_get_text(&text_manager, TEXT_CATEGORY_RIGHT_VIEW_CONTAINER).string_data, (Vec2f){10,0}, st * 1.5f, UI_COLOR_SUB_TEXT);
+			ui_push_text((const char*)text_manager_get_text(&text_manager, TEXT_CATEGORY_RIGHT_VIEW_CONTAINER).string_data, (Vec2f){10,0}, st * 1.8f, UI_COLOR_SUB_TEXT);
 			ui_text_end();
 			ui_push_icon(&icons_texture, UI_ICON_DOT_RECT, (Vec2f){0,37}, 0.5, UI_NIL_FLAG, UI_COLOR_DIFFERENT_DAY_BUTTON);
 			ui_icon_end();
 
 
-			ui_push_text((char*)screen_manager.right_screens[screen_manager.right_idx].tag.name.string_data, (Vec2f){27,33}, st * 3.0f, UI_COLOR_MAIN_TEXT);
+			ui_push_text((char*)screen_manager.right_screens[screen_manager.right_idx].tag.name.string_data, (Vec2f){27,33}, st * 2.7f, UI_COLOR_MAIN_TEXT, UI_TEXT_RENDER_BOLD_FLAG);
 			ui_text_end();
 			
 			static bool change_was_down2 = false;			
 			bool change_is_pressed2 = ui_push_button("Changebtn2", (Vec2f){places_panel_w - 175.0f, 35}, (Vec2f){86, 32}, UI_COLOR_CHANGE_BUTTON, UI_COLOR_CHANGE_BUTTON, UI_NIL_FLAG);
-				ui_push_text((const char*)text_manager_get_text(&text_manager, TEXT_CATEGORY_CHANGE).string_data, (Vec2f){15,5}, st * 1.8f, UI_COLOR_RIVER_TEAL);
+				ui_push_text((const char*)text_manager_get_text(&text_manager, TEXT_CATEGORY_CHANGE).string_data, (Vec2f){15,5}, st * 1.8f, UI_COLOR_RIVER_TEAL, UI_TEXT_RENDER_BOLD_FLAG);
 				ui_text_end();
 				if(change_is_pressed2 &&  !change_was_down2)
 				{
@@ -389,12 +389,8 @@ Application_Loop_Callback_Func_Handle application_loop()
 			   UI_PANEL_STATIC_FLAG | UI_PANEL_SET_BORDER_FLAG, UI_BORDER_COLOR_PANEL);
 
 		ui_row_set(UI_ALIGNMENT_LEFT, (Vec2f){5, 10}, 64, 0.5f);
-			//TODO: Change to a thicker version of the font
-			//Needs to be semi bold
-			ui_push_text((const char*)text_manager_get_text(&text_manager, TEXT_CATEGORY_TIDAL_DATA_PANEL).string_data, (Vec2f){0,0}, st * 2.0f, UI_COLOR_MAIN_TEXT);
+			ui_push_text((const char*)text_manager_get_text(&text_manager, TEXT_CATEGORY_TIDAL_DATA_PANEL).string_data, (Vec2f){0,0}, st * 2.0f, UI_COLOR_MAIN_TEXT, UI_TEXT_RENDER_BOLD_FLAG);
 			ui_text_end();
-
-
 			ui_row_set_item_margin(st * 1437.0f);
 
 		ui_row_end();
@@ -433,7 +429,7 @@ Application_Loop_Callback_Func_Handle application_loop()
 		String16 labels[2] = {[0] = STR16_LIT("English"), [1] = STR16_LIT("Español")};
 		ui_push_toggle("Language", (Vec2f){10,10}, (Vec2f){128, 32}, UI_COLOR_PLAY_BUTTON, UI_COLOR_HIGHEST_TIDE, &toggle_state, UI_TOGGLE_LABLED_FLAG, 0.0f,labels, text_colors);
 		ui_toggle_end();
-		ui_push_text((const char*)text_format_clock(&text_manager,&app->global_app_arena, (const char*)platform_get_time(&app->global_app_arena).string_data).string_data, (Vec2f){status_text_scalar_x - 275.0f, 10 }, 1.0, UI_COLOR_MAIN_TEXT, UI_NIL_FLAG);
+		ui_push_text((const char*)text_format_clock(&text_manager,&app->global_app_arena, (const char*)platform_get_time(&app->global_app_arena).string_data).string_data, (Vec2f){status_text_scalar_x - 275.0f, 10 }, 1.0, UI_COLOR_MAIN_TEXT, UI_TEXT_RENDER_BOLD_FLAG);
 		ui_text_end();
 
 

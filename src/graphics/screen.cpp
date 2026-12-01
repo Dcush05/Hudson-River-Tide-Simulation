@@ -209,9 +209,10 @@ void screen_render(Screen* screen, Graphics* graphics)
 		set_float(&graphics->shader, "uCurrentTide", screen->current_height);
 	}
 	GLenum err = glGetError();
-if (err != GL_NO_ERROR) {
-    printf("GL error before draw: 0x%x\n", err);
-}
+	if (err != GL_NO_ERROR) 
+	{
+		printf("GL error before draw: 0x%x\n", err);
+	}
 	glBindVertexArray(screen->object.mesh.vao);
 
 	glDrawArrays(GL_TRIANGLES, 0, screen->object.mesh.vertices.count);
@@ -280,7 +281,7 @@ void screen_manager_init(Screen_Manager* manager, float window_width, float wind
 		if(max_water_level_count > manager->max_water_level_count)
 			manager->max_water_level_count = max_water_level_count;
 
-		const vec3 model_center(manager->left_screens[idx].object.middle_point.x,manager->left_screens[idx].object.middle_point.y, manager->left_screens[idx].object.middle_point.z); //[cite: 1]
+		const vec3 model_center(manager->left_screens[idx].object.middle_point.x,manager->left_screens[idx].object.middle_point.y, manager->left_screens[idx].object.middle_point.z); 
 		printf("Models middle_point: (%f, %f, %f)\n", model_center.x, model_center.y, model_center.z);
 		camera_look_at(&camera, model_center);
 		

@@ -106,12 +106,13 @@ enum Ui_Flags
 	UI_SLIDER_SLIDING_FLAG			= (1 << 14),
 	UI_SLIDER_BOTTOM_SUBTEXT_FLAG	= (1 << 15),
 	UI_TEXT_INCLUDE_RECT_FLAG		= (1 << 16),
-	UI_BUTTON_BORDER_SHADOWED_FLAG	= (1 << 17),
-	UI_BUTTON_LABLED_FLAG			= (1 << 18),
-	UI_TOGGLE_LABLED_FLAG			= (1 << 19),
-	UI_TOGGLE_SWITCHED_ON_FLAG		= (1 << 20),
-	UI_TOGGLE_SWITCHED_OFF_FLAG		= (1 << 21),
-	UI_CONTAINER_POPUP_FLAG			= (1 << 22)
+	UI_TEXT_RENDER_BOLD_FLAG		= (1 << 17),
+	UI_BUTTON_BORDER_SHADOWED_FLAG	= (1 << 18),
+	UI_BUTTON_LABLED_FLAG			= (1 << 19),
+	UI_TOGGLE_LABLED_FLAG			= (1 << 20),
+	UI_TOGGLE_SWITCHED_ON_FLAG		= (1 << 21),
+	UI_TOGGLE_SWITCHED_OFF_FLAG		= (1 << 22),
+	UI_CONTAINER_POPUP_FLAG			= (1 << 23)
 
 };
 
@@ -305,6 +306,7 @@ struct Ui_Manager
 	Ui_Text text[MAX_ELEMENTS];
 	s32 parent_stack[MAX_ELEMENTS];
 	Font_Renderer text_renderer;
+	Font_Renderer bold_text_renderer;
 	Graphics graphics;
 	Ui_Event events;
 	Texture active_icon;
@@ -371,7 +373,7 @@ void ui_button_end();
 s64 ui_push_slider(const char* tag, Vec2f position, Vec2f size, Color color, Vec2i ranges, bool auto_play, s64* new_val,u32 flags = UI_SLIDER_AT_START_FLAG, float slider_speed = 0.0003f);
 void ui_slider_end();
 
-void ui_push_text(const char* text, Vec2f position, f32 scale, Color color, u32 flags = UI_NIL_FLAG, float height = 0, Vec2f text_padding = {0}, Color rect_color = UI_COLOR_GRAY);
+void ui_push_text(const char* text, Vec2f position, f32 scale, Color color, u32 flags = UI_NIL_FLAG, float width = 0, float height = 0, Vec2f text_padding = {0}, Color rect_color = UI_COLOR_GRAY);
 void ui_text_end();
 
 
