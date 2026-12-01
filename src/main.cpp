@@ -116,22 +116,19 @@ Application_Loop_Callback_Func_Handle application_loop()
 
 	if (delta_yaw != 0.0f || delta_pitch != 0.0f || zoom_delta != 0.0f)
 	{
-		const int station_indices[] = { STATION_THE_BATTERY, STATION_TURKEY_POINT_NEERS_HR };
-		for (int i = 0; i < 2; ++i)
-		{
-			Screen* left_scr = &screen_manager.left_screens[station_indices[i]];
+		//const int station_indices[] = { STATION_THE_BATTERY, STATION_TURKEY_POINT_NEERS_HR, STATIO };
+		Screen* left_scr = &screen_manager.left_screens[screen_manager.left_idx];
 
-			Screen* right_scr = &screen_manager.right_screens[station_indices[i]];
-			vec3 left_target(left_scr->object.middle_point.x,
-						left_scr->object.middle_point.y,
-						left_scr->object.middle_point.z);
-			vec3 right_target(right_scr->object.middle_point.x,
-						right_scr->object.middle_point.y,
-						right_scr->object.middle_point.z);
+		Screen* right_scr = &screen_manager.right_screens[screen_manager.right_idx];
+		vec3 left_target(left_scr->object.middle_point.x,
+					left_scr->object.middle_point.y,
+					left_scr->object.middle_point.z);
+		vec3 right_target(right_scr->object.middle_point.x,
+					right_scr->object.middle_point.y,
+					right_scr->object.middle_point.z);
 
-			camera_orbit_delta(&left_scr->camera, left_target, delta_yaw, delta_pitch, zoom_delta);
-			camera_orbit_delta(&right_scr->camera, right_target, delta_yaw, delta_pitch, zoom_delta);
-		}
+		camera_orbit_delta(&left_scr->camera, left_target, delta_yaw, delta_pitch, zoom_delta);
+		camera_orbit_delta(&right_scr->camera, right_target, delta_yaw, delta_pitch, zoom_delta);
 	}
 
 		platform_event_end(app->get_platform());
@@ -288,12 +285,7 @@ Application_Loop_Callback_Func_Handle application_loop()
 
 			ui_row_set_item_margin(50);
 
-			/*String16 speed_labels[2] = {STR16_LIT("Fast"), STR16_LIT("Slow")};
-			ui_push_toggle("Speed toggle", (Vec2f){5,0}, (Vec2f){64, 32}, UI_COLOR_PLAY_BUTTON, UI_COLOR_HIGHEST_TIDE, &speed_toggle, UI_TOGGLE_LABLED_FLAG, 0.0f,
-				  speed_labels, text_colors);
-			ui_toggle_end();*/
-
-		ui_row_end();
+			ui_row_end();
 
 
 		
@@ -383,16 +375,8 @@ Application_Loop_Callback_Func_Handle application_loop()
 
 			ui_button_end();
 
-
-
-
-
 		ui_container_end();
 		
-		
-
-
-
 
 	ui_panel_end();
 
@@ -434,9 +418,6 @@ Application_Loop_Callback_Func_Handle application_loop()
 
 		ui_button_end();
 
-
-
-
 	ui_panel_end();
 
 
@@ -462,18 +443,6 @@ Application_Loop_Callback_Func_Handle application_loop()
 	
 
 	ui_panel_end();
-
-
-
-	
-
-
-
-
-
-
-
-	
 
 	
 	ui_render();

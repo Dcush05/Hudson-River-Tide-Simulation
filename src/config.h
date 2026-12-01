@@ -1,4 +1,4 @@
-#define VERSION "[0.0.4]"
+#define VERSION "[0.0.41]"
 //	VERSION 0.0.2 NOTES:
 //		-Optimizations
 //		-Steps towards cross-platform compatibility
@@ -30,6 +30,9 @@
 //		-More stable screen system
 //		-Added new ui element primitive
 //		
+//	VERSION 0.0.41 NOTES:
+//		-Models for turkey point, using default models for other places i havent implemented yet
+//		-Ui rendering icons in the individual screens to let the user know what screen is what
 
 #define DEBUG_BUILD 0
 #define RELEASE_BUILD 1

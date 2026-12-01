@@ -198,7 +198,7 @@ void screen_render(Screen* screen, Graphics* graphics)
 	set_matrix4(&graphics->shader, "view", GetViewMatrix(&screen->camera));
     set_float(&graphics->shader, "uTime", time_elasped);
 	set_float(&graphics->shader, "uMaxWaterY", screen->object.max_water_height);
-	
+		
 
 
 	//TODO: (Dylan) Lerp between the last height and the current height in the shader!!! -- MAYBE??
@@ -217,6 +217,18 @@ if (err != GL_NO_ERROR) {
 	glDrawArrays(GL_TRIANGLES, 0, screen->object.mesh.vertices.count);
 
 	glBindVertexArray(0);
+
+	if(screen->screen_pos == SCREEN_LEFT_POS)
+	{
+		ui_push_icon(&ui_manager.active_icon, UI_ICON_DOT_RECT, (Vec2f){0}, 1.0, UI_NIL_FLAG, UI_COLOR_PLAY_BUTTON);
+		ui_icon_end();
+	}else{
+		ui_push_icon(&ui_manager.active_icon, UI_ICON_DOT_RECT, (Vec2f){0}, 1.0, UI_NIL_FLAG, UI_COLOR_DIFFERENT_DAY_BUTTON);
+		ui_icon_end();
+
+	}
+	ui_render();
+
 	
 	
 }
@@ -347,6 +359,7 @@ static void screen_render_panel(Screen* screen, Vec4f dims, Graphics* graphics,
 	              bt, UI_BORDER_COLOR_PANEL,
 	              UI_PANEL_OPENGL_SURFACE_FLAG | UI_PANEL_SET_BORDER_FLAG,
 	              UI_BORDER_COLOR_PANEL);
+	
 	ui_panel_end();
 	ui_render();
 
