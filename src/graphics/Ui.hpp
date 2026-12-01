@@ -371,7 +371,7 @@ void ui_button_end();
 s64 ui_push_slider(const char* tag, Vec2f position, Vec2f size, Color color, Vec2i ranges, bool auto_play, s64* new_val,u32 flags = UI_SLIDER_AT_START_FLAG, float slider_speed = 0.0003f);
 void ui_slider_end();
 
-void ui_push_text(const char* text, Vec2f position, f32 scale, Color color, u32 flags = UI_NIL_FLAG,Vec2f rect_size = {0}, Vec2f text_padding = {0}, Color rect_color = UI_COLOR_GRAY);
+void ui_push_text(const char* text, Vec2f position, f32 scale, Color color, u32 flags = UI_NIL_FLAG, float height = 0, Vec2f text_padding = {0}, Color rect_color = UI_COLOR_GRAY);
 void ui_text_end();
 
 

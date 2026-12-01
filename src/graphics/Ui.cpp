@@ -751,7 +751,7 @@ void ui_slider_end()
 }
 #define DEFAULT_SLIDER_TEXT_OFFSET_Y 25
 
-void ui_push_text(const char* text, Vec2f position, f32 scale, Color color, u32 flags,  Vec2f rect_size, Vec2f text_padding, Color rect_color)
+void ui_push_text(const char* text, Vec2f position, f32 scale, Color color, u32 flags,  float height, Vec2f text_padding, Color rect_color)
 {
     if (ui_manager.element_count >= ui_manager.element_capacity)
     {
@@ -763,6 +763,8 @@ void ui_push_text(const char* text, Vec2f position, f32 scale, Color color, u32 
 	bool parent_is_slider = false;
 	bool parent_is_button = false;
 	u32 current_sub_text_count = 0;
+
+	float rect_width = measure_text_width(&ui_manager.text_renderer, (const u8*)text, scale);
     if (ui_manager.element_count > 0)
     {
         s32 last_idx = ui_manager.element_count - 1;
@@ -784,7 +786,7 @@ void ui_push_text(const char* text, Vec2f position, f32 scale, Color color, u32 
 		//	fprintf(stderr, "Slider is the parent of this text\n");
 			if(ui_manager.elements[parent_idx].slider.slider_flags & UI_SLIDER_BOTTOM_SUBTEXT_FLAG)
 			{
-				position.x += ui_manager.elements[parent_idx].slider.slide_rect[BORDER_RECT].x + (rect_size.x * current_sub_text_count);
+				position.x += ui_manager.elements[parent_idx].slider.slide_rect[BORDER_RECT].x + (rect_width * current_sub_text_count);
 				position.y += ui_manager.elements[parent_idx].slider.slide_rect[BORDER_RECT].y + DEFAULT_SLIDER_TEXT_OFFSET_Y;
 				
 			}
@@ -843,14 +845,14 @@ void ui_push_text(const char* text, Vec2f position, f32 scale, Color color, u32 
 	{
 		ui.text.text_rect.x = position.x;
 		ui.text.text_rect.y = position.y;
-		ui.text.text_rect.w = position.x + rect_size.x;
-		ui.text.text_rect.h = position.y + rect_size.y;
+		ui.text.text_rect.w = position.x + rect_width + (text_padding.x * 2);
+		ui.text.text_rect.h = position.y + height;
 		ui.text.text_rect_color = rect_color;
 
 		ui.text.pos.x += text_padding.x;
 		ui.text.pos.y += text_padding.y;
 
-		glm::vec3 size = glm::vec3(rect_size.x,rect_size.y, 0.0f);
+		glm::vec3 size = glm::vec3(rect_width,height, 0.0f);
 		 push_rect(
 			ui.text.text_rect.x, ui.text.text_rect.y,
 			ui.text.text_rect.w, ui.text.text_rect.h,

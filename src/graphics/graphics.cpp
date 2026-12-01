@@ -505,6 +505,50 @@ void render_text(Font_Renderer* renderer, const u8* text, float x, float y, floa
 	
 }
 
+
+float measure_text_width(Font_Renderer* renderer, const u8* text, float scale)
+{
+	if(!text)
+		return 0.0f;
+
+	float line_width = 0.0f;
+	float max_width = 0.0f;
+	for(const u8* p = text; *p; )
+	{
+		u32 codepoint = 0;
+		int bytes_to_advance = 1;
+		// Same UTF-8 decoding as render_text
+		if((*p & 0x80) == 0)
+		{
+			codepoint = *p;
+		}else if((*p & 0xE0) == 0xC0)
+		{
+			codepoint = ((*p & 0x1F) << 6) | (*(p + 1) & 0x3F);
+			bytes_to_advance = 2;
+		}else if((*p & 0xF0) == 0xE0)
+		{
+			codepoint = ((*p & 0x0F) << 12) | ((*(p + 1) & 0x3F) << 6) | (*(p + 2) & 0x3F);
+			bytes_to_advance = 3;
+		}else
+		{
+			p++;
+			continue;
+		}
+
+		if(codepoint == '\n')
+		{
+			if(line_width > max_width) max_width = line_width;
+			line_width = 0.0f;
+		}else if(codepoint < MAX_CHARACTERS)
+		{
+			line_width += (renderer->characters[codepoint].advance >> 6) * scale;
+		}
+		p += bytes_to_advance;
+	}
+	return line_width > max_width ? line_width : max_width;
+}
+
+
 void destroy_font_renderer(Font_Renderer* renderer)
 {
 	memset((void*)&renderer->font_shader,0, sizeof(Shader));

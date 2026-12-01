@@ -173,15 +173,15 @@ Application_Loop_Callback_Func_Handle application_loop()
 	
 		ui_row_set(UI_ALIGNMENT_LEFT, (Vec2f){5, 10}, 64, 0.5f);
 			String16 row1txt = string16_lit_fmt(&app->global_app_arena, "%s: %s", text_manager_get_text(&text_manager, TEXT_CATEGORY_TIMESTAMP_SLIDER).string_data,
-										  screen_manager.left_screens[STATION_TURKEY_POINT_NEERS_HR].station.water_levels.levels[last_value].time.string_data);
+										  screen_manager.left_screens[screen_manager.left_idx].station.water_levels.levels[last_value].time.string_data);
 
 			//TODO: Change to a thicker version of the font
 			//Needs to be semi bold
 			ui_push_text((const char*)text_manager_get_text(&text_manager, TEXT_CATEGORY_TIME_TRAVEL_PANEL).string_data, (Vec2f){0,0}, st * 2.0f, UI_COLOR_MAIN_TEXT);
 			ui_text_end();
 
-			ui_row_set_item_margin(st * 1440.0f);
-			ui_push_text((char*)row1txt.string_data, (Vec2f){5,10}, st * 1.8f, UI_COLOR_TEXT_HIGHLIGHT_TIMESTAMP, UI_TEXT_INCLUDE_RECT_FLAG,(Vec2f){290, 32},(Vec2f){10.0f, 0.75}, UI_COLOR_RECT_HIGHLIGHT_TIMESTAMP);
+			ui_row_set_item_margin(st * 1700.0f);
+			ui_push_text((const char*)text_format_timestamp(&text_manager, &app->global_app_arena,(const char*)screen_manager.left_screens[screen_manager.left_idx].station.water_levels.levels[last_value].time.string_data).string_data, (Vec2f){5,10}, st * 1.8f, UI_COLOR_TEXT_HIGHLIGHT_TIMESTAMP, UI_TEXT_INCLUDE_RECT_FLAG, 32,(Vec2f){10.0f, 0.75}, UI_COLOR_RECT_HIGHLIGHT_TIMESTAMP);
 			ui_text_end();
 		
 		ui_row_end();
@@ -190,10 +190,10 @@ Application_Loop_Callback_Func_Handle application_loop()
 			value = ui_push_slider("slider1", (Vec2f){5,0}, (Vec2f){(float)time_line_panel_w - 20, 25},(Color){UI_COLOR_LIGHT_BLUE}, (Vec2i){0, (int)screen_manager.max_water_level_count}, auto_play, &current_value,UI_SLIDER_AT_START_FLAG | UI_SLIDER_BOTTOM_SUBTEXT_FLAG);
 			if(!is_popup_active())
 			{
-				for(u64 idx = 0; idx < screen_manager.left_screens[STATION_THE_BATTERY].timestamp_manager.count; ++idx)
+				for(u64 idx = 0; idx < screen_manager.left_screens[screen_manager.left_idx].timestamp_manager.count; ++idx)
 				{
 					
-					ui_push_text((const char*)screen_manager.left_screens[STATION_THE_BATTERY].timestamp_manager.timestamp_str[idx].string_data, (Vec2f){0, 0}, st * 2.0f, UI_COLOR_MAIN_TEXT, UI_NIL_FLAG, (Vec2f){256,0});
+					ui_push_text((const char*)screen_manager.left_screens[screen_manager.left_idx].timestamp_manager.timestamp_str[idx].string_data, (Vec2f){0, 0}, st * 2.0f, UI_COLOR_MAIN_TEXT, UI_NIL_FLAG);
 					ui_text_end();
 
 				}
@@ -433,7 +433,7 @@ Application_Loop_Callback_Func_Handle application_loop()
 		String16 labels[2] = {[0] = STR16_LIT("English"), [1] = STR16_LIT("Español")};
 		ui_push_toggle("Language", (Vec2f){10,10}, (Vec2f){128, 32}, UI_COLOR_PLAY_BUTTON, UI_COLOR_HIGHEST_TIDE, &toggle_state, UI_TOGGLE_LABLED_FLAG, 0.0f,labels, text_colors);
 		ui_toggle_end();
-		ui_push_text((const char*)platform_get_time(&app->global_app_arena).string_data, (Vec2f){status_text_scalar_x - 275.0f, 10 }, 1.0, UI_COLOR_MAIN_TEXT, UI_NIL_FLAG);
+		ui_push_text((const char*)text_format_clock(&text_manager,&app->global_app_arena, (const char*)platform_get_time(&app->global_app_arena).string_data).string_data, (Vec2f){status_text_scalar_x - 275.0f, 10 }, 1.0, UI_COLOR_MAIN_TEXT, UI_NIL_FLAG);
 		ui_text_end();
 
 

@@ -41,7 +41,7 @@ struct Station_Tag
 const Station_Tag station_tag_map[STATION_AMOUNT]  = 
 { 
 	[STATION_THE_BATTERY] = {STR8_LIT("8518750"), STR16_LIT("The Battery, NY"), STR8_LIT("assets/TheBattery.obj"), true},
-	[STATION_SPUYTEN_DUYVIL] = {STR8_LIT("8518903"), STR16_LIT("Spuyten Duyvil, NY"), STR8_LIT("assets/TheBattery.obj"), false},
+	[STATION_SPUYTEN_DUYVIL] = {STR8_LIT("8518903"), STR16_LIT("Spuyten Duyvil, NY"), STR8_LIT("assets/default.obj"), false},
 	[STATION_RIVERDALE_HR] = {STR8_LIT("8518905"), STR16_LIT("Riverdale Hudson River, NY"), STR8_LIT("assets/default.obj"), false},
 	[STATION_ALPINE_HR] = {STR8_LIT("8530095"), STR16_LIT("Alpine Hudson River, NY"), STR8_LIT("assets/default.obj"), false},
 	[STATION_BEACON_HR] = {STR8_LIT("8518934"), STR16_LIT("Beacon Hudson River, NY"), STR8_LIT("assets/default.obj"), false},

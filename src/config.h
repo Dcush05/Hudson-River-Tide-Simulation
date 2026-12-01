@@ -1,4 +1,4 @@
-#define VERSION "[0.0.41]"
+#define VERSION "[0.0.42]"
 //	VERSION 0.0.2 NOTES:
 //		-Optimizations
 //		-Steps towards cross-platform compatibility
@@ -33,6 +33,11 @@
 //	VERSION 0.0.41 NOTES:
 //		-Models for turkey point, using default models for other places i havent implemented yet
 //		-Ui rendering icons in the individual screens to let the user know what screen is what
+//	VERSION 0.0.42 NOTES:
+//		-Better timestamp and clock string representation
+//		-Bug fixes
+
+
 
 #define DEBUG_BUILD 0
 #define RELEASE_BUILD 1

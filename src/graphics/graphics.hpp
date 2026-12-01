@@ -112,6 +112,7 @@ typedef struct
 
 Font_Renderer font_renderer_init(char* path, unsigned int size, mat4* projection);
 void render_text(Font_Renderer* renderer, const u8* text, float x, float y, float scale, Color color);
+float measure_text_width(Font_Renderer* renderer, const u8* text, float scale);
 void destroy_font_renderer(Font_Renderer* renderer);
 
 

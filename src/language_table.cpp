@@ -3,6 +3,7 @@
 #include "platform/platform_language.h"
 #include "utils.h"
 #include "config.h"
+#include <cstdio>
 
 void text_manager_initialize(Language_Text_Manager* manager)
 {
@@ -138,7 +139,126 @@ String16 text_manager_get_text(Language_Text_Manager* manager, Text_Category cat
 	return str;
 }
 
+const char* text_format_timestamp(Language_Text_Manager* manager, const char* timestamp, char* out, u64 out_size)
+{
+	if(!out || out_size == 0)
+		return out;
+	out[0] = '\0';
 
+	int year = 0, month = 0, day = 0, hour = 0, minute = 0;
+	if(!timestamp || sscanf(timestamp, "%d-%d-%d %d:%d", &year, &month, &day, &hour, &minute) != 5
+	|| month < 1 || month > 12)
+	{
+		// Not in the expected format: show it as-is rather than nothing
+		snprintf(out, out_size, "%s", timestamp ? timestamp : "");
+		return out;
+	}
+
+	// Day of the week (0 = Sunday), Sakamoto's method
+	static const int month_offsets[12] = {0, 3, 2, 5, 0, 3, 5, 1, 4, 6, 2, 4};
+	int y = month < 3 ? year - 1 : year;
+	int weekday = (y + y / 4 - y / 100 + y / 400 + month_offsets[month - 1] + day) % 7;
+
+	int hour12 = hour % 12 == 0 ? 12 : hour % 12;
+	bool is_pm = hour >= 12;
+
+	if(manager->current_language == LANGUAGE_TEXT_SPANISH)
+	{
+		static const char* days[7]   = {"domingo", "lunes", "martes", "mi\xC3\xA9rcoles", "jueves", "viernes", "s\xC3\xA1" "bado"};
+		static const char* months[12] = {"ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"};
+		snprintf(out, out_size, "%s, %d %s \xC2\xB7 %d:%02d %s",
+				 days[weekday], day, months[month - 1], hour12, minute, is_pm ? "p. m." : "a. m.");
+	}else
+	{
+		static const char* days[7]   = {"Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"};
+		static const char* months[12] = {"Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"};
+		snprintf(out, out_size, "%s, %s %d \xC2\xB7 %d:%02d %s",
+				 days[weekday], months[month - 1], day, hour12, minute, is_pm ? "PM" : "AM");
+	}
+	return out;
+}
+
+
+
+
+String16 text_format_timestamp(Language_Text_Manager* manager, Arena* arena, const char* timestamp)
+{
+	s32 year = 0;
+	s32 month = 0;
+	s32 day = 0;
+	s32 hour = 0;
+	s32 minute = 0;
+	
+
+	String16 timestamp_format{};
+	if(!timestamp || sscanf(timestamp, "%d-%d-%d %d:%d", &year, &month, &day,
+						 &hour, &minute) != 5 || month < 1 || month > 12)
+	{
+		timestamp_format = string16_lit_fmt(arena, (char*)"%s", timestamp ? timestamp : "");
+		return timestamp_format;
+	}
+
+
+	static const s32 month_offsets[12] = {0, 3, 2, 5, 0, 3, 5, 1, 4, 6, 2, 4};
+	s32 y = month < 3 ? year - 1 : year;
+	s32 weekday = (y + y / 4 - y / 100 + y / 400 + month_offsets[month - 1] + day) % 7;
+
+	s32 hour12 = hour % 12 == 0 ? 12 : hour % 12;
+	bool is_pm = hour >= 12;
+	if(manager->current_language == LANGUAGE_TEXT_SPANISH)
+	{
+		static const char* days[7]   = {"domingo", "lunes", "martes", "mi\xC3\xA9rcoles", "jueves", "viernes", "s\xC3\xA1 bado"};
+		static const char* months[12] = {"ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"};
+		
+		timestamp_format = string16_lit_fmt(arena, (char*)"%s, %d %s \xC2\xB7 %d:%02d %s", days[weekday], day, months[month - 1], hour12, minute, is_pm ? "p. m." : "a. m.");
+	}else
+	{
+		static const char* days[7]   = {"Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"};
+		static const char* months[12] = {"Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"};
+
+		timestamp_format = string16_lit_fmt(arena, (char*)"%s, %s %d \xC2\xB7 %d:%02d %s", days[weekday], months[month - 1], day, hour12, minute, is_pm ? "PM" : "AM");
+
+		//timestamp_format = string16_lit_fmt(arena, (char*)"%s", days[weekday]);
+	}
+	return timestamp_format;
+}
+
+
+
+
+
+String16 text_format_clock(Language_Text_Manager* manager, Arena* arena, const char* timestamp)
+{
+	s32 year = 0;
+	s32 month = 0;
+	s32 day = 0;
+	s32 hour = 0;
+	s32 minute = 0;
+
+	if(!timestamp || sscanf(timestamp, "%d-%d-%d %d:%d", &year, &month, &day,
+						 &hour, &minute) != 5)
+	{
+		return (String16){0};
+	}
+
+
+	int hour12 = hour % 12 == 0 ? 12 : hour % 12;
+	bool is_pm = hour >= 12;
+	String16 clock_str{};
+
+	if(manager->current_language == LANGUAGE_TEXT_SPANISH)
+	{
+		clock_str = string16_lit_fmt(arena, (char*)"%d:%02d %s", hour12, minute, is_pm ? "p. m." : "a. m.");
+	}else{
+
+		clock_str = string16_lit_fmt(arena, (char*)"%d:%02d %s", hour12, minute, is_pm ? "PM" : "AM");
+	}
+
+	return clock_str;
+
+
+
+}
 void text_manager_clear(Language_Text_Manager* manager)
 {
 	manager->text_count = 0;

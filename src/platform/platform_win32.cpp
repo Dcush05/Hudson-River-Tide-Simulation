@@ -705,7 +705,7 @@ String16 platform_win32_get_time(Arena* arena)
 	SYSTEMTIME lt;
     GetLocalTime(&lt);
 	
-	String16 time = string16_lit_fmt(arena, "[%d:%d]", lt.wHour, lt.wMinute);
+	String16 time = string16_lit_fmt(arena, "%d-%d-%d %d:%d", lt.wYear, lt.wMonth,lt.wDay, lt.wHour, lt.wMinute);
 	return time;
 }
 
