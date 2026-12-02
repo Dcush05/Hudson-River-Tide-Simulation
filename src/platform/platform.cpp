@@ -1,6 +1,4 @@
 #include "platform.h"
-#include "platform_win32.h"
-#include <winuser.h>
 
 
 void platform_window_initialize(Platform* platform, Application_Loop_Callback loop_callback)

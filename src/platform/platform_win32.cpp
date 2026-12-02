@@ -648,8 +648,9 @@ inline size_t write_callback(char* ptr, size_t size, size_t count, void* userdat
 
 
 
-void make_network_request(String8* url, std::string* response)
+Network_Request_Status make_network_request(String8* url, std::string* response)
 {
+	Network_Request_Status request_status = NETWORK_NIL;
 	CURL* curl = curl_easy_init();
 	curl_easy_setopt(curl, CURLOPT_URL, url->string_data);
 	curl_easy_setopt(curl, CURLOPT_WRITEFUNCTION, write_callback);
@@ -660,11 +661,30 @@ void make_network_request(String8* url, std::string* response)
 	curl_easy_setopt(curl, CURLOPT_USERAGENT, "HudsonRiverTideSimulation/1.0");
 	CURLcode result = curl_easy_perform(curl);
 
-	ASSERT(result == CURLE_OK, "NOAA request failed: %s", curl_easy_strerror(result));
+
+	
+
+	//ASSERT(result == CURLE_OK, "NOAA request failed: %s", curl_easy_strerror(result));
+
+
+	if(result != CURLE_OK)
+	{
+		request_status = NETWORK_BAD;
+		fprintf(stderr,"NOAA request failed: %s", curl_easy_strerror(result));
+		return request_status;
+	}else{
+		request_status = NETWORK_OK;
+	}
+
 	long status = 0;
 	if (curl_easy_getinfo(curl, CURLINFO_RESPONSE_CODE, &status) != CURLE_OK || status != 200)
-		ASSERT(false, "NOAA returned HTTP %d", status);
+	{
+		request_status = NETWORK_BAD;
+		fprintf(stderr, "NOAA returned HTTP %d", status);
+		
+	}
 
+	return request_status;
 }
 
 

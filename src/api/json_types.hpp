@@ -27,11 +27,19 @@ struct WaterLevel_Container
 
 };
 
+
+enum Station_Status
+{
+	STATION_NOT_INITIALIZED = 0,
+	STATION_INITIALIZED_FROM_REQUEST,
+	STATION_INITIALIZED_FROM_MANUAL_PREDICTION
+};
 struct Station 
 {
   WaterLevel_Container water_levels;
   String8 id;
   String8 name;
+  Station_Status type;
   double latitude{};
   double longitude{};
 };
@@ -76,7 +84,7 @@ struct Station
 	  station.water_levels.levels[(*count)] = level;
 	  (*count)++;
     }
-
+	station.type = STATION_INITIALIZED_FROM_REQUEST;
     return station;
   } catch (const simdjson::simdjson_error& error) {
     throw std::runtime_error("Invalid NOAA response: " + std::string(error.what()));

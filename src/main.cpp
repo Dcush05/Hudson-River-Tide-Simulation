@@ -12,6 +12,7 @@
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
+#include "api/tidal_predictions.hpp"
 #include <sys/stat.h>
 #define	SLIDER_SUB_TEXT_COUNT 4 
 App* app = nullptr;
@@ -180,19 +181,21 @@ Application_Loop_Callback_Func_Handle application_loop()
 			ui_push_text((const char*)text_manager_get_text(&text_manager, TEXT_CATEGORY_TIME_TRAVEL_PANEL).string_data, (Vec2f){0,0}, st * 2.0f, UI_COLOR_MAIN_TEXT, UI_TEXT_RENDER_BOLD_FLAG);
 			ui_text_end();
 
-			ui_row_set_item_margin(st * 1700.0f);
+			ui_row_set_item_margin(st * 1600.0f);
 
-			ui_push_text((const char*)text_format_timestamp(&text_manager, &app->global_app_arena,(const char*)screen_manager.left_screens[screen_manager.left_idx].station.water_levels.levels[last_value].time.string_data).string_data, (Vec2f){5,10}, st * 1.8f, UI_COLOR_TEXT_HIGHLIGHT_TIMESTAMP, UI_TEXT_INCLUDE_RECT_FLAG | UI_TEXT_RENDER_BOLD_FLAG,0, 32,(Vec2f){10.0f, 0.75}, UI_COLOR_RECT_HIGHLIGHT_TIMESTAMP);
+			ui_push_text((const char*)text_format_timestamp(&text_manager, &app->global_app_arena,(const char*)screen_manager.left_screens[screen_manager.left_idx].station.water_levels.levels[last_value].time.string_data).string_data, (Vec2f){0,10}, st * 1.8f, UI_COLOR_TEXT_HIGHLIGHT_TIMESTAMP, UI_TEXT_INCLUDE_RECT_FLAG | UI_TEXT_RENDER_BOLD_FLAG,0, 32,(Vec2f){10.0f, 0.75}, UI_COLOR_RECT_HIGHLIGHT_TIMESTAMP);
 			ui_text_end();
 		
 		ui_row_end();
 	
 		ui_row_set(UI_ALIGNMENT_LEFT, (Vec2f){5, 0}, 64, 0.5f);
 			//TODO: Instead of returning the value, just have it has a paramter that requires a pointer 
-			value = ui_push_slider("slider1", (Vec2f){5,0}, (Vec2f){(float)time_line_panel_w - 20, 25},(Color){UI_COLOR_LIGHT_BLUE}, (Vec2i){0, (int)screen_manager.max_water_level_count}, auto_play, &current_value,UI_SLIDER_AT_START_FLAG | UI_SLIDER_BOTTOM_SUBTEXT_FLAG, !speed_toggle ? 0.0003 : 0.00006);
+			s32 slider_max_bound = min((int)screen_manager.left_screens[screen_manager.left_idx].station.water_levels.count - 1,(int)screen_manager.right_screens[screen_manager.right_idx].station.water_levels.count - 1);
+			value = ui_push_slider("slider1", (Vec2f){5,0}, (Vec2f){(float)time_line_panel_w - 20, 25},(Color){UI_COLOR_LIGHT_BLUE}, (Vec2i){0, slider_max_bound}, auto_play, &current_value,UI_SLIDER_AT_START_FLAG | UI_SLIDER_BOTTOM_SUBTEXT_FLAG, !speed_toggle ? 0.0003 : 0.00006);
 			if(!is_popup_active())
 			{
-				for(u64 idx = 0; idx < screen_manager.left_screens[screen_manager.left_idx].timestamp_manager.count; ++idx)
+				u64 available_time_stamps = min(screen_manager.left_screens[screen_manager.left_idx].timestamp_manager.count,screen_manager.right_screens[screen_manager.right_idx].timestamp_manager.count);
+				for(u64 idx = 0; idx < available_time_stamps; ++idx)
 				{
 					
 					ui_push_text((const char*)screen_manager.left_screens[screen_manager.left_idx].timestamp_manager.timestamp_str[idx].string_data, (Vec2f){0, 0}, st * 2.0f, UI_COLOR_MAIN_TEXT, UI_NIL_FLAG, 256.0f);
@@ -487,7 +490,7 @@ entry_point
     current_window_height = app->get_platform()->platform_handle.platform_window.client_height;
 
 	ui_manager_init(&app->get_platform()->platform_handle.platform_window.client_width, &app->get_platform()->platform_handle.platform_window.client_height, &app->get_platform()->platform_handle.platform_window.delta_time);
-	screen_manager_init(&screen_manager,app->get_platform()->platform_handle.platform_window.client_width, app->get_platform()->platform_handle.platform_window.client_height, &graphics.projection, true);
+	screen_manager_init(&screen_manager,app->get_platform()->platform_handle.platform_window.client_width, app->get_platform()->platform_handle.platform_window.client_height, &graphics.projection, false);
 	
 
 	icons_texture = texture_init("assets/icons.png", TEXTURE_2D);

@@ -1,4 +1,4 @@
-#define VERSION "[0.0.44]"
+#define VERSION "[0.0.5]"
 //	VERSION 0.0.2 NOTES:
 //		-Optimizations
 //		-Steps towards cross-platform compatibility
@@ -43,10 +43,21 @@
 //		-Added quirks to the models such as a turkey and the statue of liberty, each model that i make should have a quirk
 //		related to the place the model represents
 //		-Bug fixes
+//		
 //	VERSION 0.0.44 NOTES:
 //		-Fixed projection matrix not matching when window changes
 //		-Speed toggle
 //		-Bug fixes 
+//	VERSION 0.0.5 NOTES:
+//		-Added offline tidal predictions for non-live areas 
+//		-Restructured how stations are initialized
+//		-Keeping track of the status of a request beyond the bounds of the api
+//		-More ui elements being used in a view panels 
+//		-Adjusted the way we are handling timestamps when views arent sync or have the same amount
+//		-Fixed bugs regarding flickering with the slider button
+//		-more Bug fixes 
+
+
 
 
 

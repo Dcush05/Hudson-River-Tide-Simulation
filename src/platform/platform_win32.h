@@ -122,7 +122,7 @@ float platform_win32_get_delta_time(Platform_Win32* platform);
 float platform_win32_get_fps(Platform_Win32* platform);
 
 bool platform_win32_have_received_connection(Platform_Win32* platform);
-void make_network_request(String8* url, std::string* response);
+Network_Request_Status make_network_request(String8* url, std::string* response);
 
 Language_ID_Type platform_win32_get_language();
 

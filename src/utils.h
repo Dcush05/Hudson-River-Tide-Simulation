@@ -582,4 +582,63 @@ Internal String16 string16_lit_fmt(Arena* arena, char* fmt, ...)
 
 
 
+Internal u64 u16_len(const u16* str)
+{
+	u64 len = 0;
+	while(str && str[len] != 0)
+	{
+		++len;
+	}
+	return len;
+}
+
+Internal String16* string16_split(Arena* arena, const u16* str, u16 delim)
+{
+	if(!str) return 0;
+
+	u64 len = u16_len(str);
+	u64 delim_count = 0;
+	for(u64 idx = 0; idx < len; ++idx)
+	{
+		if(str[idx] == delim)
+		{
+			++delim_count;
+		}
+	}
+
+	u64 part_count = delim_count + 1;
+	String16* str_array = (String16*)arena_push(arena, part_count * sizeof(String16));
+
+	u64 offset = 0;
+	for(u64 idx = 0; idx < part_count; ++idx)
+	{
+		u64 start = (offset <= len) ? offset : len;
+		u64 part_len = 0;
+		while((start + part_len) < len && str[start + part_len] != delim)
+		{
+			++part_len;
+		}
+
+		// Allocate +1 u16 for trailing NUL terminator
+		u16* buf = (u16*)arena_push(arena, (part_len + 1) * sizeof(u16));
+		for(u64 j = 0; j < part_len; ++j)
+		{
+			buf[j] = str[start + j];
+		}
+		buf[part_len] = 0;
+
+		str_array[idx].string_data = buf;
+		str_array[idx].size = part_len;
+
+		offset = start + part_len;
+		if(offset < len && str[offset] == delim)
+		{
+			++offset; // skip delimiter
+		}
+	}
+
+	return str_array;
+}
+
+
 

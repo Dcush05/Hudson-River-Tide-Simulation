@@ -1,6 +1,14 @@
 #pragma once
 #include <cstdint>
 
+
+enum Network_Request_Status
+{
+	NETWORK_NIL = 0,
+	NETWORK_OK,
+	NETWORK_BAD,
+};
+
 enum Event_Key_Type
 {
 	KEY_NONE = 0,

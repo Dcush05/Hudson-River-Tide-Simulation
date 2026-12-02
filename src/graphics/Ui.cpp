@@ -41,6 +41,10 @@ void ui_manager_init(u32* window_width, u32* window_height, float* delta_time)
 	ui_manager.text_renderer = font_renderer_init((char*)"assets/baloo2.ttf", 20, &ui_manager.graphics.projection);
 
 	ui_manager.bold_text_renderer = font_renderer_init((char*)"assets/baloo2_bold.ttf", 20, &ui_manager.graphics.projection);
+	if(ui_manager.bold_text_renderer.character_count == 0)
+	{
+		ui_manager.bold_text_renderer = ui_manager.text_renderer;
+	}
 	glGenVertexArrays(1, &ui_manager.graphics.quad_vao);
 	glBindVertexArray(ui_manager.graphics.quad_vao);
 	glGenBuffers(1, &ui_manager.graphics.quad_vbo);
@@ -650,7 +654,7 @@ s64 ui_push_slider(const char* tag, Vec2f position, Vec2f size, Color color, Vec
 	//static float test_val = saved->x;
 	//test_val += 0.01f;
 
-    if ((*state_flags) & UI_SLIDER_SLIDING_FLAG && !auto_play)
+    if ((*state_flags) & UI_SLIDER_SLIDING_FLAG && !auto_play && !is_popup_active())
     {
 		
         float t = (ui_manager.events.mouse_pos.x - (knob_w * 0.5f) - track_left) / travel;
@@ -662,7 +666,7 @@ s64 ui_push_slider(const char* tag, Vec2f position, Vec2f size, Color color, Vec
 		saved->x = smooth_toward(saved->x, t, DAMPING_EFFECT, (*ui_manager.events.delta_time));
         knob_left = track_left + t * travel;
 
-    }else if(auto_play){
+    }else if(auto_play && !is_popup_active()){
 		ui_manager.events.knob_current_travel_time += my_lerp(saved->x, travel, (*ui_manager.events.delta_time), slider_speed);
 		float t = ui_manager.events.knob_current_travel_time;
         if (t < 0.0f) t = 0.0f;
@@ -709,7 +713,7 @@ s64 ui_push_slider(const char* tag, Vec2f position, Vec2f size, Color color, Vec
 		(*new_val) = current_val; 
 	} 
 
-	if((current_val != (*new_val) && !auto_play))
+	if((current_val != (*new_val) && !auto_play) && !is_popup_active())
 	{
 		if((*new_val) < 0)
 			(*new_val) = 0;
@@ -733,6 +737,13 @@ s64 ui_push_slider(const char* tag, Vec2f position, Vec2f size, Color color, Vec
 		(*new_val) = ranges.x + (s64)((float)(ranges.y - ranges.x) * saved->x + 0.5f);
 
 		current_val = (*new_val);
+	}
+	if(is_popup_active())
+	{
+		saved->x = 0;
+		ui_manager.events.knob_current_travel_time = 0.0f;
+		current_val = 0;
+		auto_play = false;
 	}
 
     return current_val;
@@ -1565,6 +1576,7 @@ void ui_render()
 
     for (u64 idx = 0; idx < ui_manager.text_count; ++idx)
     {
+		#ifdef WIN32_PLATFORM_ENABLED
 		if(ui_manager.text[idx].text_flags & UI_TEXT_RENDER_BOLD_FLAG)
 		{
 			render_text(&ui_manager.bold_text_renderer,
@@ -1582,6 +1594,16 @@ void ui_render()
                     ui_manager.text[idx].scale,
                     ui_manager.text[idx].color);
 		}
+		#else
+		render_text(&ui_manager.text_renderer,
+                    (const u8*)ui_manager.text[idx].text,
+                    ui_manager.text[idx].pos.x,
+                    ui_manager.text[idx].pos.y,
+                    ui_manager.text[idx].scale,
+                    ui_manager.text[idx].color);
+
+		#endif
+
         
     }
 

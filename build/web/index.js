@@ -72,7 +72,7 @@ var ENVIRONMENT_IS_SHELL = !ENVIRONMENT_IS_WEB && !ENVIRONMENT_IS_NODE && !ENVIR
 
 // --pre-jses are emitted after the Module integration code, so that they can
 // refer to Module (if they choose; they can also define Module)
-// include: C:\Users\dcush\AppData\Local\Temp\tmpjvd4qf01.js
+// include: C:\Users\dcush\AppData\Local\Temp\tmpuuj90tc_.js
 if (!Module["expectedDataFileDownloads"]) Module["expectedDataFileDownloads"] = 0;
 
 Module["expectedDataFileDownloads"]++;
@@ -154,6 +154,8 @@ Module["expectedDataFileDownloads"]++;
         if (!check) throw new Error(msg);
       }
       Module["FS_createPath"]("/", "assets", true, true);
+      Module["FS_createPath"]("/assets", "Baloo_2", true, true);
+      Module["FS_createPath"]("/assets/Baloo_2", "static", true, true);
       Module["FS_createPath"]("/assets", "arial", true, true);
       async function processPackageData(arrayBuffer) {
         assert(arrayBuffer, "Loading data file failed.");
@@ -189,163 +191,235 @@ Module["expectedDataFileDownloads"]++;
   }
   loadPackage({
     "files": [ {
-      "filename": "/assets/arial.ttf",
+      "filename": "/assets/Baloo2.ttf",
       "start": 0,
-      "end": 1036584
+      "end": 684972
+    }, {
+      "filename": "/assets/Baloo2_Bold.ttf",
+      "start": 684972,
+      "end": 1105064
+    }, {
+      "filename": "/assets/Baloo_2.zip",
+      "start": 1105064,
+      "end": 3897871
+    }, {
+      "filename": "/assets/Baloo_2/Baloo2-VariableFont_wght.ttf",
+      "start": 3897871,
+      "end": 4582843
+    }, {
+      "filename": "/assets/Baloo_2/OFL.txt",
+      "start": 4582843,
+      "end": 4587321
+    }, {
+      "filename": "/assets/Baloo_2/README.txt",
+      "start": 4587321,
+      "end": 4589474
+    }, {
+      "filename": "/assets/Baloo_2/static/Baloo2-Bold.ttf",
+      "start": 4589474,
+      "end": 5009566
+    }, {
+      "filename": "/assets/Baloo_2/static/Baloo2-ExtraBold.ttf",
+      "start": 5009566,
+      "end": 5429234
+    }, {
+      "filename": "/assets/Baloo_2/static/Baloo2-Medium.ttf",
+      "start": 5429234,
+      "end": 5849514
+    }, {
+      "filename": "/assets/Baloo_2/static/Baloo2-Regular.ttf",
+      "start": 5849514,
+      "end": 6269486
+    }, {
+      "filename": "/assets/Baloo_2/static/Baloo2-SemiBold.ttf",
+      "start": 6269486,
+      "end": 6689686
+    }, {
+      "filename": "/assets/TheBattery.mtl",
+      "start": 6689686,
+      "end": 6777464
+    }, {
+      "filename": "/assets/TheBattery.obj",
+      "start": 6777464,
+      "end": 9250264
+    }, {
+      "filename": "/assets/arial.ttf",
+      "start": 9250264,
+      "end": 10286848
     }, {
       "filename": "/assets/arial.zip",
-      "start": 1036584,
-      "end": 4870919
+      "start": 10286848,
+      "end": 14121183
     }, {
       "filename": "/assets/arial/ARIAL.TTF",
-      "start": 4870919,
-      "end": 5907503
+      "start": 14121183,
+      "end": 15157767
     }, {
       "filename": "/assets/arial/ARIALBD 1.TTF",
-      "start": 5907503,
-      "end": 6888259
+      "start": 15157767,
+      "end": 16138523
     }, {
       "filename": "/assets/arial/ARIALBD.TTF",
-      "start": 6888259,
-      "end": 7869015
+      "start": 16138523,
+      "end": 17119279
     }, {
       "filename": "/assets/arial/ARIALBI 1.TTF",
-      "start": 7869015,
-      "end": 8590159
+      "start": 17119279,
+      "end": 17840423
     }, {
       "filename": "/assets/arial/ARIALBI.TTF",
-      "start": 8590159,
-      "end": 9311303
+      "start": 17840423,
+      "end": 18561567
     }, {
       "filename": "/assets/arial/ARIALBLACKITALIC.TTF",
-      "start": 9311303,
-      "end": 9376847
+      "start": 18561567,
+      "end": 18627111
     }, {
       "filename": "/assets/arial/ARIALI 1.TTF",
-      "start": 9376847,
-      "end": 10094275
+      "start": 18627111,
+      "end": 19344539
     }, {
       "filename": "/assets/arial/ARIALI.TTF",
-      "start": 10094275,
-      "end": 10811703
+      "start": 19344539,
+      "end": 20061967
     }, {
       "filename": "/assets/arial/ARIALLGT.TTF",
-      "start": 10811703,
-      "end": 10833723
+      "start": 20061967,
+      "end": 20083987
     }, {
       "filename": "/assets/arial/ARIALLGTITL.TTF",
-      "start": 10833723,
-      "end": 10857515
+      "start": 20083987,
+      "end": 20107779
     }, {
       "filename": "/assets/arial/ARIALN.TTF",
-      "start": 10857515,
-      "end": 11033471
+      "start": 20107779,
+      "end": 20283735
     }, {
       "filename": "/assets/arial/ARIALNB.TTF",
-      "start": 11033471,
-      "end": 11214211
+      "start": 20283735,
+      "end": 20464475
     }, {
       "filename": "/assets/arial/ARIALNBI.TTF",
-      "start": 11214211,
-      "end": 11394295
+      "start": 20464475,
+      "end": 20644559
     }, {
       "filename": "/assets/arial/ARIALNI.TTF",
-      "start": 11394295,
-      "end": 11575419
+      "start": 20644559,
+      "end": 20825683
     }, {
       "filename": "/assets/arial/ARIBLK.TTF",
-      "start": 11575419,
-      "end": 11743011
+      "start": 20825683,
+      "end": 20993275
     }, {
       "filename": "/assets/arial/ArialCE.ttf",
-      "start": 11743011,
-      "end": 11766123
+      "start": 20993275,
+      "end": 21016387
     }, {
       "filename": "/assets/arial/ArialCEBoldItalic.ttf",
-      "start": 11766123,
-      "end": 11799899
+      "start": 21016387,
+      "end": 21050163
     }, {
       "filename": "/assets/arial/ArialCEItalic.ttf",
-      "start": 11799899,
-      "end": 11835147
+      "start": 21050163,
+      "end": 21085411
     }, {
       "filename": "/assets/arial/ArialCEMTBlack.ttf",
-      "start": 11835147,
-      "end": 11880019
+      "start": 21085411,
+      "end": 21130283
     }, {
       "filename": "/assets/arial/ArialMdm.ttf",
-      "start": 11880019,
-      "end": 11902227
+      "start": 21130283,
+      "end": 21152491
     }, {
       "filename": "/assets/arial/ArialMdmItl.ttf",
-      "start": 11902227,
-      "end": 11925383
+      "start": 21152491,
+      "end": 21175647
     }, {
       "filename": "/assets/arial/arialceb.ttf",
-      "start": 11925383,
-      "end": 11976067
+      "start": 21175647,
+      "end": 21226331
     }, {
       "filename": "/assets/canyon.obj",
-      "start": 11976067,
-      "end": 12475975
+      "start": 21226331,
+      "end": 21726239
+    }, {
+      "filename": "/assets/default.mtl",
+      "start": 21726239,
+      "end": 21727220
+    }, {
+      "filename": "/assets/default.obj",
+      "start": 21727220,
+      "end": 21732222
     }, {
       "filename": "/assets/font_shader.fs",
-      "start": 12475975,
-      "end": 12476236
+      "start": 21732222,
+      "end": 21732483
     }, {
       "filename": "/assets/font_shader.vs",
-      "start": 12476236,
-      "end": 12476487
+      "start": 21732483,
+      "end": 21732734
+    }, {
+      "filename": "/assets/icons.png",
+      "start": 21732734,
+      "end": 21736841
     }, {
       "filename": "/assets/low-polytestterrain.mtl",
-      "start": 12476487,
-      "end": 12476927
+      "start": 21736841,
+      "end": 21737281
     }, {
       "filename": "/assets/low-polytestterrain.obj",
-      "start": 12476927,
-      "end": 13414208
+      "start": 21737281,
+      "end": 22674562
     }, {
       "filename": "/assets/shader.fs",
-      "start": 13414208,
-      "end": 13414363
+      "start": 22674562,
+      "end": 22675382
     }, {
       "filename": "/assets/shader.vs",
-      "start": 13414363,
-      "end": 13416051
+      "start": 22675382,
+      "end": 22676952
     }, {
       "filename": "/assets/test.obj",
-      "start": 13416051,
-      "end": 13418379
+      "start": 22676952,
+      "end": 22679280
+    }, {
+      "filename": "/assets/tp.mtl",
+      "start": 22679280,
+      "end": 22719960
+    }, {
+      "filename": "/assets/tp.obj",
+      "start": 22719960,
+      "end": 23044075
     }, {
       "filename": "/assets/ui_shader.fs",
-      "start": 13418379,
-      "end": 13418899
+      "start": 23044075,
+      "end": 23045373
     }, {
       "filename": "/assets/ui_shader.vs",
-      "start": 13418899,
-      "end": 13419297
+      "start": 23045373,
+      "end": 23045950
     } ],
-    "remote_package_size": 13419297
+    "remote_package_size": 23045950
   });
 })();
 
-// end include: C:\Users\dcush\AppData\Local\Temp\tmpjvd4qf01.js
-// include: C:\Users\dcush\AppData\Local\Temp\tmpilm24kzm.js
+// end include: C:\Users\dcush\AppData\Local\Temp\tmpuuj90tc_.js
+// include: C:\Users\dcush\AppData\Local\Temp\tmp_k4v605k.js
 // All the pre-js content up to here must remain later on, we need to run
 // it.
 if ((typeof ENVIRONMENT_IS_WASM_WORKER != "undefined" && ENVIRONMENT_IS_WASM_WORKER) || (typeof ENVIRONMENT_IS_PTHREAD != "undefined" && ENVIRONMENT_IS_PTHREAD) || (typeof ENVIRONMENT_IS_AUDIO_WORKLET != "undefined" && ENVIRONMENT_IS_AUDIO_WORKLET)) Module["preRun"] = [];
 
 var necessaryPreJSTasks = Module["preRun"].slice();
 
-// end include: C:\Users\dcush\AppData\Local\Temp\tmpilm24kzm.js
-// include: C:\Users\dcush\AppData\Local\Temp\tmpcaup0omv.js
+// end include: C:\Users\dcush\AppData\Local\Temp\tmp_k4v605k.js
+// include: C:\Users\dcush\AppData\Local\Temp\tmpyc92bnzd.js
 if (!Module["preRun"]) throw "Module.preRun should exist because file support used it; did a pre-js delete it?";
 
 necessaryPreJSTasks.forEach(task => {
   if (Module["preRun"].indexOf(task) < 0) throw "All preRun tasks that exist before user pre-js code should remain after; did you replace Module or modify Module.preRun?";
 });
 
-// end include: C:\Users\dcush\AppData\Local\Temp\tmpcaup0omv.js
+// end include: C:\Users\dcush\AppData\Local\Temp\tmpyc92bnzd.js
 var programArgs = [];
 
 var thisProgram = "./this.program";
@@ -745,9 +819,9 @@ function writeStackCookie() {
   // The stack grow downwards towards _emscripten_stack_get_end.
   // We write cookies to the final two words in the stack and detect if they are
   // ever overwritten.
-  HEAPU32[SAFE_HEAP_INDEX(HEAPU32, ((max) >> 2), "storing")] = stackCookie1;
+  HEAPU32[SAFE_HEAP_INDEX(HEAPU32, ((max) >>> 2) >>> 0, "storing")] = stackCookie1;
   checkInt32(stackCookie1);
-  HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((max) + (4)) >> 2), "storing")] = stackCookie2;
+  HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((max) + (4)) >>> 2) >>> 0, "storing")] = stackCookie2;
   checkInt32(stackCookie2);
 }
 
@@ -762,8 +836,8 @@ function checkStackCookie() {
   if (max == 0) {
     max += 4;
   }
-  var val1 = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, ((max) >> 2), "loading")];
-  var val2 = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((max) + (4)) >> 2), "loading")];
+  var val1 = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, ((max) >>> 2) >>> 0, "loading")];
+  var val2 = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((max) + (4)) >>> 2) >>> 0, "loading")];
   if (val1 != stackCookie1 || val2 != stackCookie2) {
     abort(`Stack overflow! Stack cookie has been overwritten at ${ptrToString(max)}, expected hex dwords ${u32ToHexString(stackCookie2)} and ${u32ToHexString(stackCookie1)}, but received ${u32ToHexString(val2)} ${u32ToHexString(val1)}`);
   }
@@ -772,6 +846,7 @@ function checkStackCookie() {
 // end include: runtime_stack_check.js
 // include: runtime_safe_heap.js
 function SAFE_HEAP_INDEX(arr, idx, action) {
+  idx >>>= 0;
   const bytes = arr.BYTES_PER_ELEMENT;
   const dest = idx * bytes;
   if (idx <= 0) abort(`segmentation fault ${action} ${bytes} bytes at address ${dest}`);
@@ -988,6 +1063,7 @@ async function createWasm() {
   function receiveInstance(instance) {
     wasmExports = instance.exports;
     wasmExports = Asyncify.instrumentWasmExports(wasmExports);
+    wasmExports = applySignatureConversions(wasmExports);
     assignWasmExports(wasmExports);
     updateMemoryViews();
     return wasmExports;
@@ -1097,7 +1173,7 @@ var dynCall = (sig, ptr, args = [], promising = false) => {
   assert(!promising, "async dynCall is not supported in this mode");
   var rtn = dynCallLegacy(sig, ptr, args);
   function convert(rtn) {
-    return rtn;
+    return sig[0] == "p" ? rtn >>> 0 : rtn;
   }
   return convert(rtn);
 };
@@ -1109,28 +1185,28 @@ var dynCall = (sig, ptr, args = [], promising = false) => {
   if (type.endsWith("*")) type = "*";
   switch (type) {
    case "i1":
-    return HEAP8[SAFE_HEAP_INDEX(HEAP8, ptr, "loading")];
+    return HEAP8[SAFE_HEAP_INDEX(HEAP8, ptr >>> 0, "loading")];
 
    case "i8":
-    return HEAP8[SAFE_HEAP_INDEX(HEAP8, ptr, "loading")];
+    return HEAP8[SAFE_HEAP_INDEX(HEAP8, ptr >>> 0, "loading")];
 
    case "i16":
-    return HEAP16[SAFE_HEAP_INDEX(HEAP16, ((ptr) >> 1), "loading")];
+    return HEAP16[SAFE_HEAP_INDEX(HEAP16, ((ptr) >>> 1) >>> 0, "loading")];
 
    case "i32":
-    return HEAP32[SAFE_HEAP_INDEX(HEAP32, ((ptr) >> 2), "loading")];
+    return HEAP32[SAFE_HEAP_INDEX(HEAP32, ((ptr) >>> 2) >>> 0, "loading")];
 
    case "i64":
-    return HEAP64[SAFE_HEAP_INDEX(HEAP64, ((ptr) >> 3), "loading")];
+    return HEAP64[SAFE_HEAP_INDEX(HEAP64, ((ptr) >>> 3) >>> 0, "loading")];
 
    case "float":
-    return HEAPF32[SAFE_HEAP_INDEX(HEAPF32, ((ptr) >> 2), "loading")];
+    return HEAPF32[SAFE_HEAP_INDEX(HEAPF32, ((ptr) >>> 2) >>> 0, "loading")];
 
    case "double":
-    return HEAPF64[SAFE_HEAP_INDEX(HEAPF64, ((ptr) >> 3), "loading")];
+    return HEAPF64[SAFE_HEAP_INDEX(HEAPF64, ((ptr) >>> 3) >>> 0, "loading")];
 
    case "*":
-    return HEAPU32[SAFE_HEAP_INDEX(HEAPU32, ((ptr) >> 2), "loading")];
+    return HEAPU32[SAFE_HEAP_INDEX(HEAPU32, ((ptr) >>> 2) >>> 0, "loading")];
 
    default:
     abort(`invalid type for getValue: ${type}`);
@@ -1160,40 +1236,40 @@ var setStackLimits = () => {
   if (type.endsWith("*")) type = "*";
   switch (type) {
    case "i1":
-    HEAP8[SAFE_HEAP_INDEX(HEAP8, ptr, "storing")] = value;
+    HEAP8[SAFE_HEAP_INDEX(HEAP8, ptr >>> 0, "storing")] = value;
     checkInt8(value);
     break;
 
    case "i8":
-    HEAP8[SAFE_HEAP_INDEX(HEAP8, ptr, "storing")] = value;
+    HEAP8[SAFE_HEAP_INDEX(HEAP8, ptr >>> 0, "storing")] = value;
     checkInt8(value);
     break;
 
    case "i16":
-    HEAP16[SAFE_HEAP_INDEX(HEAP16, ((ptr) >> 1), "storing")] = value;
+    HEAP16[SAFE_HEAP_INDEX(HEAP16, ((ptr) >>> 1) >>> 0, "storing")] = value;
     checkInt16(value);
     break;
 
    case "i32":
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((ptr) >> 2), "storing")] = value;
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((ptr) >>> 2) >>> 0, "storing")] = value;
     checkInt32(value);
     break;
 
    case "i64":
-    HEAP64[SAFE_HEAP_INDEX(HEAP64, ((ptr) >> 3), "storing")] = BigInt(value);
+    HEAP64[SAFE_HEAP_INDEX(HEAP64, ((ptr) >>> 3) >>> 0, "storing")] = BigInt(value);
     checkInt64(value);
     break;
 
    case "float":
-    HEAPF32[SAFE_HEAP_INDEX(HEAPF32, ((ptr) >> 2), "storing")] = value;
+    HEAPF32[SAFE_HEAP_INDEX(HEAPF32, ((ptr) >>> 2) >>> 0, "storing")] = value;
     break;
 
    case "double":
-    HEAPF64[SAFE_HEAP_INDEX(HEAPF64, ((ptr) >> 3), "storing")] = value;
+    HEAPF64[SAFE_HEAP_INDEX(HEAPF64, ((ptr) >>> 3) >>> 0, "storing")] = value;
     break;
 
    case "*":
-    HEAPU32[SAFE_HEAP_INDEX(HEAPU32, ((ptr) >> 2), "storing")] = value;
+    HEAPU32[SAFE_HEAP_INDEX(HEAPU32, ((ptr) >>> 2) >>> 0, "storing")] = value;
     break;
 
    default:
@@ -1213,6 +1289,12 @@ var warnOnce = text => {
     err(text);
   }
 };
+
+var INT53_MAX = 9007199254740992;
+
+var INT53_MIN = -9007199254740992;
+
+var bigintToI53Checked = num => (num < INT53_MIN || num > INT53_MAX) ? NaN : Number(num);
 
 var UTF8Decoder = globalThis.TextDecoder && new TextDecoder;
 
@@ -1243,6 +1325,7 @@ var UTF8Decoder = globalThis.TextDecoder && new TextDecoder;
    * @param {boolean=} ignoreNul - If true, the function will not stop on a NUL character.
    * @return {string}
    */ var UTF8ArrayToString = (heapOrArray, idx = 0, maxBytesToRead, ignoreNul) => {
+  idx >>>= 0;
   var endPtr = findStringEnd(heapOrArray, idx, maxBytesToRead, ignoreNul);
   // When using conditional TextDecoder, skip it for short strings as the overhead of the native call is not worth it.
   if (endPtr - idx > 16 && heapOrArray.buffer && UTF8Decoder) {
@@ -1295,16 +1378,23 @@ var UTF8Decoder = globalThis.TextDecoder && new TextDecoder;
    * @return {string}
    */ var UTF8ToString = (ptr, maxBytesToRead, ignoreNul) => {
   assert(typeof ptr == "number", `UTF8ToString expects a number (got ${typeof ptr})`);
+  ptr >>>= 0;
   return ptr ? UTF8ArrayToString(HEAPU8, ptr, maxBytesToRead, ignoreNul) : "";
 };
 
-var ___assert_fail = (condition, filename, line, func) => abort(`Assertion failed: ${UTF8ToString(condition)}, at: ` + [ filename ? UTF8ToString(filename) : "unknown filename", line, func ? UTF8ToString(func) : "unknown function" ]);
+function ___assert_fail(condition, filename, line, func) {
+  condition >>>= 0;
+  filename >>>= 0;
+  func >>>= 0;
+  return abort(`Assertion failed: ${UTF8ToString(condition)}, at: ` + [ filename ? UTF8ToString(filename) : "unknown filename", line, func ? UTF8ToString(func) : "unknown function" ]);
+}
 
 var exceptionCaught = [];
 
 var uncaughtExceptionCount = 0;
 
-var ___cxa_begin_catch = ptr => {
+function ___cxa_begin_catch(ptr) {
+  ptr >>>= 0;
   var info = new ExceptionInfo(ptr);
   if (!info.get_caught()) {
     info.set_caught(true);
@@ -1313,7 +1403,7 @@ var ___cxa_begin_catch = ptr => {
   info.set_rethrown(false);
   exceptionCaught.push(info);
   return ___cxa_get_exception_ptr(ptr);
-};
+}
 
 var exceptionLast = null;
 
@@ -1334,32 +1424,32 @@ class ExceptionInfo {
     this.ptr = excPtr - 24;
   }
   set_type(type) {
-    HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((this.ptr) + (4)) >> 2), "storing")] = type;
+    HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((this.ptr) + (4)) >>> 2) >>> 0, "storing")] = type;
   }
   get_type() {
-    return HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((this.ptr) + (4)) >> 2), "loading")];
+    return HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((this.ptr) + (4)) >>> 2) >>> 0, "loading")];
   }
   set_destructor(destructor) {
-    HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((this.ptr) + (8)) >> 2), "storing")] = destructor;
+    HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((this.ptr) + (8)) >>> 2) >>> 0, "storing")] = destructor;
   }
   get_destructor() {
-    return HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((this.ptr) + (8)) >> 2), "loading")];
+    return HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((this.ptr) + (8)) >>> 2) >>> 0, "loading")];
   }
   set_caught(caught) {
     caught = caught ? 1 : 0;
-    HEAP8[SAFE_HEAP_INDEX(HEAP8, (this.ptr) + (12), "storing")] = caught;
+    HEAP8[SAFE_HEAP_INDEX(HEAP8, (this.ptr) + (12) >>> 0, "storing")] = caught;
     checkInt8(caught);
   }
   get_caught() {
-    return HEAP8[SAFE_HEAP_INDEX(HEAP8, (this.ptr) + (12), "loading")] != 0;
+    return HEAP8[SAFE_HEAP_INDEX(HEAP8, (this.ptr) + (12) >>> 0, "loading")] != 0;
   }
   set_rethrown(rethrown) {
     rethrown = rethrown ? 1 : 0;
-    HEAP8[SAFE_HEAP_INDEX(HEAP8, (this.ptr) + (13), "storing")] = rethrown;
+    HEAP8[SAFE_HEAP_INDEX(HEAP8, (this.ptr) + (13) >>> 0, "storing")] = rethrown;
     checkInt8(rethrown);
   }
   get_rethrown() {
-    return HEAP8[SAFE_HEAP_INDEX(HEAP8, (this.ptr) + (13), "loading")] != 0;
+    return HEAP8[SAFE_HEAP_INDEX(HEAP8, (this.ptr) + (13) >>> 0, "loading")] != 0;
   }
   // Initialize native structure fields. Should be called once after allocated.
   init(type, destructor) {
@@ -1368,10 +1458,10 @@ class ExceptionInfo {
     this.set_destructor(destructor);
   }
   set_adjusted_ptr(adjustedPtr) {
-    HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((this.ptr) + (16)) >> 2), "storing")] = adjustedPtr;
+    HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((this.ptr) + (16)) >>> 2) >>> 0, "storing")] = adjustedPtr;
   }
   get_adjusted_ptr() {
-    return HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((this.ptr) + (16)) >> 2), "loading")];
+    return HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((this.ptr) + (16)) >>> 2) >>> 0, "loading")];
   }
 }
 
@@ -1412,9 +1502,14 @@ var findMatchingCatch = args => {
   return thrown;
 };
 
-var ___cxa_find_matching_catch_2 = () => findMatchingCatch([]);
+function ___cxa_find_matching_catch_2() {
+  return findMatchingCatch([]);
+}
 
-var ___cxa_find_matching_catch_3 = arg0 => findMatchingCatch([ arg0 ]);
+function ___cxa_find_matching_catch_3(arg0) {
+  arg0 >>>= 0;
+  return findMatchingCatch([ arg0 ]);
+}
 
 var __Unwind_RaiseException = ex => {
   throw ex;
@@ -1441,8 +1536,8 @@ var getExceptionMessageCommon = ptr => {
   var type_addr_addr = stackAlloc(4);
   var message_addr_addr = stackAlloc(4);
   ___get_exception_message(ptr, type_addr_addr, message_addr_addr);
-  var type_addr = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, ((type_addr_addr) >> 2), "loading")];
-  var message_addr = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, ((message_addr_addr) >> 2), "loading")];
+  var type_addr = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, ((type_addr_addr) >>> 2) >>> 0, "loading")];
+  var message_addr = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, ((message_addr_addr) >>> 2) >>> 0, "loading")];
   var type = UTF8ToString(type_addr);
   _free(type_addr);
   var message;
@@ -1460,7 +1555,10 @@ var decrementExceptionRefcount = exn => ___cxa_decrement_exception_refcount(exn.
 
 var incrementExceptionRefcount = exn => ___cxa_increment_exception_refcount(exn.excPtr);
 
-var ___cxa_throw = (ptr, type, destructor) => {
+function ___cxa_throw(ptr, type, destructor) {
+  ptr >>>= 0;
+  type >>>= 0;
+  destructor >>>= 0;
   var info = new ExceptionInfo(ptr);
   // Initialize ExceptionInfo content after it was allocated in __cxa_allocate_exception.
   info.init(type, destructor);
@@ -1468,29 +1566,31 @@ var ___cxa_throw = (ptr, type, destructor) => {
   ptr = exceptionLast = new CppException(ptr);
   uncaughtExceptionCount++;
   __Unwind_RaiseException(ptr);
-};
+}
 
 var ___cxa_uncaught_exceptions = () => uncaughtExceptionCount;
 
-var ___handle_stack_overflow = requested => {
+function ___handle_stack_overflow(requested) {
+  requested >>>= 0;
   var base = _emscripten_stack_get_base();
   var end = _emscripten_stack_get_end();
   abort(`stack overflow (Attempt to set SP to ${ptrToString(requested)}` + `, with stack limits [${ptrToString(end)} - ${ptrToString(base)}` + "]). If you require more stack space build with -sSTACK_SIZE=<bytes>");
-};
+}
 
 var __Unwind_Resume = ex => {
   throw ex;
 };
 
-var ___resumeException = ptr => {
+function ___resumeException(ptr) {
+  ptr >>>= 0;
   ptr = exceptionLast ??= new CppException(ptr);
   __Unwind_Resume(ptr);
-};
+}
 
 var syscallGetVarargI = () => {
   assert(SYSCALLS.varargs != undefined);
   // the `+` prepended here is necessary to convince the JSCompiler that varargs is indeed a number.
-  var ret = HEAP32[SAFE_HEAP_INDEX(HEAP32, ((+SYSCALLS.varargs) >> 2), "loading")];
+  var ret = HEAP32[SAFE_HEAP_INDEX(HEAP32, ((+SYSCALLS.varargs) >>> 2) >>> 0, "loading")];
   SYSCALLS.varargs += 4;
   return ret;
 };
@@ -1645,6 +1745,7 @@ var lengthBytesUTF8 = str => {
 };
 
 var stringToUTF8Array = (str, heap, outIdx, maxBytesToWrite) => {
+  outIdx >>>= 0;
   assert(typeof str === "string", `stringToUTF8Array expects a string (got ${typeof str})`);
   // Parameter maxBytesToWrite is not optional. Negative values, 0, null,
   // undefined and false each don't write out any bytes.
@@ -1659,30 +1760,30 @@ var stringToUTF8Array = (str, heap, outIdx, maxBytesToWrite) => {
     var u = str.codePointAt(i);
     if (u <= 127) {
       if (outIdx >= endIdx) break;
-      heap[outIdx++] = u;
+      heap[outIdx++ >>> 0] = u;
     } else if (u <= 2047) {
       if (outIdx + 1 >= endIdx) break;
-      heap[outIdx++] = 192 | (u >> 6);
-      heap[outIdx++] = 128 | (u & 63);
+      heap[outIdx++ >>> 0] = 192 | (u >> 6);
+      heap[outIdx++ >>> 0] = 128 | (u & 63);
     } else if (u <= 65535) {
       if (outIdx + 2 >= endIdx) break;
-      heap[outIdx++] = 224 | (u >> 12);
-      heap[outIdx++] = 128 | ((u >> 6) & 63);
-      heap[outIdx++] = 128 | (u & 63);
+      heap[outIdx++ >>> 0] = 224 | (u >> 12);
+      heap[outIdx++ >>> 0] = 128 | ((u >> 6) & 63);
+      heap[outIdx++ >>> 0] = 128 | (u & 63);
     } else {
       if (outIdx + 3 >= endIdx) break;
       if (u > 1114111) warnOnce(`Invalid Unicode code point ${ptrToString(u)} encountered when serializing a JS string to a UTF-8 string in wasm memory! (Valid unicode code points should be in range 0-0x10FFFF).`);
-      heap[outIdx++] = 240 | (u >> 18);
-      heap[outIdx++] = 128 | ((u >> 12) & 63);
-      heap[outIdx++] = 128 | ((u >> 6) & 63);
-      heap[outIdx++] = 128 | (u & 63);
+      heap[outIdx++ >>> 0] = 240 | (u >> 18);
+      heap[outIdx++ >>> 0] = 128 | ((u >> 12) & 63);
+      heap[outIdx++ >>> 0] = 128 | ((u >> 6) & 63);
+      heap[outIdx++ >>> 0] = 128 | (u & 63);
       // Gotcha: if codePoint is over 0xFFFF, it is represented as a surrogate pair in UTF-16.
       // We need to manually skip over the second code unit for correct iteration.
       i++;
     }
   }
   // Null-terminate the pointer to the buffer.
-  heap[outIdx] = 0;
+  heap[outIdx >>> 0] = 0;
   return outIdx - startIdx;
 };
 
@@ -2165,7 +2266,7 @@ var MEMFS = {
               contents = Array.prototype.slice.call(contents, position, position + length);
             }
           }
-          HEAP8.set(contents, ptr);
+          HEAP8.set(contents, ptr >>> 0);
         }
       }
       return {
@@ -4196,64 +4297,64 @@ var SYSCALLS = {
     return dir + "/" + path;
   },
   writeStat(buf, stat) {
-    HEAPU32[SAFE_HEAP_INDEX(HEAPU32, ((buf) >> 2), "storing")] = stat.dev;
+    HEAPU32[SAFE_HEAP_INDEX(HEAPU32, ((buf) >>> 2) >>> 0, "storing")] = stat.dev;
     checkInt32(stat.dev);
-    HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((buf) + (4)) >> 2), "storing")] = stat.mode;
+    HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((buf) + (4)) >>> 2) >>> 0, "storing")] = stat.mode;
     checkInt32(stat.mode);
-    HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((buf) + (8)) >> 2), "storing")] = stat.nlink;
+    HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((buf) + (8)) >>> 2) >>> 0, "storing")] = stat.nlink;
     checkInt32(stat.nlink);
-    HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((buf) + (12)) >> 2), "storing")] = stat.uid;
+    HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((buf) + (12)) >>> 2) >>> 0, "storing")] = stat.uid;
     checkInt32(stat.uid);
-    HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((buf) + (16)) >> 2), "storing")] = stat.gid;
+    HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((buf) + (16)) >>> 2) >>> 0, "storing")] = stat.gid;
     checkInt32(stat.gid);
-    HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((buf) + (20)) >> 2), "storing")] = stat.rdev;
+    HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((buf) + (20)) >>> 2) >>> 0, "storing")] = stat.rdev;
     checkInt32(stat.rdev);
-    HEAP64[SAFE_HEAP_INDEX(HEAP64, (((buf) + (24)) >> 3), "storing")] = BigInt(stat.size);
+    HEAP64[SAFE_HEAP_INDEX(HEAP64, (((buf) + (24)) >>> 3) >>> 0, "storing")] = BigInt(stat.size);
     checkInt64(stat.size);
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, (((buf) + (32)) >> 2), "storing")] = 4096;
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, (((buf) + (32)) >>> 2) >>> 0, "storing")] = 4096;
     checkInt32(4096);
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, (((buf) + (36)) >> 2), "storing")] = stat.blocks;
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, (((buf) + (36)) >>> 2) >>> 0, "storing")] = stat.blocks;
     checkInt32(stat.blocks);
     var atime = stat.atime.getTime();
     var mtime = stat.mtime.getTime();
     var ctime = stat.ctime.getTime();
-    HEAP64[SAFE_HEAP_INDEX(HEAP64, (((buf) + (40)) >> 3), "storing")] = BigInt(Math.floor(atime / 1e3));
+    HEAP64[SAFE_HEAP_INDEX(HEAP64, (((buf) + (40)) >>> 3) >>> 0, "storing")] = BigInt(Math.floor(atime / 1e3));
     checkInt64(Math.floor(atime / 1e3));
-    HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((buf) + (48)) >> 2), "storing")] = (atime % 1e3) * 1e3 * 1e3;
+    HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((buf) + (48)) >>> 2) >>> 0, "storing")] = (atime % 1e3) * 1e3 * 1e3;
     checkInt32((atime % 1e3) * 1e3 * 1e3);
-    HEAP64[SAFE_HEAP_INDEX(HEAP64, (((buf) + (56)) >> 3), "storing")] = BigInt(Math.floor(mtime / 1e3));
+    HEAP64[SAFE_HEAP_INDEX(HEAP64, (((buf) + (56)) >>> 3) >>> 0, "storing")] = BigInt(Math.floor(mtime / 1e3));
     checkInt64(Math.floor(mtime / 1e3));
-    HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((buf) + (64)) >> 2), "storing")] = (mtime % 1e3) * 1e3 * 1e3;
+    HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((buf) + (64)) >>> 2) >>> 0, "storing")] = (mtime % 1e3) * 1e3 * 1e3;
     checkInt32((mtime % 1e3) * 1e3 * 1e3);
-    HEAP64[SAFE_HEAP_INDEX(HEAP64, (((buf) + (72)) >> 3), "storing")] = BigInt(Math.floor(ctime / 1e3));
+    HEAP64[SAFE_HEAP_INDEX(HEAP64, (((buf) + (72)) >>> 3) >>> 0, "storing")] = BigInt(Math.floor(ctime / 1e3));
     checkInt64(Math.floor(ctime / 1e3));
-    HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((buf) + (80)) >> 2), "storing")] = (ctime % 1e3) * 1e3 * 1e3;
+    HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((buf) + (80)) >>> 2) >>> 0, "storing")] = (ctime % 1e3) * 1e3 * 1e3;
     checkInt32((ctime % 1e3) * 1e3 * 1e3);
-    HEAP64[SAFE_HEAP_INDEX(HEAP64, (((buf) + (88)) >> 3), "storing")] = BigInt(stat.ino);
+    HEAP64[SAFE_HEAP_INDEX(HEAP64, (((buf) + (88)) >>> 3) >>> 0, "storing")] = BigInt(stat.ino);
     checkInt64(stat.ino);
     return 0;
   },
   writeStatFs(buf, stats) {
-    HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((buf) + (4)) >> 2), "storing")] = stats.bsize;
+    HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((buf) + (4)) >>> 2) >>> 0, "storing")] = stats.bsize;
     checkInt32(stats.bsize);
-    HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((buf) + (60)) >> 2), "storing")] = stats.bsize;
+    HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((buf) + (60)) >>> 2) >>> 0, "storing")] = stats.bsize;
     checkInt32(stats.bsize);
-    HEAP64[SAFE_HEAP_INDEX(HEAP64, (((buf) + (8)) >> 3), "storing")] = BigInt(stats.blocks);
+    HEAP64[SAFE_HEAP_INDEX(HEAP64, (((buf) + (8)) >>> 3) >>> 0, "storing")] = BigInt(stats.blocks);
     checkInt64(stats.blocks);
-    HEAP64[SAFE_HEAP_INDEX(HEAP64, (((buf) + (16)) >> 3), "storing")] = BigInt(stats.bfree);
+    HEAP64[SAFE_HEAP_INDEX(HEAP64, (((buf) + (16)) >>> 3) >>> 0, "storing")] = BigInt(stats.bfree);
     checkInt64(stats.bfree);
-    HEAP64[SAFE_HEAP_INDEX(HEAP64, (((buf) + (24)) >> 3), "storing")] = BigInt(stats.bavail);
+    HEAP64[SAFE_HEAP_INDEX(HEAP64, (((buf) + (24)) >>> 3) >>> 0, "storing")] = BigInt(stats.bavail);
     checkInt64(stats.bavail);
-    HEAP64[SAFE_HEAP_INDEX(HEAP64, (((buf) + (32)) >> 3), "storing")] = BigInt(stats.files);
+    HEAP64[SAFE_HEAP_INDEX(HEAP64, (((buf) + (32)) >>> 3) >>> 0, "storing")] = BigInt(stats.files);
     checkInt64(stats.files);
-    HEAP64[SAFE_HEAP_INDEX(HEAP64, (((buf) + (40)) >> 3), "storing")] = BigInt(stats.ffree);
+    HEAP64[SAFE_HEAP_INDEX(HEAP64, (((buf) + (40)) >>> 3) >>> 0, "storing")] = BigInt(stats.ffree);
     checkInt64(stats.ffree);
-    HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((buf) + (48)) >> 2), "storing")] = stats.fsid;
+    HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((buf) + (48)) >>> 2) >>> 0, "storing")] = stats.fsid;
     checkInt32(stats.fsid);
-    HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((buf) + (64)) >> 2), "storing")] = stats.flags;
+    HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((buf) + (64)) >>> 2) >>> 0, "storing")] = stats.flags;
     checkInt32(stats.flags);
     // ST_NOSUID
-    HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((buf) + (56)) >> 2), "storing")] = stats.namelen;
+    HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((buf) + (56)) >>> 2) >>> 0, "storing")] = stats.namelen;
     checkInt32(stats.namelen);
   },
   doMsync(addr, stream, len, flags, offset) {
@@ -4264,7 +4365,7 @@ var SYSCALLS = {
       // MAP_PRIVATE calls need not to be synced back to underlying fs
       return 0;
     }
-    var buffer = HEAPU8.subarray(addr, addr + len);
+    var buffer = HEAPU8.subarray(addr >>> 0, addr + len >>> 0);
     FS.msync(stream, buffer, offset, len, flags);
   },
   getStreamFromFD(fd) {
@@ -4279,6 +4380,7 @@ var SYSCALLS = {
 };
 
 function ___syscall_fcntl64(fd, cmd, varargs) {
+  varargs >>>= 0;
   SYSCALLS.varargs = varargs;
   try {
     var stream = SYSCALLS.getStreamFromFD(fd);
@@ -4318,7 +4420,7 @@ function ___syscall_fcntl64(fd, cmd, varargs) {
         var arg = syscallGetVarargP();
         var offset = 0;
         // We're always unlocked.
-        HEAP16[SAFE_HEAP_INDEX(HEAP16, (((arg) + (offset)) >> 1), "storing")] = 2;
+        HEAP16[SAFE_HEAP_INDEX(HEAP16, (((arg) + (offset)) >>> 1) >>> 0, "storing")] = 2;
         checkInt16(2);
         return 0;
       }
@@ -4339,6 +4441,7 @@ function ___syscall_fcntl64(fd, cmd, varargs) {
 }
 
 function ___syscall_fstat64(fd, buf) {
+  buf >>>= 0;
   try {
     return SYSCALLS.writeStat(buf, FS.fstat(fd));
   } catch (e) {
@@ -4348,6 +4451,7 @@ function ___syscall_fstat64(fd, buf) {
 }
 
 function ___syscall_ioctl(fd, op, varargs) {
+  varargs >>>= 0;
   SYSCALLS.varargs = varargs;
   try {
     var stream = SYSCALLS.getStreamFromFD(fd);
@@ -4364,16 +4468,16 @@ function ___syscall_ioctl(fd, op, varargs) {
         if (stream.tty.ops.ioctl_tcgets) {
           var termios = stream.tty.ops.ioctl_tcgets(stream);
           var argp = syscallGetVarargP();
-          HEAP32[SAFE_HEAP_INDEX(HEAP32, ((argp) >> 2), "storing")] = termios.c_iflag || 0;
+          HEAP32[SAFE_HEAP_INDEX(HEAP32, ((argp) >>> 2) >>> 0, "storing")] = termios.c_iflag || 0;
           checkInt32(termios.c_iflag || 0);
-          HEAP32[SAFE_HEAP_INDEX(HEAP32, (((argp) + (4)) >> 2), "storing")] = termios.c_oflag || 0;
+          HEAP32[SAFE_HEAP_INDEX(HEAP32, (((argp) + (4)) >>> 2) >>> 0, "storing")] = termios.c_oflag || 0;
           checkInt32(termios.c_oflag || 0);
-          HEAP32[SAFE_HEAP_INDEX(HEAP32, (((argp) + (8)) >> 2), "storing")] = termios.c_cflag || 0;
+          HEAP32[SAFE_HEAP_INDEX(HEAP32, (((argp) + (8)) >>> 2) >>> 0, "storing")] = termios.c_cflag || 0;
           checkInt32(termios.c_cflag || 0);
-          HEAP32[SAFE_HEAP_INDEX(HEAP32, (((argp) + (12)) >> 2), "storing")] = termios.c_lflag || 0;
+          HEAP32[SAFE_HEAP_INDEX(HEAP32, (((argp) + (12)) >>> 2) >>> 0, "storing")] = termios.c_lflag || 0;
           checkInt32(termios.c_lflag || 0);
           for (var i = 0; i < 32; i++) {
-            HEAP8[SAFE_HEAP_INDEX(HEAP8, (argp + i) + (17), "storing")] = termios.c_cc[i] || 0;
+            HEAP8[SAFE_HEAP_INDEX(HEAP8, (argp + i) + (17) >>> 0, "storing")] = termios.c_cc[i] || 0;
             checkInt8(termios.c_cc[i] || 0);
           }
           return 0;
@@ -4396,13 +4500,13 @@ function ___syscall_ioctl(fd, op, varargs) {
         if (!stream.tty) return -59;
         if (stream.tty.ops.ioctl_tcsets) {
           var argp = syscallGetVarargP();
-          var c_iflag = HEAP32[SAFE_HEAP_INDEX(HEAP32, ((argp) >> 2), "loading")];
-          var c_oflag = HEAP32[SAFE_HEAP_INDEX(HEAP32, (((argp) + (4)) >> 2), "loading")];
-          var c_cflag = HEAP32[SAFE_HEAP_INDEX(HEAP32, (((argp) + (8)) >> 2), "loading")];
-          var c_lflag = HEAP32[SAFE_HEAP_INDEX(HEAP32, (((argp) + (12)) >> 2), "loading")];
+          var c_iflag = HEAP32[SAFE_HEAP_INDEX(HEAP32, ((argp) >>> 2) >>> 0, "loading")];
+          var c_oflag = HEAP32[SAFE_HEAP_INDEX(HEAP32, (((argp) + (4)) >>> 2) >>> 0, "loading")];
+          var c_cflag = HEAP32[SAFE_HEAP_INDEX(HEAP32, (((argp) + (8)) >>> 2) >>> 0, "loading")];
+          var c_lflag = HEAP32[SAFE_HEAP_INDEX(HEAP32, (((argp) + (12)) >>> 2) >>> 0, "loading")];
           var c_cc = [];
           for (var i = 0; i < 32; i++) {
-            c_cc.push(HEAP8[SAFE_HEAP_INDEX(HEAP8, (argp + i) + (17), "loading")]);
+            c_cc.push(HEAP8[SAFE_HEAP_INDEX(HEAP8, (argp + i) + (17) >>> 0, "loading")]);
           }
           return stream.tty.ops.ioctl_tcsets(stream.tty, op, {
             c_iflag,
@@ -4419,7 +4523,7 @@ function ___syscall_ioctl(fd, op, varargs) {
       {
         if (!stream.tty) return -59;
         var argp = syscallGetVarargP();
-        HEAP32[SAFE_HEAP_INDEX(HEAP32, ((argp) >> 2), "storing")] = 0;
+        HEAP32[SAFE_HEAP_INDEX(HEAP32, ((argp) >>> 2) >>> 0, "storing")] = 0;
         checkInt32(0);
         return 0;
       }
@@ -4445,9 +4549,9 @@ function ___syscall_ioctl(fd, op, varargs) {
         if (stream.tty.ops.ioctl_tiocgwinsz) {
           var winsize = stream.tty.ops.ioctl_tiocgwinsz(stream.tty);
           var argp = syscallGetVarargP();
-          HEAP16[SAFE_HEAP_INDEX(HEAP16, ((argp) >> 1), "storing")] = winsize[0];
+          HEAP16[SAFE_HEAP_INDEX(HEAP16, ((argp) >>> 1) >>> 0, "storing")] = winsize[0];
           checkInt16(winsize[0]);
-          HEAP16[SAFE_HEAP_INDEX(HEAP16, (((argp) + (2)) >> 1), "storing")] = winsize[1];
+          HEAP16[SAFE_HEAP_INDEX(HEAP16, (((argp) + (2)) >>> 1) >>> 0, "storing")] = winsize[1];
           checkInt16(winsize[1]);
         }
         return 0;
@@ -4478,6 +4582,8 @@ function ___syscall_ioctl(fd, op, varargs) {
 }
 
 function ___syscall_lstat64(path, buf) {
+  path >>>= 0;
+  buf >>>= 0;
   try {
     path = SYSCALLS.getStr(path);
     return SYSCALLS.writeStat(buf, FS.lstat(path));
@@ -4488,6 +4594,8 @@ function ___syscall_lstat64(path, buf) {
 }
 
 function ___syscall_newfstatat(dirfd, path, buf, flags) {
+  path >>>= 0;
+  buf >>>= 0;
   try {
     path = SYSCALLS.getStr(path);
     var nofollow = flags & 256;
@@ -4503,6 +4611,8 @@ function ___syscall_newfstatat(dirfd, path, buf, flags) {
 }
 
 function ___syscall_openat(dirfd, path, flags, varargs) {
+  path >>>= 0;
+  varargs >>>= 0;
   SYSCALLS.varargs = varargs;
   try {
     path = SYSCALLS.getStr(path);
@@ -4519,6 +4629,8 @@ function ___syscall_openat(dirfd, path, flags, varargs) {
 }
 
 function ___syscall_stat64(path, buf) {
+  path >>>= 0;
+  buf >>>= 0;
   try {
     path = SYSCALLS.getStr(path);
     return SYSCALLS.writeStat(buf, FS.stat(path));
@@ -4534,14 +4646,11 @@ var __emscripten_throw_longjmp = () => {
   throw new EmscriptenSjLj;
 };
 
-var INT53_MAX = 9007199254740992;
-
-var INT53_MIN = -9007199254740992;
-
-var bigintToI53Checked = num => (num < INT53_MIN || num > INT53_MAX) ? NaN : Number(num);
-
 function __mmap_js(len, prot, flags, fd, offset, allocated, addr) {
+  len >>>= 0;
   offset = bigintToI53Checked(offset);
+  allocated >>>= 0;
+  addr >>>= 0;
   try {
     // musl's mmap doesn't allow values over a certain limit
     // see OFF_MASK in mmap.c.
@@ -4549,9 +4658,9 @@ function __mmap_js(len, prot, flags, fd, offset, allocated, addr) {
     var stream = SYSCALLS.getStreamFromFD(fd);
     var res = FS.mmap(stream, len, offset, prot, flags);
     var ptr = res.ptr;
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((allocated) >> 2), "storing")] = res.allocated;
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((allocated) >>> 2) >>> 0, "storing")] = res.allocated;
     checkInt32(res.allocated);
-    HEAPU32[SAFE_HEAP_INDEX(HEAPU32, ((addr) >> 2), "storing")] = ptr;
+    HEAPU32[SAFE_HEAP_INDEX(HEAPU32, ((addr) >>> 2) >>> 0, "storing")] = ptr;
     return 0;
   } catch (e) {
     if (typeof FS == "undefined" || !(e.name === "ErrnoError")) throw e;
@@ -4560,6 +4669,8 @@ function __mmap_js(len, prot, flags, fd, offset, allocated, addr) {
 }
 
 function __munmap_js(addr, len, prot, flags, fd, offset) {
+  addr >>>= 0;
+  len >>>= 0;
   offset = bigintToI53Checked(offset);
   try {
     var stream = SYSCALLS.getStreamFromFD(fd);
@@ -4577,7 +4688,11 @@ var stringToUTF8 = (str, outPtr, maxBytesToWrite) => {
   return stringToUTF8Array(str, HEAPU8, outPtr, maxBytesToWrite);
 };
 
-var __tzset_js = (timezone, daylight, std_name, dst_name) => {
+var __tzset_js = function(timezone, daylight, std_name, dst_name) {
+  timezone >>>= 0;
+  daylight >>>= 0;
+  std_name >>>= 0;
+  dst_name >>>= 0;
   // TODO: Use (malleable) environment variables instead of system settings.
   var currentYear = (new Date).getFullYear();
   var winter = new Date(currentYear, 0, 1);
@@ -4596,8 +4711,8 @@ var __tzset_js = (timezone, daylight, std_name, dst_name) => {
   // Coordinated Universal Time (UTC) and local standard time."), the same
   // as returned by stdTimezoneOffset.
   // See http://pubs.opengroup.org/onlinepubs/009695399/functions/tzset.html
-  HEAPU32[SAFE_HEAP_INDEX(HEAPU32, ((timezone) >> 2), "storing")] = stdTimezoneOffset * 60;
-  HEAP32[SAFE_HEAP_INDEX(HEAP32, ((daylight) >> 2), "storing")] = Number(winterOffset != summerOffset);
+  HEAPU32[SAFE_HEAP_INDEX(HEAPU32, ((timezone) >>> 2) >>> 0, "storing")] = stdTimezoneOffset * 60;
+  HEAP32[SAFE_HEAP_INDEX(HEAP32, ((daylight) >>> 2) >>> 0, "storing")] = Number(winterOffset != summerOffset);
   checkInt32(Number(winterOffset != summerOffset));
   var extractZone = timezoneOffset => {
     // Why inverse sign?
@@ -4634,6 +4749,7 @@ var checkWasiClock = clock_id => clock_id >= 0 && clock_id <= 3;
 
 function _clock_time_get(clk_id, ignored_precision, ptime) {
   ignored_precision = bigintToI53Checked(ignored_precision);
+  ptime >>>= 0;
   if (!checkWasiClock(clk_id)) {
     return 28;
   }
@@ -4648,7 +4764,7 @@ function _clock_time_get(clk_id, ignored_precision, ptime) {
   }
   // "now" is in ms, and wasi times are in ns.
   var nsec = Math.round(now * 1e3 * 1e3);
-  HEAP64[SAFE_HEAP_INDEX(HEAP64, ((ptime) >> 3), "storing")] = BigInt(nsec);
+  HEAP64[SAFE_HEAP_INDEX(HEAP64, ((ptime) >>> 3) >>> 0, "storing")] = BigInt(nsec);
   checkInt64(nsec);
   return 0;
 }
@@ -5095,10 +5211,10 @@ var Browser = {
   setFullscreenCanvasSize() {
     // check if SDL is available
     if (typeof SDL != "undefined") {
-      var flags = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, ((SDL.screen) >> 2), "loading")];
+      var flags = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, ((SDL.screen) >>> 2) >>> 0, "loading")];
       flags = flags | 8388608;
       // set SDL_FULLSCREEN flag
-      HEAP32[SAFE_HEAP_INDEX(HEAP32, ((SDL.screen) >> 2), "storing")] = flags;
+      HEAP32[SAFE_HEAP_INDEX(HEAP32, ((SDL.screen) >>> 2) >>> 0, "storing")] = flags;
       checkInt32(flags);
     }
     Browser.updateCanvasDimensions(Browser.getCanvas());
@@ -5107,10 +5223,10 @@ var Browser = {
   setWindowedCanvasSize() {
     // check if SDL is available
     if (typeof SDL != "undefined") {
-      var flags = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, ((SDL.screen) >> 2), "loading")];
+      var flags = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, ((SDL.screen) >>> 2) >>> 0, "loading")];
       flags = flags & ~8388608;
       // clear SDL_FULLSCREEN flag
-      HEAP32[SAFE_HEAP_INDEX(HEAP32, ((SDL.screen) >> 2), "storing")] = flags;
+      HEAP32[SAFE_HEAP_INDEX(HEAP32, ((SDL.screen) >>> 2) >>> 0, "storing")] = flags;
       checkInt32(flags);
     }
     Browser.updateCanvasDimensions(Browser.getCanvas());
@@ -5178,24 +5294,24 @@ var EGL = {
     if (attribList) {
       // read attribList if it is non-null
       for (;;) {
-        var param = HEAP32[SAFE_HEAP_INDEX(HEAP32, ((attribList) >> 2), "loading")];
+        var param = HEAP32[SAFE_HEAP_INDEX(HEAP32, ((attribList) >>> 2) >>> 0, "loading")];
         if (param == 12321) {
-          var alphaSize = HEAP32[SAFE_HEAP_INDEX(HEAP32, (((attribList) + (4)) >> 2), "loading")];
+          var alphaSize = HEAP32[SAFE_HEAP_INDEX(HEAP32, (((attribList) + (4)) >>> 2) >>> 0, "loading")];
           EGL.contextAttributes.alpha = (alphaSize > 0);
         } else if (param == 12325) {
-          var depthSize = HEAP32[SAFE_HEAP_INDEX(HEAP32, (((attribList) + (4)) >> 2), "loading")];
+          var depthSize = HEAP32[SAFE_HEAP_INDEX(HEAP32, (((attribList) + (4)) >>> 2) >>> 0, "loading")];
           EGL.contextAttributes.depth = (depthSize > 0);
         } else if (param == 12326) {
-          var stencilSize = HEAP32[SAFE_HEAP_INDEX(HEAP32, (((attribList) + (4)) >> 2), "loading")];
+          var stencilSize = HEAP32[SAFE_HEAP_INDEX(HEAP32, (((attribList) + (4)) >>> 2) >>> 0, "loading")];
           EGL.contextAttributes.stencil = (stencilSize > 0);
         } else if (param == 12337) {
-          var samples = HEAP32[SAFE_HEAP_INDEX(HEAP32, (((attribList) + (4)) >> 2), "loading")];
+          var samples = HEAP32[SAFE_HEAP_INDEX(HEAP32, (((attribList) + (4)) >>> 2) >>> 0, "loading")];
           EGL.contextAttributes.antialias = (samples > 0);
         } else if (param == 12338) {
-          var samples = HEAP32[SAFE_HEAP_INDEX(HEAP32, (((attribList) + (4)) >> 2), "loading")];
+          var samples = HEAP32[SAFE_HEAP_INDEX(HEAP32, (((attribList) + (4)) >>> 2) >>> 0, "loading")];
           EGL.contextAttributes.antialias = (samples == 1);
         } else if (param == 12544) {
-          var requestedPriority = HEAP32[SAFE_HEAP_INDEX(HEAP32, (((attribList) + (4)) >> 2), "loading")];
+          var requestedPriority = HEAP32[SAFE_HEAP_INDEX(HEAP32, (((attribList) + (4)) >>> 2) >>> 0, "loading")];
           EGL.contextAttributes.lowLatency = (requestedPriority != 12547);
         } else if (param == 12344) {
           break;
@@ -5208,11 +5324,11 @@ var EGL = {
       return 0;
     }
     if (numConfigs) {
-      HEAP32[SAFE_HEAP_INDEX(HEAP32, ((numConfigs) >> 2), "storing")] = 1;
+      HEAP32[SAFE_HEAP_INDEX(HEAP32, ((numConfigs) >>> 2) >>> 0, "storing")] = 1;
       checkInt32(1);
     }
     if (config && config_size > 0) {
-      HEAPU32[SAFE_HEAP_INDEX(HEAPU32, ((config) >> 2), "storing")] = 62002;
+      HEAPU32[SAFE_HEAP_INDEX(HEAPU32, ((config) >>> 2) >>> 0, "storing")] = 62002;
     }
     EGL.setErrorCode(12288);
     return 1;
@@ -5229,7 +5345,13 @@ var _eglBindAPI = api => {
   return 0;
 };
 
-var _eglChooseConfig = (display, attrib_list, configs, config_size, numConfigs) => EGL.chooseConfig(display, attrib_list, configs, config_size, numConfigs);
+function _eglChooseConfig(display, attrib_list, configs, config_size, numConfigs) {
+  display >>>= 0;
+  attrib_list >>>= 0;
+  configs >>>= 0;
+  numConfigs >>>= 0;
+  return EGL.chooseConfig(display, attrib_list, configs, config_size, numConfigs);
+}
 
 var GLctx;
 
@@ -5263,10 +5385,7 @@ var registerPreMainLoop = f => {
 };
 
 var webglBufferSubData = (target, offset, size, data, src = HEAPU8) => {
-  if (true) {
-    size && GLctx.bufferSubData(target, offset, src, data, size);
-    return;
-  }
+  GLctx.bufferSubData(target, offset, src.subarray(data, data + size));
 };
 
 var GL = {
@@ -5319,7 +5438,7 @@ var GL = {
         GL.recordError(1282);
         err(`GL_INVALID_OPERATION in ${functionName}: GLctx.${createFunction} returned null - most likely GL context is lost!`);
       }
-      HEAP32[SAFE_HEAP_INDEX(HEAP32, (((buffers) + (i * 4)) >> 2), "storing")] = id;
+      HEAP32[SAFE_HEAP_INDEX(HEAP32, (((buffers) + (i * 4)) >>> 2) >>> 0, "storing")] = id;
       checkInt32(id);
     }
   },
@@ -5424,8 +5543,8 @@ var GL = {
   getSource: (shader, count, string, length) => {
     var source = "";
     for (var i = 0; i < count; ++i) {
-      var len = length ? HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((length) + (i * 4)) >> 2), "loading")] : undefined;
-      source += UTF8ToString(HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((string) + (i * 4)) >> 2), "loading")], len);
+      var len = length ? HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((length) + (i * 4)) >>> 2) >>> 0, "loading")] : undefined;
+      source += UTF8ToString(HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((string) + (i * 4)) >>> 2) >>> 0, "loading")], len);
     }
     return source;
   },
@@ -5640,7 +5759,11 @@ var GL = {
   }
 };
 
-var _eglCreateContext = (display, config, hmm, contextAttribs) => {
+function _eglCreateContext(display, config, hmm, contextAttribs) {
+  display >>>= 0;
+  config >>>= 0;
+  hmm >>>= 0;
+  contextAttribs >>>= 0;
   if (display != 62e3) {
     EGL.setErrorCode(12296);
     return 0;
@@ -5649,9 +5772,9 @@ var _eglCreateContext = (display, config, hmm, contextAttribs) => {
   // So user must pass EGL_CONTEXT_CLIENT_VERSION == 2 to initialize EGL.
   var glesContextVersion = 1;
   for (;;) {
-    var param = HEAP32[SAFE_HEAP_INDEX(HEAP32, ((contextAttribs) >> 2), "loading")];
+    var param = HEAP32[SAFE_HEAP_INDEX(HEAP32, ((contextAttribs) >>> 2) >>> 0, "loading")];
     if (param == 12440) {
-      glesContextVersion = HEAP32[SAFE_HEAP_INDEX(HEAP32, (((contextAttribs) + (4)) >> 2), "loading")];
+      glesContextVersion = HEAP32[SAFE_HEAP_INDEX(HEAP32, (((contextAttribs) + (4)) >>> 2) >>> 0, "loading")];
     } else if (param == 12344) {
       break;
     } else {
@@ -5687,9 +5810,12 @@ var _eglCreateContext = (display, config, hmm, contextAttribs) => {
     // By the EGL 1.4 spec, an implementation that does not support GLES2 (WebGL in this case), this error code is set.
     return 0;
   }
-};
+}
 
-var _eglCreateWindowSurface = (display, config, win, attrib_list) => {
+function _eglCreateWindowSurface(display, config, win, attrib_list) {
+  display >>>= 0;
+  config >>>= 0;
+  attrib_list >>>= 0;
   if (display != 62e3) {
     EGL.setErrorCode(12296);
     return 0;
@@ -5704,9 +5830,11 @@ var _eglCreateWindowSurface = (display, config, win, attrib_list) => {
   // - EGL_VG_ALPHA_FORMAT (can't be set)
   EGL.setErrorCode(12288);
   return 62006;
-};
+}
 
-var _eglDestroyContext = (display, context) => {
+function _eglDestroyContext(display, context) {
+  display >>>= 0;
+  context >>>= 0;
   if (display != 62e3) {
     EGL.setErrorCode(12296);
     return 0;
@@ -5721,9 +5849,11 @@ var _eglDestroyContext = (display, context) => {
     EGL.currentContext = 0;
   }
   return 1;
-};
+}
 
-var _eglDestroySurface = (display, surface) => {
+function _eglDestroySurface(display, surface) {
+  display >>>= 0;
+  surface >>>= 0;
   if (display != 62e3) {
     EGL.setErrorCode(12296);
     return 0;
@@ -5740,9 +5870,12 @@ var _eglDestroySurface = (display, surface) => {
   }
   EGL.setErrorCode(12288);
   return 1;
-};
+}
 
-var _eglGetConfigAttrib = (display, config, attribute, value) => {
+function _eglGetConfigAttrib(display, config, attribute, value) {
+  display >>>= 0;
+  config >>>= 0;
+  value >>>= 0;
   if (display != 62e3) {
     EGL.setErrorCode(12296);
     return 0;
@@ -5759,123 +5892,123 @@ var _eglGetConfigAttrib = (display, config, attribute, value) => {
   switch (attribute) {
    case 12320:
     // EGL_BUFFER_SIZE
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((value) >> 2), "storing")] = EGL.contextAttributes.alpha ? 32 : 24;
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((value) >>> 2) >>> 0, "storing")] = EGL.contextAttributes.alpha ? 32 : 24;
     checkInt32(EGL.contextAttributes.alpha ? 32 : 24);
     return 1;
 
    case 12321:
     // EGL_ALPHA_SIZE
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((value) >> 2), "storing")] = EGL.contextAttributes.alpha ? 8 : 0;
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((value) >>> 2) >>> 0, "storing")] = EGL.contextAttributes.alpha ? 8 : 0;
     checkInt32(EGL.contextAttributes.alpha ? 8 : 0);
     return 1;
 
    case 12322:
     // EGL_BLUE_SIZE
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((value) >> 2), "storing")] = 8;
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((value) >>> 2) >>> 0, "storing")] = 8;
     checkInt32(8);
     return 1;
 
    case 12323:
     // EGL_GREEN_SIZE
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((value) >> 2), "storing")] = 8;
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((value) >>> 2) >>> 0, "storing")] = 8;
     checkInt32(8);
     return 1;
 
    case 12324:
     // EGL_RED_SIZE
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((value) >> 2), "storing")] = 8;
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((value) >>> 2) >>> 0, "storing")] = 8;
     checkInt32(8);
     return 1;
 
    case 12325:
     // EGL_DEPTH_SIZE
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((value) >> 2), "storing")] = EGL.contextAttributes.depth ? 24 : 0;
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((value) >>> 2) >>> 0, "storing")] = EGL.contextAttributes.depth ? 24 : 0;
     checkInt32(EGL.contextAttributes.depth ? 24 : 0);
     return 1;
 
    case 12326:
     // EGL_STENCIL_SIZE
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((value) >> 2), "storing")] = EGL.contextAttributes.stencil ? 8 : 0;
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((value) >>> 2) >>> 0, "storing")] = EGL.contextAttributes.stencil ? 8 : 0;
     checkInt32(EGL.contextAttributes.stencil ? 8 : 0);
     return 1;
 
    case 12327:
     // EGL_CONFIG_CAVEAT
     // We can return here one of EGL_NONE (0x3038), EGL_SLOW_CONFIG (0x3050) or EGL_NON_CONFORMANT_CONFIG (0x3051).
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((value) >> 2), "storing")] = 12344;
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((value) >>> 2) >>> 0, "storing")] = 12344;
     checkInt32(12344);
     return 1;
 
    case 12328:
     // EGL_CONFIG_ID
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((value) >> 2), "storing")] = 62002;
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((value) >>> 2) >>> 0, "storing")] = 62002;
     checkInt32(62002);
     return 1;
 
    case 12329:
     // EGL_LEVEL
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((value) >> 2), "storing")] = 0;
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((value) >>> 2) >>> 0, "storing")] = 0;
     checkInt32(0);
     return 1;
 
    case 12330:
     // EGL_MAX_PBUFFER_HEIGHT
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((value) >> 2), "storing")] = 4096;
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((value) >>> 2) >>> 0, "storing")] = 4096;
     checkInt32(4096);
     return 1;
 
    case 12331:
     // EGL_MAX_PBUFFER_PIXELS
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((value) >> 2), "storing")] = 16777216;
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((value) >>> 2) >>> 0, "storing")] = 16777216;
     checkInt32(16777216);
     return 1;
 
    case 12332:
     // EGL_MAX_PBUFFER_WIDTH
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((value) >> 2), "storing")] = 4096;
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((value) >>> 2) >>> 0, "storing")] = 4096;
     checkInt32(4096);
     return 1;
 
    case 12333:
     // EGL_NATIVE_RENDERABLE
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((value) >> 2), "storing")] = 0;
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((value) >>> 2) >>> 0, "storing")] = 0;
     checkInt32(0);
     return 1;
 
    case 12334:
     // EGL_NATIVE_VISUAL_ID
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((value) >> 2), "storing")] = 0;
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((value) >>> 2) >>> 0, "storing")] = 0;
     checkInt32(0);
     return 1;
 
    case 12335:
     // EGL_NATIVE_VISUAL_TYPE
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((value) >> 2), "storing")] = 12344;
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((value) >>> 2) >>> 0, "storing")] = 12344;
     checkInt32(12344);
     return 1;
 
    case 12337:
     // EGL_SAMPLES
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((value) >> 2), "storing")] = EGL.contextAttributes.antialias ? 4 : 0;
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((value) >>> 2) >>> 0, "storing")] = EGL.contextAttributes.antialias ? 4 : 0;
     checkInt32(EGL.contextAttributes.antialias ? 4 : 0);
     return 1;
 
    case 12338:
     // EGL_SAMPLE_BUFFERS
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((value) >> 2), "storing")] = EGL.contextAttributes.antialias ? 1 : 0;
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((value) >>> 2) >>> 0, "storing")] = EGL.contextAttributes.antialias ? 1 : 0;
     checkInt32(EGL.contextAttributes.antialias ? 1 : 0);
     return 1;
 
    case 12339:
     // EGL_SURFACE_TYPE
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((value) >> 2), "storing")] = 4;
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((value) >>> 2) >>> 0, "storing")] = 4;
     checkInt32(4);
     return 1;
 
    case 12340:
     // EGL_TRANSPARENT_TYPE
     // If this returns EGL_TRANSPARENT_RGB (0x3052), transparency is used through color-keying. No such thing applies to Emscripten canvas.
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((value) >> 2), "storing")] = 12344;
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((value) >>> 2) >>> 0, "storing")] = 12344;
     checkInt32(12344);
     return 1;
 
@@ -5886,7 +6019,7 @@ var _eglGetConfigAttrib = (display, config, attribute, value) => {
     case 12343:
     // EGL_TRANSPARENT_RED_VALUE
     // "If EGL_TRANSPARENT_TYPE is EGL_NONE, then the values for EGL_TRANSPARENT_RED_VALUE, EGL_TRANSPARENT_GREEN_VALUE, and EGL_TRANSPARENT_BLUE_VALUE are undefined."
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((value) >> 2), "storing")] = -1;
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((value) >>> 2) >>> 0, "storing")] = -1;
     checkInt32(-1);
     return 1;
 
@@ -5894,19 +6027,19 @@ var _eglGetConfigAttrib = (display, config, attribute, value) => {
    // EGL_BIND_TO_TEXTURE_RGB
     case 12346:
     // EGL_BIND_TO_TEXTURE_RGBA
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((value) >> 2), "storing")] = 0;
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((value) >>> 2) >>> 0, "storing")] = 0;
     checkInt32(0);
     return 1;
 
    case 12347:
     // EGL_MIN_SWAP_INTERVAL
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((value) >> 2), "storing")] = 0;
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((value) >>> 2) >>> 0, "storing")] = 0;
     checkInt32(0);
     return 1;
 
    case 12348:
     // EGL_MAX_SWAP_INTERVAL
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((value) >> 2), "storing")] = 1;
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((value) >>> 2) >>> 0, "storing")] = 1;
     checkInt32(1);
     return 1;
 
@@ -5914,28 +6047,28 @@ var _eglGetConfigAttrib = (display, config, attribute, value) => {
    // EGL_LUMINANCE_SIZE
     case 12350:
     // EGL_ALPHA_MASK_SIZE
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((value) >> 2), "storing")] = 0;
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((value) >>> 2) >>> 0, "storing")] = 0;
     checkInt32(0);
     return 1;
 
    case 12351:
     // EGL_COLOR_BUFFER_TYPE
     // EGL has two types of buffers: EGL_RGB_BUFFER and EGL_LUMINANCE_BUFFER.
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((value) >> 2), "storing")] = 12430;
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((value) >>> 2) >>> 0, "storing")] = 12430;
     checkInt32(12430);
     return 1;
 
    case 12352:
     // EGL_RENDERABLE_TYPE
     // A bit combination of EGL_OPENGL_ES_BIT,EGL_OPENVG_BIT,EGL_OPENGL_ES2_BIT and EGL_OPENGL_BIT.
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((value) >> 2), "storing")] = 4;
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((value) >>> 2) >>> 0, "storing")] = 4;
     checkInt32(4);
     return 1;
 
    case 12354:
     // EGL_CONFORMANT
     // "EGL_CONFORMANT is a mask indicating if a client API context created with respect to the corresponding EGLConfig will pass the required conformance tests for that API."
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((value) >> 2), "storing")] = 0;
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((value) >>> 2) >>> 0, "storing")] = 0;
     checkInt32(0);
     return 1;
 
@@ -5943,9 +6076,10 @@ var _eglGetConfigAttrib = (display, config, attribute, value) => {
     EGL.setErrorCode(12292);
     return 0;
   }
-};
+}
 
-var _eglGetDisplay = nativeDisplayType => {
+function _eglGetDisplay(nativeDisplayType) {
+  nativeDisplayType >>>= 0;
   EGL.setErrorCode(12288);
   // Emscripten EGL implementation "emulates" X11, and eglGetDisplay is
   // expected to accept/receive a pointer to an X11 Display object (or
@@ -5954,29 +6088,36 @@ var _eglGetDisplay = nativeDisplayType => {
     return 0;
   }
   return 62e3;
-};
+}
 
 var _eglGetError = () => EGL.errorCode;
 
-var _eglInitialize = (display, majorVersion, minorVersion) => {
+function _eglInitialize(display, majorVersion, minorVersion) {
+  display >>>= 0;
+  majorVersion >>>= 0;
+  minorVersion >>>= 0;
   if (display != 62e3) {
     EGL.setErrorCode(12296);
     return 0;
   }
   if (majorVersion) {
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((majorVersion) >> 2), "storing")] = 1;
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((majorVersion) >>> 2) >>> 0, "storing")] = 1;
     checkInt32(1);
   }
   if (minorVersion) {
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((minorVersion) >> 2), "storing")] = 4;
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((minorVersion) >>> 2) >>> 0, "storing")] = 4;
     checkInt32(4);
   }
   EGL.defaultDisplayInitialized = true;
   EGL.setErrorCode(12288);
   return 1;
-};
+}
 
-var _eglMakeCurrent = (display, draw, read, context) => {
+function _eglMakeCurrent(display, draw, read, context) {
+  display >>>= 0;
+  draw >>>= 0;
+  read >>>= 0;
+  context >>>= 0;
   if (display != 62e3) {
     EGL.setErrorCode(12296);
     return 0;
@@ -5996,7 +6137,7 @@ var _eglMakeCurrent = (display, draw, read, context) => {
   EGL.currentReadSurface = read;
   EGL.setErrorCode(12288);
   return 1;
-};
+}
 
 var stringToNewUTF8 = str => {
   var size = lengthBytesUTF8(str) + 1;
@@ -6005,7 +6146,8 @@ var stringToNewUTF8 = str => {
   return ret;
 };
 
-var _eglQueryString = (display, name) => {
+function _eglQueryString(display, name) {
+  display >>>= 0;
   if (display != 62e3) {
     EGL.setErrorCode(12296);
     return 0;
@@ -6038,9 +6180,11 @@ var _eglQueryString = (display, name) => {
   }
   EGL.stringCache[name] = ret;
   return ret;
-};
+}
 
-var _eglSwapBuffers = (dpy, surface) => {
+function _eglSwapBuffers(dpy, surface) {
+  dpy >>>= 0;
+  surface >>>= 0;
   if (!EGL.defaultDisplayInitialized) {
     EGL.setErrorCode(12289);
   } else if (!GLctx) {
@@ -6056,7 +6200,7 @@ var _eglSwapBuffers = (dpy, surface) => {
     return 1;
   }
   return 0;
-};
+}
 
 /**
    * @param {number=} arg
@@ -6270,7 +6414,8 @@ var _emscripten_set_main_loop_timing = (mode, value) => {
   return 0;
 };
 
-var _eglSwapInterval = (display, interval) => {
+function _eglSwapInterval(display, interval) {
+  display >>>= 0;
   if (display != 62e3) {
     EGL.setErrorCode(12296);
     return 0;
@@ -6278,9 +6423,10 @@ var _eglSwapInterval = (display, interval) => {
   if (interval == 0) _emscripten_set_main_loop_timing(0, 0); else _emscripten_set_main_loop_timing(1, interval);
   EGL.setErrorCode(12288);
   return 1;
-};
+}
 
-var _eglTerminate = display => {
+function _eglTerminate(display) {
+  display >>>= 0;
   if (display != 62e3) {
     EGL.setErrorCode(12296);
     return 0;
@@ -6291,7 +6437,7 @@ var _eglTerminate = display => {
   EGL.defaultDisplayInitialized = false;
   EGL.setErrorCode(12288);
   return 1;
-};
+}
 
 var _eglWaitClient = () => {
   EGL.setErrorCode(12288);
@@ -6316,7 +6462,7 @@ var readEmAsmArgs = (sigPtr, buf) => {
   var ch;
   // Most arguments are i32s, so shift the buffer pointer so it is a plain
   // index into HEAP32.
-  while (ch = HEAPU8[SAFE_HEAP_INDEX(HEAPU8, sigPtr++, "loading")]) {
+  while (ch = HEAPU8[SAFE_HEAP_INDEX(HEAPU8, sigPtr++ >>> 0, "loading")]) {
     var chr = String.fromCharCode(ch);
     var validChars = [ "d", "f", "i", "p" ];
     // In WASM_BIGINT mode we support passing i64 values as bigint.
@@ -6328,7 +6474,7 @@ var readEmAsmArgs = (sigPtr, buf) => {
     wide &= (ch != 112);
     buf += wide && (buf % 8) ? 4 : 0;
     readEmAsmArgsArray.push(// Special case for pointers under wasm64 or CAN_ADDRESS_2GB mode.
-    ch == 112 ? HEAPU32[SAFE_HEAP_INDEX(HEAPU32, ((buf) >> 2), "loading")] : ch == 106 ? HEAP64[SAFE_HEAP_INDEX(HEAP64, ((buf) >> 3), "loading")] : ch == 105 ? HEAP32[SAFE_HEAP_INDEX(HEAP32, ((buf) >> 2), "loading")] : HEAPF64[SAFE_HEAP_INDEX(HEAPF64, ((buf) >> 3), "loading")]);
+    ch == 112 ? HEAPU32[SAFE_HEAP_INDEX(HEAPU32, ((buf) >>> 2) >>> 0, "loading")] : ch == 106 ? HEAP64[SAFE_HEAP_INDEX(HEAP64, ((buf) >>> 3) >>> 0, "loading")] : ch == 105 ? HEAP32[SAFE_HEAP_INDEX(HEAP32, ((buf) >>> 2) >>> 0, "loading")] : HEAPF64[SAFE_HEAP_INDEX(HEAPF64, ((buf) >>> 3) >>> 0, "loading")]);
     buf += wide ? 8 : 4;
   }
   return readEmAsmArgsArray;
@@ -6340,7 +6486,12 @@ var runEmAsmFunction = (code, sigPtr, argbuf) => {
   return ASM_CONSTS[code](...args);
 };
 
-var _emscripten_asm_const_int = (code, sigPtr, argbuf) => runEmAsmFunction(code, sigPtr, argbuf);
+function _emscripten_asm_const_int(code, sigPtr, argbuf) {
+  code >>>= 0;
+  sigPtr >>>= 0;
+  argbuf >>>= 0;
+  return runEmAsmFunction(code, sigPtr, argbuf);
+}
 
 var runMainThreadEmAsm = (emAsmAddr, sigPtr, argbuf, sync) => {
   var args = readEmAsmArgs(sigPtr, argbuf);
@@ -6348,9 +6499,19 @@ var runMainThreadEmAsm = (emAsmAddr, sigPtr, argbuf, sync) => {
   return ASM_CONSTS[emAsmAddr](...args);
 };
 
-var _emscripten_asm_const_int_sync_on_main_thread = (emAsmAddr, sigPtr, argbuf) => runMainThreadEmAsm(emAsmAddr, sigPtr, argbuf, 1);
+function _emscripten_asm_const_int_sync_on_main_thread(emAsmAddr, sigPtr, argbuf) {
+  emAsmAddr >>>= 0;
+  sigPtr >>>= 0;
+  argbuf >>>= 0;
+  return runMainThreadEmAsm(emAsmAddr, sigPtr, argbuf, 1);
+}
 
-var _emscripten_asm_const_ptr_sync_on_main_thread = (emAsmAddr, sigPtr, argbuf) => runMainThreadEmAsm(emAsmAddr, sigPtr, argbuf, 1);
+function _emscripten_asm_const_ptr_sync_on_main_thread(emAsmAddr, sigPtr, argbuf) {
+  emAsmAddr >>>= 0;
+  sigPtr >>>= 0;
+  argbuf >>>= 0;
+  return runMainThreadEmAsm(emAsmAddr, sigPtr, argbuf, 1);
+}
 
 var _emscripten_cancel_main_loop = () => {
   MainLoop.pause();
@@ -6493,14 +6654,17 @@ var findEventTarget = target => {
 
 var findCanvasEventTarget = findEventTarget;
 
-var _emscripten_get_canvas_element_size = (target, width, height) => {
+function _emscripten_get_canvas_element_size(target, width, height) {
+  target >>>= 0;
+  width >>>= 0;
+  height >>>= 0;
   var canvas = findCanvasEventTarget(target);
   if (!canvas) return -4;
-  HEAP32[SAFE_HEAP_INDEX(HEAP32, ((width) >> 2), "storing")] = canvas.width;
+  HEAP32[SAFE_HEAP_INDEX(HEAP32, ((width) >>> 2) >>> 0, "storing")] = canvas.width;
   checkInt32(canvas.width);
-  HEAP32[SAFE_HEAP_INDEX(HEAP32, ((height) >> 2), "storing")] = canvas.height;
+  HEAP32[SAFE_HEAP_INDEX(HEAP32, ((height) >>> 2) >>> 0, "storing")] = canvas.height;
   checkInt32(canvas.height);
-};
+}
 
 var stringToUTF8OnStack = str => {
   var size = lengthBytesUTF8(str) + 1;
@@ -6515,18 +6679,19 @@ var getCanvasElementSize = target => {
   var h = w + 4;
   var targetInt = stringToUTF8OnStack(target.id);
   var ret = _emscripten_get_canvas_element_size(targetInt, w, h);
-  var size = [ HEAP32[SAFE_HEAP_INDEX(HEAP32, ((w) >> 2), "loading")], HEAP32[SAFE_HEAP_INDEX(HEAP32, ((h) >> 2), "loading")] ];
+  var size = [ HEAP32[SAFE_HEAP_INDEX(HEAP32, ((w) >>> 2) >>> 0, "loading")], HEAP32[SAFE_HEAP_INDEX(HEAP32, ((h) >>> 2) >>> 0, "loading")] ];
   stackRestore(sp);
   return size;
 };
 
-var _emscripten_set_canvas_element_size = (target, width, height) => {
+function _emscripten_set_canvas_element_size(target, width, height) {
+  target >>>= 0;
   var canvas = findCanvasEventTarget(target);
   if (!canvas) return -4;
   canvas.width = width;
   canvas.height = height;
   return 0;
-};
+}
 
 var setCanvasElementSize = (target, width, height) => {
   if (!target.controlTransferredOffscreen) {
@@ -6750,38 +6915,42 @@ function _emscripten_fetch_free(id) {
 
 var _emscripten_get_device_pixel_ratio = () => globalThis.devicePixelRatio ?? 1;
 
-var _emscripten_get_element_css_size = (target, width, height) => {
+function _emscripten_get_element_css_size(target, width, height) {
+  target >>>= 0;
+  width >>>= 0;
+  height >>>= 0;
   target = findEventTarget(target);
   if (!target) return -4;
   var rect = getBoundingClientRect(target);
-  HEAPF64[SAFE_HEAP_INDEX(HEAPF64, ((width) >> 3), "storing")] = rect.width;
-  HEAPF64[SAFE_HEAP_INDEX(HEAPF64, ((height) >> 3), "storing")] = rect.height;
+  HEAPF64[SAFE_HEAP_INDEX(HEAPF64, ((width) >>> 3) >>> 0, "storing")] = rect.width;
+  HEAPF64[SAFE_HEAP_INDEX(HEAPF64, ((height) >>> 3) >>> 0, "storing")] = rect.height;
   return 0;
-};
+}
 
 var fillGamepadEventData = (eventStruct, e) => {
-  HEAPF64[SAFE_HEAP_INDEX(HEAPF64, ((eventStruct) >> 3), "storing")] = e.timestamp;
+  HEAPF64[SAFE_HEAP_INDEX(HEAPF64, ((eventStruct) >>> 3) >>> 0, "storing")] = e.timestamp;
   for (var i = 0; i < e.axes.length; ++i) {
-    HEAPF64[SAFE_HEAP_INDEX(HEAPF64, (((eventStruct + i * 8) + (16)) >> 3), "storing")] = e.axes[i];
+    HEAPF64[SAFE_HEAP_INDEX(HEAPF64, (((eventStruct + i * 8) + (16)) >>> 3) >>> 0, "storing")] = e.axes[i];
   }
   for (var i = 0; i < e.buttons.length; ++i) {
-    HEAP8[SAFE_HEAP_INDEX(HEAP8, (eventStruct + i) + (1040), "storing")] = e.buttons[i].pressed;
+    HEAP8[SAFE_HEAP_INDEX(HEAP8, (eventStruct + i) + (1040) >>> 0, "storing")] = e.buttons[i].pressed;
     checkInt8(e.buttons[i].pressed);
-    HEAPF64[SAFE_HEAP_INDEX(HEAPF64, (((eventStruct + i * 8) + (528)) >> 3), "storing")] = e.buttons[i].value;
+    HEAPF64[SAFE_HEAP_INDEX(HEAPF64, (((eventStruct + i * 8) + (528)) >>> 3) >>> 0, "storing")] = e.buttons[i].value;
   }
-  HEAP8[SAFE_HEAP_INDEX(HEAP8, (eventStruct) + (1104), "storing")] = e.connected;
+  HEAP8[SAFE_HEAP_INDEX(HEAP8, (eventStruct) + (1104) >>> 0, "storing")] = e.connected;
   checkInt8(e.connected);
-  HEAP32[SAFE_HEAP_INDEX(HEAP32, (((eventStruct) + (1108)) >> 2), "storing")] = e.index;
+  HEAP32[SAFE_HEAP_INDEX(HEAP32, (((eventStruct) + (1108)) >>> 2) >>> 0, "storing")] = e.index;
   checkInt32(e.index);
-  HEAP32[SAFE_HEAP_INDEX(HEAP32, (((eventStruct) + (8)) >> 2), "storing")] = e.axes.length;
+  HEAP32[SAFE_HEAP_INDEX(HEAP32, (((eventStruct) + (8)) >>> 2) >>> 0, "storing")] = e.axes.length;
   checkInt32(e.axes.length);
-  HEAP32[SAFE_HEAP_INDEX(HEAP32, (((eventStruct) + (12)) >> 2), "storing")] = e.buttons.length;
+  HEAP32[SAFE_HEAP_INDEX(HEAP32, (((eventStruct) + (12)) >>> 2) >>> 0, "storing")] = e.buttons.length;
   checkInt32(e.buttons.length);
   stringToUTF8(e.id, eventStruct + 1112, 64);
   stringToUTF8(e.mapping, eventStruct + 1176, 64);
 };
 
-var _emscripten_get_gamepad_status = (index, gamepadState) => {
+function _emscripten_get_gamepad_status(index, gamepadState) {
+  gamepadState >>>= 0;
   assert(JSEvents.lastGamepadState, "emscripten_get_gamepad_status() called before emscripten_sample_gamepad_data()");
   // INVALID_PARAM is returned on a Gamepad index that never was there.
   if (index < 0 || index >= JSEvents.lastGamepadState.length) return -5;
@@ -6792,7 +6961,7 @@ var _emscripten_get_gamepad_status = (index, gamepadState) => {
   if (!JSEvents.lastGamepadState[index]) return -7;
   fillGamepadEventData(gamepadState, JSEvents.lastGamepadState[index]);
   return 0;
-};
+}
 
 var _emscripten_get_num_gamepads = () => {
   assert(JSEvents.lastGamepadState, "emscripten_get_num_gamepads() called before emscripten_sample_gamepad_data()");
@@ -6801,12 +6970,14 @@ var _emscripten_get_num_gamepads = () => {
   return JSEvents.lastGamepadState.length;
 };
 
-var _emscripten_get_screen_size = (width, height) => {
-  HEAP32[SAFE_HEAP_INDEX(HEAP32, ((width) >> 2), "storing")] = screen.width;
+function _emscripten_get_screen_size(width, height) {
+  width >>>= 0;
+  height >>>= 0;
+  HEAP32[SAFE_HEAP_INDEX(HEAP32, ((width) >>> 2) >>> 0, "storing")] = screen.width;
   checkInt32(screen.width);
-  HEAP32[SAFE_HEAP_INDEX(HEAP32, ((height) >> 2), "storing")] = screen.height;
+  HEAP32[SAFE_HEAP_INDEX(HEAP32, ((height) >>> 2) >>> 0, "storing")] = screen.height;
   checkInt32(screen.height);
-};
+}
 
 var _emscripten_glActiveTexture = x0 => GLctx.activeTexture(x0);
 
@@ -6828,10 +6999,11 @@ var _emscripten_glBeginQueryEXT = (target, id) => {
 
 var _emscripten_glBeginTransformFeedback = x0 => GLctx.beginTransformFeedback(x0);
 
-var _emscripten_glBindAttribLocation = (program, index, name) => {
+function _emscripten_glBindAttribLocation(program, index, name) {
+  name >>>= 0;
   GL.validateGLObjectID(GL.programs, program, "glBindAttribLocation", "program");
   GLctx.bindAttribLocation(GL.programs[program], index, UTF8ToString(name));
-};
+}
 
 var _emscripten_glBindBuffer = (target, buffer) => {
   // Calling glBindBuffer with an unknown buffer will implicitly create a
@@ -6871,10 +7043,12 @@ var _emscripten_glBindBufferBase = (target, index, buffer) => {
   GLctx.bindBufferBase(target, index, GL.buffers[buffer]);
 };
 
-var _emscripten_glBindBufferRange = (target, index, buffer, offset, ptrsize) => {
+function _emscripten_glBindBufferRange(target, index, buffer, offset, ptrsize) {
+  offset >>>= 0;
+  ptrsize >>>= 0;
   GL.validateGLObjectID(GL.buffers, buffer, "glBindBufferRange", "buffer");
   GLctx.bindBufferRange(target, index, GL.buffers[buffer], offset, ptrsize);
-};
+}
 
 var _emscripten_glBindFramebuffer = (target, framebuffer) => {
   GL.validateGLObjectID(GL.framebuffers, framebuffer, "glBindFramebuffer", "framebuffer");
@@ -6924,22 +7098,22 @@ var _emscripten_glBlendFuncSeparate = (x0, x1, x2, x3) => GLctx.blendFuncSeparat
 
 var _emscripten_glBlitFramebuffer = (x0, x1, x2, x3, x4, x5, x6, x7, x8, x9) => GLctx.blitFramebuffer(x0, x1, x2, x3, x4, x5, x6, x7, x8, x9);
 
-var _emscripten_glBufferData = (target, size, data, usage) => {
-  if (true) {
-    // If size is zero, WebGL would interpret uploading the whole input
-    // arraybuffer (starting from given offset), which would not make sense in
-    // WebAssembly, so avoid uploading if size is zero. However we must still
-    // call bufferData to establish a backing storage of zero bytes.
-    if (data && size) {
-      GLctx.bufferData(target, HEAPU8, usage, data, size);
-    } else {
-      GLctx.bufferData(target, size, usage);
-    }
-    return;
-  }
-};
+function _emscripten_glBufferData(target, size, data, usage) {
+  size >>>= 0;
+  data >>>= 0;
+  // N.b. here first form specifies a heap subarray, second form an integer
+  // size, so the ?: code here is polymorphic. It is advised to avoid
+  // randomly mixing both uses in calling code, to avoid any potential JS
+  // engine JIT issues.
+  GLctx.bufferData(target, data ? HEAPU8.subarray(data >>> 0, data + size >>> 0) : size, usage);
+}
 
-var _emscripten_glBufferSubData = (target, offset, size, data) => webglBufferSubData(target, offset, size, data);
+function _emscripten_glBufferSubData(target, offset, size, data) {
+  offset >>>= 0;
+  size >>>= 0;
+  data >>>= 0;
+  return webglBufferSubData(target, offset, size, data);
+}
 
 var _emscripten_glCheckFramebufferStatus = x0 => GLctx.checkFramebufferStatus(x0);
 
@@ -6947,20 +7121,23 @@ var _emscripten_glClear = x0 => GLctx.clear(x0);
 
 var _emscripten_glClearBufferfi = (x0, x1, x2, x3) => GLctx.clearBufferfi(x0, x1, x2, x3);
 
-var _emscripten_glClearBufferfv = (buffer, drawbuffer, value) => {
+function _emscripten_glClearBufferfv(buffer, drawbuffer, value) {
+  value >>>= 0;
   assert((value & 3) == 0, "pointer passed to glClearBufferfv must be 4-byte aligned");
-  GLctx.clearBufferfv(buffer, drawbuffer, HEAPF32, ((value) >> 2));
-};
+  GLctx.clearBufferfv(buffer, drawbuffer, HEAPF32, ((value) >>> 2));
+}
 
-var _emscripten_glClearBufferiv = (buffer, drawbuffer, value) => {
+function _emscripten_glClearBufferiv(buffer, drawbuffer, value) {
+  value >>>= 0;
   assert((value & 3) == 0, "pointer passed to glClearBufferiv must be 4-byte aligned");
-  GLctx.clearBufferiv(buffer, drawbuffer, HEAP32, ((value) >> 2));
-};
+  GLctx.clearBufferiv(buffer, drawbuffer, HEAP32, ((value) >>> 2));
+}
 
-var _emscripten_glClearBufferuiv = (buffer, drawbuffer, value) => {
+function _emscripten_glClearBufferuiv(buffer, drawbuffer, value) {
+  value >>>= 0;
   assert((value & 3) == 0, "pointer passed to glClearBufferuiv must be 4-byte aligned");
-  GLctx.clearBufferuiv(buffer, drawbuffer, HEAPU32, ((value) >> 2));
-};
+  GLctx.clearBufferuiv(buffer, drawbuffer, HEAPU32, ((value) >>> 2));
+}
 
 var _emscripten_glClearColor = (x0, x1, x2, x3) => GLctx.clearColor(x0, x1, x2, x3);
 
@@ -6968,14 +7145,15 @@ var _emscripten_glClearDepthf = x0 => GLctx.clearDepth(x0);
 
 var _emscripten_glClearStencil = x0 => GLctx.clearStencil(x0);
 
-var _emscripten_glClientWaitSync = (sync, flags, timeout) => {
+function _emscripten_glClientWaitSync(sync, flags, timeout) {
+  sync >>>= 0;
   // WebGL2 vs GLES3 differences: in GLES3, the timeout parameter is a uint64, where 0xFFFFFFFFFFFFFFFFULL means GL_TIMEOUT_IGNORED.
   // In JS, there's no 64-bit value types, so instead timeout is taken to be signed, and GL_TIMEOUT_IGNORED is given value -1.
   // Inherently the value accepted in the timeout is lossy, and can't take in arbitrary u64 bit pattern (but most likely doesn't matter)
   // See https://www.khronos.org/registry/webgl/specs/latest/2.0/#5.15
   timeout = Number(timeout);
   return GLctx.clientWaitSync(GL.syncs[sync], flags, timeout);
-};
+}
 
 var _emscripten_glClipControlEXT = (origin, depth) => {
   assert(GLctx.extClipControl, "EXT_clip_control not supported, or not enabled. Before calling glClipControlEXT(), call emscripten_webgl_enable_EXT_clip_control() to enable this extension, and verify that it returns true to indicate support. (alternatively, build with -sGL_SUPPORT_AUTOMATIC_ENABLE_EXTENSIONS=1 to enable all GL extensions by default)");
@@ -6991,7 +7169,8 @@ var _emscripten_glCompileShader = shader => {
   GLctx.compileShader(GL.shaders[shader]);
 };
 
-var _emscripten_glCompressedTexImage2D = (target, level, internalFormat, width, height, border, imageSize, data) => {
+function _emscripten_glCompressedTexImage2D(target, level, internalFormat, width, height, border, imageSize, data) {
+  data >>>= 0;
   // `data` may be null here, which means "allocate uninitialized space but
   // don't upload" in GLES parlance, but `compressedTexImage2D` requires the
   // final data parameter, so we simply pass a heap view starting at zero
@@ -7002,39 +7181,45 @@ var _emscripten_glCompressedTexImage2D = (target, level, internalFormat, width, 
       GLctx.compressedTexImage2D(target, level, internalFormat, width, height, border, imageSize, data);
       return;
     }
-    GLctx.compressedTexImage2D(target, level, internalFormat, width, height, border, HEAPU8, data, imageSize);
-    return;
   }
-};
+  GLctx.compressedTexImage2D(target, level, internalFormat, width, height, border, HEAPU8.subarray(data >>> 0, data + imageSize >>> 0));
+}
 
-var _emscripten_glCompressedTexImage3D = (target, level, internalFormat, width, height, depth, border, imageSize, data) => {
+function _emscripten_glCompressedTexImage3D(target, level, internalFormat, width, height, depth, border, imageSize, data) {
+  data >>>= 0;
   if (GLctx.currentPixelUnpackBufferBinding) {
     GLctx.compressedTexImage3D(target, level, internalFormat, width, height, depth, border, imageSize, data);
   } else {
     GLctx.compressedTexImage3D(target, level, internalFormat, width, height, depth, border, HEAPU8, data, imageSize);
   }
-};
+}
 
-var _emscripten_glCompressedTexSubImage2D = (target, level, xoffset, yoffset, width, height, format, imageSize, data) => {
+function _emscripten_glCompressedTexSubImage2D(target, level, xoffset, yoffset, width, height, format, imageSize, data) {
+  data >>>= 0;
   if (true) {
     if (GLctx.currentPixelUnpackBufferBinding || !imageSize) {
       GLctx.compressedTexSubImage2D(target, level, xoffset, yoffset, width, height, format, imageSize, data);
       return;
     }
-    GLctx.compressedTexSubImage2D(target, level, xoffset, yoffset, width, height, format, HEAPU8, data, imageSize);
-    return;
   }
-};
+  GLctx.compressedTexSubImage2D(target, level, xoffset, yoffset, width, height, format, HEAPU8.subarray(data >>> 0, data + imageSize >>> 0));
+}
 
-var _emscripten_glCompressedTexSubImage3D = (target, level, xoffset, yoffset, zoffset, width, height, depth, format, imageSize, data) => {
+function _emscripten_glCompressedTexSubImage3D(target, level, xoffset, yoffset, zoffset, width, height, depth, format, imageSize, data) {
+  data >>>= 0;
   if (GLctx.currentPixelUnpackBufferBinding) {
     GLctx.compressedTexSubImage3D(target, level, xoffset, yoffset, zoffset, width, height, depth, format, imageSize, data);
   } else {
     GLctx.compressedTexSubImage3D(target, level, xoffset, yoffset, zoffset, width, height, depth, format, HEAPU8, data, imageSize);
   }
-};
+}
 
-var _emscripten_glCopyBufferSubData = (x0, x1, x2, x3, x4) => GLctx.copyBufferSubData(x0, x1, x2, x3, x4);
+function _emscripten_glCopyBufferSubData(x0, x1, x2, x3, x4) {
+  x2 >>>= 0;
+  x3 >>>= 0;
+  x4 >>>= 0;
+  return GLctx.copyBufferSubData(x0, x1, x2, x3, x4);
+}
 
 var _emscripten_glCopyTexImage2D = (x0, x1, x2, x3, x4, x5, x6, x7) => GLctx.copyTexImage2D(x0, x1, x2, x3, x4, x5, x6, x7);
 
@@ -7063,9 +7248,10 @@ var _emscripten_glCreateShader = shaderType => {
 
 var _emscripten_glCullFace = x0 => GLctx.cullFace(x0);
 
-var _emscripten_glDeleteBuffers = (n, buffers) => {
+function _emscripten_glDeleteBuffers(n, buffers) {
+  buffers >>>= 0;
   for (var i = 0; i < n; i++) {
-    var id = HEAP32[SAFE_HEAP_INDEX(HEAP32, (((buffers) + (i * 4)) >> 2), "loading")];
+    var id = HEAP32[SAFE_HEAP_INDEX(HEAP32, (((buffers) + (i * 4)) >>> 2) >>> 0, "loading")];
     var buffer = GL.buffers[id];
     // From spec: "glDeleteBuffers silently ignores 0's and names that do not
     // correspond to existing buffer objects."
@@ -7078,11 +7264,12 @@ var _emscripten_glDeleteBuffers = (n, buffers) => {
     if (id == GLctx.currentPixelPackBufferBinding) GLctx.currentPixelPackBufferBinding = 0;
     if (id == GLctx.currentPixelUnpackBufferBinding) GLctx.currentPixelUnpackBufferBinding = 0;
   }
-};
+}
 
-var _emscripten_glDeleteFramebuffers = (n, framebuffers) => {
+function _emscripten_glDeleteFramebuffers(n, framebuffers) {
+  framebuffers >>>= 0;
   for (var i = 0; i < n; ++i) {
-    var id = HEAP32[SAFE_HEAP_INDEX(HEAP32, (((framebuffers) + (i * 4)) >> 2), "loading")];
+    var id = HEAP32[SAFE_HEAP_INDEX(HEAP32, (((framebuffers) + (i * 4)) >>> 2) >>> 0, "loading")];
     var framebuffer = GL.framebuffers[id];
     if (!framebuffer) continue;
     // GL spec: "glDeleteFramebuffers silently ignores 0s and names that do not correspond to existing framebuffer objects".
@@ -7090,7 +7277,7 @@ var _emscripten_glDeleteFramebuffers = (n, framebuffers) => {
     framebuffer.name = 0;
     GL.framebuffers[id] = null;
   }
-};
+}
 
 var _emscripten_glDeleteProgram = id => {
   if (!id) return;
@@ -7106,31 +7293,34 @@ var _emscripten_glDeleteProgram = id => {
   GL.programs[id] = null;
 };
 
-var _emscripten_glDeleteQueries = (n, ids) => {
+function _emscripten_glDeleteQueries(n, ids) {
+  ids >>>= 0;
   for (var i = 0; i < n; i++) {
-    var id = HEAP32[SAFE_HEAP_INDEX(HEAP32, (((ids) + (i * 4)) >> 2), "loading")];
+    var id = HEAP32[SAFE_HEAP_INDEX(HEAP32, (((ids) + (i * 4)) >>> 2) >>> 0, "loading")];
     var query = GL.queries[id];
     if (!query) continue;
     // GL spec: "unused names in ids are ignored, as is the name zero."
     GLctx.deleteQuery(query);
     GL.queries[id] = null;
   }
-};
+}
 
-var _emscripten_glDeleteQueriesEXT = (n, ids) => {
+function _emscripten_glDeleteQueriesEXT(n, ids) {
+  ids >>>= 0;
   for (var i = 0; i < n; i++) {
-    var id = HEAP32[SAFE_HEAP_INDEX(HEAP32, (((ids) + (i * 4)) >> 2), "loading")];
+    var id = HEAP32[SAFE_HEAP_INDEX(HEAP32, (((ids) + (i * 4)) >>> 2) >>> 0, "loading")];
     var query = GL.queries[id];
     if (!query) continue;
     // GL spec: "unused names in ids are ignored, as is the name zero."
     GLctx.disjointTimerQueryExt["deleteQueryEXT"](query);
     GL.queries[id] = null;
   }
-};
+}
 
-var _emscripten_glDeleteRenderbuffers = (n, renderbuffers) => {
+function _emscripten_glDeleteRenderbuffers(n, renderbuffers) {
+  renderbuffers >>>= 0;
   for (var i = 0; i < n; i++) {
-    var id = HEAP32[SAFE_HEAP_INDEX(HEAP32, (((renderbuffers) + (i * 4)) >> 2), "loading")];
+    var id = HEAP32[SAFE_HEAP_INDEX(HEAP32, (((renderbuffers) + (i * 4)) >>> 2) >>> 0, "loading")];
     var renderbuffer = GL.renderbuffers[id];
     if (!renderbuffer) continue;
     // GL spec: "glDeleteRenderbuffers silently ignores 0s and names that do not correspond to existing renderbuffer objects".
@@ -7138,18 +7328,19 @@ var _emscripten_glDeleteRenderbuffers = (n, renderbuffers) => {
     renderbuffer.name = 0;
     GL.renderbuffers[id] = null;
   }
-};
+}
 
-var _emscripten_glDeleteSamplers = (n, samplers) => {
+function _emscripten_glDeleteSamplers(n, samplers) {
+  samplers >>>= 0;
   for (var i = 0; i < n; i++) {
-    var id = HEAP32[SAFE_HEAP_INDEX(HEAP32, (((samplers) + (i * 4)) >> 2), "loading")];
+    var id = HEAP32[SAFE_HEAP_INDEX(HEAP32, (((samplers) + (i * 4)) >>> 2) >>> 0, "loading")];
     var sampler = GL.samplers[id];
     if (!sampler) continue;
     GLctx.deleteSampler(sampler);
     sampler.name = 0;
     GL.samplers[id] = null;
   }
-};
+}
 
 var _emscripten_glDeleteShader = id => {
   if (!id) return;
@@ -7164,7 +7355,8 @@ var _emscripten_glDeleteShader = id => {
   GL.shaders[id] = null;
 };
 
-var _emscripten_glDeleteSync = id => {
+function _emscripten_glDeleteSync(id) {
+  id >>>= 0;
   if (!id) return;
   var sync = GL.syncs[id];
   if (!sync) {
@@ -7175,11 +7367,12 @@ var _emscripten_glDeleteSync = id => {
   GLctx.deleteSync(sync);
   sync.name = 0;
   GL.syncs[id] = null;
-};
+}
 
-var _emscripten_glDeleteTextures = (n, textures) => {
+function _emscripten_glDeleteTextures(n, textures) {
+  textures >>>= 0;
   for (var i = 0; i < n; i++) {
-    var id = HEAP32[SAFE_HEAP_INDEX(HEAP32, (((textures) + (i * 4)) >> 2), "loading")];
+    var id = HEAP32[SAFE_HEAP_INDEX(HEAP32, (((textures) + (i * 4)) >>> 2) >>> 0, "loading")];
     var texture = GL.textures[id];
     // GL spec: "glDeleteTextures silently ignores 0s and names that do not
     // correspond to existing textures".
@@ -7188,11 +7381,12 @@ var _emscripten_glDeleteTextures = (n, textures) => {
     texture.name = 0;
     GL.textures[id] = null;
   }
-};
+}
 
-var _emscripten_glDeleteTransformFeedbacks = (n, ids) => {
+function _emscripten_glDeleteTransformFeedbacks(n, ids) {
+  ids >>>= 0;
   for (var i = 0; i < n; i++) {
-    var id = HEAP32[SAFE_HEAP_INDEX(HEAP32, (((ids) + (i * 4)) >> 2), "loading")];
+    var id = HEAP32[SAFE_HEAP_INDEX(HEAP32, (((ids) + (i * 4)) >>> 2) >>> 0, "loading")];
     var transformFeedback = GL.transformFeedbacks[id];
     if (!transformFeedback) continue;
     // GL spec: "unused names in ids are ignored, as is the name zero."
@@ -7200,16 +7394,17 @@ var _emscripten_glDeleteTransformFeedbacks = (n, ids) => {
     transformFeedback.name = 0;
     GL.transformFeedbacks[id] = null;
   }
-};
+}
 
-var _emscripten_glDeleteVertexArrays = (n, vaos) => {
+function _emscripten_glDeleteVertexArrays(n, vaos) {
+  vaos >>>= 0;
   assert(GLctx.deleteVertexArray, "Must have WebGL2 or OES_vertex_array_object to use vao");
   for (var i = 0; i < n; i++) {
-    var id = HEAP32[SAFE_HEAP_INDEX(HEAP32, (((vaos) + (i * 4)) >> 2), "loading")];
+    var id = HEAP32[SAFE_HEAP_INDEX(HEAP32, (((vaos) + (i * 4)) >>> 2) >>> 0, "loading")];
     GLctx.deleteVertexArray(GL.vaos[id]);
     GL.vaos[id] = null;
   }
-};
+}
 
 var _glDeleteVertexArrays = _emscripten_glDeleteVertexArrays;
 
@@ -7262,15 +7457,16 @@ var _emscripten_glDrawArraysInstancedNV = _glDrawArraysInstanced;
 
 var tempFixedLengthArray = [];
 
-var _emscripten_glDrawBuffers = (n, bufs) => {
+function _emscripten_glDrawBuffers(n, bufs) {
+  bufs >>>= 0;
   assert(GLctx.drawBuffers, "Must have WebGL2 or WEBGL_draw_buffers extension to use drawBuffers");
   assert(n < tempFixedLengthArray.length, `Invalid count of numBuffers=${n} passed to glDrawBuffers (that many draw buffer points do not exist in GL)`);
   var bufArray = tempFixedLengthArray[n];
   for (var i = 0; i < n; i++) {
-    bufArray[i] = HEAP32[SAFE_HEAP_INDEX(HEAP32, (((bufs) + (i * 4)) >> 2), "loading")];
+    bufArray[i] = HEAP32[SAFE_HEAP_INDEX(HEAP32, (((bufs) + (i * 4)) >>> 2) >>> 0, "loading")];
   }
   GLctx.drawBuffers(bufArray);
-};
+}
 
 var _glDrawBuffers = _emscripten_glDrawBuffers;
 
@@ -7278,7 +7474,8 @@ var _emscripten_glDrawBuffersEXT = _glDrawBuffers;
 
 var _emscripten_glDrawBuffersWEBGL = _glDrawBuffers;
 
-var _emscripten_glDrawElements = (mode, count, type, indices) => {
+function _emscripten_glDrawElements(mode, count, type, indices) {
+  indices >>>= 0;
   var buf;
   var vertexes = 0;
   if (!GLctx.currentElementArrayBufferBinding) {
@@ -7325,12 +7522,13 @@ var _emscripten_glDrawElements = (mode, count, type, indices) => {
   if (!GLctx.currentElementArrayBufferBinding) {
     GLctx.bindBuffer(34963, null);
   }
-};
+}
 
-var _emscripten_glDrawElementsInstanced = (mode, count, type, indices, primcount) => {
+function _emscripten_glDrawElementsInstanced(mode, count, type, indices, primcount) {
+  indices >>>= 0;
   assert(GLctx.drawElementsInstanced, "Must have ANGLE_instanced_arrays extension or WebGL 2 to use WebGL instancing");
   GLctx.drawElementsInstanced(mode, count, type, indices, primcount);
-};
+}
 
 var _glDrawElementsInstanced = _emscripten_glDrawElementsInstanced;
 
@@ -7344,13 +7542,14 @@ var _emscripten_glDrawElementsInstancedNV = _glDrawElementsInstanced;
 
 var _glDrawElements = _emscripten_glDrawElements;
 
-var _emscripten_glDrawRangeElements = (mode, start, end, count, type, indices) => {
+function _emscripten_glDrawRangeElements(mode, start, end, count, type, indices) {
+  indices >>>= 0;
   // TODO: This should be a trivial pass-through function registered at the bottom of this page as
   // glFuncs[6][1] += ' drawRangeElements';
   // but due to https://bugzil.la/1202427,
   // we work around by ignoring the range.
   _glDrawElements(mode, count, type, indices);
-};
+}
 
 var _emscripten_glEnable = x0 => GLctx.enable(x0);
 
@@ -7369,7 +7568,7 @@ var _emscripten_glEndQueryEXT = target => {
 
 var _emscripten_glEndTransformFeedback = () => GLctx.endTransformFeedback();
 
-var _emscripten_glFenceSync = (condition, flags) => {
+function _emscripten_glFenceSync(condition, flags) {
   var sync = GLctx.fenceSync(condition, flags);
   if (sync) {
     var id = GL.getNewId(GL.syncs);
@@ -7378,7 +7577,7 @@ var _emscripten_glFenceSync = (condition, flags) => {
     return id;
   }
   return 0;
-};
+}
 
 var _emscripten_glFinish = () => GLctx.finish();
 
@@ -7449,7 +7648,9 @@ var emscriptenWebGLValidateMapBufferTarget = target => {
   }
 };
 
-var _emscripten_glFlushMappedBufferRange = (target, offset, length) => {
+function _emscripten_glFlushMappedBufferRange(target, offset, length) {
+  offset >>>= 0;
+  length >>>= 0;
   if (!emscriptenWebGLValidateMapBufferTarget(target)) {
     GL.recordError(1280);
     err("GL_INVALID_ENUM in glFlushMappedBufferRange");
@@ -7472,7 +7673,7 @@ var _emscripten_glFlushMappedBufferRange = (target, offset, length) => {
     return;
   }
   webglBufferSubData(target, mapping.offset, length, mapping.mem + offset);
-};
+}
 
 var _emscripten_glFramebufferRenderbuffer = (target, attachment, renderbuffertarget, renderbuffer) => {
   GL.validateGLObjectID(GL.renderbuffers, renderbuffer, "glFramebufferRenderbuffer", "renderbuffer");
@@ -7491,56 +7692,65 @@ var _emscripten_glFramebufferTextureLayer = (target, attachment, texture, level,
 
 var _emscripten_glFrontFace = x0 => GLctx.frontFace(x0);
 
-var _emscripten_glGenBuffers = (n, buffers) => {
+function _emscripten_glGenBuffers(n, buffers) {
+  buffers >>>= 0;
   GL.genObject(n, buffers, "createBuffer", GL.buffers, "glGenBuffers");
-};
+}
 
-var _emscripten_glGenFramebuffers = (n, ids) => {
+function _emscripten_glGenFramebuffers(n, ids) {
+  ids >>>= 0;
   GL.genObject(n, ids, "createFramebuffer", GL.framebuffers, "glGenFramebuffers");
-};
+}
 
-var _emscripten_glGenQueries = (n, ids) => {
+function _emscripten_glGenQueries(n, ids) {
+  ids >>>= 0;
   GL.genObject(n, ids, "createQuery", GL.queries, "glGenQueries");
-};
+}
 
-var _emscripten_glGenQueriesEXT = (n, ids) => {
+function _emscripten_glGenQueriesEXT(n, ids) {
+  ids >>>= 0;
   for (var i = 0; i < n; i++) {
     var query = GLctx.disjointTimerQueryExt["createQueryEXT"]();
     if (!query) {
       GL.recordError(1282);
       err("GL_INVALID_OPERATION in glGenQueriesEXT: GLctx.disjointTimerQueryExt.createQueryEXT returned null - most likely GL context is lost");
-      while (i < n) HEAP32[SAFE_HEAP_INDEX(HEAP32, (((ids) + (i++ * 4)) >> 2), "storing")] = 0;
+      while (i < n) HEAP32[SAFE_HEAP_INDEX(HEAP32, (((ids) + (i++ * 4)) >>> 2) >>> 0, "storing")] = 0;
       checkInt32(0);
       return;
     }
     var id = GL.getNewId(GL.queries);
     query.name = id;
     GL.queries[id] = query;
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, (((ids) + (i * 4)) >> 2), "storing")] = id;
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, (((ids) + (i * 4)) >>> 2) >>> 0, "storing")] = id;
     checkInt32(id);
   }
-};
+}
 
-var _emscripten_glGenRenderbuffers = (n, renderbuffers) => {
+function _emscripten_glGenRenderbuffers(n, renderbuffers) {
+  renderbuffers >>>= 0;
   GL.genObject(n, renderbuffers, "createRenderbuffer", GL.renderbuffers, "glGenRenderbuffers");
-};
+}
 
-var _emscripten_glGenSamplers = (n, samplers) => {
+function _emscripten_glGenSamplers(n, samplers) {
+  samplers >>>= 0;
   GL.genObject(n, samplers, "createSampler", GL.samplers, "glGenSamplers");
-};
+}
 
-var _emscripten_glGenTextures = (n, textures) => {
+function _emscripten_glGenTextures(n, textures) {
+  textures >>>= 0;
   GL.genObject(n, textures, "createTexture", GL.textures, "glGenTextures");
-};
+}
 
-var _emscripten_glGenTransformFeedbacks = (n, ids) => {
+function _emscripten_glGenTransformFeedbacks(n, ids) {
+  ids >>>= 0;
   GL.genObject(n, ids, "createTransformFeedback", GL.transformFeedbacks, "glGenTransformFeedbacks");
-};
+}
 
-var _emscripten_glGenVertexArrays = (n, arrays) => {
+function _emscripten_glGenVertexArrays(n, arrays) {
+  arrays >>>= 0;
   assert(GLctx.createVertexArray, "Must have WebGL2 or OES_vertex_array_object to use vao");
   GL.genObject(n, arrays, "createVertexArray", GL.vaos, "glGenVertexArrays");
-};
+}
 
 var _glGenVertexArrays = _emscripten_glGenVertexArrays;
 
@@ -7555,20 +7765,34 @@ var __glGetActiveAttribOrUniform = (funcName, program, index, bufSize, length, s
   if (info) {
     // If an error occurs, nothing will be written to length, size and type and name.
     var numBytesWrittenExclNull = name && stringToUTF8(info.name, name, bufSize);
-    if (length) HEAP32[SAFE_HEAP_INDEX(HEAP32, ((length) >> 2), "storing")] = numBytesWrittenExclNull;
+    if (length) HEAP32[SAFE_HEAP_INDEX(HEAP32, ((length) >>> 2) >>> 0, "storing")] = numBytesWrittenExclNull;
     checkInt32(numBytesWrittenExclNull);
-    if (size) HEAP32[SAFE_HEAP_INDEX(HEAP32, ((size) >> 2), "storing")] = info.size;
+    if (size) HEAP32[SAFE_HEAP_INDEX(HEAP32, ((size) >>> 2) >>> 0, "storing")] = info.size;
     checkInt32(info.size);
-    if (type) HEAP32[SAFE_HEAP_INDEX(HEAP32, ((type) >> 2), "storing")] = info.type;
+    if (type) HEAP32[SAFE_HEAP_INDEX(HEAP32, ((type) >>> 2) >>> 0, "storing")] = info.type;
     checkInt32(info.type);
   }
 };
 
-var _emscripten_glGetActiveAttrib = (program, index, bufSize, length, size, type, name) => __glGetActiveAttribOrUniform("getActiveAttrib", program, index, bufSize, length, size, type, name);
+function _emscripten_glGetActiveAttrib(program, index, bufSize, length, size, type, name) {
+  length >>>= 0;
+  size >>>= 0;
+  type >>>= 0;
+  name >>>= 0;
+  return __glGetActiveAttribOrUniform("getActiveAttrib", program, index, bufSize, length, size, type, name);
+}
 
-var _emscripten_glGetActiveUniform = (program, index, bufSize, length, size, type, name) => __glGetActiveAttribOrUniform("getActiveUniform", program, index, bufSize, length, size, type, name);
+function _emscripten_glGetActiveUniform(program, index, bufSize, length, size, type, name) {
+  length >>>= 0;
+  size >>>= 0;
+  type >>>= 0;
+  name >>>= 0;
+  return __glGetActiveAttribOrUniform("getActiveUniform", program, index, bufSize, length, size, type, name);
+}
 
-var _emscripten_glGetActiveUniformBlockName = (program, uniformBlockIndex, bufSize, length, uniformBlockName) => {
+function _emscripten_glGetActiveUniformBlockName(program, uniformBlockIndex, bufSize, length, uniformBlockName) {
+  length >>>= 0;
+  uniformBlockName >>>= 0;
   GL.validateGLObjectID(GL.programs, program, "glGetActiveUniformBlockName", "program");
   program = GL.programs[program];
   var result = GLctx.getActiveUniformBlockName(program, uniformBlockIndex);
@@ -7576,15 +7800,16 @@ var _emscripten_glGetActiveUniformBlockName = (program, uniformBlockIndex, bufSi
   // If an error occurs, nothing will be written to uniformBlockName or length.
   if (uniformBlockName && bufSize > 0) {
     var numBytesWrittenExclNull = stringToUTF8(result, uniformBlockName, bufSize);
-    if (length) HEAP32[SAFE_HEAP_INDEX(HEAP32, ((length) >> 2), "storing")] = numBytesWrittenExclNull;
+    if (length) HEAP32[SAFE_HEAP_INDEX(HEAP32, ((length) >>> 2) >>> 0, "storing")] = numBytesWrittenExclNull;
     checkInt32(numBytesWrittenExclNull);
   } else {
-    if (length) HEAP32[SAFE_HEAP_INDEX(HEAP32, ((length) >> 2), "storing")] = 0;
+    if (length) HEAP32[SAFE_HEAP_INDEX(HEAP32, ((length) >>> 2) >>> 0, "storing")] = 0;
     checkInt32(0);
   }
-};
+}
 
-var _emscripten_glGetActiveUniformBlockiv = (program, uniformBlockIndex, pname, params) => {
+function _emscripten_glGetActiveUniformBlockiv(program, uniformBlockIndex, pname, params) {
+  params >>>= 0;
   if (!params) {
     // GLES2 specification does not specify how to behave if params is a null pointer. Since calling this function does not make sense
     // if params == null, issue a GL error to notify user about it.
@@ -7596,7 +7821,7 @@ var _emscripten_glGetActiveUniformBlockiv = (program, uniformBlockIndex, pname, 
   program = GL.programs[program];
   if (pname == 35393) {
     var name = GLctx.getActiveUniformBlockName(program, uniformBlockIndex);
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((params) >> 2), "storing")] = name.length + 1;
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((params) >>> 2) >>> 0, "storing")] = name.length + 1;
     checkInt32(name.length + 1);
     return;
   }
@@ -7605,16 +7830,18 @@ var _emscripten_glGetActiveUniformBlockiv = (program, uniformBlockIndex, pname, 
   // If an error occurs, nothing should be written to params.
   if (pname == 35395) {
     for (var i = 0; i < result.length; i++) {
-      HEAP32[SAFE_HEAP_INDEX(HEAP32, (((params) + (i * 4)) >> 2), "storing")] = result[i];
+      HEAP32[SAFE_HEAP_INDEX(HEAP32, (((params) + (i * 4)) >>> 2) >>> 0, "storing")] = result[i];
       checkInt32(result[i]);
     }
   } else {
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((params) >> 2), "storing")] = result;
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((params) >>> 2) >>> 0, "storing")] = result;
     checkInt32(result);
   }
-};
+}
 
-var _emscripten_glGetActiveUniformsiv = (program, uniformCount, uniformIndices, pname, params) => {
+function _emscripten_glGetActiveUniformsiv(program, uniformCount, uniformIndices, pname, params) {
+  uniformIndices >>>= 0;
+  params >>>= 0;
   GL.validateGLObjectID(GL.programs, program, "glGetActiveUniformsiv", "program");
   if (!params) {
     // GLES2 specification does not specify how to behave if params is a null pointer. Since calling this function does not make sense
@@ -7630,50 +7857,55 @@ var _emscripten_glGetActiveUniformsiv = (program, uniformCount, uniformIndices, 
   program = GL.programs[program];
   var ids = [];
   for (var i = 0; i < uniformCount; i++) {
-    ids.push(HEAP32[SAFE_HEAP_INDEX(HEAP32, (((uniformIndices) + (i * 4)) >> 2), "loading")]);
+    ids.push(HEAP32[SAFE_HEAP_INDEX(HEAP32, (((uniformIndices) + (i * 4)) >>> 2) >>> 0, "loading")]);
   }
   var result = GLctx.getActiveUniforms(program, ids, pname);
   if (!result) return;
   // GL spec: If an error is generated, nothing is written out to params.
   var len = result.length;
   for (var i = 0; i < len; i++) {
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, (((params) + (i * 4)) >> 2), "storing")] = result[i];
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, (((params) + (i * 4)) >>> 2) >>> 0, "storing")] = result[i];
     checkInt32(result[i]);
   }
-};
+}
 
-var _emscripten_glGetAttachedShaders = (program, maxCount, count, shaders) => {
+function _emscripten_glGetAttachedShaders(program, maxCount, count, shaders) {
+  count >>>= 0;
+  shaders >>>= 0;
   GL.validateGLObjectID(GL.programs, program, "glGetAttachedShaders", "program");
   var result = GLctx.getAttachedShaders(GL.programs[program]);
   var len = result.length;
   if (len > maxCount) {
     len = maxCount;
   }
-  HEAP32[SAFE_HEAP_INDEX(HEAP32, ((count) >> 2), "storing")] = len;
+  HEAP32[SAFE_HEAP_INDEX(HEAP32, ((count) >>> 2) >>> 0, "storing")] = len;
   checkInt32(len);
   for (var i = 0; i < len; ++i) {
     var id = GL.shaders.indexOf(result[i]);
     assert(id !== -1, "shader not bound to local id");
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, (((shaders) + (i * 4)) >> 2), "storing")] = id;
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, (((shaders) + (i * 4)) >>> 2) >>> 0, "storing")] = id;
     checkInt32(id);
   }
-};
+}
 
-var _emscripten_glGetAttribLocation = (program, name) => GLctx.getAttribLocation(GL.programs[program], UTF8ToString(name));
+function _emscripten_glGetAttribLocation(program, name) {
+  name >>>= 0;
+  return GLctx.getAttribLocation(GL.programs[program], UTF8ToString(name));
+}
 
-var readI53FromI64 = ptr => HEAPU32[SAFE_HEAP_INDEX(HEAPU32, ((ptr) >> 2), "loading")] + HEAP32[SAFE_HEAP_INDEX(HEAP32, (((ptr) + (4)) >> 2), "loading")] * 4294967296;
+var readI53FromI64 = ptr => HEAPU32[SAFE_HEAP_INDEX(HEAPU32, ((ptr) >>> 2) >>> 0, "loading")] + HEAP32[SAFE_HEAP_INDEX(HEAP32, (((ptr) + (4)) >>> 2) >>> 0, "loading")] * 4294967296;
 
-var readI53FromU64 = ptr => HEAPU32[SAFE_HEAP_INDEX(HEAPU32, ((ptr) >> 2), "loading")] + HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((ptr) + (4)) >> 2), "loading")] * 4294967296;
+var readI53FromU64 = ptr => HEAPU32[SAFE_HEAP_INDEX(HEAPU32, ((ptr) >>> 2) >>> 0, "loading")] + HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((ptr) + (4)) >>> 2) >>> 0, "loading")] * 4294967296;
 
 var writeI53ToI64 = (ptr, num) => {
-  HEAPU32[SAFE_HEAP_INDEX(HEAPU32, ((ptr) >> 2), "storing")] = num;
+  HEAPU32[SAFE_HEAP_INDEX(HEAPU32, ((ptr) >>> 2) >>> 0, "storing")] = num;
   checkInt32(num);
-  var lower = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, ((ptr) >> 2), "loading")];
-  HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((ptr) + (4)) >> 2), "storing")] = (num - lower) / 4294967296;
+  var lower = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, ((ptr) >>> 2) >>> 0, "loading")];
+  HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((ptr) + (4)) >>> 2) >>> 0, "storing")] = (num - lower) / 4294967296;
   checkInt32((num - lower) / 4294967296);
   var deserialized = (num >= 0) ? readI53FromU64(ptr) : readI53FromI64(ptr);
-  var offset = ((ptr) >> 2);
-  if (deserialized != num) warnOnce(`writeI53ToI64() out of range: serialized JS Number ${num} to Wasm heap as bytes lo=${ptrToString(HEAPU32[SAFE_HEAP_INDEX(HEAPU32, offset, "loading")])}, hi=${ptrToString(HEAPU32[SAFE_HEAP_INDEX(HEAPU32, offset + 1, "loading")])}, which deserializes back to ${deserialized} instead!`);
+  var offset = ((ptr) >>> 2);
+  if (deserialized != num) warnOnce(`writeI53ToI64() out of range: serialized JS Number ${num} to Wasm heap as bytes lo=${ptrToString(HEAPU32[SAFE_HEAP_INDEX(HEAPU32, offset >>> 0, "loading")])}, hi=${ptrToString(HEAPU32[SAFE_HEAP_INDEX(HEAPU32, offset + 1 >>> 0, "loading")])}, which deserializes back to ${deserialized} instead!`);
 };
 
 var webglGetExtensions = () => {
@@ -7830,16 +8062,16 @@ var emscriptenWebGLGet = (name_, p, type) => {
         for (var i = 0; i < result.length; ++i) {
           switch (type) {
            case 0:
-            HEAP32[SAFE_HEAP_INDEX(HEAP32, (((p) + (i * 4)) >> 2), "storing")] = result[i];
+            HEAP32[SAFE_HEAP_INDEX(HEAP32, (((p) + (i * 4)) >>> 2) >>> 0, "storing")] = result[i];
             checkInt32(result[i]);
             break;
 
            case 2:
-            HEAPF32[SAFE_HEAP_INDEX(HEAPF32, (((p) + (i * 4)) >> 2), "storing")] = result[i];
+            HEAPF32[SAFE_HEAP_INDEX(HEAPF32, (((p) + (i * 4)) >>> 2) >>> 0, "storing")] = result[i];
             break;
 
            case 4:
-            HEAP8[SAFE_HEAP_INDEX(HEAP8, (p) + (i), "storing")] = result[i] ? 1 : 0;
+            HEAP8[SAFE_HEAP_INDEX(HEAP8, (p) + (i) >>> 0, "storing")] = result[i] ? 1 : 0;
             checkInt8(result[i] ? 1 : 0);
             break;
 
@@ -7873,16 +8105,16 @@ var emscriptenWebGLGet = (name_, p, type) => {
     break;
 
    case 0:
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((p) >> 2), "storing")] = ret;
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((p) >>> 2) >>> 0, "storing")] = ret;
     checkInt32(ret);
     break;
 
    case 2:
-    HEAPF32[SAFE_HEAP_INDEX(HEAPF32, ((p) >> 2), "storing")] = ret;
+    HEAPF32[SAFE_HEAP_INDEX(HEAPF32, ((p) >>> 2) >>> 0, "storing")] = ret;
     break;
 
    case 4:
-    HEAP8[SAFE_HEAP_INDEX(HEAP8, p, "storing")] = ret ? 1 : 0;
+    HEAP8[SAFE_HEAP_INDEX(HEAP8, p >>> 0, "storing")] = ret ? 1 : 0;
     checkInt8(ret ? 1 : 0);
     break;
 
@@ -7891,9 +8123,13 @@ var emscriptenWebGLGet = (name_, p, type) => {
   }
 };
 
-var _emscripten_glGetBooleanv = (name_, p) => emscriptenWebGLGet(name_, p, 4);
+function _emscripten_glGetBooleanv(name_, p) {
+  p >>>= 0;
+  return emscriptenWebGLGet(name_, p, 4);
+}
 
-var _emscripten_glGetBufferParameteri64v = (target, value, data) => {
+function _emscripten_glGetBufferParameteri64v(target, value, data) {
+  data >>>= 0;
   if (!data) {
     // GLES2 specification does not specify how to behave if data is a null pointer. Since calling this function does not make sense
     // if data == null, issue a GL error to notify user about it.
@@ -7902,9 +8138,10 @@ var _emscripten_glGetBufferParameteri64v = (target, value, data) => {
     return;
   }
   writeI53ToI64(data, GLctx.getBufferParameter(target, value));
-};
+}
 
-var _emscripten_glGetBufferParameteriv = (target, value, data) => {
+function _emscripten_glGetBufferParameteriv(target, value, data) {
+  data >>>= 0;
   if (!data) {
     // GLES2 specification does not specify how to behave if data is a null
     // pointer. Since calling this function does not make sense if data ==
@@ -7913,24 +8150,25 @@ var _emscripten_glGetBufferParameteriv = (target, value, data) => {
     GL.recordError(1281);
     return;
   }
-  HEAP32[SAFE_HEAP_INDEX(HEAP32, ((data) >> 2), "storing")] = GLctx.getBufferParameter(target, value);
+  HEAP32[SAFE_HEAP_INDEX(HEAP32, ((data) >>> 2) >>> 0, "storing")] = GLctx.getBufferParameter(target, value);
   checkInt32(GLctx.getBufferParameter(target, value));
-};
+}
 
-var _emscripten_glGetBufferPointerv = (target, pname, params) => {
+function _emscripten_glGetBufferPointerv(target, pname, params) {
+  params >>>= 0;
   if (pname == 35005) {
     var ptr = 0;
     var mappedBuffer = GL.mappedBuffers[emscriptenWebGLGetBufferBinding(target)];
     if (mappedBuffer) {
       ptr = mappedBuffer.mem;
     }
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((params) >> 2), "storing")] = ptr;
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((params) >>> 2) >>> 0, "storing")] = ptr;
     checkInt32(ptr);
   } else {
     GL.recordError(1280);
     err("GL_INVALID_ENUM in glGetBufferPointerv");
   }
-};
+}
 
 var _emscripten_glGetError = () => {
   var error = GLctx.getError() || GL.lastError;
@@ -7938,21 +8176,26 @@ var _emscripten_glGetError = () => {
   return error;
 };
 
-var _emscripten_glGetFloatv = (name_, p) => emscriptenWebGLGet(name_, p, 2);
+function _emscripten_glGetFloatv(name_, p) {
+  p >>>= 0;
+  return emscriptenWebGLGet(name_, p, 2);
+}
 
-var _emscripten_glGetFragDataLocation = (program, name) => {
+function _emscripten_glGetFragDataLocation(program, name) {
+  name >>>= 0;
   GL.validateGLObjectID(GL.programs, program, "glGetFragDataLocation", "program");
   return GLctx.getFragDataLocation(GL.programs[program], UTF8ToString(name));
-};
+}
 
-var _emscripten_glGetFramebufferAttachmentParameteriv = (target, attachment, pname, params) => {
+function _emscripten_glGetFramebufferAttachmentParameteriv(target, attachment, pname, params) {
+  params >>>= 0;
   var result = GLctx.getFramebufferAttachmentParameter(target, attachment, pname);
   if (result instanceof WebGLRenderbuffer || result instanceof WebGLTexture) {
     result = result.name | 0;
   }
-  HEAP32[SAFE_HEAP_INDEX(HEAP32, ((params) >> 2), "storing")] = result;
+  HEAP32[SAFE_HEAP_INDEX(HEAP32, ((params) >>> 2) >>> 0, "storing")] = result;
   checkInt32(result);
-};
+}
 
 var emscriptenWebGLGetIndexed = (target, index, data, type) => {
   if (!data) {
@@ -8013,16 +8256,16 @@ var emscriptenWebGLGetIndexed = (target, index, data, type) => {
     break;
 
    case 0:
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((data) >> 2), "storing")] = ret;
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((data) >>> 2) >>> 0, "storing")] = ret;
     checkInt32(ret);
     break;
 
    case 2:
-    HEAPF32[SAFE_HEAP_INDEX(HEAPF32, ((data) >> 2), "storing")] = ret;
+    HEAPF32[SAFE_HEAP_INDEX(HEAPF32, ((data) >>> 2) >>> 0, "storing")] = ret;
     break;
 
    case 4:
-    HEAP8[SAFE_HEAP_INDEX(HEAP8, data, "storing")] = ret ? 1 : 0;
+    HEAP8[SAFE_HEAP_INDEX(HEAP8, data >>> 0, "storing")] = ret ? 1 : 0;
     checkInt8(ret ? 1 : 0);
     break;
 
@@ -8031,17 +8274,28 @@ var emscriptenWebGLGetIndexed = (target, index, data, type) => {
   }
 };
 
-var _emscripten_glGetInteger64i_v = (target, index, data) => emscriptenWebGLGetIndexed(target, index, data, 1);
+function _emscripten_glGetInteger64i_v(target, index, data) {
+  data >>>= 0;
+  return emscriptenWebGLGetIndexed(target, index, data, 1);
+}
 
-var _emscripten_glGetInteger64v = (name_, p) => {
+function _emscripten_glGetInteger64v(name_, p) {
+  p >>>= 0;
   emscriptenWebGLGet(name_, p, 1);
-};
+}
 
-var _emscripten_glGetIntegeri_v = (target, index, data) => emscriptenWebGLGetIndexed(target, index, data, 0);
+function _emscripten_glGetIntegeri_v(target, index, data) {
+  data >>>= 0;
+  return emscriptenWebGLGetIndexed(target, index, data, 0);
+}
 
-var _emscripten_glGetIntegerv = (name_, p) => emscriptenWebGLGet(name_, p, 0);
+function _emscripten_glGetIntegerv(name_, p) {
+  p >>>= 0;
+  return emscriptenWebGLGet(name_, p, 0);
+}
 
-var _emscripten_glGetInternalformativ = (target, internalformat, pname, bufSize, params) => {
+function _emscripten_glGetInternalformativ(target, internalformat, pname, bufSize, params) {
+  params >>>= 0;
   if (bufSize < 0) {
     err(`GL_INVALID_VALUE in glGetInternalformativ(target=${target}, internalformat=${internalformat}, pname=${pname}, bufSize=${bufSize}, params=${params}): Function called with bufSize < 0!`);
     GL.recordError(1281);
@@ -8057,26 +8311,32 @@ var _emscripten_glGetInternalformativ = (target, internalformat, pname, bufSize,
   var ret = GLctx.getInternalformatParameter(target, internalformat, pname);
   if (ret === null) return;
   for (var i = 0; i < ret.length && i < bufSize; ++i) {
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, (((params) + (i * 4)) >> 2), "storing")] = ret[i];
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, (((params) + (i * 4)) >>> 2) >>> 0, "storing")] = ret[i];
     checkInt32(ret[i]);
   }
-};
+}
 
-var _emscripten_glGetProgramBinary = (program, bufSize, length, binaryFormat, binary) => {
+function _emscripten_glGetProgramBinary(program, bufSize, length, binaryFormat, binary) {
+  length >>>= 0;
+  binaryFormat >>>= 0;
+  binary >>>= 0;
   GL.recordError(1282);
   err("GL_INVALID_OPERATION in glGetProgramBinary: WebGL does not support binary shader formats! Calls to glGetProgramBinary always fail. See https://www.khronos.org/registry/webgl/specs/latest/2.0/#5.4");
-};
+}
 
-var _emscripten_glGetProgramInfoLog = (program, maxLength, length, infoLog) => {
+function _emscripten_glGetProgramInfoLog(program, maxLength, length, infoLog) {
+  length >>>= 0;
+  infoLog >>>= 0;
   GL.validateGLObjectID(GL.programs, program, "glGetProgramInfoLog", "program");
   var log = GLctx.getProgramInfoLog(GL.programs[program]);
   if (log === null) log = "(unknown error)";
   var numBytesWrittenExclNull = (maxLength > 0 && infoLog) ? stringToUTF8(log, infoLog, maxLength) : 0;
-  if (length) HEAP32[SAFE_HEAP_INDEX(HEAP32, ((length) >> 2), "storing")] = numBytesWrittenExclNull;
+  if (length) HEAP32[SAFE_HEAP_INDEX(HEAP32, ((length) >>> 2) >>> 0, "storing")] = numBytesWrittenExclNull;
   checkInt32(numBytesWrittenExclNull);
-};
+}
 
-var _emscripten_glGetProgramiv = (program, pname, p) => {
+function _emscripten_glGetProgramiv(program, pname, p) {
+  p >>>= 0;
   if (!p) {
     // GLES2 specification does not specify how to behave if p is a null
     // pointer. Since calling this function does not make sense if p == null,
@@ -8096,7 +8356,7 @@ var _emscripten_glGetProgramiv = (program, pname, p) => {
     // GL_INFO_LOG_LENGTH
     var log = GLctx.getProgramInfoLog(program);
     if (log === null) log = "(unknown error)";
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((p) >> 2), "storing")] = log.length + 1;
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((p) >>> 2) >>> 0, "storing")] = log.length + 1;
     checkInt32(log.length + 1);
   } else if (pname == 35719) {
     if (!program.maxUniformLength) {
@@ -8105,7 +8365,7 @@ var _emscripten_glGetProgramiv = (program, pname, p) => {
         program.maxUniformLength = Math.max(program.maxUniformLength, GLctx.getActiveUniform(program, i).name.length + 1);
       }
     }
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((p) >> 2), "storing")] = program.maxUniformLength;
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((p) >>> 2) >>> 0, "storing")] = program.maxUniformLength;
     checkInt32(program.maxUniformLength);
   } else if (pname == 35722) {
     if (!program.maxAttributeLength) {
@@ -8114,7 +8374,7 @@ var _emscripten_glGetProgramiv = (program, pname, p) => {
         program.maxAttributeLength = Math.max(program.maxAttributeLength, GLctx.getActiveAttrib(program, i).name.length + 1);
       }
     }
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((p) >> 2), "storing")] = program.maxAttributeLength;
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((p) >>> 2) >>> 0, "storing")] = program.maxAttributeLength;
     checkInt32(program.maxAttributeLength);
   } else if (pname == 35381) {
     if (!program.maxUniformBlockNameLength) {
@@ -8123,15 +8383,16 @@ var _emscripten_glGetProgramiv = (program, pname, p) => {
         program.maxUniformBlockNameLength = Math.max(program.maxUniformBlockNameLength, GLctx.getActiveUniformBlockName(program, i).length + 1);
       }
     }
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((p) >> 2), "storing")] = program.maxUniformBlockNameLength;
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((p) >>> 2) >>> 0, "storing")] = program.maxUniformBlockNameLength;
     checkInt32(program.maxUniformBlockNameLength);
   } else {
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((p) >> 2), "storing")] = GLctx.getProgramParameter(program, pname);
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((p) >>> 2) >>> 0, "storing")] = GLctx.getProgramParameter(program, pname);
     checkInt32(GLctx.getProgramParameter(program, pname));
   }
-};
+}
 
-var _emscripten_glGetQueryObjecti64vEXT = (id, pname, params) => {
+function _emscripten_glGetQueryObjecti64vEXT(id, pname, params) {
+  params >>>= 0;
   if (!params) {
     // GLES2 specification does not specify how to behave if params is a null pointer. Since calling this function does not make sense
     // if p == null, issue a GL error to notify user about it.
@@ -8154,9 +8415,10 @@ var _emscripten_glGetQueryObjecti64vEXT = (id, pname, params) => {
     ret = param;
   }
   writeI53ToI64(params, ret);
-};
+}
 
-var _emscripten_glGetQueryObjectivEXT = (id, pname, params) => {
+function _emscripten_glGetQueryObjectivEXT(id, pname, params) {
+  params >>>= 0;
   if (!params) {
     // GLES2 specification does not specify how to behave if params is a null pointer. Since calling this function does not make sense
     // if p == null, issue a GL error to notify user about it.
@@ -8173,15 +8435,16 @@ var _emscripten_glGetQueryObjectivEXT = (id, pname, params) => {
   } else {
     ret = param;
   }
-  HEAP32[SAFE_HEAP_INDEX(HEAP32, ((params) >> 2), "storing")] = ret;
+  HEAP32[SAFE_HEAP_INDEX(HEAP32, ((params) >>> 2) >>> 0, "storing")] = ret;
   checkInt32(ret);
-};
+}
 
 var _glGetQueryObjecti64vEXT = _emscripten_glGetQueryObjecti64vEXT;
 
 var _emscripten_glGetQueryObjectui64vEXT = _glGetQueryObjecti64vEXT;
 
-var _emscripten_glGetQueryObjectuiv = (id, pname, params) => {
+function _emscripten_glGetQueryObjectuiv(id, pname, params) {
+  params >>>= 0;
   if (!params) {
     // GLES2 specification does not specify how to behave if params is a null pointer. Since calling this function does not make sense
     // if p == null, issue a GL error to notify user about it.
@@ -8198,15 +8461,16 @@ var _emscripten_glGetQueryObjectuiv = (id, pname, params) => {
   } else {
     ret = param;
   }
-  HEAP32[SAFE_HEAP_INDEX(HEAP32, ((params) >> 2), "storing")] = ret;
+  HEAP32[SAFE_HEAP_INDEX(HEAP32, ((params) >>> 2) >>> 0, "storing")] = ret;
   checkInt32(ret);
-};
+}
 
 var _glGetQueryObjectivEXT = _emscripten_glGetQueryObjectivEXT;
 
 var _emscripten_glGetQueryObjectuivEXT = _glGetQueryObjectivEXT;
 
-var _emscripten_glGetQueryiv = (target, pname, params) => {
+function _emscripten_glGetQueryiv(target, pname, params) {
+  params >>>= 0;
   if (!params) {
     // GLES2 specification does not specify how to behave if params is a null pointer. Since calling this function does not make sense
     // if p == null, issue a GL error to notify user about it.
@@ -8214,11 +8478,12 @@ var _emscripten_glGetQueryiv = (target, pname, params) => {
     GL.recordError(1281);
     return;
   }
-  HEAP32[SAFE_HEAP_INDEX(HEAP32, ((params) >> 2), "storing")] = GLctx.getQuery(target, pname);
+  HEAP32[SAFE_HEAP_INDEX(HEAP32, ((params) >>> 2) >>> 0, "storing")] = GLctx.getQuery(target, pname);
   checkInt32(GLctx.getQuery(target, pname));
-};
+}
 
-var _emscripten_glGetQueryivEXT = (target, pname, params) => {
+function _emscripten_glGetQueryivEXT(target, pname, params) {
+  params >>>= 0;
   if (!params) {
     // GLES2 specification does not specify how to behave if params is a null pointer. Since calling this function does not make sense
     // if p == null, issue a GL error to notify user about it.
@@ -8226,11 +8491,12 @@ var _emscripten_glGetQueryivEXT = (target, pname, params) => {
     GL.recordError(1281);
     return;
   }
-  HEAP32[SAFE_HEAP_INDEX(HEAP32, ((params) >> 2), "storing")] = GLctx.disjointTimerQueryExt["getQueryEXT"](target, pname);
+  HEAP32[SAFE_HEAP_INDEX(HEAP32, ((params) >>> 2) >>> 0, "storing")] = GLctx.disjointTimerQueryExt["getQueryEXT"](target, pname);
   checkInt32(GLctx.disjointTimerQueryExt["getQueryEXT"](target, pname));
-};
+}
 
-var _emscripten_glGetRenderbufferParameteriv = (target, pname, params) => {
+function _emscripten_glGetRenderbufferParameteriv(target, pname, params) {
+  params >>>= 0;
   if (!params) {
     // GLES2 specification does not specify how to behave if params is a null pointer. Since calling this function does not make sense
     // if params == null, issue a GL error to notify user about it.
@@ -8238,11 +8504,12 @@ var _emscripten_glGetRenderbufferParameteriv = (target, pname, params) => {
     GL.recordError(1281);
     return;
   }
-  HEAP32[SAFE_HEAP_INDEX(HEAP32, ((params) >> 2), "storing")] = GLctx.getRenderbufferParameter(target, pname);
+  HEAP32[SAFE_HEAP_INDEX(HEAP32, ((params) >>> 2) >>> 0, "storing")] = GLctx.getRenderbufferParameter(target, pname);
   checkInt32(GLctx.getRenderbufferParameter(target, pname));
-};
+}
 
-var _emscripten_glGetSamplerParameterfv = (sampler, pname, params) => {
+function _emscripten_glGetSamplerParameterfv(sampler, pname, params) {
+  params >>>= 0;
   if (!params) {
     // GLES3 specification does not specify how to behave if params is a null pointer. Since calling this function does not make sense
     // if p == null, issue a GL error to notify user about it.
@@ -8250,10 +8517,11 @@ var _emscripten_glGetSamplerParameterfv = (sampler, pname, params) => {
     GL.recordError(1281);
     return;
   }
-  HEAPF32[SAFE_HEAP_INDEX(HEAPF32, ((params) >> 2), "storing")] = GLctx.getSamplerParameter(GL.samplers[sampler], pname);
-};
+  HEAPF32[SAFE_HEAP_INDEX(HEAPF32, ((params) >>> 2) >>> 0, "storing")] = GLctx.getSamplerParameter(GL.samplers[sampler], pname);
+}
 
-var _emscripten_glGetSamplerParameteriv = (sampler, pname, params) => {
+function _emscripten_glGetSamplerParameteriv(sampler, pname, params) {
+  params >>>= 0;
   if (!params) {
     // GLES3 specification does not specify how to behave if params is a null pointer. Since calling this function does not make sense
     // if p == null, issue a GL error to notify user about it.
@@ -8261,40 +8529,47 @@ var _emscripten_glGetSamplerParameteriv = (sampler, pname, params) => {
     GL.recordError(1281);
     return;
   }
-  HEAP32[SAFE_HEAP_INDEX(HEAP32, ((params) >> 2), "storing")] = GLctx.getSamplerParameter(GL.samplers[sampler], pname);
+  HEAP32[SAFE_HEAP_INDEX(HEAP32, ((params) >>> 2) >>> 0, "storing")] = GLctx.getSamplerParameter(GL.samplers[sampler], pname);
   checkInt32(GLctx.getSamplerParameter(GL.samplers[sampler], pname));
-};
+}
 
-var _emscripten_glGetShaderInfoLog = (shader, maxLength, length, infoLog) => {
+function _emscripten_glGetShaderInfoLog(shader, maxLength, length, infoLog) {
+  length >>>= 0;
+  infoLog >>>= 0;
   GL.validateGLObjectID(GL.shaders, shader, "glGetShaderInfoLog", "shader");
   var log = GLctx.getShaderInfoLog(GL.shaders[shader]);
   if (log === null) log = "(unknown error)";
   var numBytesWrittenExclNull = (maxLength > 0 && infoLog) ? stringToUTF8(log, infoLog, maxLength) : 0;
-  if (length) HEAP32[SAFE_HEAP_INDEX(HEAP32, ((length) >> 2), "storing")] = numBytesWrittenExclNull;
+  if (length) HEAP32[SAFE_HEAP_INDEX(HEAP32, ((length) >>> 2) >>> 0, "storing")] = numBytesWrittenExclNull;
   checkInt32(numBytesWrittenExclNull);
-};
+}
 
-var _emscripten_glGetShaderPrecisionFormat = (shaderType, precisionType, range, precision) => {
+function _emscripten_glGetShaderPrecisionFormat(shaderType, precisionType, range, precision) {
+  range >>>= 0;
+  precision >>>= 0;
   var result = GLctx.getShaderPrecisionFormat(shaderType, precisionType);
-  HEAP32[SAFE_HEAP_INDEX(HEAP32, ((range) >> 2), "storing")] = result.rangeMin;
+  HEAP32[SAFE_HEAP_INDEX(HEAP32, ((range) >>> 2) >>> 0, "storing")] = result.rangeMin;
   checkInt32(result.rangeMin);
-  HEAP32[SAFE_HEAP_INDEX(HEAP32, (((range) + (4)) >> 2), "storing")] = result.rangeMax;
+  HEAP32[SAFE_HEAP_INDEX(HEAP32, (((range) + (4)) >>> 2) >>> 0, "storing")] = result.rangeMax;
   checkInt32(result.rangeMax);
-  HEAP32[SAFE_HEAP_INDEX(HEAP32, ((precision) >> 2), "storing")] = result.precision;
+  HEAP32[SAFE_HEAP_INDEX(HEAP32, ((precision) >>> 2) >>> 0, "storing")] = result.precision;
   checkInt32(result.precision);
-};
+}
 
-var _emscripten_glGetShaderSource = (shader, bufSize, length, source) => {
+function _emscripten_glGetShaderSource(shader, bufSize, length, source) {
+  length >>>= 0;
+  source >>>= 0;
   GL.validateGLObjectID(GL.shaders, shader, "glGetShaderSource", "shader");
   var result = GLctx.getShaderSource(GL.shaders[shader]);
   if (!result) return;
   // If an error occurs, nothing will be written to length or source.
   var numBytesWrittenExclNull = (bufSize > 0 && source) ? stringToUTF8(result, source, bufSize) : 0;
-  if (length) HEAP32[SAFE_HEAP_INDEX(HEAP32, ((length) >> 2), "storing")] = numBytesWrittenExclNull;
+  if (length) HEAP32[SAFE_HEAP_INDEX(HEAP32, ((length) >>> 2) >>> 0, "storing")] = numBytesWrittenExclNull;
   checkInt32(numBytesWrittenExclNull);
-};
+}
 
-var _emscripten_glGetShaderiv = (shader, pname, p) => {
+function _emscripten_glGetShaderiv(shader, pname, p) {
+  p >>>= 0;
   if (!p) {
     // GLES2 specification does not specify how to behave if p is a null
     // pointer. Since calling this function does not make sense if p == null,
@@ -8313,7 +8588,7 @@ var _emscripten_glGetShaderiv = (shader, pname, p) => {
     // (An empty string is falsey, so we can just check that instead of
     // looking at log.length.)
     var logLength = log ? log.length + 1 : 0;
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((p) >> 2), "storing")] = logLength;
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((p) >>> 2) >>> 0, "storing")] = logLength;
     checkInt32(logLength);
   } else if (pname == 35720) {
     // GL_SHADER_SOURCE_LENGTH
@@ -8321,15 +8596,15 @@ var _emscripten_glGetShaderiv = (shader, pname, p) => {
     // source may be a null, or the empty string, both of which are falsey
     // values that we report a 0 length for.
     var sourceLength = source ? source.length + 1 : 0;
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((p) >> 2), "storing")] = sourceLength;
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((p) >>> 2) >>> 0, "storing")] = sourceLength;
     checkInt32(sourceLength);
   } else {
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((p) >> 2), "storing")] = GLctx.getShaderParameter(GL.shaders[shader], pname);
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((p) >>> 2) >>> 0, "storing")] = GLctx.getShaderParameter(GL.shaders[shader], pname);
     checkInt32(GLctx.getShaderParameter(GL.shaders[shader], pname));
   }
-};
+}
 
-var _emscripten_glGetString = name_ => {
+function _emscripten_glGetString(name_) {
   var ret = GL.stringCache[name_];
   if (!ret) {
     switch (name_) {
@@ -8378,9 +8653,9 @@ var _emscripten_glGetString = name_ => {
     GL.stringCache[name_] = ret;
   }
   return ret;
-};
+}
 
-var _emscripten_glGetStringi = (name, index) => {
+function _emscripten_glGetStringi(name, index) {
   if (GL.currentContext.version < 2) {
     GL.recordError(1282);
     // Calling GLES3/WebGL2 function with a GLES2/WebGL1 context
@@ -8411,9 +8686,12 @@ var _emscripten_glGetStringi = (name, index) => {
     err(`GL_INVALID_ENUM in glGetStringi: Unknown parameter ${name}!`);
     return 0;
   }
-};
+}
 
-var _emscripten_glGetSynciv = (sync, pname, bufSize, length, values) => {
+function _emscripten_glGetSynciv(sync, pname, bufSize, length, values) {
+  sync >>>= 0;
+  length >>>= 0;
+  values >>>= 0;
   if (bufSize < 0) {
     // GLES3 specification does not specify how to behave if bufSize < 0, however in the spec wording for glGetInternalformativ, it does say that GL_INVALID_VALUE should be raised,
     // so raise GL_INVALID_VALUE here as well.
@@ -8430,14 +8708,15 @@ var _emscripten_glGetSynciv = (sync, pname, bufSize, length, values) => {
   }
   var ret = GLctx.getSyncParameter(GL.syncs[sync], pname);
   if (ret !== null) {
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((values) >> 2), "storing")] = ret;
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((values) >>> 2) >>> 0, "storing")] = ret;
     checkInt32(ret);
-    if (length) HEAP32[SAFE_HEAP_INDEX(HEAP32, ((length) >> 2), "storing")] = 1;
+    if (length) HEAP32[SAFE_HEAP_INDEX(HEAP32, ((length) >>> 2) >>> 0, "storing")] = 1;
     checkInt32(1);
   }
-};
+}
 
-var _emscripten_glGetTexParameterfv = (target, pname, params) => {
+function _emscripten_glGetTexParameterfv(target, pname, params) {
+  params >>>= 0;
   if (!params) {
     // GLES2 specification does not specify how to behave if params is a null
     // pointer. Since calling this function does not make sense if p == null,
@@ -8446,10 +8725,11 @@ var _emscripten_glGetTexParameterfv = (target, pname, params) => {
     GL.recordError(1281);
     return;
   }
-  HEAPF32[SAFE_HEAP_INDEX(HEAPF32, ((params) >> 2), "storing")] = GLctx.getTexParameter(target, pname);
-};
+  HEAPF32[SAFE_HEAP_INDEX(HEAPF32, ((params) >>> 2) >>> 0, "storing")] = GLctx.getTexParameter(target, pname);
+}
 
-var _emscripten_glGetTexParameteriv = (target, pname, params) => {
+function _emscripten_glGetTexParameteriv(target, pname, params) {
+  params >>>= 0;
   if (!params) {
     // GLES2 specification does not specify how to behave if params is a null
     // pointer. Since calling this function does not make sense if p == null,
@@ -8458,11 +8738,15 @@ var _emscripten_glGetTexParameteriv = (target, pname, params) => {
     GL.recordError(1281);
     return;
   }
-  HEAP32[SAFE_HEAP_INDEX(HEAP32, ((params) >> 2), "storing")] = GLctx.getTexParameter(target, pname);
+  HEAP32[SAFE_HEAP_INDEX(HEAP32, ((params) >>> 2) >>> 0, "storing")] = GLctx.getTexParameter(target, pname);
   checkInt32(GLctx.getTexParameter(target, pname));
-};
+}
 
-var _emscripten_glGetTransformFeedbackVarying = (program, index, bufSize, length, size, type, name) => {
+function _emscripten_glGetTransformFeedbackVarying(program, index, bufSize, length, size, type, name) {
+  length >>>= 0;
+  size >>>= 0;
+  type >>>= 0;
+  name >>>= 0;
   GL.validateGLObjectID(GL.programs, program, "glGetTransformFeedbackVarying", "program");
   program = GL.programs[program];
   var info = GLctx.getTransformFeedbackVarying(program, index);
@@ -8470,24 +8754,27 @@ var _emscripten_glGetTransformFeedbackVarying = (program, index, bufSize, length
   // If an error occurred, the return parameters length, size, type and name will be unmodified.
   if (name && bufSize > 0) {
     var numBytesWrittenExclNull = stringToUTF8(info.name, name, bufSize);
-    if (length) HEAP32[SAFE_HEAP_INDEX(HEAP32, ((length) >> 2), "storing")] = numBytesWrittenExclNull;
+    if (length) HEAP32[SAFE_HEAP_INDEX(HEAP32, ((length) >>> 2) >>> 0, "storing")] = numBytesWrittenExclNull;
     checkInt32(numBytesWrittenExclNull);
   } else {
-    if (length) HEAP32[SAFE_HEAP_INDEX(HEAP32, ((length) >> 2), "storing")] = 0;
+    if (length) HEAP32[SAFE_HEAP_INDEX(HEAP32, ((length) >>> 2) >>> 0, "storing")] = 0;
     checkInt32(0);
   }
-  if (size) HEAP32[SAFE_HEAP_INDEX(HEAP32, ((size) >> 2), "storing")] = info.size;
+  if (size) HEAP32[SAFE_HEAP_INDEX(HEAP32, ((size) >>> 2) >>> 0, "storing")] = info.size;
   checkInt32(info.size);
-  if (type) HEAP32[SAFE_HEAP_INDEX(HEAP32, ((type) >> 2), "storing")] = info.type;
+  if (type) HEAP32[SAFE_HEAP_INDEX(HEAP32, ((type) >>> 2) >>> 0, "storing")] = info.type;
   checkInt32(info.type);
-};
+}
 
-var _emscripten_glGetUniformBlockIndex = (program, uniformBlockName) => {
+function _emscripten_glGetUniformBlockIndex(program, uniformBlockName) {
+  uniformBlockName >>>= 0;
   GL.validateGLObjectID(GL.programs, program, "glGetUniformBlockIndex", "program");
   return GLctx.getUniformBlockIndex(GL.programs[program], UTF8ToString(uniformBlockName));
-};
+}
 
-var _emscripten_glGetUniformIndices = (program, uniformCount, uniformNames, uniformIndices) => {
+function _emscripten_glGetUniformIndices(program, uniformCount, uniformNames, uniformIndices) {
+  uniformNames >>>= 0;
+  uniformIndices >>>= 0;
   GL.validateGLObjectID(GL.programs, program, "glGetUniformIndices", "program");
   if (!uniformIndices) {
     // GLES2 specification does not specify how to behave if uniformIndices is a null pointer. Since calling this function does not make sense
@@ -8502,16 +8789,16 @@ var _emscripten_glGetUniformIndices = (program, uniformCount, uniformNames, unif
   }
   program = GL.programs[program];
   var names = [];
-  for (var i = 0; i < uniformCount; i++) names.push(UTF8ToString(HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((uniformNames) + (i * 4)) >> 2), "loading")]));
+  for (var i = 0; i < uniformCount; i++) names.push(UTF8ToString(HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((uniformNames) + (i * 4)) >>> 2) >>> 0, "loading")]));
   var result = GLctx.getUniformIndices(program, names);
   if (!result) return;
   // GL spec: If an error is generated, nothing is written out to uniformIndices.
   var len = result.length;
   for (var i = 0; i < len; i++) {
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, (((uniformIndices) + (i * 4)) >> 2), "storing")] = result[i];
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, (((uniformIndices) + (i * 4)) >>> 2) >>> 0, "storing")] = result[i];
     checkInt32(result[i]);
   }
-};
+}
 
 /** @suppress {checkTypes} */ var jstoi_q = str => parseInt(str);
 
@@ -8554,7 +8841,8 @@ var webglPrepareUniformLocationsBeforeFirstUse = program => {
   }
 };
 
-var _emscripten_glGetUniformLocation = (program, name) => {
+function _emscripten_glGetUniformLocation(program, name) {
+  name >>>= 0;
   GL.validateGLObjectID(GL.programs, program, "glGetUniformLocation", "program");
   name = UTF8ToString(name);
   assert(!name.includes(" "), `Uniform names passed to glGetUniformLocation() should not contain spaces! (received "${name}")`);
@@ -8600,7 +8888,7 @@ var _emscripten_glGetUniformLocation = (program, name) => {
     GL.recordError(1281);
   }
   return -1;
-};
+}
 
 var webglGetProgramUniformLocation = (program, location) => {
   if (program) {
@@ -8636,12 +8924,12 @@ var webglGetProgramUniformLocation = (program, location) => {
   if (typeof data == "number" || typeof data == "boolean") {
     switch (type) {
      case 0:
-      HEAP32[SAFE_HEAP_INDEX(HEAP32, ((params) >> 2), "storing")] = data;
+      HEAP32[SAFE_HEAP_INDEX(HEAP32, ((params) >>> 2) >>> 0, "storing")] = data;
       checkInt32(data);
       break;
 
      case 2:
-      HEAPF32[SAFE_HEAP_INDEX(HEAPF32, ((params) >> 2), "storing")] = data;
+      HEAPF32[SAFE_HEAP_INDEX(HEAPF32, ((params) >>> 2) >>> 0, "storing")] = data;
       break;
 
      default:
@@ -8651,12 +8939,12 @@ var webglGetProgramUniformLocation = (program, location) => {
     for (var i = 0; i < data.length; i++) {
       switch (type) {
        case 0:
-        HEAP32[SAFE_HEAP_INDEX(HEAP32, (((params) + (i * 4)) >> 2), "storing")] = data[i];
+        HEAP32[SAFE_HEAP_INDEX(HEAP32, (((params) + (i * 4)) >>> 2) >>> 0, "storing")] = data[i];
         checkInt32(data[i]);
         break;
 
        case 2:
-        HEAPF32[SAFE_HEAP_INDEX(HEAPF32, (((params) + (i * 4)) >> 2), "storing")] = data[i];
+        HEAPF32[SAFE_HEAP_INDEX(HEAPF32, (((params) + (i * 4)) >>> 2) >>> 0, "storing")] = data[i];
         break;
 
        default:
@@ -8666,15 +8954,20 @@ var webglGetProgramUniformLocation = (program, location) => {
   }
 };
 
-var _emscripten_glGetUniformfv = (program, location, params) => {
+function _emscripten_glGetUniformfv(program, location, params) {
+  params >>>= 0;
   emscriptenWebGLGetUniform(program, location, params, 2);
-};
+}
 
-var _emscripten_glGetUniformiv = (program, location, params) => {
+function _emscripten_glGetUniformiv(program, location, params) {
+  params >>>= 0;
   emscriptenWebGLGetUniform(program, location, params, 0);
-};
+}
 
-var _emscripten_glGetUniformuiv = (program, location, params) => emscriptenWebGLGetUniform(program, location, params, 0);
+function _emscripten_glGetUniformuiv(program, location, params) {
+  params >>>= 0;
+  return emscriptenWebGLGetUniform(program, location, params, 0);
+}
 
 /** @suppress{checkTypes} */ var emscriptenWebGLGetVertexAttrib = (index, pname, params, type) => {
   if (!params) {
@@ -8690,21 +8983,21 @@ var _emscripten_glGetUniformuiv = (program, location, params) => emscriptenWebGL
   }
   var data = GLctx.getVertexAttrib(index, pname);
   if (pname == 34975) {
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((params) >> 2), "storing")] = data && data["name"];
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((params) >>> 2) >>> 0, "storing")] = data && data["name"];
     checkInt32(data && data["name"]);
   } else if (typeof data == "number" || typeof data == "boolean") {
     switch (type) {
      case 0:
-      HEAP32[SAFE_HEAP_INDEX(HEAP32, ((params) >> 2), "storing")] = data;
+      HEAP32[SAFE_HEAP_INDEX(HEAP32, ((params) >>> 2) >>> 0, "storing")] = data;
       checkInt32(data);
       break;
 
      case 2:
-      HEAPF32[SAFE_HEAP_INDEX(HEAPF32, ((params) >> 2), "storing")] = data;
+      HEAPF32[SAFE_HEAP_INDEX(HEAPF32, ((params) >>> 2) >>> 0, "storing")] = data;
       break;
 
      case 5:
-      HEAP32[SAFE_HEAP_INDEX(HEAP32, ((params) >> 2), "storing")] = Math.fround(data);
+      HEAP32[SAFE_HEAP_INDEX(HEAP32, ((params) >>> 2) >>> 0, "storing")] = Math.fround(data);
       checkInt32(Math.fround(data));
       break;
 
@@ -8715,16 +9008,16 @@ var _emscripten_glGetUniformuiv = (program, location, params) => emscriptenWebGL
     for (var i = 0; i < data.length; i++) {
       switch (type) {
        case 0:
-        HEAP32[SAFE_HEAP_INDEX(HEAP32, (((params) + (i * 4)) >> 2), "storing")] = data[i];
+        HEAP32[SAFE_HEAP_INDEX(HEAP32, (((params) + (i * 4)) >>> 2) >>> 0, "storing")] = data[i];
         checkInt32(data[i]);
         break;
 
        case 2:
-        HEAPF32[SAFE_HEAP_INDEX(HEAPF32, (((params) + (i * 4)) >> 2), "storing")] = data[i];
+        HEAPF32[SAFE_HEAP_INDEX(HEAPF32, (((params) + (i * 4)) >>> 2) >>> 0, "storing")] = data[i];
         break;
 
        case 5:
-        HEAP32[SAFE_HEAP_INDEX(HEAP32, (((params) + (i * 4)) >> 2), "storing")] = Math.fround(data[i]);
+        HEAP32[SAFE_HEAP_INDEX(HEAP32, (((params) + (i * 4)) >>> 2) >>> 0, "storing")] = Math.fround(data[i]);
         checkInt32(Math.fround(data[i]));
         break;
 
@@ -8735,17 +9028,19 @@ var _emscripten_glGetUniformuiv = (program, location, params) => emscriptenWebGL
   }
 };
 
-var _emscripten_glGetVertexAttribIiv = (index, pname, params) => {
+function _emscripten_glGetVertexAttribIiv(index, pname, params) {
+  params >>>= 0;
   // N.B. This function may only be called if the vertex attribute was specified using the function glVertexAttribI4iv(),
   // otherwise the results are undefined. (GLES3 spec 6.1.12)
   emscriptenWebGLGetVertexAttrib(index, pname, params, 0);
-};
+}
 
 var _glGetVertexAttribIiv = _emscripten_glGetVertexAttribIiv;
 
 var _emscripten_glGetVertexAttribIuiv = _glGetVertexAttribIiv;
 
-var _emscripten_glGetVertexAttribPointerv = (index, pname, pointer) => {
+function _emscripten_glGetVertexAttribPointerv(index, pname, pointer) {
+  pointer >>>= 0;
   if (!pointer) {
     // GLES2 specification does not specify how to behave if pointer is a null
     // pointer. Since calling this function does not make sense if pointer ==
@@ -8757,43 +9052,47 @@ var _emscripten_glGetVertexAttribPointerv = (index, pname, pointer) => {
   if (GL.currentContext.clientBuffers[index].enabled) {
     err("glGetVertexAttribPointer on client-side array: not supported, bad data returned");
   }
-  HEAP32[SAFE_HEAP_INDEX(HEAP32, ((pointer) >> 2), "storing")] = GLctx.getVertexAttribOffset(index, pname);
+  HEAP32[SAFE_HEAP_INDEX(HEAP32, ((pointer) >>> 2) >>> 0, "storing")] = GLctx.getVertexAttribOffset(index, pname);
   checkInt32(GLctx.getVertexAttribOffset(index, pname));
-};
+}
 
-var _emscripten_glGetVertexAttribfv = (index, pname, params) => {
+function _emscripten_glGetVertexAttribfv(index, pname, params) {
+  params >>>= 0;
   // N.B. This function may only be called if the vertex attribute was
   // specified using the function glVertexAttrib*f(), otherwise the results
   // are undefined. (GLES3 spec 6.1.12)
   emscriptenWebGLGetVertexAttrib(index, pname, params, 2);
-};
+}
 
-var _emscripten_glGetVertexAttribiv = (index, pname, params) => {
+function _emscripten_glGetVertexAttribiv(index, pname, params) {
+  params >>>= 0;
   // N.B. This function may only be called if the vertex attribute was
   // specified using the function glVertexAttrib*f(), otherwise the results
   // are undefined. (GLES3 spec 6.1.12)
   emscriptenWebGLGetVertexAttrib(index, pname, params, 5);
-};
+}
 
 var _emscripten_glHint = (x0, x1) => GLctx.hint(x0, x1);
 
-var _emscripten_glInvalidateFramebuffer = (target, numAttachments, attachments) => {
+function _emscripten_glInvalidateFramebuffer(target, numAttachments, attachments) {
+  attachments >>>= 0;
   assert(numAttachments < tempFixedLengthArray.length, `Invalid count of numAttachments=${numAttachments} passed to glInvalidateFramebuffer (that many attachment points do not exist in GL)`);
   var list = tempFixedLengthArray[numAttachments];
   for (var i = 0; i < numAttachments; i++) {
-    list[i] = HEAP32[SAFE_HEAP_INDEX(HEAP32, (((attachments) + (i * 4)) >> 2), "loading")];
+    list[i] = HEAP32[SAFE_HEAP_INDEX(HEAP32, (((attachments) + (i * 4)) >>> 2) >>> 0, "loading")];
   }
   GLctx.invalidateFramebuffer(target, list);
-};
+}
 
-var _emscripten_glInvalidateSubFramebuffer = (target, numAttachments, attachments, x, y, width, height) => {
+function _emscripten_glInvalidateSubFramebuffer(target, numAttachments, attachments, x, y, width, height) {
+  attachments >>>= 0;
   assert(numAttachments < tempFixedLengthArray.length, `Invalid count of numAttachments=${numAttachments} passed to glInvalidateSubFramebuffer (that many attachment points do not exist in GL)`);
   var list = tempFixedLengthArray[numAttachments];
   for (var i = 0; i < numAttachments; i++) {
-    list[i] = HEAP32[SAFE_HEAP_INDEX(HEAP32, (((attachments) + (i * 4)) >> 2), "loading")];
+    list[i] = HEAP32[SAFE_HEAP_INDEX(HEAP32, (((attachments) + (i * 4)) >>> 2) >>> 0, "loading")];
   }
   GLctx.invalidateSubFramebuffer(target, list, x, y, width, height);
-};
+}
 
 var _emscripten_glIsBuffer = buffer => {
   var b = GL.buffers[buffer];
@@ -8845,7 +9144,10 @@ var _emscripten_glIsShader = shader => {
   return GLctx.isShader(s);
 };
 
-var _emscripten_glIsSync = sync => GLctx.isSync(GL.syncs[sync]);
+function _emscripten_glIsSync(sync) {
+  sync >>>= 0;
+  return GLctx.isSync(GL.syncs[sync]);
+}
 
 var _emscripten_glIsTexture = id => {
   var texture = GL.textures[id];
@@ -8878,7 +9180,9 @@ var _emscripten_glLinkProgram = program => {
   program.uniformSizeAndIdsByName = {};
 };
 
-var _emscripten_glMapBufferRange = (target, offset, length, access) => {
+function _emscripten_glMapBufferRange(target, offset, length, access) {
+  offset >>>= 0;
+  length >>>= 0;
   if ((access & (1 | 32)) != 0) {
     err("glMapBufferRange access does not support MAP_READ or MAP_UNSYNCHRONIZED");
     return 0;
@@ -8904,7 +9208,7 @@ var _emscripten_glMapBufferRange = (target, offset, length, access) => {
   binding.mem = mem;
   binding.access = access;
   return mem;
-};
+}
 
 var _emscripten_glPauseTransformFeedback = () => GLctx.pauseTransformFeedback();
 
@@ -8929,10 +9233,11 @@ var _emscripten_glPolygonOffsetClampEXT = (factor, units, clamp) => {
   GLctx.extPolygonOffsetClamp["polygonOffsetClampEXT"](factor, units, clamp);
 };
 
-var _emscripten_glProgramBinary = (program, binaryFormat, binary, length) => {
+function _emscripten_glProgramBinary(program, binaryFormat, binary, length) {
+  binary >>>= 0;
   GL.recordError(1280);
   err("GL_INVALID_ENUM in glProgramBinary: WebGL does not support binary shader formats! Calls to glProgramBinary always fail. See https://www.khronos.org/registry/webgl/specs/latest/2.0/#5.4");
-};
+}
 
 var _emscripten_glProgramParameteri = (program, pname, value) => {
   GL.recordError(1280);
@@ -8945,98 +9250,6 @@ var _emscripten_glQueryCounterEXT = (id, target) => {
 };
 
 var _emscripten_glReadBuffer = x0 => GLctx.readBuffer(x0);
-
-var heapObjectForWebGLType = type => {
-  // Micro-optimization for size: Subtract lowest GL enum number (0x1400/* GL_BYTE */) from type to compare
-  // smaller values for the heap, for shorter generated code size.
-  // Also the type HEAPU16 is not tested for explicitly, but any unrecognized type will return out HEAPU16.
-  // (since most types are HEAPU16)
-  type -= 5120;
-  if (type == 0) return HEAP8;
-  if (type == 1) return HEAPU8;
-  if (type == 2) return HEAP16;
-  if (type == 4) return HEAP32;
-  if (type == 6) return HEAPF32;
-  if (type == 5 || type == 28922 || type == 28520 || type == 30779 || type == 30782) return HEAPU32;
-  if (type != 3 && type != 11 && type != 27699 && type != 27700 && type != 28515 && type != 31073) {
-    err(`Invalid WebGL type 0x${(type + 5120).toString()} passed to $heapObjectForWebGLType!`);
-  }
-  return HEAPU16;
-};
-
-var toTypedArrayIndex = (pointer, heap) => pointer >>> (31 - Math.clz32(heap.BYTES_PER_ELEMENT));
-
-var _emscripten_glReadPixels = (x, y, width, height, format, type, pixels) => {
-  if (true) {
-    if (GLctx.currentPixelPackBufferBinding) {
-      GLctx.readPixels(x, y, width, height, format, type, pixels);
-      return;
-    }
-    var heap = heapObjectForWebGLType(type);
-    var target = toTypedArrayIndex(pixels, heap);
-    GLctx.readPixels(x, y, width, height, format, type, heap, target);
-    return;
-  }
-};
-
-var _emscripten_glReleaseShaderCompiler = () => {};
-
-var _emscripten_glRenderbufferStorage = (x0, x1, x2, x3) => GLctx.renderbufferStorage(x0, x1, x2, x3);
-
-var _emscripten_glRenderbufferStorageMultisample = (x0, x1, x2, x3, x4) => GLctx.renderbufferStorageMultisample(x0, x1, x2, x3, x4);
-
-var _emscripten_glResumeTransformFeedback = () => GLctx.resumeTransformFeedback();
-
-var _emscripten_glSampleCoverage = (value, invert) => {
-  GLctx.sampleCoverage(value, !!invert);
-};
-
-var _emscripten_glSamplerParameterf = (sampler, pname, param) => {
-  GL.validateGLObjectID(GL.samplers, sampler, "glBindSampler", "sampler");
-  GLctx.samplerParameterf(GL.samplers[sampler], pname, param);
-};
-
-var _emscripten_glSamplerParameterfv = (sampler, pname, params) => {
-  GL.validateGLObjectID(GL.samplers, sampler, "glBindSampler", "sampler");
-  var param = HEAPF32[SAFE_HEAP_INDEX(HEAPF32, ((params) >> 2), "loading")];
-  GLctx.samplerParameterf(GL.samplers[sampler], pname, param);
-};
-
-var _emscripten_glSamplerParameteri = (sampler, pname, param) => {
-  GL.validateGLObjectID(GL.samplers, sampler, "glBindSampler", "sampler");
-  GLctx.samplerParameteri(GL.samplers[sampler], pname, param);
-};
-
-var _emscripten_glSamplerParameteriv = (sampler, pname, params) => {
-  GL.validateGLObjectID(GL.samplers, sampler, "glBindSampler", "sampler");
-  var param = HEAP32[SAFE_HEAP_INDEX(HEAP32, ((params) >> 2), "loading")];
-  GLctx.samplerParameteri(GL.samplers[sampler], pname, param);
-};
-
-var _emscripten_glScissor = (x0, x1, x2, x3) => GLctx.scissor(x0, x1, x2, x3);
-
-var _emscripten_glShaderBinary = (count, shaders, binaryformat, binary, length) => {
-  GL.recordError(1280);
-  err("GL_INVALID_ENUM in glShaderBinary: WebGL does not support binary shader formats! Calls to glShaderBinary always fail.");
-};
-
-var _emscripten_glShaderSource = (shader, count, string, length) => {
-  GL.validateGLObjectID(GL.shaders, shader, "glShaderSource", "shader");
-  var source = GL.getSource(shader, count, string, length);
-  GLctx.shaderSource(GL.shaders[shader], source);
-};
-
-var _emscripten_glStencilFunc = (x0, x1, x2) => GLctx.stencilFunc(x0, x1, x2);
-
-var _emscripten_glStencilFuncSeparate = (x0, x1, x2, x3) => GLctx.stencilFuncSeparate(x0, x1, x2, x3);
-
-var _emscripten_glStencilMask = x0 => GLctx.stencilMask(x0);
-
-var _emscripten_glStencilMaskSeparate = (x0, x1) => GLctx.stencilMaskSeparate(x0, x1);
-
-var _emscripten_glStencilOp = (x0, x1, x2) => GLctx.stencilOp(x0, x1, x2);
-
-var _emscripten_glStencilOpSeparate = (x0, x1, x2, x3) => GLctx.stencilOpSeparate(x0, x1, x2, x3);
 
 var computeUnpackAlignedImageSize = (width, height, sizePerPixel) => {
   function roundedToNextMultipleOf(x, y) {
@@ -9075,94 +9288,194 @@ var colorChannelsInGlTextureFormat = format => {
   return colorChannels[format - 6402] || 1;
 };
 
+var heapObjectForWebGLType = type => {
+  // Micro-optimization for size: Subtract lowest GL enum number (0x1400/* GL_BYTE */) from type to compare
+  // smaller values for the heap, for shorter generated code size.
+  // Also the type HEAPU16 is not tested for explicitly, but any unrecognized type will return out HEAPU16.
+  // (since most types are HEAPU16)
+  type -= 5120;
+  if (type == 0) return HEAP8;
+  if (type == 1) return HEAPU8;
+  if (type == 2) return HEAP16;
+  if (type == 4) return HEAP32;
+  if (type == 6) return HEAPF32;
+  if (type == 5 || type == 28922 || type == 28520 || type == 30779 || type == 30782) return HEAPU32;
+  if (type != 3 && type != 11 && type != 27699 && type != 27700 && type != 28515 && type != 31073) {
+    err(`Invalid WebGL type 0x${(type + 5120).toString()} passed to $heapObjectForWebGLType!`);
+  }
+  return HEAPU16;
+};
+
+var toTypedArrayIndex = (pointer, heap) => pointer >>> (31 - Math.clz32(heap.BYTES_PER_ELEMENT));
+
 var emscriptenWebGLGetTexPixelData = (type, format, width, height, pixels) => {
   var heap = heapObjectForWebGLType(type);
   var sizePerPixel = colorChannelsInGlTextureFormat(format) * heap.BYTES_PER_ELEMENT;
   var bytes = computeUnpackAlignedImageSize(width, height, sizePerPixel);
   assert(pixels % heap.BYTES_PER_ELEMENT == 0, "Pointer to texture data passed to texture get function must be aligned to the byte size of the pixel type");
-  return heap.subarray(toTypedArrayIndex(pixels, heap), toTypedArrayIndex(pixels + bytes, heap));
+  return heap.subarray(toTypedArrayIndex(pixels, heap) >>> 0, toTypedArrayIndex(pixels + bytes, heap) >>> 0);
 };
 
-var _emscripten_glTexImage2D = (target, level, internalFormat, width, height, border, format, type, pixels) => {
+function _emscripten_glReadPixels(x, y, width, height, format, type, pixels) {
+  pixels >>>= 0;
+  if (true) {
+    if (GLctx.currentPixelPackBufferBinding) {
+      GLctx.readPixels(x, y, width, height, format, type, pixels);
+      return;
+    }
+  }
+  var pixelData = emscriptenWebGLGetTexPixelData(type, format, width, height, pixels);
+  if (!pixelData) {
+    GL.recordError(1280);
+    err(`GL_INVALID_ENUM in glReadPixels: Unrecognized combination of type=${type} and format=${format}!`);
+    return;
+  }
+  GLctx.readPixels(x, y, width, height, format, type, pixelData);
+}
+
+var _emscripten_glReleaseShaderCompiler = () => {};
+
+var _emscripten_glRenderbufferStorage = (x0, x1, x2, x3) => GLctx.renderbufferStorage(x0, x1, x2, x3);
+
+var _emscripten_glRenderbufferStorageMultisample = (x0, x1, x2, x3, x4) => GLctx.renderbufferStorageMultisample(x0, x1, x2, x3, x4);
+
+var _emscripten_glResumeTransformFeedback = () => GLctx.resumeTransformFeedback();
+
+var _emscripten_glSampleCoverage = (value, invert) => {
+  GLctx.sampleCoverage(value, !!invert);
+};
+
+var _emscripten_glSamplerParameterf = (sampler, pname, param) => {
+  GL.validateGLObjectID(GL.samplers, sampler, "glBindSampler", "sampler");
+  GLctx.samplerParameterf(GL.samplers[sampler], pname, param);
+};
+
+function _emscripten_glSamplerParameterfv(sampler, pname, params) {
+  params >>>= 0;
+  GL.validateGLObjectID(GL.samplers, sampler, "glBindSampler", "sampler");
+  var param = HEAPF32[SAFE_HEAP_INDEX(HEAPF32, ((params) >>> 2) >>> 0, "loading")];
+  GLctx.samplerParameterf(GL.samplers[sampler], pname, param);
+}
+
+var _emscripten_glSamplerParameteri = (sampler, pname, param) => {
+  GL.validateGLObjectID(GL.samplers, sampler, "glBindSampler", "sampler");
+  GLctx.samplerParameteri(GL.samplers[sampler], pname, param);
+};
+
+function _emscripten_glSamplerParameteriv(sampler, pname, params) {
+  params >>>= 0;
+  GL.validateGLObjectID(GL.samplers, sampler, "glBindSampler", "sampler");
+  var param = HEAP32[SAFE_HEAP_INDEX(HEAP32, ((params) >>> 2) >>> 0, "loading")];
+  GLctx.samplerParameteri(GL.samplers[sampler], pname, param);
+}
+
+var _emscripten_glScissor = (x0, x1, x2, x3) => GLctx.scissor(x0, x1, x2, x3);
+
+function _emscripten_glShaderBinary(count, shaders, binaryformat, binary, length) {
+  shaders >>>= 0;
+  binary >>>= 0;
+  GL.recordError(1280);
+  err("GL_INVALID_ENUM in glShaderBinary: WebGL does not support binary shader formats! Calls to glShaderBinary always fail.");
+}
+
+function _emscripten_glShaderSource(shader, count, string, length) {
+  string >>>= 0;
+  length >>>= 0;
+  GL.validateGLObjectID(GL.shaders, shader, "glShaderSource", "shader");
+  var source = GL.getSource(shader, count, string, length);
+  GLctx.shaderSource(GL.shaders[shader], source);
+}
+
+var _emscripten_glStencilFunc = (x0, x1, x2) => GLctx.stencilFunc(x0, x1, x2);
+
+var _emscripten_glStencilFuncSeparate = (x0, x1, x2, x3) => GLctx.stencilFuncSeparate(x0, x1, x2, x3);
+
+var _emscripten_glStencilMask = x0 => GLctx.stencilMask(x0);
+
+var _emscripten_glStencilMaskSeparate = (x0, x1) => GLctx.stencilMaskSeparate(x0, x1);
+
+var _emscripten_glStencilOp = (x0, x1, x2) => GLctx.stencilOp(x0, x1, x2);
+
+var _emscripten_glStencilOpSeparate = (x0, x1, x2, x3) => GLctx.stencilOpSeparate(x0, x1, x2, x3);
+
+function _emscripten_glTexImage2D(target, level, internalFormat, width, height, border, format, type, pixels) {
+  pixels >>>= 0;
   if (true) {
     if (GLctx.currentPixelUnpackBufferBinding) {
       GLctx.texImage2D(target, level, internalFormat, width, height, border, format, type, pixels);
       return;
     }
-    if (pixels) {
-      var heap = heapObjectForWebGLType(type);
-      var index = toTypedArrayIndex(pixels, heap);
-      GLctx.texImage2D(target, level, internalFormat, width, height, border, format, type, heap, index);
-      return;
-    }
   }
   var pixelData = pixels ? emscriptenWebGLGetTexPixelData(type, format, width, height, pixels) : null;
   GLctx.texImage2D(target, level, internalFormat, width, height, border, format, type, pixelData);
-};
+}
 
-var _emscripten_glTexImage3D = (target, level, internalFormat, width, height, depth, border, format, type, pixels) => {
+function _emscripten_glTexImage3D(target, level, internalFormat, width, height, depth, border, format, type, pixels) {
+  pixels >>>= 0;
   if (GLctx.currentPixelUnpackBufferBinding) {
     GLctx.texImage3D(target, level, internalFormat, width, height, depth, border, format, type, pixels);
   } else if (pixels) {
     var heap = heapObjectForWebGLType(type);
-    GLctx.texImage3D(target, level, internalFormat, width, height, depth, border, format, type, heap, toTypedArrayIndex(pixels, heap));
+    var pixelData = emscriptenWebGLGetTexPixelData(type, format, width, height * depth, pixels);
+    GLctx.texImage3D(target, level, internalFormat, width, height, depth, border, format, type, pixelData);
   } else {
     GLctx.texImage3D(target, level, internalFormat, width, height, depth, border, format, type, null);
   }
-};
+}
 
 var _emscripten_glTexParameterf = (x0, x1, x2) => GLctx.texParameterf(x0, x1, x2);
 
-var _emscripten_glTexParameterfv = (target, pname, params) => {
-  var param = HEAPF32[SAFE_HEAP_INDEX(HEAPF32, ((params) >> 2), "loading")];
+function _emscripten_glTexParameterfv(target, pname, params) {
+  params >>>= 0;
+  var param = HEAPF32[SAFE_HEAP_INDEX(HEAPF32, ((params) >>> 2) >>> 0, "loading")];
   GLctx.texParameterf(target, pname, param);
-};
+}
 
 var _emscripten_glTexParameteri = (x0, x1, x2) => GLctx.texParameteri(x0, x1, x2);
 
-var _emscripten_glTexParameteriv = (target, pname, params) => {
-  var param = HEAP32[SAFE_HEAP_INDEX(HEAP32, ((params) >> 2), "loading")];
+function _emscripten_glTexParameteriv(target, pname, params) {
+  params >>>= 0;
+  var param = HEAP32[SAFE_HEAP_INDEX(HEAP32, ((params) >>> 2) >>> 0, "loading")];
   GLctx.texParameteri(target, pname, param);
-};
+}
 
 var _emscripten_glTexStorage2D = (x0, x1, x2, x3, x4) => GLctx.texStorage2D(x0, x1, x2, x3, x4);
 
 var _emscripten_glTexStorage3D = (x0, x1, x2, x3, x4, x5) => GLctx.texStorage3D(x0, x1, x2, x3, x4, x5);
 
-var _emscripten_glTexSubImage2D = (target, level, xoffset, yoffset, width, height, format, type, pixels) => {
+function _emscripten_glTexSubImage2D(target, level, xoffset, yoffset, width, height, format, type, pixels) {
+  pixels >>>= 0;
   if (true) {
     if (GLctx.currentPixelUnpackBufferBinding) {
       GLctx.texSubImage2D(target, level, xoffset, yoffset, width, height, format, type, pixels);
       return;
     }
-    if (pixels) {
-      var heap = heapObjectForWebGLType(type);
-      GLctx.texSubImage2D(target, level, xoffset, yoffset, width, height, format, type, heap, toTypedArrayIndex(pixels, heap));
-      return;
-    }
   }
   var pixelData = pixels ? emscriptenWebGLGetTexPixelData(type, format, width, height, pixels) : null;
   GLctx.texSubImage2D(target, level, xoffset, yoffset, width, height, format, type, pixelData);
-};
+}
 
-var _emscripten_glTexSubImage3D = (target, level, xoffset, yoffset, zoffset, width, height, depth, format, type, pixels) => {
+function _emscripten_glTexSubImage3D(target, level, xoffset, yoffset, zoffset, width, height, depth, format, type, pixels) {
+  pixels >>>= 0;
   if (GLctx.currentPixelUnpackBufferBinding) {
     GLctx.texSubImage3D(target, level, xoffset, yoffset, zoffset, width, height, depth, format, type, pixels);
   } else if (pixels) {
     var heap = heapObjectForWebGLType(type);
-    GLctx.texSubImage3D(target, level, xoffset, yoffset, zoffset, width, height, depth, format, type, heap, toTypedArrayIndex(pixels, heap));
+    var pixelData = emscriptenWebGLGetTexPixelData(type, format, width, height * depth, pixels);
+    GLctx.texSubImage3D(target, level, xoffset, yoffset, zoffset, width, height, depth, format, type, pixelData);
   } else {
     GLctx.texSubImage3D(target, level, xoffset, yoffset, zoffset, width, height, depth, format, type, null);
   }
-};
+}
 
-var _emscripten_glTransformFeedbackVaryings = (program, count, varyings, bufferMode) => {
+function _emscripten_glTransformFeedbackVaryings(program, count, varyings, bufferMode) {
+  varyings >>>= 0;
   GL.validateGLObjectID(GL.programs, program, "glTransformFeedbackVaryings", "program");
   program = GL.programs[program];
   var vars = [];
-  for (var i = 0; i < count; i++) vars.push(UTF8ToString(HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((varyings) + (i * 4)) >> 2), "loading")]));
+  for (var i = 0; i < count; i++) vars.push(UTF8ToString(HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((varyings) + (i * 4)) >>> 2) >>> 0, "loading")]));
   GLctx.transformFeedbackVaryings(program, vars, bufferMode);
-};
+}
 
 var webglGetUniformLocation = location => webglGetProgramUniformLocation(GLctx.currentProgram, location);
 
@@ -9171,140 +9484,242 @@ var _emscripten_glUniform1f = (location, v0) => {
   GLctx.uniform1f(webglGetUniformLocation(location), v0);
 };
 
-var _emscripten_glUniform1fv = (location, count, value) => {
+var miniTempWebGLFloatBuffers = [];
+
+function _emscripten_glUniform1fv(location, count, value) {
+  value >>>= 0;
   GL.validateGLObjectID(GLctx.currentProgram.uniformLocsById, location, "glUniform1fv", "location");
   assert((value & 3) == 0, "pointer passed to glUniform1fv must be 4-byte aligned");
-  assert(GL.currentContext.version >= 2);
-  count && GLctx.uniform1fv(webglGetUniformLocation(location), HEAPF32, ((value) >> 2), count);
-};
+  if (count <= 288) {
+    // avoid allocation when uploading few enough uniforms
+    var view = miniTempWebGLFloatBuffers[count];
+    for (var i = 0; i < count; ++i) {
+      view[i] = HEAPF32[SAFE_HEAP_INDEX(HEAPF32, (((value) + (4 * i)) >>> 2) >>> 0, "loading")];
+    }
+  } else {
+    var view = HEAPF32.subarray((((value) >>> 2)) >>> 0, ((value + count * 4) >>> 2) >>> 0);
+  }
+  GLctx.uniform1fv(webglGetUniformLocation(location), view);
+}
 
 var _emscripten_glUniform1i = (location, v0) => {
   GL.validateGLObjectID(GLctx.currentProgram.uniformLocsById, location, "glUniform1i", "location");
   GLctx.uniform1i(webglGetUniformLocation(location), v0);
 };
 
-var _emscripten_glUniform1iv = (location, count, value) => {
+var miniTempWebGLIntBuffers = [];
+
+function _emscripten_glUniform1iv(location, count, value) {
+  value >>>= 0;
   GL.validateGLObjectID(GLctx.currentProgram.uniformLocsById, location, "glUniform1iv", "location");
   assert((value & 3) == 0, "pointer passed to glUniform1iv must be 4-byte aligned");
-  assert(GL.currentContext.version >= 2);
-  count && GLctx.uniform1iv(webglGetUniformLocation(location), HEAP32, ((value) >> 2), count);
-};
+  if (count <= 288) {
+    // avoid allocation when uploading few enough uniforms
+    var view = miniTempWebGLIntBuffers[count];
+    for (var i = 0; i < count; ++i) {
+      view[i] = HEAP32[SAFE_HEAP_INDEX(HEAP32, (((value) + (4 * i)) >>> 2) >>> 0, "loading")];
+    }
+  } else {
+    var view = HEAP32.subarray((((value) >>> 2)) >>> 0, ((value + count * 4) >>> 2) >>> 0);
+  }
+  GLctx.uniform1iv(webglGetUniformLocation(location), view);
+}
 
 var _emscripten_glUniform1ui = (location, v0) => {
   GL.validateGLObjectID(GLctx.currentProgram.uniformLocsById, location, "glUniform1ui", "location");
   GLctx.uniform1ui(webglGetUniformLocation(location), v0);
 };
 
-var _emscripten_glUniform1uiv = (location, count, value) => {
+function _emscripten_glUniform1uiv(location, count, value) {
+  value >>>= 0;
   GL.validateGLObjectID(GLctx.currentProgram.uniformLocsById, location, "glUniform1uiv", "location");
   assert((value & 3) == 0, "pointer passed to glUniform1uiv must be 4-byte aligned");
-  count && GLctx.uniform1uiv(webglGetUniformLocation(location), HEAPU32, ((value) >> 2), count);
-};
+  count && GLctx.uniform1uiv(webglGetUniformLocation(location), HEAPU32, ((value) >>> 2), count);
+}
 
 var _emscripten_glUniform2f = (location, v0, v1) => {
   GL.validateGLObjectID(GLctx.currentProgram.uniformLocsById, location, "glUniform2f", "location");
   GLctx.uniform2f(webglGetUniformLocation(location), v0, v1);
 };
 
-var _emscripten_glUniform2fv = (location, count, value) => {
+function _emscripten_glUniform2fv(location, count, value) {
+  value >>>= 0;
   GL.validateGLObjectID(GLctx.currentProgram.uniformLocsById, location, "glUniform2fv", "location");
   assert((value & 3) == 0, "pointer passed to glUniform2fv must be 4-byte aligned");
-  assert(GL.currentContext.version >= 2);
-  count && GLctx.uniform2fv(webglGetUniformLocation(location), HEAPF32, ((value) >> 2), count * 2);
-};
+  if (count <= 144) {
+    // avoid allocation when uploading few enough uniforms
+    count *= 2;
+    var view = miniTempWebGLFloatBuffers[count];
+    for (var i = 0; i < count; i += 2) {
+      view[i] = HEAPF32[SAFE_HEAP_INDEX(HEAPF32, (((value) + (4 * i)) >>> 2) >>> 0, "loading")];
+      view[i + 1] = HEAPF32[SAFE_HEAP_INDEX(HEAPF32, (((value) + (4 * i + 4)) >>> 2) >>> 0, "loading")];
+    }
+  } else {
+    var view = HEAPF32.subarray((((value) >>> 2)) >>> 0, ((value + count * 8) >>> 2) >>> 0);
+  }
+  GLctx.uniform2fv(webglGetUniformLocation(location), view);
+}
 
 var _emscripten_glUniform2i = (location, v0, v1) => {
   GL.validateGLObjectID(GLctx.currentProgram.uniformLocsById, location, "glUniform2i", "location");
   GLctx.uniform2i(webglGetUniformLocation(location), v0, v1);
 };
 
-var _emscripten_glUniform2iv = (location, count, value) => {
+function _emscripten_glUniform2iv(location, count, value) {
+  value >>>= 0;
   GL.validateGLObjectID(GLctx.currentProgram.uniformLocsById, location, "glUniform2iv", "location");
   assert((value & 3) == 0, "pointer passed to glUniform2iv must be 4-byte aligned");
-  assert(GL.currentContext.version >= 2);
-  count && GLctx.uniform2iv(webglGetUniformLocation(location), HEAP32, ((value) >> 2), count * 2);
-};
+  if (count <= 144) {
+    // avoid allocation when uploading few enough uniforms
+    count *= 2;
+    var view = miniTempWebGLIntBuffers[count];
+    for (var i = 0; i < count; i += 2) {
+      view[i] = HEAP32[SAFE_HEAP_INDEX(HEAP32, (((value) + (4 * i)) >>> 2) >>> 0, "loading")];
+      view[i + 1] = HEAP32[SAFE_HEAP_INDEX(HEAP32, (((value) + (4 * i + 4)) >>> 2) >>> 0, "loading")];
+    }
+  } else {
+    var view = HEAP32.subarray((((value) >>> 2)) >>> 0, ((value + count * 8) >>> 2) >>> 0);
+  }
+  GLctx.uniform2iv(webglGetUniformLocation(location), view);
+}
 
 var _emscripten_glUniform2ui = (location, v0, v1) => {
   GL.validateGLObjectID(GLctx.currentProgram.uniformLocsById, location, "glUniform2ui", "location");
   GLctx.uniform2ui(webglGetUniformLocation(location), v0, v1);
 };
 
-var _emscripten_glUniform2uiv = (location, count, value) => {
+function _emscripten_glUniform2uiv(location, count, value) {
+  value >>>= 0;
   GL.validateGLObjectID(GLctx.currentProgram.uniformLocsById, location, "glUniform2uiv", "location");
   assert((value & 3) == 0, "pointer passed to glUniform2uiv must be 4-byte aligned");
-  count && GLctx.uniform2uiv(webglGetUniformLocation(location), HEAPU32, ((value) >> 2), count * 2);
-};
+  count && GLctx.uniform2uiv(webglGetUniformLocation(location), HEAPU32, ((value) >>> 2), count * 2);
+}
 
 var _emscripten_glUniform3f = (location, v0, v1, v2) => {
   GL.validateGLObjectID(GLctx.currentProgram.uniformLocsById, location, "glUniform3f", "location");
   GLctx.uniform3f(webglGetUniformLocation(location), v0, v1, v2);
 };
 
-var _emscripten_glUniform3fv = (location, count, value) => {
+function _emscripten_glUniform3fv(location, count, value) {
+  value >>>= 0;
   GL.validateGLObjectID(GLctx.currentProgram.uniformLocsById, location, "glUniform3fv", "location");
   assert((value % 4) == 0, "pointer passed to glUniform3fv must be 4-byte aligned");
-  assert(GL.currentContext.version >= 2);
-  count && GLctx.uniform3fv(webglGetUniformLocation(location), HEAPF32, ((value) >> 2), count * 3);
-};
+  if (count <= 96) {
+    // avoid allocation when uploading few enough uniforms
+    count *= 3;
+    var view = miniTempWebGLFloatBuffers[count];
+    for (var i = 0; i < count; i += 3) {
+      view[i] = HEAPF32[SAFE_HEAP_INDEX(HEAPF32, (((value) + (4 * i)) >>> 2) >>> 0, "loading")];
+      view[i + 1] = HEAPF32[SAFE_HEAP_INDEX(HEAPF32, (((value) + (4 * i + 4)) >>> 2) >>> 0, "loading")];
+      view[i + 2] = HEAPF32[SAFE_HEAP_INDEX(HEAPF32, (((value) + (4 * i + 8)) >>> 2) >>> 0, "loading")];
+    }
+  } else {
+    var view = HEAPF32.subarray((((value) >>> 2)) >>> 0, ((value + count * 12) >>> 2) >>> 0);
+  }
+  GLctx.uniform3fv(webglGetUniformLocation(location), view);
+}
 
 var _emscripten_glUniform3i = (location, v0, v1, v2) => {
   GL.validateGLObjectID(GLctx.currentProgram.uniformLocsById, location, "glUniform3i", "location");
   GLctx.uniform3i(webglGetUniformLocation(location), v0, v1, v2);
 };
 
-var _emscripten_glUniform3iv = (location, count, value) => {
+function _emscripten_glUniform3iv(location, count, value) {
+  value >>>= 0;
   GL.validateGLObjectID(GLctx.currentProgram.uniformLocsById, location, "glUniform3iv", "location");
   assert((value & 3) == 0, "pointer passed to glUniform3iv must be 4-byte aligned");
-  assert(GL.currentContext.version >= 2);
-  count && GLctx.uniform3iv(webglGetUniformLocation(location), HEAP32, ((value) >> 2), count * 3);
-};
+  if (count <= 96) {
+    // avoid allocation when uploading few enough uniforms
+    count *= 3;
+    var view = miniTempWebGLIntBuffers[count];
+    for (var i = 0; i < count; i += 3) {
+      view[i] = HEAP32[SAFE_HEAP_INDEX(HEAP32, (((value) + (4 * i)) >>> 2) >>> 0, "loading")];
+      view[i + 1] = HEAP32[SAFE_HEAP_INDEX(HEAP32, (((value) + (4 * i + 4)) >>> 2) >>> 0, "loading")];
+      view[i + 2] = HEAP32[SAFE_HEAP_INDEX(HEAP32, (((value) + (4 * i + 8)) >>> 2) >>> 0, "loading")];
+    }
+  } else {
+    var view = HEAP32.subarray((((value) >>> 2)) >>> 0, ((value + count * 12) >>> 2) >>> 0);
+  }
+  GLctx.uniform3iv(webglGetUniformLocation(location), view);
+}
 
 var _emscripten_glUniform3ui = (location, v0, v1, v2) => {
   GL.validateGLObjectID(GLctx.currentProgram.uniformLocsById, location, "glUniform3ui", "location");
   GLctx.uniform3ui(webglGetUniformLocation(location), v0, v1, v2);
 };
 
-var _emscripten_glUniform3uiv = (location, count, value) => {
+function _emscripten_glUniform3uiv(location, count, value) {
+  value >>>= 0;
   GL.validateGLObjectID(GLctx.currentProgram.uniformLocsById, location, "glUniform3uiv", "location");
   assert((value & 3) == 0, "pointer passed to glUniform3uiv must be 4-byte aligned");
-  count && GLctx.uniform3uiv(webglGetUniformLocation(location), HEAPU32, ((value) >> 2), count * 3);
-};
+  count && GLctx.uniform3uiv(webglGetUniformLocation(location), HEAPU32, ((value) >>> 2), count * 3);
+}
 
 var _emscripten_glUniform4f = (location, v0, v1, v2, v3) => {
   GL.validateGLObjectID(GLctx.currentProgram.uniformLocsById, location, "glUniform4f", "location");
   GLctx.uniform4f(webglGetUniformLocation(location), v0, v1, v2, v3);
 };
 
-var _emscripten_glUniform4fv = (location, count, value) => {
+function _emscripten_glUniform4fv(location, count, value) {
+  value >>>= 0;
   GL.validateGLObjectID(GLctx.currentProgram.uniformLocsById, location, "glUniform4fv", "location");
   assert((value & 3) == 0, "pointer passed to glUniform4fv must be 4-byte aligned");
-  assert(GL.currentContext.version >= 2);
-  count && GLctx.uniform4fv(webglGetUniformLocation(location), HEAPF32, ((value) >> 2), count * 4);
-};
+  if (count <= 72) {
+    // avoid allocation when uploading few enough uniforms
+    var view = miniTempWebGLFloatBuffers[4 * count];
+    // hoist the heap out of the loop for size and for pthreads+growth.
+    var heap = HEAPF32;
+    value = ((value) >>> 2);
+    count *= 4;
+    for (var i = 0; i < count; i += 4) {
+      var dst = value + i;
+      view[i] = heap[dst >>> 0];
+      view[i + 1] = heap[dst + 1 >>> 0];
+      view[i + 2] = heap[dst + 2 >>> 0];
+      view[i + 3] = heap[dst + 3 >>> 0];
+    }
+  } else {
+    var view = HEAPF32.subarray((((value) >>> 2)) >>> 0, ((value + count * 16) >>> 2) >>> 0);
+  }
+  GLctx.uniform4fv(webglGetUniformLocation(location), view);
+}
 
 var _emscripten_glUniform4i = (location, v0, v1, v2, v3) => {
   GL.validateGLObjectID(GLctx.currentProgram.uniformLocsById, location, "glUniform4i", "location");
   GLctx.uniform4i(webglGetUniformLocation(location), v0, v1, v2, v3);
 };
 
-var _emscripten_glUniform4iv = (location, count, value) => {
+function _emscripten_glUniform4iv(location, count, value) {
+  value >>>= 0;
   GL.validateGLObjectID(GLctx.currentProgram.uniformLocsById, location, "glUniform4iv", "location");
   assert((value & 3) == 0, "pointer passed to glUniform4iv must be 4-byte aligned");
-  assert(GL.currentContext.version >= 2);
-  count && GLctx.uniform4iv(webglGetUniformLocation(location), HEAP32, ((value) >> 2), count * 4);
-};
+  if (count <= 72) {
+    // avoid allocation when uploading few enough uniforms
+    count *= 4;
+    var view = miniTempWebGLIntBuffers[count];
+    for (var i = 0; i < count; i += 4) {
+      view[i] = HEAP32[SAFE_HEAP_INDEX(HEAP32, (((value) + (4 * i)) >>> 2) >>> 0, "loading")];
+      view[i + 1] = HEAP32[SAFE_HEAP_INDEX(HEAP32, (((value) + (4 * i + 4)) >>> 2) >>> 0, "loading")];
+      view[i + 2] = HEAP32[SAFE_HEAP_INDEX(HEAP32, (((value) + (4 * i + 8)) >>> 2) >>> 0, "loading")];
+      view[i + 3] = HEAP32[SAFE_HEAP_INDEX(HEAP32, (((value) + (4 * i + 12)) >>> 2) >>> 0, "loading")];
+    }
+  } else {
+    var view = HEAP32.subarray((((value) >>> 2)) >>> 0, ((value + count * 16) >>> 2) >>> 0);
+  }
+  GLctx.uniform4iv(webglGetUniformLocation(location), view);
+}
 
 var _emscripten_glUniform4ui = (location, v0, v1, v2, v3) => {
   GL.validateGLObjectID(GLctx.currentProgram.uniformLocsById, location, "glUniform4ui", "location");
   GLctx.uniform4ui(webglGetUniformLocation(location), v0, v1, v2, v3);
 };
 
-var _emscripten_glUniform4uiv = (location, count, value) => {
+function _emscripten_glUniform4uiv(location, count, value) {
+  value >>>= 0;
   GL.validateGLObjectID(GLctx.currentProgram.uniformLocsById, location, "glUniform4uiv", "location");
   assert((value & 3) == 0, "pointer passed to glUniform4uiv must be 4-byte aligned");
-  count && GLctx.uniform4uiv(webglGetUniformLocation(location), HEAPU32, ((value) >> 2), count * 4);
-};
+  count && GLctx.uniform4uiv(webglGetUniformLocation(location), HEAPU32, ((value) >>> 2), count * 4);
+}
 
 var _emscripten_glUniformBlockBinding = (program, uniformBlockIndex, uniformBlockBinding) => {
   GL.validateGLObjectID(GL.programs, program, "glUniformBlockBinding", "program");
@@ -9312,62 +9727,128 @@ var _emscripten_glUniformBlockBinding = (program, uniformBlockIndex, uniformBloc
   GLctx.uniformBlockBinding(program, uniformBlockIndex, uniformBlockBinding);
 };
 
-var _emscripten_glUniformMatrix2fv = (location, count, transpose, value) => {
+function _emscripten_glUniformMatrix2fv(location, count, transpose, value) {
+  value >>>= 0;
   GL.validateGLObjectID(GLctx.currentProgram.uniformLocsById, location, "glUniformMatrix2fv", "location");
   assert((value & 3) == 0, "pointer passed to glUniformMatrix2fv must be 4-byte aligned");
-  assert(GL.currentContext.version >= 2);
-  count && GLctx.uniformMatrix2fv(webglGetUniformLocation(location), !!transpose, HEAPF32, ((value) >> 2), count * 4);
-};
+  if (count <= 72) {
+    // avoid allocation when uploading few enough uniforms
+    count *= 4;
+    var view = miniTempWebGLFloatBuffers[count];
+    for (var i = 0; i < count; i += 4) {
+      view[i] = HEAPF32[SAFE_HEAP_INDEX(HEAPF32, (((value) + (4 * i)) >>> 2) >>> 0, "loading")];
+      view[i + 1] = HEAPF32[SAFE_HEAP_INDEX(HEAPF32, (((value) + (4 * i + 4)) >>> 2) >>> 0, "loading")];
+      view[i + 2] = HEAPF32[SAFE_HEAP_INDEX(HEAPF32, (((value) + (4 * i + 8)) >>> 2) >>> 0, "loading")];
+      view[i + 3] = HEAPF32[SAFE_HEAP_INDEX(HEAPF32, (((value) + (4 * i + 12)) >>> 2) >>> 0, "loading")];
+    }
+  } else {
+    var view = HEAPF32.subarray((((value) >>> 2)) >>> 0, ((value + count * 16) >>> 2) >>> 0);
+  }
+  GLctx.uniformMatrix2fv(webglGetUniformLocation(location), !!transpose, view);
+}
 
-var _emscripten_glUniformMatrix2x3fv = (location, count, transpose, value) => {
+function _emscripten_glUniformMatrix2x3fv(location, count, transpose, value) {
+  value >>>= 0;
   GL.validateGLObjectID(GLctx.currentProgram.uniformLocsById, location, "glUniformMatrix2x3fv", "location");
   assert((value & 3) == 0, "pointer passed to glUniformMatrix2x3fv must be 4-byte aligned");
-  count && GLctx.uniformMatrix2x3fv(webglGetUniformLocation(location), !!transpose, HEAPF32, ((value) >> 2), count * 6);
-};
+  count && GLctx.uniformMatrix2x3fv(webglGetUniformLocation(location), !!transpose, HEAPF32, ((value) >>> 2), count * 6);
+}
 
-var _emscripten_glUniformMatrix2x4fv = (location, count, transpose, value) => {
+function _emscripten_glUniformMatrix2x4fv(location, count, transpose, value) {
+  value >>>= 0;
   GL.validateGLObjectID(GLctx.currentProgram.uniformLocsById, location, "glUniformMatrix2x4fv", "location");
   assert((value & 3) == 0, "pointer passed to glUniformMatrix2x4fv must be 4-byte aligned");
-  count && GLctx.uniformMatrix2x4fv(webglGetUniformLocation(location), !!transpose, HEAPF32, ((value) >> 2), count * 8);
-};
+  count && GLctx.uniformMatrix2x4fv(webglGetUniformLocation(location), !!transpose, HEAPF32, ((value) >>> 2), count * 8);
+}
 
-var _emscripten_glUniformMatrix3fv = (location, count, transpose, value) => {
+function _emscripten_glUniformMatrix3fv(location, count, transpose, value) {
+  value >>>= 0;
   GL.validateGLObjectID(GLctx.currentProgram.uniformLocsById, location, "glUniformMatrix3fv", "location");
   assert((value & 3) == 0, "pointer passed to glUniformMatrix3fv must be 4-byte aligned");
-  assert(GL.currentContext.version >= 2);
-  count && GLctx.uniformMatrix3fv(webglGetUniformLocation(location), !!transpose, HEAPF32, ((value) >> 2), count * 9);
-};
+  if (count <= 32) {
+    // avoid allocation when uploading few enough uniforms
+    count *= 9;
+    var view = miniTempWebGLFloatBuffers[count];
+    for (var i = 0; i < count; i += 9) {
+      view[i] = HEAPF32[SAFE_HEAP_INDEX(HEAPF32, (((value) + (4 * i)) >>> 2) >>> 0, "loading")];
+      view[i + 1] = HEAPF32[SAFE_HEAP_INDEX(HEAPF32, (((value) + (4 * i + 4)) >>> 2) >>> 0, "loading")];
+      view[i + 2] = HEAPF32[SAFE_HEAP_INDEX(HEAPF32, (((value) + (4 * i + 8)) >>> 2) >>> 0, "loading")];
+      view[i + 3] = HEAPF32[SAFE_HEAP_INDEX(HEAPF32, (((value) + (4 * i + 12)) >>> 2) >>> 0, "loading")];
+      view[i + 4] = HEAPF32[SAFE_HEAP_INDEX(HEAPF32, (((value) + (4 * i + 16)) >>> 2) >>> 0, "loading")];
+      view[i + 5] = HEAPF32[SAFE_HEAP_INDEX(HEAPF32, (((value) + (4 * i + 20)) >>> 2) >>> 0, "loading")];
+      view[i + 6] = HEAPF32[SAFE_HEAP_INDEX(HEAPF32, (((value) + (4 * i + 24)) >>> 2) >>> 0, "loading")];
+      view[i + 7] = HEAPF32[SAFE_HEAP_INDEX(HEAPF32, (((value) + (4 * i + 28)) >>> 2) >>> 0, "loading")];
+      view[i + 8] = HEAPF32[SAFE_HEAP_INDEX(HEAPF32, (((value) + (4 * i + 32)) >>> 2) >>> 0, "loading")];
+    }
+  } else {
+    var view = HEAPF32.subarray((((value) >>> 2)) >>> 0, ((value + count * 36) >>> 2) >>> 0);
+  }
+  GLctx.uniformMatrix3fv(webglGetUniformLocation(location), !!transpose, view);
+}
 
-var _emscripten_glUniformMatrix3x2fv = (location, count, transpose, value) => {
+function _emscripten_glUniformMatrix3x2fv(location, count, transpose, value) {
+  value >>>= 0;
   GL.validateGLObjectID(GLctx.currentProgram.uniformLocsById, location, "glUniformMatrix3x2fv", "location");
   assert((value & 3) == 0, "pointer passed to glUniformMatrix3x2fv must be 4-byte aligned");
-  count && GLctx.uniformMatrix3x2fv(webglGetUniformLocation(location), !!transpose, HEAPF32, ((value) >> 2), count * 6);
-};
+  count && GLctx.uniformMatrix3x2fv(webglGetUniformLocation(location), !!transpose, HEAPF32, ((value) >>> 2), count * 6);
+}
 
-var _emscripten_glUniformMatrix3x4fv = (location, count, transpose, value) => {
+function _emscripten_glUniformMatrix3x4fv(location, count, transpose, value) {
+  value >>>= 0;
   GL.validateGLObjectID(GLctx.currentProgram.uniformLocsById, location, "glUniformMatrix3x4fv", "location");
   assert((value & 3) == 0, "pointer passed to glUniformMatrix3x4fv must be 4-byte aligned");
-  count && GLctx.uniformMatrix3x4fv(webglGetUniformLocation(location), !!transpose, HEAPF32, ((value) >> 2), count * 12);
-};
+  count && GLctx.uniformMatrix3x4fv(webglGetUniformLocation(location), !!transpose, HEAPF32, ((value) >>> 2), count * 12);
+}
 
-var _emscripten_glUniformMatrix4fv = (location, count, transpose, value) => {
+function _emscripten_glUniformMatrix4fv(location, count, transpose, value) {
+  value >>>= 0;
   GL.validateGLObjectID(GLctx.currentProgram.uniformLocsById, location, "glUniformMatrix4fv", "location");
   assert((value & 3) == 0, "pointer passed to glUniformMatrix4fv must be 4-byte aligned");
-  assert(GL.currentContext.version >= 2);
-  count && GLctx.uniformMatrix4fv(webglGetUniformLocation(location), !!transpose, HEAPF32, ((value) >> 2), count * 16);
-};
+  if (count <= 18) {
+    // avoid allocation when uploading few enough uniforms
+    var view = miniTempWebGLFloatBuffers[16 * count];
+    // hoist the heap out of the loop for size and for pthreads+growth.
+    var heap = HEAPF32;
+    value = ((value) >>> 2);
+    count *= 16;
+    for (var i = 0; i < count; i += 16) {
+      var dst = value + i;
+      view[i] = heap[dst >>> 0];
+      view[i + 1] = heap[dst + 1 >>> 0];
+      view[i + 2] = heap[dst + 2 >>> 0];
+      view[i + 3] = heap[dst + 3 >>> 0];
+      view[i + 4] = heap[dst + 4 >>> 0];
+      view[i + 5] = heap[dst + 5 >>> 0];
+      view[i + 6] = heap[dst + 6 >>> 0];
+      view[i + 7] = heap[dst + 7 >>> 0];
+      view[i + 8] = heap[dst + 8 >>> 0];
+      view[i + 9] = heap[dst + 9 >>> 0];
+      view[i + 10] = heap[dst + 10 >>> 0];
+      view[i + 11] = heap[dst + 11 >>> 0];
+      view[i + 12] = heap[dst + 12 >>> 0];
+      view[i + 13] = heap[dst + 13 >>> 0];
+      view[i + 14] = heap[dst + 14 >>> 0];
+      view[i + 15] = heap[dst + 15 >>> 0];
+    }
+  } else {
+    var view = HEAPF32.subarray((((value) >>> 2)) >>> 0, ((value + count * 64) >>> 2) >>> 0);
+  }
+  GLctx.uniformMatrix4fv(webglGetUniformLocation(location), !!transpose, view);
+}
 
-var _emscripten_glUniformMatrix4x2fv = (location, count, transpose, value) => {
+function _emscripten_glUniformMatrix4x2fv(location, count, transpose, value) {
+  value >>>= 0;
   GL.validateGLObjectID(GLctx.currentProgram.uniformLocsById, location, "glUniformMatrix4x2fv", "location");
   assert((value & 3) == 0, "pointer passed to glUniformMatrix4x2fv must be 4-byte aligned");
-  count && GLctx.uniformMatrix4x2fv(webglGetUniformLocation(location), !!transpose, HEAPF32, ((value) >> 2), count * 8);
-};
+  count && GLctx.uniformMatrix4x2fv(webglGetUniformLocation(location), !!transpose, HEAPF32, ((value) >>> 2), count * 8);
+}
 
-var _emscripten_glUniformMatrix4x3fv = (location, count, transpose, value) => {
+function _emscripten_glUniformMatrix4x3fv(location, count, transpose, value) {
+  value >>>= 0;
   GL.validateGLObjectID(GLctx.currentProgram.uniformLocsById, location, "glUniformMatrix4x3fv", "location");
   assert((value & 3) == 0, "pointer passed to glUniformMatrix4x3fv must be 4-byte aligned");
-  count && GLctx.uniformMatrix4x3fv(webglGetUniformLocation(location), !!transpose, HEAPF32, ((value) >> 2), count * 12);
-};
+  count && GLctx.uniformMatrix4x3fv(webglGetUniformLocation(location), !!transpose, HEAPF32, ((value) >>> 2), count * 12);
+}
 
 var _emscripten_glUnmapBuffer = target => {
   if (!emscriptenWebGLValidateMapBufferTarget(target)) {
@@ -9406,35 +9887,39 @@ var _emscripten_glValidateProgram = program => {
 
 var _emscripten_glVertexAttrib1f = (x0, x1) => GLctx.vertexAttrib1f(x0, x1);
 
-var _emscripten_glVertexAttrib1fv = (index, v) => {
+function _emscripten_glVertexAttrib1fv(index, v) {
+  v >>>= 0;
   assert((v & 3) == 0, "pointer passed to glVertexAttrib1fv must be 4-byte aligned");
   assert(v != 0, "null pointer passed to glVertexAttrib1fv");
-  GLctx.vertexAttrib1f(index, HEAPF32[SAFE_HEAP_INDEX(HEAPF32, v >> 2, "loading")]);
-};
+  GLctx.vertexAttrib1f(index, HEAPF32[SAFE_HEAP_INDEX(HEAPF32, v >>> 2, "loading")]);
+}
 
 var _emscripten_glVertexAttrib2f = (x0, x1, x2) => GLctx.vertexAttrib2f(x0, x1, x2);
 
-var _emscripten_glVertexAttrib2fv = (index, v) => {
+function _emscripten_glVertexAttrib2fv(index, v) {
+  v >>>= 0;
   assert((v & 3) == 0, "pointer passed to glVertexAttrib2fv must be 4-byte aligned");
   assert(v != 0, "null pointer passed to glVertexAttrib2fv");
-  GLctx.vertexAttrib2f(index, HEAPF32[SAFE_HEAP_INDEX(HEAPF32, v >> 2, "loading")], HEAPF32[SAFE_HEAP_INDEX(HEAPF32, v + 4 >> 2, "loading")]);
-};
+  GLctx.vertexAttrib2f(index, HEAPF32[SAFE_HEAP_INDEX(HEAPF32, v >>> 2, "loading")], HEAPF32[SAFE_HEAP_INDEX(HEAPF32, v + 4 >>> 2, "loading")]);
+}
 
 var _emscripten_glVertexAttrib3f = (x0, x1, x2, x3) => GLctx.vertexAttrib3f(x0, x1, x2, x3);
 
-var _emscripten_glVertexAttrib3fv = (index, v) => {
+function _emscripten_glVertexAttrib3fv(index, v) {
+  v >>>= 0;
   assert((v & 3) == 0, "pointer passed to glVertexAttrib3fv must be 4-byte aligned");
   assert(v != 0, "null pointer passed to glVertexAttrib3fv");
-  GLctx.vertexAttrib3f(index, HEAPF32[SAFE_HEAP_INDEX(HEAPF32, v >> 2, "loading")], HEAPF32[SAFE_HEAP_INDEX(HEAPF32, v + 4 >> 2, "loading")], HEAPF32[SAFE_HEAP_INDEX(HEAPF32, v + 8 >> 2, "loading")]);
-};
+  GLctx.vertexAttrib3f(index, HEAPF32[SAFE_HEAP_INDEX(HEAPF32, v >>> 2, "loading")], HEAPF32[SAFE_HEAP_INDEX(HEAPF32, v + 4 >>> 2, "loading")], HEAPF32[SAFE_HEAP_INDEX(HEAPF32, v + 8 >>> 2, "loading")]);
+}
 
 var _emscripten_glVertexAttrib4f = (x0, x1, x2, x3, x4) => GLctx.vertexAttrib4f(x0, x1, x2, x3, x4);
 
-var _emscripten_glVertexAttrib4fv = (index, v) => {
+function _emscripten_glVertexAttrib4fv(index, v) {
+  v >>>= 0;
   assert((v & 3) == 0, "pointer passed to glVertexAttrib4fv must be 4-byte aligned");
   assert(v != 0, "null pointer passed to glVertexAttrib4fv");
-  GLctx.vertexAttrib4f(index, HEAPF32[SAFE_HEAP_INDEX(HEAPF32, v >> 2, "loading")], HEAPF32[SAFE_HEAP_INDEX(HEAPF32, v + 4 >> 2, "loading")], HEAPF32[SAFE_HEAP_INDEX(HEAPF32, v + 8 >> 2, "loading")], HEAPF32[SAFE_HEAP_INDEX(HEAPF32, v + 12 >> 2, "loading")]);
-};
+  GLctx.vertexAttrib4f(index, HEAPF32[SAFE_HEAP_INDEX(HEAPF32, v >>> 2, "loading")], HEAPF32[SAFE_HEAP_INDEX(HEAPF32, v + 4 >>> 2, "loading")], HEAPF32[SAFE_HEAP_INDEX(HEAPF32, v + 8 >>> 2, "loading")], HEAPF32[SAFE_HEAP_INDEX(HEAPF32, v + 12 >>> 2, "loading")]);
+}
 
 var _emscripten_glVertexAttribDivisor = (index, divisor) => {
   assert(GLctx.vertexAttribDivisor, "Must have ANGLE_instanced_arrays extension or WebGL 2 to use WebGL instancing");
@@ -9453,21 +9938,24 @@ var _emscripten_glVertexAttribDivisorNV = _glVertexAttribDivisor;
 
 var _emscripten_glVertexAttribI4i = (x0, x1, x2, x3, x4) => GLctx.vertexAttribI4i(x0, x1, x2, x3, x4);
 
-var _emscripten_glVertexAttribI4iv = (index, v) => {
+function _emscripten_glVertexAttribI4iv(index, v) {
+  v >>>= 0;
   assert((v & 3) == 0, "pointer passed to glVertexAttribI4iv must be 4-byte aligned");
   assert(v != 0, "null pointer passed to glVertexAttribI4iv");
-  GLctx.vertexAttribI4i(index, HEAP32[SAFE_HEAP_INDEX(HEAP32, v >> 2, "loading")], HEAP32[SAFE_HEAP_INDEX(HEAP32, v + 4 >> 2, "loading")], HEAP32[SAFE_HEAP_INDEX(HEAP32, v + 8 >> 2, "loading")], HEAP32[SAFE_HEAP_INDEX(HEAP32, v + 12 >> 2, "loading")]);
-};
+  GLctx.vertexAttribI4i(index, HEAP32[SAFE_HEAP_INDEX(HEAP32, v >>> 2, "loading")], HEAP32[SAFE_HEAP_INDEX(HEAP32, v + 4 >>> 2, "loading")], HEAP32[SAFE_HEAP_INDEX(HEAP32, v + 8 >>> 2, "loading")], HEAP32[SAFE_HEAP_INDEX(HEAP32, v + 12 >>> 2, "loading")]);
+}
 
 var _emscripten_glVertexAttribI4ui = (x0, x1, x2, x3, x4) => GLctx.vertexAttribI4ui(x0, x1, x2, x3, x4);
 
-var _emscripten_glVertexAttribI4uiv = (index, v) => {
+function _emscripten_glVertexAttribI4uiv(index, v) {
+  v >>>= 0;
   assert((v & 3) == 0, "pointer passed to glVertexAttribI4uiv must be 4-byte aligned");
   assert(v != 0, "null pointer passed to glVertexAttribI4uiv");
-  GLctx.vertexAttribI4ui(index, HEAPU32[SAFE_HEAP_INDEX(HEAPU32, v >> 2, "loading")], HEAPU32[SAFE_HEAP_INDEX(HEAPU32, v + 4 >> 2, "loading")], HEAPU32[SAFE_HEAP_INDEX(HEAPU32, v + 8 >> 2, "loading")], HEAPU32[SAFE_HEAP_INDEX(HEAPU32, v + 12 >> 2, "loading")]);
-};
+  GLctx.vertexAttribI4ui(index, HEAPU32[SAFE_HEAP_INDEX(HEAPU32, v >>> 2, "loading")], HEAPU32[SAFE_HEAP_INDEX(HEAPU32, v + 4 >>> 2, "loading")], HEAPU32[SAFE_HEAP_INDEX(HEAPU32, v + 8 >>> 2, "loading")], HEAPU32[SAFE_HEAP_INDEX(HEAPU32, v + 12 >>> 2, "loading")]);
+}
 
-var _emscripten_glVertexAttribIPointer = (index, size, type, stride, ptr) => {
+function _emscripten_glVertexAttribIPointer(index, size, type, stride, ptr) {
+  ptr >>>= 0;
   var cb = GL.currentContext.clientBuffers[index];
   assert(cb, index);
   if (!GLctx.currentArrayBufferBinding) {
@@ -9485,9 +9973,10 @@ var _emscripten_glVertexAttribIPointer = (index, size, type, stride, ptr) => {
   cb.clientside = false;
   GL.validateVertexAttribPointer(size, type, stride, ptr);
   GLctx.vertexAttribIPointer(index, size, type, stride, ptr);
-};
+}
 
-var _emscripten_glVertexAttribPointer = (index, size, type, normalized, stride, ptr) => {
+function _emscripten_glVertexAttribPointer(index, size, type, normalized, stride, ptr) {
+  ptr >>>= 0;
   var cb = GL.currentContext.clientBuffers[index];
   assert(cb, index);
   if (!GLctx.currentArrayBufferBinding) {
@@ -9505,15 +9994,16 @@ var _emscripten_glVertexAttribPointer = (index, size, type, normalized, stride, 
   cb.clientside = false;
   GL.validateVertexAttribPointer(size, type, stride, ptr);
   GLctx.vertexAttribPointer(index, size, type, !!normalized, stride, ptr);
-};
+}
 
 var _emscripten_glViewport = (x0, x1, x2, x3) => GLctx.viewport(x0, x1, x2, x3);
 
-var _emscripten_glWaitSync = (sync, flags, timeout) => {
+function _emscripten_glWaitSync(sync, flags, timeout) {
+  sync >>>= 0;
   // See WebGL2 vs GLES3 difference on GL_TIMEOUT_IGNORED above (https://www.khronos.org/registry/webgl/specs/latest/2.0/#5.15)
   timeout = Number(timeout);
   GLctx.waitSync(GL.syncs[sync], flags, timeout);
-};
+}
 
 var _emscripten_has_asyncify = () => 1;
 
@@ -9538,19 +10028,22 @@ var doRequestFullscreen = (target, strategy) => {
   return JSEvents_requestFullscreen(target, strategy);
 };
 
-var _emscripten_request_fullscreen_strategy = (target, deferUntilInEventHandler, fullscreenStrategy) => {
+function _emscripten_request_fullscreen_strategy(target, deferUntilInEventHandler, fullscreenStrategy) {
+  target >>>= 0;
+  fullscreenStrategy >>>= 0;
   var strategy = {
-    scaleMode: HEAP32[SAFE_HEAP_INDEX(HEAP32, ((fullscreenStrategy) >> 2), "loading")],
-    canvasResolutionScaleMode: HEAP32[SAFE_HEAP_INDEX(HEAP32, (((fullscreenStrategy) + (4)) >> 2), "loading")],
-    filteringMode: HEAP32[SAFE_HEAP_INDEX(HEAP32, (((fullscreenStrategy) + (8)) >> 2), "loading")],
+    scaleMode: HEAP32[SAFE_HEAP_INDEX(HEAP32, ((fullscreenStrategy) >>> 2) >>> 0, "loading")],
+    canvasResolutionScaleMode: HEAP32[SAFE_HEAP_INDEX(HEAP32, (((fullscreenStrategy) + (4)) >>> 2) >>> 0, "loading")],
+    filteringMode: HEAP32[SAFE_HEAP_INDEX(HEAP32, (((fullscreenStrategy) + (8)) >>> 2) >>> 0, "loading")],
     deferUntilInEventHandler,
-    canvasResizedCallback: HEAP32[SAFE_HEAP_INDEX(HEAP32, (((fullscreenStrategy) + (12)) >> 2), "loading")],
-    canvasResizedCallbackUserData: HEAP32[SAFE_HEAP_INDEX(HEAP32, (((fullscreenStrategy) + (16)) >> 2), "loading")]
+    canvasResizedCallback: HEAP32[SAFE_HEAP_INDEX(HEAP32, (((fullscreenStrategy) + (12)) >>> 2) >>> 0, "loading")],
+    canvasResizedCallbackUserData: HEAP32[SAFE_HEAP_INDEX(HEAP32, (((fullscreenStrategy) + (16)) >>> 2) >>> 0, "loading")]
   };
   return doRequestFullscreen(target, strategy);
-};
+}
 
-var _emscripten_request_pointerlock = (target, deferUntilInEventHandler) => {
+function _emscripten_request_pointerlock(target, deferUntilInEventHandler) {
+  target >>>= 0;
   target = findEventTarget(target);
   if (!target) return -4;
   if (!target.requestPointerLock) {
@@ -9566,13 +10059,13 @@ var _emscripten_request_pointerlock = (target, deferUntilInEventHandler) => {
     return -2;
   }
   return requestPointerLock(target);
-};
+}
 
 var getHeapMax = () => // Stay one Wasm page short of 4GB: while e.g. Chrome is able to allocate
 // full 4GB Wasm memories, the size will wrap back to 0 bytes in Wasm side
 // for any code that deals with heap sizes, which would require special
 // casing all heap size related code to treat 0 specially.
-2147483648;
+4294901760;
 
 var growMemory = size => {
   var oldHeapSize = wasmMemory.buffer.byteLength;
@@ -9588,10 +10081,9 @@ var growMemory = size => {
   }
 };
 
-var _emscripten_resize_heap = requestedSize => {
-  var oldSize = HEAPU8.length;
-  // With CAN_ADDRESS_2GB or MEMORY64, pointers are already unsigned.
+function _emscripten_resize_heap(requestedSize) {
   requestedSize >>>= 0;
+  var oldSize = HEAPU8.length;
   // With multithreaded builds, races can happen (another thread might increase the size
   // in between), so return a failure, and let the caller retry.
   assert(requestedSize > oldSize);
@@ -9637,7 +10129,7 @@ var _emscripten_resize_heap = requestedSize => {
   }
   err(`Failed to grow the heap from ${oldSize} bytes to ${newSize} bytes, not enough memory!`);
   return false;
-};
+}
 
 /** @suppress {checkTypes} */ var _emscripten_sample_gamepad_data = () => {
   try {
@@ -9674,13 +10166,16 @@ var registerBeforeUnloadEventCallback = (target, userData, useCapture, callbackf
   return JSEvents.registerOrRemoveHandler(eventHandler);
 };
 
-var _emscripten_set_beforeunload_callback_on_thread = (userData, callbackfunc, targetThread) => {
+function _emscripten_set_beforeunload_callback_on_thread(userData, callbackfunc, targetThread) {
+  userData >>>= 0;
+  callbackfunc >>>= 0;
+  targetThread >>>= 0;
   if (typeof onbeforeunload == "undefined") return -1;
   // beforeunload callback can only be registered on the main browser thread, because the page will go away immediately after returning from the handler,
   // and there is no time to start proxying it anywhere.
   if (targetThread !== 1) return -5;
   return registerBeforeUnloadEventCallback(2, userData, true, callbackfunc, 28, "beforeunload");
-};
+}
 
 var registerFocusEventCallback = (target, userData, useCapture, callbackfunc, eventTypeId, eventTypeString, targetThread) => {
   var eventSize = 256;
@@ -9705,25 +10200,38 @@ var registerFocusEventCallback = (target, userData, useCapture, callbackfunc, ev
   return JSEvents.registerOrRemoveHandler(eventHandler);
 };
 
-var _emscripten_set_blur_callback_on_thread = (target, userData, useCapture, callbackfunc, targetThread) => registerFocusEventCallback(target, userData, useCapture, callbackfunc, 12, "blur", targetThread);
+function _emscripten_set_blur_callback_on_thread(target, userData, useCapture, callbackfunc, targetThread) {
+  target >>>= 0;
+  userData >>>= 0;
+  callbackfunc >>>= 0;
+  targetThread >>>= 0;
+  return registerFocusEventCallback(target, userData, useCapture, callbackfunc, 12, "blur", targetThread);
+}
 
-var _emscripten_set_element_css_size = (target, width, height) => {
+function _emscripten_set_element_css_size(target, width, height) {
+  target >>>= 0;
   target = findEventTarget(target);
   if (!target) return -4;
   target.style.width = width + "px";
   target.style.height = height + "px";
   return 0;
-};
+}
 
-var _emscripten_set_focus_callback_on_thread = (target, userData, useCapture, callbackfunc, targetThread) => registerFocusEventCallback(target, userData, useCapture, callbackfunc, 13, "focus", targetThread);
+function _emscripten_set_focus_callback_on_thread(target, userData, useCapture, callbackfunc, targetThread) {
+  target >>>= 0;
+  userData >>>= 0;
+  callbackfunc >>>= 0;
+  targetThread >>>= 0;
+  return registerFocusEventCallback(target, userData, useCapture, callbackfunc, 13, "focus", targetThread);
+}
 
 var fillFullscreenChangeEventData = eventStruct => {
   var fullscreenElement = getFullscreenElement();
   var isFullscreen = !!fullscreenElement;
   // Assigning a boolean to HEAP32 with expected type coercion.
-  /** @suppress{checkTypes} */ HEAP8[SAFE_HEAP_INDEX(HEAP8, eventStruct, "storing")] = isFullscreen;
+  /** @suppress{checkTypes} */ HEAP8[SAFE_HEAP_INDEX(HEAP8, eventStruct >>> 0, "storing")] = isFullscreen;
   checkInt8(isFullscreen);
-  HEAP8[SAFE_HEAP_INDEX(HEAP8, (eventStruct) + (1), "storing")] = JSEvents.fullscreenEnabled();
+  HEAP8[SAFE_HEAP_INDEX(HEAP8, (eventStruct) + (1) >>> 0, "storing")] = JSEvents.fullscreenEnabled();
   checkInt8(JSEvents.fullscreenEnabled());
   // If transitioning to fullscreen, report info about the element that is now fullscreen.
   // If transitioning to windowed mode, report info about the element that just was fullscreen.
@@ -9732,13 +10240,13 @@ var fillFullscreenChangeEventData = eventStruct => {
   var id = reportedElement?.id ?? "";
   stringToUTF8(nodeName, eventStruct + 2, 128);
   stringToUTF8(id, eventStruct + 130, 128);
-  HEAP32[SAFE_HEAP_INDEX(HEAP32, (((eventStruct) + (260)) >> 2), "storing")] = reportedElement?.clientWidth ?? 0;
+  HEAP32[SAFE_HEAP_INDEX(HEAP32, (((eventStruct) + (260)) >>> 2) >>> 0, "storing")] = reportedElement?.clientWidth ?? 0;
   checkInt32(reportedElement?.clientWidth ?? 0);
-  HEAP32[SAFE_HEAP_INDEX(HEAP32, (((eventStruct) + (264)) >> 2), "storing")] = reportedElement?.clientHeight ?? 0;
+  HEAP32[SAFE_HEAP_INDEX(HEAP32, (((eventStruct) + (264)) >>> 2) >>> 0, "storing")] = reportedElement?.clientHeight ?? 0;
   checkInt32(reportedElement?.clientHeight ?? 0);
-  HEAP32[SAFE_HEAP_INDEX(HEAP32, (((eventStruct) + (268)) >> 2), "storing")] = screen.width;
+  HEAP32[SAFE_HEAP_INDEX(HEAP32, (((eventStruct) + (268)) >>> 2) >>> 0, "storing")] = screen.width;
   checkInt32(screen.width);
-  HEAP32[SAFE_HEAP_INDEX(HEAP32, (((eventStruct) + (272)) >> 2), "storing")] = screen.height;
+  HEAP32[SAFE_HEAP_INDEX(HEAP32, (((eventStruct) + (272)) >>> 2) >>> 0, "storing")] = screen.height;
   checkInt32(screen.height);
   if (isFullscreen) {
     JSEvents.previousFullscreenElement = fullscreenElement;
@@ -9765,14 +10273,18 @@ var registerFullscreenChangeEventCallback = (target, userData, useCapture, callb
   return JSEvents.registerOrRemoveHandler(eventHandler);
 };
 
-var _emscripten_set_fullscreenchange_callback_on_thread = (target, userData, useCapture, callbackfunc, targetThread) => {
+function _emscripten_set_fullscreenchange_callback_on_thread(target, userData, useCapture, callbackfunc, targetThread) {
+  target >>>= 0;
+  userData >>>= 0;
+  callbackfunc >>>= 0;
+  targetThread >>>= 0;
   if (!JSEvents.fullscreenEnabled()) return -1;
   target = findEventTarget(target);
   if (!target) return -4;
   // TODO: When this block is removed, also change test/test_html5_remove_event_listener.c test expectation on emscripten_set_fullscreenchange_callback().
   registerFullscreenChangeEventCallback(target, userData, useCapture, callbackfunc, 19, "webkitfullscreenchange", targetThread);
   return registerFullscreenChangeEventCallback(target, userData, useCapture, callbackfunc, 19, "fullscreenchange", targetThread);
-};
+}
 
 var registerGamepadEventCallback = (target, userData, useCapture, callbackfunc, eventTypeId, eventTypeString, targetThread) => {
   var eventSize = 1240;
@@ -9795,15 +10307,21 @@ var registerGamepadEventCallback = (target, userData, useCapture, callbackfunc, 
   return JSEvents.registerOrRemoveHandler(eventHandler);
 };
 
-var _emscripten_set_gamepadconnected_callback_on_thread = (userData, useCapture, callbackfunc, targetThread) => {
+function _emscripten_set_gamepadconnected_callback_on_thread(userData, useCapture, callbackfunc, targetThread) {
+  userData >>>= 0;
+  callbackfunc >>>= 0;
+  targetThread >>>= 0;
   if (_emscripten_sample_gamepad_data()) return -1;
   return registerGamepadEventCallback(2, userData, useCapture, callbackfunc, 26, "gamepadconnected", targetThread);
-};
+}
 
-var _emscripten_set_gamepaddisconnected_callback_on_thread = (userData, useCapture, callbackfunc, targetThread) => {
+function _emscripten_set_gamepaddisconnected_callback_on_thread(userData, useCapture, callbackfunc, targetThread) {
+  userData >>>= 0;
+  callbackfunc >>>= 0;
+  targetThread >>>= 0;
   if (_emscripten_sample_gamepad_data()) return -1;
   return registerGamepadEventCallback(2, userData, useCapture, callbackfunc, 27, "gamepaddisconnected", targetThread);
-};
+}
 
 var registerKeyEventCallback = (target, userData, useCapture, callbackfunc, eventTypeId, eventTypeString, targetThread) => {
   var eventSize = 160;
@@ -9811,17 +10329,17 @@ var registerKeyEventCallback = (target, userData, useCapture, callbackfunc, even
   var keyEventHandlerFunc = e => {
     assert(e);
     var keyEventData = JSEvents.keyEvent;
-    HEAPF64[SAFE_HEAP_INDEX(HEAPF64, ((keyEventData) >> 3), "storing")] = e.timeStamp;
-    var idx = ((keyEventData) >> 2);
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, idx + 2, "storing")] = e.location;
-    HEAP8[SAFE_HEAP_INDEX(HEAP8, keyEventData + 12, "storing")] = e.ctrlKey;
-    HEAP8[SAFE_HEAP_INDEX(HEAP8, keyEventData + 13, "storing")] = e.shiftKey;
-    HEAP8[SAFE_HEAP_INDEX(HEAP8, keyEventData + 14, "storing")] = e.altKey;
-    HEAP8[SAFE_HEAP_INDEX(HEAP8, keyEventData + 15, "storing")] = e.metaKey;
-    HEAP8[SAFE_HEAP_INDEX(HEAP8, keyEventData + 16, "storing")] = e.repeat;
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, idx + 5, "storing")] = e.charCode;
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, idx + 6, "storing")] = e.keyCode;
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, idx + 7, "storing")] = e.which;
+    HEAPF64[SAFE_HEAP_INDEX(HEAPF64, ((keyEventData) >>> 3) >>> 0, "storing")] = e.timeStamp;
+    var idx = ((keyEventData) >>> 2);
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, idx + 2 >>> 0, "storing")] = e.location;
+    HEAP8[SAFE_HEAP_INDEX(HEAP8, keyEventData + 12 >>> 0, "storing")] = e.ctrlKey;
+    HEAP8[SAFE_HEAP_INDEX(HEAP8, keyEventData + 13 >>> 0, "storing")] = e.shiftKey;
+    HEAP8[SAFE_HEAP_INDEX(HEAP8, keyEventData + 14 >>> 0, "storing")] = e.altKey;
+    HEAP8[SAFE_HEAP_INDEX(HEAP8, keyEventData + 15 >>> 0, "storing")] = e.metaKey;
+    HEAP8[SAFE_HEAP_INDEX(HEAP8, keyEventData + 16 >>> 0, "storing")] = e.repeat;
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, idx + 5 >>> 0, "storing")] = e.charCode;
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, idx + 6 >>> 0, "storing")] = e.keyCode;
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, idx + 7 >>> 0, "storing")] = e.which;
     stringToUTF8(e.key ?? "", keyEventData + 32, 32);
     stringToUTF8(e.code ?? "", keyEventData + 64, 32);
     stringToUTF8(e.char ?? "", keyEventData + 96, 32);
@@ -9840,37 +10358,56 @@ var registerKeyEventCallback = (target, userData, useCapture, callbackfunc, even
   return JSEvents.registerOrRemoveHandler(eventHandler);
 };
 
-var _emscripten_set_keydown_callback_on_thread = (target, userData, useCapture, callbackfunc, targetThread) => registerKeyEventCallback(target, userData, useCapture, callbackfunc, 2, "keydown", targetThread);
+function _emscripten_set_keydown_callback_on_thread(target, userData, useCapture, callbackfunc, targetThread) {
+  target >>>= 0;
+  userData >>>= 0;
+  callbackfunc >>>= 0;
+  targetThread >>>= 0;
+  return registerKeyEventCallback(target, userData, useCapture, callbackfunc, 2, "keydown", targetThread);
+}
 
-var _emscripten_set_keypress_callback_on_thread = (target, userData, useCapture, callbackfunc, targetThread) => registerKeyEventCallback(target, userData, useCapture, callbackfunc, 1, "keypress", targetThread);
+function _emscripten_set_keypress_callback_on_thread(target, userData, useCapture, callbackfunc, targetThread) {
+  target >>>= 0;
+  userData >>>= 0;
+  callbackfunc >>>= 0;
+  targetThread >>>= 0;
+  return registerKeyEventCallback(target, userData, useCapture, callbackfunc, 1, "keypress", targetThread);
+}
 
-var _emscripten_set_keyup_callback_on_thread = (target, userData, useCapture, callbackfunc, targetThread) => registerKeyEventCallback(target, userData, useCapture, callbackfunc, 3, "keyup", targetThread);
+function _emscripten_set_keyup_callback_on_thread(target, userData, useCapture, callbackfunc, targetThread) {
+  target >>>= 0;
+  userData >>>= 0;
+  callbackfunc >>>= 0;
+  targetThread >>>= 0;
+  return registerKeyEventCallback(target, userData, useCapture, callbackfunc, 3, "keyup", targetThread);
+}
 
-var _emscripten_set_main_loop = (func, fps, simulateInfiniteLoop) => {
+var _emscripten_set_main_loop = function(func, fps, simulateInfiniteLoop) {
+  func >>>= 0;
   var iterFunc = (() => dynCall_v(func));
   setMainLoop(iterFunc, fps, simulateInfiniteLoop);
 };
 
 var fillMouseEventData = (eventStruct, e, target) => {
   assert(eventStruct % 4 == 0);
-  HEAPF64[SAFE_HEAP_INDEX(HEAPF64, ((eventStruct) >> 3), "storing")] = e.timeStamp;
-  var idx = ((eventStruct) >> 2);
-  HEAP32[SAFE_HEAP_INDEX(HEAP32, idx + 2, "storing")] = e.screenX;
-  HEAP32[SAFE_HEAP_INDEX(HEAP32, idx + 3, "storing")] = e.screenY;
-  HEAP32[SAFE_HEAP_INDEX(HEAP32, idx + 4, "storing")] = e.clientX;
-  HEAP32[SAFE_HEAP_INDEX(HEAP32, idx + 5, "storing")] = e.clientY;
-  HEAP8[SAFE_HEAP_INDEX(HEAP8, eventStruct + 24, "storing")] = e.ctrlKey;
-  HEAP8[SAFE_HEAP_INDEX(HEAP8, eventStruct + 25, "storing")] = e.shiftKey;
-  HEAP8[SAFE_HEAP_INDEX(HEAP8, eventStruct + 26, "storing")] = e.altKey;
-  HEAP8[SAFE_HEAP_INDEX(HEAP8, eventStruct + 27, "storing")] = e.metaKey;
-  HEAP16[SAFE_HEAP_INDEX(HEAP16, idx * 2 + 14, "storing")] = e.button;
-  HEAP16[SAFE_HEAP_INDEX(HEAP16, idx * 2 + 15, "storing")] = e.buttons;
-  HEAP32[SAFE_HEAP_INDEX(HEAP32, idx + 8, "storing")] = e.movementX;
-  HEAP32[SAFE_HEAP_INDEX(HEAP32, idx + 9, "storing")] = e.movementY;
+  HEAPF64[SAFE_HEAP_INDEX(HEAPF64, ((eventStruct) >>> 3) >>> 0, "storing")] = e.timeStamp;
+  var idx = ((eventStruct) >>> 2);
+  HEAP32[SAFE_HEAP_INDEX(HEAP32, idx + 2 >>> 0, "storing")] = e.screenX;
+  HEAP32[SAFE_HEAP_INDEX(HEAP32, idx + 3 >>> 0, "storing")] = e.screenY;
+  HEAP32[SAFE_HEAP_INDEX(HEAP32, idx + 4 >>> 0, "storing")] = e.clientX;
+  HEAP32[SAFE_HEAP_INDEX(HEAP32, idx + 5 >>> 0, "storing")] = e.clientY;
+  HEAP8[SAFE_HEAP_INDEX(HEAP8, eventStruct + 24 >>> 0, "storing")] = e.ctrlKey;
+  HEAP8[SAFE_HEAP_INDEX(HEAP8, eventStruct + 25 >>> 0, "storing")] = e.shiftKey;
+  HEAP8[SAFE_HEAP_INDEX(HEAP8, eventStruct + 26 >>> 0, "storing")] = e.altKey;
+  HEAP8[SAFE_HEAP_INDEX(HEAP8, eventStruct + 27 >>> 0, "storing")] = e.metaKey;
+  HEAP16[SAFE_HEAP_INDEX(HEAP16, idx * 2 + 14 >>> 0, "storing")] = e.button;
+  HEAP16[SAFE_HEAP_INDEX(HEAP16, idx * 2 + 15 >>> 0, "storing")] = e.buttons;
+  HEAP32[SAFE_HEAP_INDEX(HEAP32, idx + 8 >>> 0, "storing")] = e.movementX;
+  HEAP32[SAFE_HEAP_INDEX(HEAP32, idx + 9 >>> 0, "storing")] = e.movementY;
   // Note: rect contains doubles (truncated to placate SAFE_HEAP, which is the same behaviour when writing to HEAP32 anyway)
   var rect = getBoundingClientRect(target);
-  HEAP32[SAFE_HEAP_INDEX(HEAP32, idx + 10, "storing")] = e.clientX - (rect.left | 0);
-  HEAP32[SAFE_HEAP_INDEX(HEAP32, idx + 11, "storing")] = e.clientY - (rect.top | 0);
+  HEAP32[SAFE_HEAP_INDEX(HEAP32, idx + 10 >>> 0, "storing")] = e.clientX - (rect.left | 0);
+  HEAP32[SAFE_HEAP_INDEX(HEAP32, idx + 11 >>> 0, "storing")] = e.clientY - (rect.top | 0);
 };
 
 var registerMouseEventCallback = (target, userData, useCapture, callbackfunc, eventTypeId, eventTypeString, targetThread) => {
@@ -9896,21 +10433,51 @@ var registerMouseEventCallback = (target, userData, useCapture, callbackfunc, ev
   return JSEvents.registerOrRemoveHandler(eventHandler);
 };
 
-var _emscripten_set_mousedown_callback_on_thread = (target, userData, useCapture, callbackfunc, targetThread) => registerMouseEventCallback(target, userData, useCapture, callbackfunc, 5, "mousedown", targetThread);
+function _emscripten_set_mousedown_callback_on_thread(target, userData, useCapture, callbackfunc, targetThread) {
+  target >>>= 0;
+  userData >>>= 0;
+  callbackfunc >>>= 0;
+  targetThread >>>= 0;
+  return registerMouseEventCallback(target, userData, useCapture, callbackfunc, 5, "mousedown", targetThread);
+}
 
-var _emscripten_set_mouseenter_callback_on_thread = (target, userData, useCapture, callbackfunc, targetThread) => registerMouseEventCallback(target, userData, useCapture, callbackfunc, 33, "mouseenter", targetThread);
+function _emscripten_set_mouseenter_callback_on_thread(target, userData, useCapture, callbackfunc, targetThread) {
+  target >>>= 0;
+  userData >>>= 0;
+  callbackfunc >>>= 0;
+  targetThread >>>= 0;
+  return registerMouseEventCallback(target, userData, useCapture, callbackfunc, 33, "mouseenter", targetThread);
+}
 
-var _emscripten_set_mouseleave_callback_on_thread = (target, userData, useCapture, callbackfunc, targetThread) => registerMouseEventCallback(target, userData, useCapture, callbackfunc, 34, "mouseleave", targetThread);
+function _emscripten_set_mouseleave_callback_on_thread(target, userData, useCapture, callbackfunc, targetThread) {
+  target >>>= 0;
+  userData >>>= 0;
+  callbackfunc >>>= 0;
+  targetThread >>>= 0;
+  return registerMouseEventCallback(target, userData, useCapture, callbackfunc, 34, "mouseleave", targetThread);
+}
 
-var _emscripten_set_mousemove_callback_on_thread = (target, userData, useCapture, callbackfunc, targetThread) => registerMouseEventCallback(target, userData, useCapture, callbackfunc, 8, "mousemove", targetThread);
+function _emscripten_set_mousemove_callback_on_thread(target, userData, useCapture, callbackfunc, targetThread) {
+  target >>>= 0;
+  userData >>>= 0;
+  callbackfunc >>>= 0;
+  targetThread >>>= 0;
+  return registerMouseEventCallback(target, userData, useCapture, callbackfunc, 8, "mousemove", targetThread);
+}
 
-var _emscripten_set_mouseup_callback_on_thread = (target, userData, useCapture, callbackfunc, targetThread) => registerMouseEventCallback(target, userData, useCapture, callbackfunc, 6, "mouseup", targetThread);
+function _emscripten_set_mouseup_callback_on_thread(target, userData, useCapture, callbackfunc, targetThread) {
+  target >>>= 0;
+  userData >>>= 0;
+  callbackfunc >>>= 0;
+  targetThread >>>= 0;
+  return registerMouseEventCallback(target, userData, useCapture, callbackfunc, 6, "mouseup", targetThread);
+}
 
 var fillPointerlockChangeEventData = eventStruct => {
   var pointerLockElement = document.pointerLockElement;
   var isPointerlocked = !!pointerLockElement;
   // Assigning a boolean to HEAP32 with expected type coercion.
-  /** @suppress{checkTypes} */ HEAP8[SAFE_HEAP_INDEX(HEAP8, eventStruct, "storing")] = isPointerlocked;
+  /** @suppress{checkTypes} */ HEAP8[SAFE_HEAP_INDEX(HEAP8, eventStruct >>> 0, "storing")] = isPointerlocked;
   checkInt8(isPointerlocked);
   var nodeName = JSEvents.getNodeNameForTarget(pointerLockElement);
   var id = pointerLockElement?.id ?? "";
@@ -9938,14 +10505,18 @@ var registerPointerlockChangeEventCallback = (target, userData, useCapture, call
   return JSEvents.registerOrRemoveHandler(eventHandler);
 };
 
-var _emscripten_set_pointerlockchange_callback_on_thread = (target, userData, useCapture, callbackfunc, targetThread) => {
+function _emscripten_set_pointerlockchange_callback_on_thread(target, userData, useCapture, callbackfunc, targetThread) {
+  target >>>= 0;
+  userData >>>= 0;
+  callbackfunc >>>= 0;
+  targetThread >>>= 0;
   if (!document.body?.requestPointerLock) {
     return -1;
   }
   target = findEventTarget(target);
   if (!target) return -4;
   return registerPointerlockChangeEventCallback(target, userData, useCapture, callbackfunc, 20, "pointerlockchange", targetThread);
-};
+}
 
 var registerUiEventCallback = (target, userData, useCapture, callbackfunc, eventTypeId, eventTypeString, targetThread) => {
   var eventSize = 36;
@@ -9966,25 +10537,25 @@ var registerUiEventCallback = (target, userData, useCapture, callbackfunc, event
       return;
     }
     var uiEvent = JSEvents.uiEvent;
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((uiEvent) >> 2), "storing")] = 0;
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, ((uiEvent) >>> 2) >>> 0, "storing")] = 0;
     checkInt32(0);
     // always zero for resize and scroll
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, (((uiEvent) + (4)) >> 2), "storing")] = b.clientWidth;
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, (((uiEvent) + (4)) >>> 2) >>> 0, "storing")] = b.clientWidth;
     checkInt32(b.clientWidth);
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, (((uiEvent) + (8)) >> 2), "storing")] = b.clientHeight;
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, (((uiEvent) + (8)) >>> 2) >>> 0, "storing")] = b.clientHeight;
     checkInt32(b.clientHeight);
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, (((uiEvent) + (12)) >> 2), "storing")] = innerWidth;
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, (((uiEvent) + (12)) >>> 2) >>> 0, "storing")] = innerWidth;
     checkInt32(innerWidth);
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, (((uiEvent) + (16)) >> 2), "storing")] = innerHeight;
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, (((uiEvent) + (16)) >>> 2) >>> 0, "storing")] = innerHeight;
     checkInt32(innerHeight);
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, (((uiEvent) + (20)) >> 2), "storing")] = outerWidth;
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, (((uiEvent) + (20)) >>> 2) >>> 0, "storing")] = outerWidth;
     checkInt32(outerWidth);
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, (((uiEvent) + (24)) >> 2), "storing")] = outerHeight;
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, (((uiEvent) + (24)) >>> 2) >>> 0, "storing")] = outerHeight;
     checkInt32(outerHeight);
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, (((uiEvent) + (28)) >> 2), "storing")] = pageXOffset | 0;
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, (((uiEvent) + (28)) >>> 2) >>> 0, "storing")] = pageXOffset | 0;
     checkInt32(pageXOffset | 0);
     // scroll offsets are float
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, (((uiEvent) + (32)) >> 2), "storing")] = pageYOffset | 0;
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, (((uiEvent) + (32)) >>> 2) >>> 0, "storing")] = pageYOffset | 0;
     checkInt32(pageYOffset | 0);
     if (((a1, a2, a3) => dynCall_iiii(callbackfunc, a1, a2, a3))(eventTypeId, uiEvent, userData)) e.preventDefault();
   };
@@ -10000,7 +10571,13 @@ var registerUiEventCallback = (target, userData, useCapture, callbackfunc, event
   return JSEvents.registerOrRemoveHandler(eventHandler);
 };
 
-var _emscripten_set_resize_callback_on_thread = (target, userData, useCapture, callbackfunc, targetThread) => registerUiEventCallback(target, userData, useCapture, callbackfunc, 10, "resize", targetThread);
+function _emscripten_set_resize_callback_on_thread(target, userData, useCapture, callbackfunc, targetThread) {
+  target >>>= 0;
+  userData >>>= 0;
+  callbackfunc >>>= 0;
+  targetThread >>>= 0;
+  return registerUiEventCallback(target, userData, useCapture, callbackfunc, 10, "resize", targetThread);
+}
 
 var registerTouchEventCallback = (target, userData, useCapture, callbackfunc, eventTypeId, eventTypeString, targetThread) => {
   var eventSize = 1552;
@@ -10028,34 +10605,34 @@ var registerTouchEventCallback = (target, userData, useCapture, callbackfunc, ev
       touches[t.identifier].onTarget = 1;
     }
     var touchEvent = JSEvents.touchEvent;
-    HEAPF64[SAFE_HEAP_INDEX(HEAPF64, ((touchEvent) >> 3), "storing")] = e.timeStamp;
-    HEAP8[SAFE_HEAP_INDEX(HEAP8, touchEvent + 12, "storing")] = e.ctrlKey;
-    HEAP8[SAFE_HEAP_INDEX(HEAP8, touchEvent + 13, "storing")] = e.shiftKey;
-    HEAP8[SAFE_HEAP_INDEX(HEAP8, touchEvent + 14, "storing")] = e.altKey;
-    HEAP8[SAFE_HEAP_INDEX(HEAP8, touchEvent + 15, "storing")] = e.metaKey;
+    HEAPF64[SAFE_HEAP_INDEX(HEAPF64, ((touchEvent) >>> 3) >>> 0, "storing")] = e.timeStamp;
+    HEAP8[SAFE_HEAP_INDEX(HEAP8, touchEvent + 12 >>> 0, "storing")] = e.ctrlKey;
+    HEAP8[SAFE_HEAP_INDEX(HEAP8, touchEvent + 13 >>> 0, "storing")] = e.shiftKey;
+    HEAP8[SAFE_HEAP_INDEX(HEAP8, touchEvent + 14 >>> 0, "storing")] = e.altKey;
+    HEAP8[SAFE_HEAP_INDEX(HEAP8, touchEvent + 15 >>> 0, "storing")] = e.metaKey;
     var idx = touchEvent + 16;
     var targetRect = getBoundingClientRect(target);
     var numTouches = 0;
     for (let t of Object.values(touches)) {
-      var idx32 = ((idx) >> 2);
+      var idx32 = ((idx) >>> 2);
       // Pre-shift the ptr to index to HEAP32 to save code size
-      HEAP32[SAFE_HEAP_INDEX(HEAP32, idx32 + 0, "storing")] = t.identifier;
-      HEAP32[SAFE_HEAP_INDEX(HEAP32, idx32 + 1, "storing")] = t.screenX;
-      HEAP32[SAFE_HEAP_INDEX(HEAP32, idx32 + 2, "storing")] = t.screenY;
-      HEAP32[SAFE_HEAP_INDEX(HEAP32, idx32 + 3, "storing")] = t.clientX;
-      HEAP32[SAFE_HEAP_INDEX(HEAP32, idx32 + 4, "storing")] = t.clientY;
-      HEAP32[SAFE_HEAP_INDEX(HEAP32, idx32 + 5, "storing")] = t.pageX;
-      HEAP32[SAFE_HEAP_INDEX(HEAP32, idx32 + 6, "storing")] = t.pageY;
-      HEAP8[SAFE_HEAP_INDEX(HEAP8, idx + 28, "storing")] = t.isChanged;
-      HEAP8[SAFE_HEAP_INDEX(HEAP8, idx + 29, "storing")] = t.onTarget;
-      HEAP32[SAFE_HEAP_INDEX(HEAP32, idx32 + 8, "storing")] = t.clientX - (targetRect.left | 0);
-      HEAP32[SAFE_HEAP_INDEX(HEAP32, idx32 + 9, "storing")] = t.clientY - (targetRect.top | 0);
+      HEAP32[SAFE_HEAP_INDEX(HEAP32, idx32 + 0 >>> 0, "storing")] = t.identifier;
+      HEAP32[SAFE_HEAP_INDEX(HEAP32, idx32 + 1 >>> 0, "storing")] = t.screenX;
+      HEAP32[SAFE_HEAP_INDEX(HEAP32, idx32 + 2 >>> 0, "storing")] = t.screenY;
+      HEAP32[SAFE_HEAP_INDEX(HEAP32, idx32 + 3 >>> 0, "storing")] = t.clientX;
+      HEAP32[SAFE_HEAP_INDEX(HEAP32, idx32 + 4 >>> 0, "storing")] = t.clientY;
+      HEAP32[SAFE_HEAP_INDEX(HEAP32, idx32 + 5 >>> 0, "storing")] = t.pageX;
+      HEAP32[SAFE_HEAP_INDEX(HEAP32, idx32 + 6 >>> 0, "storing")] = t.pageY;
+      HEAP8[SAFE_HEAP_INDEX(HEAP8, idx + 28 >>> 0, "storing")] = t.isChanged;
+      HEAP8[SAFE_HEAP_INDEX(HEAP8, idx + 29 >>> 0, "storing")] = t.onTarget;
+      HEAP32[SAFE_HEAP_INDEX(HEAP32, idx32 + 8 >>> 0, "storing")] = t.clientX - (targetRect.left | 0);
+      HEAP32[SAFE_HEAP_INDEX(HEAP32, idx32 + 9 >>> 0, "storing")] = t.clientY - (targetRect.top | 0);
       idx += 48;
       if (++numTouches > 31) {
         break;
       }
     }
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, (((touchEvent) + (8)) >> 2), "storing")] = numTouches;
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, (((touchEvent) + (8)) >>> 2) >>> 0, "storing")] = numTouches;
     checkInt32(numTouches);
     if (((a1, a2, a3) => dynCall_iiii(callbackfunc, a1, a2, a3))(eventTypeId, touchEvent, userData)) e.preventDefault();
   };
@@ -10072,21 +10649,45 @@ var registerTouchEventCallback = (target, userData, useCapture, callbackfunc, ev
   return JSEvents.registerOrRemoveHandler(eventHandler);
 };
 
-var _emscripten_set_touchcancel_callback_on_thread = (target, userData, useCapture, callbackfunc, targetThread) => registerTouchEventCallback(target, userData, useCapture, callbackfunc, 25, "touchcancel", targetThread);
+function _emscripten_set_touchcancel_callback_on_thread(target, userData, useCapture, callbackfunc, targetThread) {
+  target >>>= 0;
+  userData >>>= 0;
+  callbackfunc >>>= 0;
+  targetThread >>>= 0;
+  return registerTouchEventCallback(target, userData, useCapture, callbackfunc, 25, "touchcancel", targetThread);
+}
 
-var _emscripten_set_touchend_callback_on_thread = (target, userData, useCapture, callbackfunc, targetThread) => registerTouchEventCallback(target, userData, useCapture, callbackfunc, 23, "touchend", targetThread);
+function _emscripten_set_touchend_callback_on_thread(target, userData, useCapture, callbackfunc, targetThread) {
+  target >>>= 0;
+  userData >>>= 0;
+  callbackfunc >>>= 0;
+  targetThread >>>= 0;
+  return registerTouchEventCallback(target, userData, useCapture, callbackfunc, 23, "touchend", targetThread);
+}
 
-var _emscripten_set_touchmove_callback_on_thread = (target, userData, useCapture, callbackfunc, targetThread) => registerTouchEventCallback(target, userData, useCapture, callbackfunc, 24, "touchmove", targetThread);
+function _emscripten_set_touchmove_callback_on_thread(target, userData, useCapture, callbackfunc, targetThread) {
+  target >>>= 0;
+  userData >>>= 0;
+  callbackfunc >>>= 0;
+  targetThread >>>= 0;
+  return registerTouchEventCallback(target, userData, useCapture, callbackfunc, 24, "touchmove", targetThread);
+}
 
-var _emscripten_set_touchstart_callback_on_thread = (target, userData, useCapture, callbackfunc, targetThread) => registerTouchEventCallback(target, userData, useCapture, callbackfunc, 22, "touchstart", targetThread);
+function _emscripten_set_touchstart_callback_on_thread(target, userData, useCapture, callbackfunc, targetThread) {
+  target >>>= 0;
+  userData >>>= 0;
+  callbackfunc >>>= 0;
+  targetThread >>>= 0;
+  return registerTouchEventCallback(target, userData, useCapture, callbackfunc, 22, "touchstart", targetThread);
+}
 
 var fillVisibilityChangeEventData = eventStruct => {
   var visibilityStates = [ "hidden", "visible", "prerender", "unloaded" ];
   var visibilityState = visibilityStates.indexOf(document.visibilityState);
   // Assigning a boolean to HEAP32 with expected type coercion.
-  /** @suppress{checkTypes} */ HEAP8[SAFE_HEAP_INDEX(HEAP8, eventStruct, "storing")] = document.hidden;
+  /** @suppress{checkTypes} */ HEAP8[SAFE_HEAP_INDEX(HEAP8, eventStruct >>> 0, "storing")] = document.hidden;
   checkInt8(document.hidden);
-  HEAP32[SAFE_HEAP_INDEX(HEAP32, (((eventStruct) + (4)) >> 2), "storing")] = visibilityState;
+  HEAP32[SAFE_HEAP_INDEX(HEAP32, (((eventStruct) + (4)) >>> 2) >>> 0, "storing")] = visibilityState;
   checkInt32(visibilityState);
 };
 
@@ -10110,12 +10711,15 @@ var registerVisibilityChangeEventCallback = (target, userData, useCapture, callb
   return JSEvents.registerOrRemoveHandler(eventHandler);
 };
 
-var _emscripten_set_visibilitychange_callback_on_thread = (userData, useCapture, callbackfunc, targetThread) => {
+function _emscripten_set_visibilitychange_callback_on_thread(userData, useCapture, callbackfunc, targetThread) {
+  userData >>>= 0;
+  callbackfunc >>>= 0;
+  targetThread >>>= 0;
   if (!specialHTMLTargets[1]) {
     return -4;
   }
   return registerVisibilityChangeEventCallback(specialHTMLTargets[1], userData, useCapture, callbackfunc, 21, "visibilitychange", targetThread);
-};
+}
 
 var registerWheelEventCallback = (target, userData, useCapture, callbackfunc, eventTypeId, eventTypeString, targetThread) => {
   var eventSize = 96;
@@ -10124,10 +10728,10 @@ var registerWheelEventCallback = (target, userData, useCapture, callbackfunc, ev
   var wheelHandlerFunc = e => {
     var wheelEvent = JSEvents.wheelEvent;
     fillMouseEventData(wheelEvent, e, target);
-    HEAPF64[SAFE_HEAP_INDEX(HEAPF64, (((wheelEvent) + (64)) >> 3), "storing")] = e["deltaX"];
-    HEAPF64[SAFE_HEAP_INDEX(HEAPF64, (((wheelEvent) + (72)) >> 3), "storing")] = e["deltaY"];
-    HEAPF64[SAFE_HEAP_INDEX(HEAPF64, (((wheelEvent) + (80)) >> 3), "storing")] = e["deltaZ"];
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, (((wheelEvent) + (88)) >> 2), "storing")] = e["deltaMode"];
+    HEAPF64[SAFE_HEAP_INDEX(HEAPF64, (((wheelEvent) + (64)) >>> 3) >>> 0, "storing")] = e["deltaX"];
+    HEAPF64[SAFE_HEAP_INDEX(HEAPF64, (((wheelEvent) + (72)) >>> 3) >>> 0, "storing")] = e["deltaY"];
+    HEAPF64[SAFE_HEAP_INDEX(HEAPF64, (((wheelEvent) + (80)) >>> 3) >>> 0, "storing")] = e["deltaZ"];
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, (((wheelEvent) + (88)) >>> 2) >>> 0, "storing")] = e["deltaMode"];
     checkInt32(e["deltaMode"]);
     if (((a1, a2, a3) => dynCall_iiii(callbackfunc, a1, a2, a3))(eventTypeId, wheelEvent, userData)) e.preventDefault();
   };
@@ -10144,7 +10748,11 @@ var registerWheelEventCallback = (target, userData, useCapture, callbackfunc, ev
   return JSEvents.registerOrRemoveHandler(eventHandler);
 };
 
-var _emscripten_set_wheel_callback_on_thread = (target, userData, useCapture, callbackfunc, targetThread) => {
+function _emscripten_set_wheel_callback_on_thread(target, userData, useCapture, callbackfunc, targetThread) {
+  target >>>= 0;
+  userData >>>= 0;
+  callbackfunc >>>= 0;
+  targetThread >>>= 0;
   target = findEventTarget(target);
   if (!target) return -4;
   if (typeof target.onwheel != "undefined") {
@@ -10152,9 +10760,12 @@ var _emscripten_set_wheel_callback_on_thread = (target, userData, useCapture, ca
   } else {
     return -1;
   }
-};
+}
 
-var _emscripten_set_window_title = title => document.title = UTF8ToString(title);
+function _emscripten_set_window_title(title) {
+  title >>>= 0;
+  return document.title = UTF8ToString(title);
+}
 
 var _emscripten_sleep = function(ms) {
   let innerFunc = () => new Promise(resolve => setTimeout(resolve, ms));
@@ -10221,7 +10832,7 @@ var Fetch = {
 };
 
 function fetchXHR(fetch, onsuccess, onerror, onprogress, onreadystatechange) {
-  var url = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch) + (8)) >> 2), "loading")];
+  var url = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch) + (8)) >>> 2) >>> 0, "loading")];
   if (!url) {
     onerror(fetch, "no url specified!");
     return;
@@ -10230,21 +10841,21 @@ function fetchXHR(fetch, onsuccess, onerror, onprogress, onreadystatechange) {
   var fetch_attr = fetch + 108;
   var requestMethod = UTF8ToString(fetch_attr + 0);
   requestMethod ||= "GET";
-  var timeoutMsecs = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch_attr) + (56)) >> 2), "loading")];
-  var userName = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch_attr) + (68)) >> 2), "loading")];
-  var password = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch_attr) + (72)) >> 2), "loading")];
-  var requestHeaders = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch_attr) + (76)) >> 2), "loading")];
-  var overriddenMimeType = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch_attr) + (80)) >> 2), "loading")];
-  var dataPtr = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch_attr) + (84)) >> 2), "loading")];
-  var dataLength = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch_attr) + (88)) >> 2), "loading")];
-  var fetchAttributes = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch_attr) + (52)) >> 2), "loading")];
+  var timeoutMsecs = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch_attr) + (56)) >>> 2) >>> 0, "loading")];
+  var userName = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch_attr) + (68)) >>> 2) >>> 0, "loading")];
+  var password = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch_attr) + (72)) >>> 2) >>> 0, "loading")];
+  var requestHeaders = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch_attr) + (76)) >>> 2) >>> 0, "loading")];
+  var overriddenMimeType = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch_attr) + (80)) >>> 2) >>> 0, "loading")];
+  var dataPtr = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch_attr) + (84)) >>> 2) >>> 0, "loading")];
+  var dataLength = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch_attr) + (88)) >>> 2) >>> 0, "loading")];
+  var fetchAttributes = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch_attr) + (52)) >>> 2) >>> 0, "loading")];
   var fetchAttrLoadToMemory = !!(fetchAttributes & 1);
   var fetchAttrStreamData = !!(fetchAttributes & 2);
   var fetchAttrSynchronous = !!(fetchAttributes & 64);
   var userNameStr = userName ? UTF8ToString(userName) : undefined;
   var passwordStr = password ? UTF8ToString(password) : undefined;
   var xhr = new XMLHttpRequest;
-  xhr.withCredentials = !!HEAPU8[SAFE_HEAP_INDEX(HEAPU8, (fetch_attr) + (60), "loading")];
+  xhr.withCredentials = !!HEAPU8[SAFE_HEAP_INDEX(HEAPU8, (fetch_attr) + (60) >>> 0, "loading")];
   xhr._streamData = fetchAttrStreamData;
   xhr.open(requestMethod, url_, !fetchAttrSynchronous, userNameStr, passwordStr);
   if (!fetchAttrSynchronous) xhr.timeout = timeoutMsecs;
@@ -10259,9 +10870,9 @@ function fetchXHR(fetch, onsuccess, onerror, onprogress, onreadystatechange) {
   }
   if (requestHeaders) {
     for (;;) {
-      var key = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, ((requestHeaders) >> 2), "loading")];
+      var key = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, ((requestHeaders) >>> 2) >>> 0, "loading")];
       if (!key) break;
-      var value = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((requestHeaders) + (4)) >> 2), "loading")];
+      var value = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((requestHeaders) + (4)) >>> 2) >>> 0, "loading")];
       if (!value) break;
       requestHeaders += 8;
       var keyStr = UTF8ToString(key);
@@ -10270,9 +10881,9 @@ function fetchXHR(fetch, onsuccess, onerror, onprogress, onreadystatechange) {
     }
   }
   var id = Fetch.xhrs.allocate(xhr);
-  HEAPU32[SAFE_HEAP_INDEX(HEAPU32, ((fetch) >> 2), "storing")] = id;
+  HEAPU32[SAFE_HEAP_INDEX(HEAPU32, ((fetch) >>> 2) >>> 0, "storing")] = id;
   checkInt32(id);
-  var data = (dataPtr && dataLength) ? HEAPU8.subarray(dataPtr, dataPtr + dataLength) : null;
+  var data = (dataPtr && dataLength) ? HEAPU8.subarray(dataPtr >>> 0, dataPtr + dataLength >>> 0) : null;
   // TODO: Support specifying custom headers to the request.
   // Share the code to save the response, as we need to do so both on success
   // and on error (despite an error, there may be a response, like a 404 page).
@@ -10281,16 +10892,16 @@ function fetchXHR(fetch, onsuccess, onerror, onprogress, onreadystatechange) {
   function saveResponseAndStatus() {
     var ptr = 0;
     var ptrLen = 0;
-    if (xhr.response && fetchAttrLoadToMemory && HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch) + (12)) >> 2), "loading")] === 0) {
+    if (xhr.response && fetchAttrLoadToMemory && HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch) + (12)) >>> 2) >>> 0, "loading")] === 0) {
       ptrLen = xhr.response.byteLength;
     }
     if (ptrLen > 0) {
       // The data pointer malloc()ed here has the same lifetime as the emscripten_fetch_t structure itself has, and is
       // freed when emscripten_fetch_close() is called.
-      ptr = _realloc(HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch) + (12)) >> 2), "loading")], ptrLen);
-      HEAPU8.set(new Uint8Array(/** @type{Array<number>} */ (xhr.response)), ptr);
+      ptr = _realloc(HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch) + (12)) >>> 2) >>> 0, "loading")], ptrLen);
+      HEAPU8.set(new Uint8Array(/** @type{Array<number>} */ (xhr.response)), ptr >>> 0);
     }
-    HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch) + (12)) >> 2), "storing")] = ptr;
+    HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch) + (12)) >>> 2) >>> 0, "storing")] = ptr;
     writeI53ToI64(fetch + 16, ptrLen);
     writeI53ToI64(fetch + 24, 0);
     var len = xhr.response?.byteLength ?? 0;
@@ -10300,16 +10911,16 @@ function fetchXHR(fetch, onsuccess, onerror, onprogress, onreadystatechange) {
       // the most recent XHR.onprogress handler.
       writeI53ToI64(fetch + 32, len);
     }
-    HEAP16[SAFE_HEAP_INDEX(HEAP16, (((fetch) + (40)) >> 1), "storing")] = xhr.readyState;
+    HEAP16[SAFE_HEAP_INDEX(HEAP16, (((fetch) + (40)) >>> 1) >>> 0, "storing")] = xhr.readyState;
     checkInt16(xhr.readyState);
-    HEAP16[SAFE_HEAP_INDEX(HEAP16, (((fetch) + (42)) >> 1), "storing")] = xhr.status;
+    HEAP16[SAFE_HEAP_INDEX(HEAP16, (((fetch) + (42)) >>> 1) >>> 0, "storing")] = xhr.status;
     checkInt16(xhr.status);
     if (xhr.statusText) stringToUTF8(xhr.statusText, fetch + 44, 64);
     if (fetchAttrSynchronous) {
       // The response url pointer malloc()ed here has the same lifetime as the emscripten_fetch_t structure itself has, and is
       // freed when emscripten_fetch_close() is called.
       var ruPtr = stringToNewUTF8(xhr.responseURL);
-      HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch) + (200)) >> 2), "storing")] = ruPtr;
+      HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch) + (200)) >>> 2) >>> 0, "storing")] = ruPtr;
     }
   }
   xhr.onload = e => {
@@ -10363,19 +10974,19 @@ function fetchXHR(fetch, onsuccess, onerror, onprogress, onreadystatechange) {
         assert(onprogress, "streaming fetch requires an onprogress handler");
         // The data pointer malloc()ed here has the same lifetime as the emscripten_fetch_t structure itself has, and is
         // freed when emscripten_fetch_close() is called.
-        ptr = _realloc(HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch) + (12)) >> 2), "loading")], sz);
-        HEAPU8.set(new Uint8Array(/** @type{Array<number>} */ (xhr.response), bytePos, sz), ptr);
+        ptr = _realloc(HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch) + (12)) >>> 2) >>> 0, "loading")], sz);
+        HEAPU8.set(new Uint8Array(/** @type{Array<number>} */ (xhr.response), bytePos, sz), ptr >>> 0);
       }
-      HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch) + (12)) >> 2), "storing")] = ptr;
+      HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch) + (12)) >>> 2) >>> 0, "storing")] = ptr;
       writeI53ToI64(fetch + 16, sz);
       writeI53ToI64(fetch + 24, e.loaded - ptrLen + bytePos);
       writeI53ToI64(fetch + 32, e.total);
-      HEAP16[SAFE_HEAP_INDEX(HEAP16, (((fetch) + (40)) >> 1), "storing")] = xhr.readyState;
+      HEAP16[SAFE_HEAP_INDEX(HEAP16, (((fetch) + (40)) >>> 1) >>> 0, "storing")] = xhr.readyState;
       checkInt16(xhr.readyState);
       var status = xhr.status;
       // If loading files from a source that does not give HTTP status code, assume success if we get data bytes
       if (xhr.readyState >= 3 && xhr.status === 0 && e.loaded > 0) status = 200;
-      HEAP16[SAFE_HEAP_INDEX(HEAP16, (((fetch) + (42)) >> 1), "storing")] = status;
+      HEAP16[SAFE_HEAP_INDEX(HEAP16, (((fetch) + (42)) >>> 1) >>> 0, "storing")] = status;
       checkInt16(status);
       if (xhr.statusText) stringToUTF8(xhr.statusText, fetch + 44, 64);
       onprogress(fetch, e);
@@ -10388,17 +10999,17 @@ function fetchXHR(fetch, onsuccess, onerror, onprogress, onreadystatechange) {
     if (!Fetch.xhrs.has(id)) {
       return;
     }
-    HEAP16[SAFE_HEAP_INDEX(HEAP16, (((fetch) + (40)) >> 1), "storing")] = xhr.readyState;
+    HEAP16[SAFE_HEAP_INDEX(HEAP16, (((fetch) + (40)) >>> 1) >>> 0, "storing")] = xhr.readyState;
     checkInt16(xhr.readyState);
     if (xhr.readyState >= 2) {
-      HEAP16[SAFE_HEAP_INDEX(HEAP16, (((fetch) + (42)) >> 1), "storing")] = xhr.status;
+      HEAP16[SAFE_HEAP_INDEX(HEAP16, (((fetch) + (42)) >>> 1) >>> 0, "storing")] = xhr.status;
       checkInt16(xhr.status);
     }
     if (!fetchAttrSynchronous && (xhr.readyState === 2 && xhr.responseURL.length > 0)) {
       // The response url pointer malloc()ed here has the same lifetime as the emscripten_fetch_t structure itself has, and is
       // freed when emscripten_fetch_close() is called.
       var ruPtr = stringToNewUTF8(xhr.responseURL);
-      HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch) + (200)) >> 2), "storing")] = ruPtr;
+      HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch) + (200)) >>> 2) >>> 0, "storing")] = ruPtr;
     }
     onreadystatechange(fetch, e);
   };
@@ -10415,18 +11026,18 @@ function fetchCacheData(/** @type {IDBDatabase} */ db, fetch, data, onsuccess, o
     return;
   }
   var fetch_attr = fetch + 108;
-  var destinationPath = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch_attr) + (64)) >> 2), "loading")];
-  destinationPath ||= HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch) + (8)) >> 2), "loading")];
+  var destinationPath = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch_attr) + (64)) >>> 2) >>> 0, "loading")];
+  destinationPath ||= HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch) + (8)) >>> 2) >>> 0, "loading")];
   var destinationPathStr = UTF8ToString(destinationPath);
   try {
     var transaction = db.transaction([ "FILES" ], "readwrite");
     var packages = transaction.objectStore("FILES");
     var putRequest = packages.put(data, destinationPathStr);
     putRequest.onsuccess = event => {
-      HEAP16[SAFE_HEAP_INDEX(HEAP16, (((fetch) + (40)) >> 1), "storing")] = 4;
+      HEAP16[SAFE_HEAP_INDEX(HEAP16, (((fetch) + (40)) >>> 1) >>> 0, "storing")] = 4;
       checkInt16(4);
       // Mimic XHR readyState 4 === 'DONE: The operation is complete'
-      HEAP16[SAFE_HEAP_INDEX(HEAP16, (((fetch) + (42)) >> 1), "storing")] = 200;
+      HEAP16[SAFE_HEAP_INDEX(HEAP16, (((fetch) + (42)) >>> 1) >>> 0, "storing")] = 200;
       checkInt16(200);
       // Mimic XHR HTTP status code 200 "OK"
       stringToUTF8("OK", fetch + 44, 64);
@@ -10436,10 +11047,10 @@ function fetchCacheData(/** @type {IDBDatabase} */ db, fetch, data, onsuccess, o
       // Most likely we got an error if IndexedDB is unwilling to store any more data for this page.
       // TODO: Can we identify and break down different IndexedDB-provided errors and convert those
       // to more HTTP status codes for more information?
-      HEAP16[SAFE_HEAP_INDEX(HEAP16, (((fetch) + (40)) >> 1), "storing")] = 4;
+      HEAP16[SAFE_HEAP_INDEX(HEAP16, (((fetch) + (40)) >>> 1) >>> 0, "storing")] = 4;
       checkInt16(4);
       // Mimic XHR readyState 4 === 'DONE: The operation is complete'
-      HEAP16[SAFE_HEAP_INDEX(HEAP16, (((fetch) + (42)) >> 1), "storing")] = 413;
+      HEAP16[SAFE_HEAP_INDEX(HEAP16, (((fetch) + (42)) >>> 1) >>> 0, "storing")] = 413;
       checkInt16(413);
       // Mimic XHR HTTP status code 413 "Payload Too Large"
       stringToUTF8("Payload Too Large", fetch + 44, 64);
@@ -10456,8 +11067,8 @@ function fetchLoadCachedData(db, fetch, onsuccess, onerror) {
     return;
   }
   var fetch_attr = fetch + 108;
-  var path = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch_attr) + (64)) >> 2), "loading")];
-  path ||= HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch) + (8)) >> 2), "loading")];
+  var path = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch_attr) + (64)) >>> 2) >>> 0, "loading")];
+  path ||= HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch) + (8)) >>> 2) >>> 0, "loading")];
   var pathStr = UTF8ToString(path);
   try {
     var transaction = db.transaction([ "FILES" ], "readonly");
@@ -10470,25 +11081,25 @@ function fetchLoadCachedData(db, fetch, onsuccess, onerror) {
         // The data pointer malloc()ed here has the same lifetime as the emscripten_fetch_t structure itself has, and is
         // freed when emscripten_fetch_close() is called.
         var ptr = _malloc(len);
-        HEAPU8.set(new Uint8Array(value), ptr);
-        HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch) + (12)) >> 2), "storing")] = ptr;
+        HEAPU8.set(new Uint8Array(value), ptr >>> 0);
+        HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch) + (12)) >>> 2) >>> 0, "storing")] = ptr;
         writeI53ToI64(fetch + 16, len);
         writeI53ToI64(fetch + 24, 0);
         writeI53ToI64(fetch + 32, len);
-        HEAP16[SAFE_HEAP_INDEX(HEAP16, (((fetch) + (40)) >> 1), "storing")] = 4;
+        HEAP16[SAFE_HEAP_INDEX(HEAP16, (((fetch) + (40)) >>> 1) >>> 0, "storing")] = 4;
         checkInt16(4);
         // Mimic XHR readyState 4 === 'DONE: The operation is complete'
-        HEAP16[SAFE_HEAP_INDEX(HEAP16, (((fetch) + (42)) >> 1), "storing")] = 200;
+        HEAP16[SAFE_HEAP_INDEX(HEAP16, (((fetch) + (42)) >>> 1) >>> 0, "storing")] = 200;
         checkInt16(200);
         // Mimic XHR HTTP status code 200 "OK"
         stringToUTF8("OK", fetch + 44, 64);
         onsuccess(fetch, 0, value);
       } else {
         // Succeeded to load, but the load came back with the value of undefined, treat that as an error since we never store undefined in db.
-        HEAP16[SAFE_HEAP_INDEX(HEAP16, (((fetch) + (40)) >> 1), "storing")] = 4;
+        HEAP16[SAFE_HEAP_INDEX(HEAP16, (((fetch) + (40)) >>> 1) >>> 0, "storing")] = 4;
         checkInt16(4);
         // Mimic XHR readyState 4 === 'DONE: The operation is complete'
-        HEAP16[SAFE_HEAP_INDEX(HEAP16, (((fetch) + (42)) >> 1), "storing")] = 404;
+        HEAP16[SAFE_HEAP_INDEX(HEAP16, (((fetch) + (42)) >>> 1) >>> 0, "storing")] = 404;
         checkInt16(404);
         // Mimic XHR HTTP status code 404 "Not Found"
         stringToUTF8("Not Found", fetch + 44, 64);
@@ -10496,10 +11107,10 @@ function fetchLoadCachedData(db, fetch, onsuccess, onerror) {
       }
     };
     getRequest.onerror = error => {
-      HEAP16[SAFE_HEAP_INDEX(HEAP16, (((fetch) + (40)) >> 1), "storing")] = 4;
+      HEAP16[SAFE_HEAP_INDEX(HEAP16, (((fetch) + (40)) >>> 1) >>> 0, "storing")] = 4;
       checkInt16(4);
       // Mimic XHR readyState 4 === 'DONE: The operation is complete'
-      HEAP16[SAFE_HEAP_INDEX(HEAP16, (((fetch) + (42)) >> 1), "storing")] = 404;
+      HEAP16[SAFE_HEAP_INDEX(HEAP16, (((fetch) + (42)) >>> 1) >>> 0, "storing")] = 404;
       checkInt16(404);
       // Mimic XHR HTTP status code 404 "Not Found"
       stringToUTF8("Not Found", fetch + 44, 64);
@@ -10516,8 +11127,8 @@ function fetchDeleteCachedData(db, fetch, onsuccess, onerror) {
     return;
   }
   var fetch_attr = fetch + 108;
-  var path = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch_attr) + (64)) >> 2), "loading")];
-  path ||= HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch) + (8)) >> 2), "loading")];
+  var path = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch_attr) + (64)) >>> 2) >>> 0, "loading")];
+  path ||= HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch) + (8)) >>> 2) >>> 0, "loading")];
   var pathStr = UTF8ToString(path);
   try {
     var transaction = db.transaction([ "FILES" ], "readwrite");
@@ -10525,24 +11136,24 @@ function fetchDeleteCachedData(db, fetch, onsuccess, onerror) {
     var request = packages.delete(pathStr);
     request.onsuccess = event => {
       var value = event.target.result;
-      HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch) + (12)) >> 2), "storing")] = 0;
+      HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch) + (12)) >>> 2) >>> 0, "storing")] = 0;
       writeI53ToI64(fetch + 16, 0);
       writeI53ToI64(fetch + 24, 0);
       writeI53ToI64(fetch + 32, 0);
       // Mimic XHR readyState 4 === 'DONE: The operation is complete'
-      HEAP16[SAFE_HEAP_INDEX(HEAP16, (((fetch) + (40)) >> 1), "storing")] = 4;
+      HEAP16[SAFE_HEAP_INDEX(HEAP16, (((fetch) + (40)) >>> 1) >>> 0, "storing")] = 4;
       checkInt16(4);
       // Mimic XHR HTTP status code 200 "OK"
-      HEAP16[SAFE_HEAP_INDEX(HEAP16, (((fetch) + (42)) >> 1), "storing")] = 200;
+      HEAP16[SAFE_HEAP_INDEX(HEAP16, (((fetch) + (42)) >>> 1) >>> 0, "storing")] = 200;
       checkInt16(200);
       stringToUTF8("OK", fetch + 44, 64);
       onsuccess(fetch, 0, value);
     };
     request.onerror = error => {
-      HEAP16[SAFE_HEAP_INDEX(HEAP16, (((fetch) + (40)) >> 1), "storing")] = 4;
+      HEAP16[SAFE_HEAP_INDEX(HEAP16, (((fetch) + (40)) >>> 1) >>> 0, "storing")] = 4;
       checkInt16(4);
       // Mimic XHR readyState 4 === 'DONE: The operation is complete'
-      HEAP16[SAFE_HEAP_INDEX(HEAP16, (((fetch) + (42)) >> 1), "storing")] = 404;
+      HEAP16[SAFE_HEAP_INDEX(HEAP16, (((fetch) + (42)) >>> 1) >>> 0, "storing")] = 404;
       checkInt16(404);
       // Mimic XHR HTTP status code 404 "Not Found"
       stringToUTF8("Not Found", fetch + 44, 64);
@@ -10554,14 +11165,15 @@ function fetchDeleteCachedData(db, fetch, onsuccess, onerror) {
 }
 
 function _emscripten_start_fetch(fetch, successcb, errorcb, progresscb, readystatechangecb) {
+  fetch >>>= 0;
   // Avoid shutting down the runtime since we want to wait for the async
   // response.
   var fetch_attr = fetch + 108;
-  var onsuccess = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch_attr) + (36)) >> 2), "loading")];
-  var onerror = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch_attr) + (40)) >> 2), "loading")];
-  var onprogress = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch_attr) + (44)) >> 2), "loading")];
-  var onreadystatechange = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch_attr) + (48)) >> 2), "loading")];
-  var fetchAttributes = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch_attr) + (52)) >> 2), "loading")];
+  var onsuccess = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch_attr) + (36)) >>> 2) >>> 0, "loading")];
+  var onerror = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch_attr) + (40)) >>> 2) >>> 0, "loading")];
+  var onprogress = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch_attr) + (44)) >>> 2) >>> 0, "loading")];
+  var onreadystatechange = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch_attr) + (48)) >>> 2) >>> 0, "loading")];
+  var fetchAttributes = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch_attr) + (52)) >>> 2) >>> 0, "loading")];
   var fetchAttrSynchronous = !!(fetchAttributes & 64);
   function doCallback(f) {
     if (fetchAttrSynchronous) {
@@ -10614,10 +11226,10 @@ function _emscripten_start_fetch(fetch, successcb, errorcb, progresscb, readysta
   var fetchAttrPersistFile = !!(fetchAttributes & 4);
   var fetchAttrNoDownload = !!(fetchAttributes & 32);
   if (requestMethod === "EM_IDB_STORE") {
-    var ptr = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch_attr) + (84)) >> 2), "loading")];
-    var size = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch_attr) + (88)) >> 2), "loading")];
+    var ptr = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch_attr) + (84)) >>> 2) >>> 0, "loading")];
+    var size = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((fetch_attr) + (88)) >>> 2) >>> 0, "loading")];
     // Storing shared or resizable typed arrays to IndexedDB is not allowed, so use getHeapViewOrCopy.
-    fetchCacheData(Fetch.dbInstance, fetch, HEAPU8.subarray(ptr, ptr + size), reportSuccess, reportError);
+    fetchCacheData(Fetch.dbInstance, fetch, HEAPU8.subarray(ptr >>> 0, ptr + size >>> 0), reportSuccess, reportError);
   } else if (requestMethod === "EM_IDB_DELETE") {
     fetchDeleteCachedData(Fetch.dbInstance, fetch, reportSuccess, reportError);
   } else if (!fetchAttrReplace) {
@@ -10663,30 +11275,34 @@ var getEnvStrings = () => {
   return getEnvStrings.strings;
 };
 
-var _environ_get = (__environ, environ_buf) => {
+function _environ_get(__environ, environ_buf) {
+  __environ >>>= 0;
+  environ_buf >>>= 0;
   var bufSize = 0;
   var envp = 0;
   for (var string of getEnvStrings()) {
     var ptr = environ_buf + bufSize;
-    HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((__environ) + (envp)) >> 2), "storing")] = ptr;
+    HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((__environ) + (envp)) >>> 2) >>> 0, "storing")] = ptr;
     bufSize += stringToUTF8(string, ptr, Infinity) + 1;
     envp += 4;
   }
   return 0;
-};
+}
 
-var _environ_sizes_get = (penviron_count, penviron_buf_size) => {
+function _environ_sizes_get(penviron_count, penviron_buf_size) {
+  penviron_count >>>= 0;
+  penviron_buf_size >>>= 0;
   var strings = getEnvStrings();
-  HEAPU32[SAFE_HEAP_INDEX(HEAPU32, ((penviron_count) >> 2), "storing")] = strings.length;
+  HEAPU32[SAFE_HEAP_INDEX(HEAPU32, ((penviron_count) >>> 2) >>> 0, "storing")] = strings.length;
   checkInt32(strings.length);
   var bufSize = 0;
   for (var string of strings) {
     bufSize += lengthBytesUTF8(string) + 1;
   }
-  HEAPU32[SAFE_HEAP_INDEX(HEAPU32, ((penviron_buf_size) >> 2), "storing")] = bufSize;
+  HEAPU32[SAFE_HEAP_INDEX(HEAPU32, ((penviron_buf_size) >>> 2) >>> 0, "storing")] = bufSize;
   checkInt32(bufSize);
   return 0;
-};
+}
 
 function _fd_close(fd) {
   try {
@@ -10702,8 +11318,8 @@ function _fd_close(fd) {
 /** @param {number=} offset */ var doReadv = (stream, iov, iovcnt, offset) => {
   var ret = 0;
   for (var i = 0; i < iovcnt; i++) {
-    var ptr = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, ((iov) >> 2), "loading")];
-    var len = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((iov) + (4)) >> 2), "loading")];
+    var ptr = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, ((iov) >>> 2) >>> 0, "loading")];
+    var len = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((iov) + (4)) >>> 2) >>> 0, "loading")];
     iov += 8;
     try {
       var curr = FS.read(stream, HEAP8, ptr, len, offset);
@@ -10728,10 +11344,13 @@ function _fd_close(fd) {
 };
 
 function _fd_read(fd, iov, iovcnt, pnum) {
+  iov >>>= 0;
+  iovcnt >>>= 0;
+  pnum >>>= 0;
   try {
     var stream = SYSCALLS.getStreamFromFD(fd);
     var num = doReadv(stream, iov, iovcnt);
-    HEAPU32[SAFE_HEAP_INDEX(HEAPU32, ((pnum) >> 2), "storing")] = num;
+    HEAPU32[SAFE_HEAP_INDEX(HEAPU32, ((pnum) >>> 2) >>> 0, "storing")] = num;
     checkInt32(num);
     return 0;
   } catch (e) {
@@ -10742,11 +11361,12 @@ function _fd_read(fd, iov, iovcnt, pnum) {
 
 function _fd_seek(fd, offset, whence, newOffset) {
   offset = bigintToI53Checked(offset);
+  newOffset >>>= 0;
   try {
     if (isNaN(offset)) return 22;
     var stream = SYSCALLS.getStreamFromFD(fd);
     FS.llseek(stream, offset, whence);
-    HEAP64[SAFE_HEAP_INDEX(HEAP64, ((newOffset) >> 3), "storing")] = BigInt(stream.position);
+    HEAP64[SAFE_HEAP_INDEX(HEAP64, ((newOffset) >>> 3) >>> 0, "storing")] = BigInt(stream.position);
     checkInt64(stream.position);
     if (stream.getdents && !offset && whence === 0) stream.getdents = null;
     // reset readdir state
@@ -10764,28 +11384,31 @@ function _fd_seek(fd, offset, whence, newOffset) {
   // socket send into multiple segments, breaking stream byte semantics.
   if (iovcnt == 1) {
     // Single iovec: write directly from HEAP8, no gather buffer needed.
-    return FS.write(stream, HEAP8, HEAPU32[SAFE_HEAP_INDEX(HEAPU32, ((iov) >> 2), "loading")], HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((iov) + (4)) >> 2), "loading")], offset);
+    return FS.write(stream, HEAP8, HEAPU32[SAFE_HEAP_INDEX(HEAPU32, ((iov) >>> 2) >>> 0, "loading")], HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((iov) + (4)) >>> 2) >>> 0, "loading")], offset);
   }
   var total = 0;
   for (var i = 0, p = iov; i < iovcnt; i++, p += 8) {
-    total += HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((p) + (4)) >> 2), "loading")];
+    total += HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((p) + (4)) >>> 2) >>> 0, "loading")];
   }
   var view = new Uint8Array(total);
   var voff = 0;
   for (var i = 0; i < iovcnt; i++, iov += 8) {
-    var ptr = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, ((iov) >> 2), "loading")];
-    var len = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((iov) + (4)) >> 2), "loading")];
-    view.set(HEAPU8.subarray(ptr, ptr + len), voff);
+    var ptr = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, ((iov) >>> 2) >>> 0, "loading")];
+    var len = HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((iov) + (4)) >>> 2) >>> 0, "loading")];
+    view.set(HEAPU8.subarray(ptr >>> 0, ptr + len >>> 0), voff);
     voff += len;
   }
   return FS.write(stream, view, 0, total, offset);
 };
 
 function _fd_write(fd, iov, iovcnt, pnum) {
+  iov >>>= 0;
+  iovcnt >>>= 0;
+  pnum >>>= 0;
   try {
     var stream = SYSCALLS.getStreamFromFD(fd);
     var num = doWritev(stream, iov, iovcnt);
-    HEAPU32[SAFE_HEAP_INDEX(HEAPU32, ((pnum) >> 2), "storing")] = num;
+    HEAPU32[SAFE_HEAP_INDEX(HEAPU32, ((pnum) >>> 2) >>> 0, "storing")] = num;
     checkInt32(num);
     return 0;
   } catch (e) {
@@ -10794,7 +11417,10 @@ function _fd_write(fd, iov, iovcnt, pnum) {
   }
 }
 
-var _llvm_eh_typeid_for = type => type;
+function _llvm_eh_typeid_for(type) {
+  type >>>= 0;
+  return type;
+}
 
 var autoResumeAudioContext = ctx => {
   for (var event of [ "keydown", "mousedown", "touchstart" ]) {
@@ -10962,18 +11588,18 @@ var Asyncify = {
     return ptr;
   },
   setDataHeader(ptr, stack, stackSize) {
-    HEAPU32[SAFE_HEAP_INDEX(HEAPU32, ((ptr) >> 2), "storing")] = stack;
-    HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((ptr) + (4)) >> 2), "storing")] = stack + stackSize;
+    HEAPU32[SAFE_HEAP_INDEX(HEAPU32, ((ptr) >>> 2) >>> 0, "storing")] = stack;
+    HEAPU32[SAFE_HEAP_INDEX(HEAPU32, (((ptr) + (4)) >>> 2) >>> 0, "storing")] = stack + stackSize;
   },
   setDataRewindFunc(ptr) {
     var bottomOfCallStack = Asyncify.exportCallStack[0];
     assert(bottomOfCallStack, "exportCallStack is empty");
     var rewindId = Asyncify.getCallStackId(bottomOfCallStack);
-    HEAP32[SAFE_HEAP_INDEX(HEAP32, (((ptr) + (8)) >> 2), "storing")] = rewindId;
+    HEAP32[SAFE_HEAP_INDEX(HEAP32, (((ptr) + (8)) >>> 2) >>> 0, "storing")] = rewindId;
     checkInt32(rewindId);
   },
   getDataRewindFunc(ptr) {
-    var id = HEAP32[SAFE_HEAP_INDEX(HEAP32, (((ptr) + (8)) >> 2), "loading")];
+    var id = HEAP32[SAFE_HEAP_INDEX(HEAP32, (((ptr) + (8)) >>> 2) >>> 0, "loading")];
     var func = Asyncify.callStackIdToFunc.get(id);
     assert(func, `id ${id} not found in callStackIdToFunc`);
     return func;
@@ -11083,8 +11709,6 @@ var Asyncify = {
   })
 };
 
-var requestFullscreen = Browser.requestFullscreen;
-
 var FS_createPath = (...args) => FS.createPath(...args);
 
 var FS_unlink = (...args) => FS.unlink(...args);
@@ -11114,6 +11738,20 @@ Module["resumeMainLoop"] = MainLoop.resume;
 MainLoop.init();
 
 for (let i = 0; i < 32; ++i) tempFixedLengthArray.push(new Array(i));
+
+var miniTempWebGLFloatBuffersStorage = new Float32Array(288);
+
+// Create GL_POOL_TEMP_BUFFERS_SIZE+1 temporary buffers, for uploads of size 0 through GL_POOL_TEMP_BUFFERS_SIZE inclusive
+for (/**@suppress{duplicate}*/ var i = 0; i <= 288; ++i) {
+  miniTempWebGLFloatBuffers[i] = miniTempWebGLFloatBuffersStorage.subarray(0, i);
+}
+
+var miniTempWebGLIntBuffersStorage = new Int32Array(288);
+
+// Create GL_POOL_TEMP_BUFFERS_SIZE+1 temporary buffers, for uploads of size 0 through GL_POOL_TEMP_BUFFERS_SIZE inclusive
+for (/**@suppress{duplicate}*/ var i = 0; i <= 288; ++i) {
+  miniTempWebGLIntBuffers[i] = miniTempWebGLIntBuffersStorage.subarray(0, i);
+}
 
 Fetch.init();
 
@@ -11162,8 +11800,6 @@ Module["addRunDependency"] = addRunDependency;
 
 Module["removeRunDependency"] = removeRunDependency;
 
-Module["requestFullscreen"] = requestFullscreen;
-
 Module["createContext"] = createContext;
 
 Module["FS_preloadFile"] = FS_preloadFile;
@@ -11182,7 +11818,7 @@ var missingLibrarySymbols = [ "writeI53ToI64Clamped", "writeI53ToI64Signaling", 
 
 missingLibrarySymbols.forEach(missingLibrarySymbol);
 
-var unexportedSymbols = [ "run", "out", "err", "callMain", "abort", "wasmExports", "writeStackCookie", "checkStackCookie", "writeI53ToI64", "readI53FromI64", "readI53FromU64", "INT53_MAX", "INT53_MIN", "bigintToI53Checked", "HEAP8", "HEAPU8", "HEAP16", "HEAPU16", "HEAP32", "HEAPU32", "HEAPF32", "HEAPF64", "HEAP64", "HEAPU64", "stackSave", "stackRestore", "stackAlloc", "setTempRet0", "createNamedFunction", "ptrToString", "zeroMemory", "exitJS", "getHeapMax", "growMemory", "ENV", "setStackLimits", "ERRNO_CODES", "strError", "DNS", "Protocols", "Sockets", "timers", "warnOnce", "readEmAsmArgsArray", "readEmAsmArgs", "runEmAsmFunction", "runMainThreadEmAsm", "jstoi_q", "getExecutableName", "autoResumeAudioContext", "dynCallLegacy", "dynCall", "handleException", "keepRuntimeAlive", "runtimeKeepalivePush", "runtimeKeepalivePop", "callUserCallback", "maybeExit", "asyncLoad", "alignMemory", "mmapAlloc", "HandleAllocator", "wasmTable", "wasmMemory", "getUniqueRunDependency", "noExitRuntime", "addOnPreRun", "addOnExit", "addOnPostRun", "freeTableIndexes", "functionsInTableMap", "setValue", "getValue", "PATH", "PATH_FS", "UTF8Decoder", "UTF8ArrayToString", "UTF8ToString", "stringToUTF8Array", "stringToUTF8", "lengthBytesUTF8", "intArrayFromString", "UTF16Decoder", "stringToNewUTF8", "stringToUTF8OnStack", "JSEvents", "registerKeyEventCallback", "specialHTMLTargets", "maybeCStringToJsString", "findEventTarget", "findCanvasEventTarget", "getBoundingClientRect", "fillMouseEventData", "registerMouseEventCallback", "registerWheelEventCallback", "registerUiEventCallback", "registerFocusEventCallback", "fillFullscreenChangeEventData", "registerFullscreenChangeEventCallback", "callCanvasResizedCallback", "JSEvents_requestFullscreen", "JSEvents_resizeCanvasForFullscreen", "registerRestoreOldStyle", "setLetterbox", "currentFullscreenStrategy", "restoreOldWindowedStyle", "doRequestFullscreen", "fillPointerlockChangeEventData", "registerPointerlockChangeEventCallback", "requestPointerLock", "fillVisibilityChangeEventData", "registerVisibilityChangeEventCallback", "registerTouchEventCallback", "fillGamepadEventData", "registerGamepadEventCallback", "registerBeforeUnloadEventCallback", "setCanvasElementSize", "getCanvasElementSize", "UNWIND_CACHE", "ExitStatus", "getEnvStrings", "checkWasiClock", "doReadv", "doWritev", "initRandomFill", "randomFill", "safeSetTimeout", "emSetImmediate", "emClearImmediate_deps", "emClearImmediate", "registerPreMainLoop", "promiseMap", "uncaughtExceptionCount", "exceptionLast", "exceptionCaught", "ExceptionInfo", "findMatchingCatch", "getExceptionMessageCommon", "incrementExceptionRefcount", "decrementExceptionRefcount", "getExceptionMessage", "Browser", "setCanvasSize", "getUserMedia", "getPreloadedImageData__data", "wget", "MONTH_DAYS_REGULAR", "MONTH_DAYS_LEAP", "MONTH_DAYS_REGULAR_CUMULATIVE", "MONTH_DAYS_LEAP_CUMULATIVE", "SYSCALLS", "preloadPlugins", "FS_createPreloadedFile", "FS_modeStringToFlags", "FS_getMode", "FS_fileDataToTypedArray", "FS_stdin_getChar_buffer", "FS_stdin_getChar", "FS_readFile", "FS", "FS_root", "FS_mounts", "FS_devices", "FS_streams", "FS_nextInode", "FS_nameTable", "FS_currentPath", "FS_initialized", "FS_ignorePermissions", "FS_filesystems", "FS_syncFSRequests", "FS_lookupPath", "FS_getPath", "FS_hashName", "FS_hashAddNode", "FS_hashRemoveNode", "FS_lookupNode", "FS_createNode", "FS_destroyNode", "FS_isRoot", "FS_isMountpoint", "FS_isFile", "FS_isDir", "FS_isLink", "FS_isChrdev", "FS_isBlkdev", "FS_isFIFO", "FS_isSocket", "FS_flagsToPermissionString", "FS_nodePermissions", "FS_mayLookup", "FS_mayCreate", "FS_mayDelete", "FS_mayOpen", "FS_checkOpExists", "FS_nextfd", "FS_getStreamChecked", "FS_getStream", "FS_createStream", "FS_closeStream", "FS_dupStream", "FS_doSetAttr", "FS_chrdev_stream_ops", "FS_major", "FS_minor", "FS_makedev", "FS_registerDevice", "FS_getDevice", "FS_getMounts", "FS_syncfs", "FS_mount", "FS_unmount", "FS_lookup", "FS_mknod", "FS_statfs", "FS_statfsStream", "FS_statfsNode", "FS_create", "FS_mkdir", "FS_mkdev", "FS_symlink", "FS_link", "FS_rename", "FS_rmdir", "FS_readdir", "FS_readlink", "FS_stat", "FS_fstat", "FS_lstat", "FS_doChmod", "FS_chmod", "FS_lchmod", "FS_fchmod", "FS_doChown", "FS_chown", "FS_lchown", "FS_fchown", "FS_doTruncate", "FS_truncate", "FS_ftruncate", "FS_utime", "FS_open", "FS_close", "FS_isClosed", "FS_llseek", "FS_read", "FS_write", "FS_mmap", "FS_msync", "FS_ioctl", "FS_writeFile", "FS_cwd", "FS_chdir", "FS_createDefaultDirectories", "FS_createDefaultDevices", "FS_createSpecialDirectories", "FS_createStandardStreams", "FS_staticInit", "FS_init", "FS_quit", "FS_findObject", "FS_analyzePath", "FS_createFile", "FS_forceLoadFile", "MEMFS", "TTY", "PIPEFS", "SOCKFS", "tempFixedLengthArray", "miniTempWebGLFloatBuffers", "miniTempWebGLIntBuffers", "heapObjectForWebGLType", "toTypedArrayIndex", "webgl_enable_WEBGL_multi_draw", "webgl_enable_EXT_polygon_offset_clamp", "webgl_enable_EXT_clip_control", "webgl_enable_WEBGL_polygon_mode", "GL", "emscriptenWebGLGet", "computeUnpackAlignedImageSize", "colorChannelsInGlTextureFormat", "emscriptenWebGLGetTexPixelData", "emscriptenWebGLGetUniform", "webglGetProgramUniformLocation", "webglGetUniformLocation", "webglPrepareUniformLocationsBeforeFirstUse", "webglGetLeftBracePos", "emscriptenWebGLGetVertexAttrib", "__glGetActiveAttribOrUniform", "emscriptenWebGLGetBufferBinding", "emscriptenWebGLValidateMapBufferTarget", "AL", "GLUT", "EGL", "GLEW", "IDBStore", "runAndAbortIfError", "Asyncify", "Fibers", "emscriptenWebGLGetIndexed", "webgl_enable_WEBGL_draw_instanced_base_vertex_base_instance", "webgl_enable_WEBGL_multi_draw_instanced_base_vertex_base_instance", "print", "printErr", "jstoi_s", "Fetch", "fetchDeleteCachedData", "fetchLoadCachedData", "fetchCacheData", "fetchXHR" ];
+var unexportedSymbols = [ "run", "out", "err", "callMain", "abort", "wasmExports", "writeStackCookie", "checkStackCookie", "writeI53ToI64", "readI53FromI64", "readI53FromU64", "INT53_MAX", "INT53_MIN", "bigintToI53Checked", "HEAP8", "HEAPU8", "HEAP16", "HEAPU16", "HEAP32", "HEAPU32", "HEAPF32", "HEAPF64", "HEAP64", "HEAPU64", "stackSave", "stackRestore", "stackAlloc", "setTempRet0", "createNamedFunction", "ptrToString", "zeroMemory", "exitJS", "getHeapMax", "growMemory", "ENV", "setStackLimits", "ERRNO_CODES", "strError", "DNS", "Protocols", "Sockets", "timers", "warnOnce", "readEmAsmArgsArray", "readEmAsmArgs", "runEmAsmFunction", "runMainThreadEmAsm", "jstoi_q", "getExecutableName", "autoResumeAudioContext", "dynCallLegacy", "dynCall", "handleException", "keepRuntimeAlive", "runtimeKeepalivePush", "runtimeKeepalivePop", "callUserCallback", "maybeExit", "asyncLoad", "alignMemory", "mmapAlloc", "HandleAllocator", "wasmTable", "wasmMemory", "getUniqueRunDependency", "noExitRuntime", "addOnPreRun", "addOnExit", "addOnPostRun", "freeTableIndexes", "functionsInTableMap", "setValue", "getValue", "PATH", "PATH_FS", "UTF8Decoder", "UTF8ArrayToString", "UTF8ToString", "stringToUTF8Array", "stringToUTF8", "lengthBytesUTF8", "intArrayFromString", "UTF16Decoder", "stringToNewUTF8", "stringToUTF8OnStack", "JSEvents", "registerKeyEventCallback", "specialHTMLTargets", "maybeCStringToJsString", "findEventTarget", "findCanvasEventTarget", "getBoundingClientRect", "fillMouseEventData", "registerMouseEventCallback", "registerWheelEventCallback", "registerUiEventCallback", "registerFocusEventCallback", "fillFullscreenChangeEventData", "registerFullscreenChangeEventCallback", "callCanvasResizedCallback", "JSEvents_requestFullscreen", "JSEvents_resizeCanvasForFullscreen", "registerRestoreOldStyle", "setLetterbox", "currentFullscreenStrategy", "restoreOldWindowedStyle", "doRequestFullscreen", "fillPointerlockChangeEventData", "registerPointerlockChangeEventCallback", "requestPointerLock", "fillVisibilityChangeEventData", "registerVisibilityChangeEventCallback", "registerTouchEventCallback", "fillGamepadEventData", "registerGamepadEventCallback", "registerBeforeUnloadEventCallback", "setCanvasElementSize", "getCanvasElementSize", "UNWIND_CACHE", "ExitStatus", "getEnvStrings", "checkWasiClock", "doReadv", "doWritev", "initRandomFill", "randomFill", "safeSetTimeout", "emSetImmediate", "emClearImmediate_deps", "emClearImmediate", "registerPreMainLoop", "promiseMap", "uncaughtExceptionCount", "exceptionLast", "exceptionCaught", "ExceptionInfo", "findMatchingCatch", "getExceptionMessageCommon", "incrementExceptionRefcount", "decrementExceptionRefcount", "getExceptionMessage", "Browser", "requestFullscreen", "setCanvasSize", "getUserMedia", "getPreloadedImageData__data", "wget", "MONTH_DAYS_REGULAR", "MONTH_DAYS_LEAP", "MONTH_DAYS_REGULAR_CUMULATIVE", "MONTH_DAYS_LEAP_CUMULATIVE", "SYSCALLS", "preloadPlugins", "FS_createPreloadedFile", "FS_modeStringToFlags", "FS_getMode", "FS_fileDataToTypedArray", "FS_stdin_getChar_buffer", "FS_stdin_getChar", "FS_readFile", "FS", "FS_root", "FS_mounts", "FS_devices", "FS_streams", "FS_nextInode", "FS_nameTable", "FS_currentPath", "FS_initialized", "FS_ignorePermissions", "FS_filesystems", "FS_syncFSRequests", "FS_lookupPath", "FS_getPath", "FS_hashName", "FS_hashAddNode", "FS_hashRemoveNode", "FS_lookupNode", "FS_createNode", "FS_destroyNode", "FS_isRoot", "FS_isMountpoint", "FS_isFile", "FS_isDir", "FS_isLink", "FS_isChrdev", "FS_isBlkdev", "FS_isFIFO", "FS_isSocket", "FS_flagsToPermissionString", "FS_nodePermissions", "FS_mayLookup", "FS_mayCreate", "FS_mayDelete", "FS_mayOpen", "FS_checkOpExists", "FS_nextfd", "FS_getStreamChecked", "FS_getStream", "FS_createStream", "FS_closeStream", "FS_dupStream", "FS_doSetAttr", "FS_chrdev_stream_ops", "FS_major", "FS_minor", "FS_makedev", "FS_registerDevice", "FS_getDevice", "FS_getMounts", "FS_syncfs", "FS_mount", "FS_unmount", "FS_lookup", "FS_mknod", "FS_statfs", "FS_statfsStream", "FS_statfsNode", "FS_create", "FS_mkdir", "FS_mkdev", "FS_symlink", "FS_link", "FS_rename", "FS_rmdir", "FS_readdir", "FS_readlink", "FS_stat", "FS_fstat", "FS_lstat", "FS_doChmod", "FS_chmod", "FS_lchmod", "FS_fchmod", "FS_doChown", "FS_chown", "FS_lchown", "FS_fchown", "FS_doTruncate", "FS_truncate", "FS_ftruncate", "FS_utime", "FS_open", "FS_close", "FS_isClosed", "FS_llseek", "FS_read", "FS_write", "FS_mmap", "FS_msync", "FS_ioctl", "FS_writeFile", "FS_cwd", "FS_chdir", "FS_createDefaultDirectories", "FS_createDefaultDevices", "FS_createSpecialDirectories", "FS_createStandardStreams", "FS_staticInit", "FS_init", "FS_quit", "FS_findObject", "FS_analyzePath", "FS_createFile", "FS_forceLoadFile", "MEMFS", "TTY", "PIPEFS", "SOCKFS", "tempFixedLengthArray", "miniTempWebGLFloatBuffers", "miniTempWebGLIntBuffers", "heapObjectForWebGLType", "toTypedArrayIndex", "webgl_enable_WEBGL_multi_draw", "webgl_enable_EXT_polygon_offset_clamp", "webgl_enable_EXT_clip_control", "webgl_enable_WEBGL_polygon_mode", "GL", "emscriptenWebGLGet", "computeUnpackAlignedImageSize", "colorChannelsInGlTextureFormat", "emscriptenWebGLGetTexPixelData", "emscriptenWebGLGetUniform", "webglGetProgramUniformLocation", "webglGetUniformLocation", "webglPrepareUniformLocationsBeforeFirstUse", "webglGetLeftBracePos", "emscriptenWebGLGetVertexAttrib", "__glGetActiveAttribOrUniform", "emscriptenWebGLGetBufferBinding", "emscriptenWebGLValidateMapBufferTarget", "AL", "GLUT", "EGL", "GLEW", "IDBStore", "runAndAbortIfError", "Asyncify", "Fibers", "emscriptenWebGLGetIndexed", "webgl_enable_WEBGL_draw_instanced_base_vertex_base_instance", "webgl_enable_WEBGL_multi_draw_instanced_base_vertex_base_instance", "print", "printErr", "jstoi_s", "Fetch", "fetchDeleteCachedData", "fetchLoadCachedData", "fetchCacheData", "fetchXHR" ];
 
 unexportedSymbols.forEach(unexportedRuntimeSymbol);
 
@@ -11221,7 +11857,7 @@ function checkIncomingModuleAPI() {
 }
 
 var ASM_CONSTS = {
-  268689461: $0 => {
+  268702053: $0 => {
     var str = UTF8ToString($0) + "\n\n" + "Abort/Retry/Ignore/AlwaysIgnore? [ariA] :";
     var reply = window.prompt(str, "i");
     if (reply === null) {
@@ -11229,7 +11865,7 @@ var ASM_CONSTS = {
     }
     return reply.length === 1 ? reply.charCodeAt(0) : -1;
   },
-  268689676: () => {
+  268702268: () => {
     if (typeof (AudioContext) !== "undefined") {
       return true;
     } else if (typeof (webkitAudioContext) !== "undefined") {
@@ -11237,7 +11873,7 @@ var ASM_CONSTS = {
     }
     return false;
   },
-  268689823: () => {
+  268702415: () => {
     if ((typeof (navigator.mediaDevices) !== "undefined") && (typeof (navigator.mediaDevices.getUserMedia) !== "undefined")) {
       return true;
     } else if (typeof (navigator.webkitGetUserMedia) !== "undefined") {
@@ -11245,7 +11881,7 @@ var ASM_CONSTS = {
     }
     return false;
   },
-  268690057: $0 => {
+  268702649: $0 => {
     if (typeof (Module["SDL2"]) === "undefined") {
       Module["SDL2"] = {};
     }
@@ -11269,11 +11905,11 @@ var ASM_CONSTS = {
     }
     return SDL2.audioContext === undefined ? -1 : 0;
   },
-  268690609: () => {
+  268703201: () => {
     var SDL2 = Module["SDL2"];
     return SDL2.audioContext.sampleRate;
   },
-  268690677: ($0, $1, $2, $3) => {
+  268703269: ($0, $1, $2, $3) => {
     var SDL2 = Module["SDL2"];
     var have_microphone = function(stream) {
       if (SDL2.capture.silenceTimer !== undefined) {
@@ -11315,7 +11951,7 @@ var ASM_CONSTS = {
       }, have_microphone, no_microphone);
     }
   },
-  268692370: ($0, $1, $2, $3) => {
+  268704962: ($0, $1, $2, $3) => {
     var SDL2 = Module["SDL2"];
     SDL2.audio.scriptProcessorNode = SDL2.audioContext["createScriptProcessor"]($1, 0, $0);
     SDL2.audio.scriptProcessorNode["onaudioprocess"] = function(e) {
@@ -11347,7 +11983,7 @@ var ASM_CONSTS = {
       SDL2.audio.silenceTimer = setInterval(silence_callback, ($1 / SDL2.audioContext.sampleRate) * 1e3);
     }
   },
-  268693545: ($0, $1) => {
+  268706137: ($0, $1) => {
     var SDL2 = Module["SDL2"];
     var numChannels = SDL2.capture.currentCaptureBuffer.numberOfChannels;
     for (var c = 0; c < numChannels; ++c) {
@@ -11366,7 +12002,7 @@ var ASM_CONSTS = {
       }
     }
   },
-  268694150: ($0, $1) => {
+  268706742: ($0, $1) => {
     var SDL2 = Module["SDL2"];
     var buf = $0 >>> 2;
     var numChannels = SDL2.audio.currentOutputBuffer["numberOfChannels"];
@@ -11376,11 +12012,11 @@ var ASM_CONSTS = {
         throw "Web Audio output buffer length mismatch! Destination size: " + channelData.length + " samples vs expected " + $1 + " samples!";
       }
       for (var j = 0; j < $1; ++j) {
-        channelData[j] = HEAPF32[SAFE_HEAP_INDEX(HEAPF32, buf + (j * numChannels + c), "loading")];
+        channelData[j] = HEAPF32[SAFE_HEAP_INDEX(HEAPF32, buf + (j * numChannels + c) >>> 0, "loading")];
       }
     }
   },
-  268694639: $0 => {
+  268707231: $0 => {
     var SDL2 = Module["SDL2"];
     if ($0) {
       if (SDL2.capture.silenceTimer !== undefined) {
@@ -11414,7 +12050,7 @@ var ASM_CONSTS = {
       SDL2.audioContext = undefined;
     }
   },
-  268695645: ($0, $1, $2) => {
+  268708237: ($0, $1, $2) => {
     var w = $0;
     var h = $1;
     var pixels = $2;
@@ -11437,7 +12073,7 @@ var ASM_CONSTS = {
     if (typeof CanvasPixelArray !== "undefined" && data instanceof CanvasPixelArray) {
       num = data.length;
       while (dst < num) {
-        var val = HEAP32[SAFE_HEAP_INDEX(HEAP32, src, "loading")];
+        var val = HEAP32[SAFE_HEAP_INDEX(HEAP32, src >>> 0, "loading")];
         data[dst] = val & 255;
         data[dst + 1] = (val >> 8) & 255;
         data[dst + 2] = (val >> 16) & 255;
@@ -11453,7 +12089,7 @@ var ASM_CONSTS = {
       }
       var data32 = SDL2.data32;
       num = data32.length;
-      data32.set(HEAP32.subarray(src, src + num));
+      data32.set(HEAP32.subarray(src >>> 0, src + num >>> 0));
       var data8 = SDL2.data8;
       var i = 3;
       var j = i + 4 * num;
@@ -11485,7 +12121,7 @@ var ASM_CONSTS = {
     }
     SDL2.ctx.putImageData(SDL2.image, 0, 0);
   },
-  268697111: ($0, $1, $2, $3, $4) => {
+  268709703: ($0, $1, $2, $3, $4) => {
     var w = $0;
     var h = $1;
     var hot_x = $2;
@@ -11503,7 +12139,7 @@ var ASM_CONSTS = {
     if (typeof CanvasPixelArray !== "undefined" && data instanceof CanvasPixelArray) {
       num = data.length;
       while (dst < num) {
-        var val = HEAP32[SAFE_HEAP_INDEX(HEAP32, src, "loading")];
+        var val = HEAP32[SAFE_HEAP_INDEX(HEAP32, src >>> 0, "loading")];
         data[dst] = val & 255;
         data[dst + 1] = (val >> 8) & 255;
         data[dst + 2] = (val >> 16) & 255;
@@ -11514,7 +12150,7 @@ var ASM_CONSTS = {
     } else {
       var data32 = new Int32Array(data.buffer);
       num = data32.length;
-      data32.set(HEAP32.subarray(src, src + num));
+      data32.set(HEAP32.subarray(src >>> 0, src + num >>> 0));
     }
     ctx.putImageData(image, 0, 0);
     var url = hot_x === 0 && hot_y === 0 ? "url(" + canvas.toDataURL() + "), auto" : "url(" + canvas.toDataURL() + ") " + hot_x + " " + hot_y + ", auto";
@@ -11522,18 +12158,18 @@ var ASM_CONSTS = {
     stringToUTF8(url, urlBuf, url.length + 1);
     return urlBuf;
   },
-  268698099: $0 => {
+  268710691: $0 => {
     if (Module["canvas"]) {
       Module["canvas"].style["cursor"] = UTF8ToString($0);
     }
   },
-  268698182: () => {
+  268710774: () => {
     if (Module["canvas"]) {
       Module["canvas"].style["cursor"] = "none";
     }
   },
-  268698251: () => window.innerWidth,
-  268698281: () => window.innerHeight
+  268710843: () => window.innerWidth,
+  268710873: () => window.innerHeight
 };
 
 function get_browser_language() {
@@ -11614,8 +12250,6 @@ var dynCall_vi = makeInvalidEarlyAccess("dynCall_vi");
 var dynCall_v = makeInvalidEarlyAccess("dynCall_v");
 
 var dynCall_iiiiiii = makeInvalidEarlyAccess("dynCall_iiiiiii");
-
-var dynCall_vifii = makeInvalidEarlyAccess("dynCall_vifii");
 
 var dynCall_dii = makeInvalidEarlyAccess("dynCall_dii");
 
@@ -11747,7 +12381,6 @@ function assignWasmExports(wasmExports) {
   assert(typeof wasmExports["dynCall_vi"] != "undefined", "missing Wasm export: dynCall_vi");
   assert(typeof wasmExports["dynCall_v"] != "undefined", "missing Wasm export: dynCall_v");
   assert(typeof wasmExports["dynCall_iiiiiii"] != "undefined", "missing Wasm export: dynCall_iiiiiii");
-  assert(typeof wasmExports["dynCall_vifii"] != "undefined", "missing Wasm export: dynCall_vifii");
   assert(typeof wasmExports["dynCall_dii"] != "undefined", "missing Wasm export: dynCall_dii");
   assert(typeof wasmExports["dynCall_i"] != "undefined", "missing Wasm export: dynCall_i");
   assert(typeof wasmExports["dynCall_viiiiii"] != "undefined", "missing Wasm export: dynCall_viiiiii");
@@ -11828,7 +12461,6 @@ function assignWasmExports(wasmExports) {
   dynCall_vi = dynCalls["vi"] = createExportWrapper("dynCall_vi", wasmExports["dynCall_vi"], 2);
   dynCall_v = dynCalls["v"] = createExportWrapper("dynCall_v", wasmExports["dynCall_v"], 1);
   dynCall_iiiiiii = dynCalls["iiiiiii"] = createExportWrapper("dynCall_iiiiiii", wasmExports["dynCall_iiiiiii"], 7);
-  dynCall_vifii = dynCalls["vifii"] = createExportWrapper("dynCall_vifii", wasmExports["dynCall_vifii"], 5);
   dynCall_dii = dynCalls["dii"] = createExportWrapper("dynCall_dii", wasmExports["dynCall_dii"], 3);
   dynCall_i = dynCalls["i"] = createExportWrapper("dynCall_i", wasmExports["dynCall_i"], 1);
   dynCall_viiiiii = dynCalls["viiiiii"] = createExportWrapper("dynCall_viiiiii", wasmExports["dynCall_viiiiii"], 7);
@@ -12268,7 +12900,6 @@ var wasmImports = {
   /** @export */ invoke_iiiiiiiiiiiii,
   /** @export */ invoke_v,
   /** @export */ invoke_vi,
-  /** @export */ invoke_vifii,
   /** @export */ invoke_vii,
   /** @export */ invoke_viii,
   /** @export */ invoke_viiii,
@@ -12425,17 +13056,6 @@ function invoke_v(index) {
   }
 }
 
-function invoke_vifii(index, a1, a2, a3, a4) {
-  var sp = stackSave();
-  try {
-    dynCall_vifii(index, a1, a2, a3, a4);
-  } catch (e) {
-    stackRestore(sp);
-    if (!(e instanceof EmscriptenEH)) throw e;
-    _setThrew(1, 0);
-  }
-}
-
 function invoke_dii(index, a1, a2) {
   var sp = stackSave();
   try {
@@ -12557,6 +13177,32 @@ function invoke_viiiiiiiiiiiiiii(index, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10,
   }
 }
 
+// Argument name here must shadow the `wasmExports` global so
+// that it is recognised by metadce and minify-import-export-names
+// passes.
+function applySignatureConversions(wasmExports) {
+  // First, make a copy of the incoming exports object
+  wasmExports = Object.assign({}, wasmExports);
+  var makeWrapper_pp = f => a0 => f(a0) >>> 0;
+  var makeWrapper_ppp = f => (a0, a1) => f(a0, a1) >>> 0;
+  var makeWrapper_p_ = f => a0 => f(a0) >>> 0;
+  var makeWrapper_p = f => () => f() >>> 0;
+  var makeWrapper_pP = f => a0 => f(a0) >>> 0;
+  wasmExports["malloc"] = makeWrapper_pp(wasmExports["malloc"]);
+  wasmExports["realloc"] = makeWrapper_ppp(wasmExports["realloc"]);
+  wasmExports["strerror"] = makeWrapper_p_(wasmExports["strerror"]);
+  wasmExports["emscripten_stack_get_end"] = makeWrapper_p(wasmExports["emscripten_stack_get_end"]);
+  wasmExports["emscripten_stack_get_base"] = makeWrapper_p(wasmExports["emscripten_stack_get_base"]);
+  wasmExports["emscripten_builtin_memalign"] = makeWrapper_ppp(wasmExports["emscripten_builtin_memalign"]);
+  wasmExports["sbrk"] = makeWrapper_pP(wasmExports["sbrk"]);
+  wasmExports["emscripten_get_sbrk_ptr"] = makeWrapper_p(wasmExports["emscripten_get_sbrk_ptr"]);
+  wasmExports["emscripten_stack_get_free"] = makeWrapper_p(wasmExports["emscripten_stack_get_free"]);
+  wasmExports["_emscripten_stack_alloc"] = makeWrapper_pp(wasmExports["_emscripten_stack_alloc"]);
+  wasmExports["emscripten_stack_get_current"] = makeWrapper_p(wasmExports["emscripten_stack_get_current"]);
+  wasmExports["__cxa_get_exception_ptr"] = makeWrapper_pp(wasmExports["__cxa_get_exception_ptr"]);
+  return wasmExports;
+}
+
 // include: postamble.js
 // === Auto-generated postamble setup entry stuff ===
 var calledRun;
@@ -12570,10 +13216,10 @@ function callMain(args = []) {
   var argv = stackAlloc((argc + 1) * 4);
   var argv_ptr = argv;
   for (var arg of args) {
-    HEAPU32[SAFE_HEAP_INDEX(HEAPU32, ((argv_ptr) >> 2), "storing")] = stringToUTF8OnStack(arg);
+    HEAPU32[SAFE_HEAP_INDEX(HEAPU32, ((argv_ptr) >>> 2) >>> 0, "storing")] = stringToUTF8OnStack(arg);
     argv_ptr += 4;
   }
-  HEAPU32[SAFE_HEAP_INDEX(HEAPU32, ((argv_ptr) >> 2), "storing")] = 0;
+  HEAPU32[SAFE_HEAP_INDEX(HEAPU32, ((argv_ptr) >>> 2) >>> 0, "storing")] = 0;
   try {
     var ret = entryFunction(argc, argv);
     // if we're not running an evented main loop, it's time to exit

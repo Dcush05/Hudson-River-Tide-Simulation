@@ -4,7 +4,7 @@
 #include "../api/api.hpp"
 #include "../utils.h"
 #include "graphics.hpp"
-
+#include "../api/tidal_predictions.hpp"
 
 
 
@@ -37,7 +37,6 @@ struct Station_Tag
 
 
 
-//NOTE: (Dylan) I am aware, I can use a hash-map, however that is overkill
 const Station_Tag station_tag_map[STATION_AMOUNT]  = 
 { 
 	[STATION_THE_BATTERY] = {STR8_LIT("8518750"), STR16_LIT("The Battery, NY"), STR8_LIT("assets/TheBattery.obj"), true},
@@ -52,6 +51,90 @@ const Station_Tag station_tag_map[STATION_AMOUNT]  =
 };
 
 
+
+
+enum { CONST_COUNT = 5 };
+
+static const StationHarmonic station_harmonics[STATION_AMOUNT][CONST_COUNT] = {
+    /* Confirmed baseline from your table */
+    [STATION_THE_BATTERY] = {
+        { CONST_M2, "M2", 2.201, 28.9841042,  18.2 },
+        { CONST_S2, "S2", 0.420, 30.0000000,  42.9 },
+        { CONST_N2, "N2", 0.512, 28.4397295,   0.5 },
+        { CONST_K1, "K1", 0.338, 15.0410686, 178.0 },
+        { CONST_O1, "O1", 0.200, 13.9430356, 176.3 },
+    },
+
+    /* Lower/mid-river estimates: M2, S2, N2, K1 from earlier; O1 ~0.6 * K1; epochs shifted ~20-45 deg */
+    [STATION_SPUYTEN_DUYVIL] = {
+        { CONST_M2, "M2", 1.765, 28.9841042,  40.0 }, /* ESTIMATE epoch */
+        { CONST_S2, "S2", 0.341, 30.0000000,  65.0 }, /* ESTIMATE epoch */
+        { CONST_N2, "N2", 0.377, 28.4397295,  25.0 }, /* ESTIMATE epoch */
+        { CONST_K1, "K1", 0.269, 15.0410686, 195.0 }, /* ESTIMATE epoch */
+        { CONST_O1, "O1", 0.160, 13.9430356, 195.0 }, /* ESTIMATE amp & epoch */
+    },
+
+    [STATION_RIVERDALE_HR] = {
+        { CONST_M2, "M2", 1.795, 28.9841042,  50.0 }, /* ESTIMATE epoch */
+        { CONST_S2, "S2", 0.335, 30.0000000,  75.0 }, /* ESTIMATE epoch */
+        { CONST_N2, "N2", 0.400, 28.4397295,  35.0 }, /* ESTIMATE epoch */
+        { CONST_K1, "K1", 0.266, 15.0410686, 200.0 }, /* ESTIMATE epoch */
+        { CONST_O1, "O1", 0.160, 13.9430356, 200.0 }, /* ESTIMATE amp & epoch */
+    },
+
+    [STATION_ALPINE_HR] = {
+        { CONST_M2, "M2", 1.700, 28.9841042,  65.0 }, /* ESTIMATE amp & epoch */
+        { CONST_S2, "S2", 0.310, 30.0000000,  90.0 }, /* ESTIMATE amp & epoch */
+        { CONST_N2, "N2", 0.370, 28.4397295,  50.0 }, /* ESTIMATE amp & epoch */
+        { CONST_K1, "K1", 0.270, 15.0410686, 205.0 }, /* ESTIMATE amp & epoch */
+        { CONST_O1, "O1", 0.160, 13.9430356, 205.0 }, /* ESTIMATE amp & epoch */
+    },
+
+    /* Beacon: M2 & S2 amp/epoch from earlier; remaining amps/epochs estimated */
+    [STATION_BEACON_HR] = {
+        { CONST_M2, "M2", 1.509, 28.9841042, 339.8 },
+        { CONST_S2, "S2", 0.243, 30.0000000, 358.3 },
+        { CONST_N2, "N2", 0.320, 28.4397295, 320.0 }, /* ESTIMATE amp & epoch */
+        { CONST_K1, "K1", 0.320, 15.0410686, 230.0 }, /* ESTIMATE amp & epoch */
+        { CONST_O1, "O1", 0.190, 13.9430356, 230.0 }, /* ESTIMATE amp & epoch */
+    },
+
+    /* Hyde Park: M2, S2, N2, K1 amps from earlier; O1 & epochs estimated */
+    [STATION_HYDE_PARK] = {
+        { CONST_M2, "M2", 1.650, 28.9841042, 355.0 }, /* ESTIMATE epoch */
+        { CONST_S2, "S2", 0.253, 30.0000000,  15.0 }, /* ESTIMATE epoch */
+        { CONST_N2, "N2", 0.325, 28.4397295, 340.0 }, /* ESTIMATE epoch */
+        { CONST_K1, "K1", 0.410, 15.0410686, 245.0 }, /* ESTIMATE epoch */
+        { CONST_O1, "O1", 0.220, 13.9430356, 245.0 }, /* ESTIMATE amp & epoch */
+    },
+
+    /* Turkey Point: M2, S2, N2, K1 amps from earlier; O1 & epochs estimated */
+    [STATION_TURKEY_POINT_NEERS_HR] = {
+        { CONST_M2, "M2", 1.785, 28.9841042,  25.0 }, /* ESTIMATE epoch */
+        { CONST_S2, "S2", 0.289, 30.0000000,  45.0 }, /* ESTIMATE epoch */
+        { CONST_N2, "N2", 0.367, 28.4397295,  10.0 }, /* ESTIMATE epoch */
+        { CONST_K1, "K1", 0.381, 15.0410686, 260.0 }, /* ESTIMATE epoch */
+        { CONST_O1, "O1", 0.210, 13.9430356, 260.0 }, /* ESTIMATE amp & epoch */
+    },
+
+    /* Upper river estimate: attenuated semidiurnal range, progressive phase lag */
+    [STATION_COXSACKIE_HR] = {
+        { CONST_M2, "M2", 1.450, 28.9841042,  75.0 }, /* ESTIMATE amp & epoch */
+        { CONST_S2, "S2", 0.220, 30.0000000,  95.0 }, /* ESTIMATE amp & epoch */
+        { CONST_N2, "N2", 0.280, 28.4397295,  60.0 }, /* ESTIMATE amp & epoch */
+        { CONST_K1, "K1", 0.350, 15.0410686, 280.0 }, /* ESTIMATE amp & epoch */
+        { CONST_O1, "O1", 0.190, 13.9430356, 280.0 }, /* ESTIMATE amp & epoch */
+    },
+
+    /* Union City estimate: closer to lower harbor */
+    [STATION_UNION_CITY_HR] = {
+        { CONST_M2, "M2", 1.850, 28.9841042,  30.0 }, /* ESTIMATE amp & epoch */
+        { CONST_S2, "S2", 0.350, 30.0000000,  55.0 }, /* ESTIMATE amp & epoch */
+        { CONST_N2, "N2", 0.410, 28.4397295,  15.0 }, /* ESTIMATE amp & epoch */
+        { CONST_K1, "K1", 0.280, 15.0410686, 190.0 }, /* ESTIMATE amp & epoch */
+        { CONST_O1, "O1", 0.165, 13.9430356, 190.0 }, /* ESTIMATE amp & epoch */
+    },
+};
 
 enum Screen_Status_Flags
 {

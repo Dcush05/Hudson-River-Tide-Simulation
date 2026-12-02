@@ -9,7 +9,10 @@
 #define STB_IMAGE_IMPLEMENTATION
 #include "stb_image.h"
 
+#ifdef WEB_PLATFORM_ENABLED
+#endif
 
+#include <sys/stat.h>
 #define NOT_WATER_FLAG 0
 
 #define IS_WATER_FLAG 1

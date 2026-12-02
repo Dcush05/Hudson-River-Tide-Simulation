@@ -3,7 +3,10 @@
 #include "Object.hpp"
 #include "graphics.hpp"
 #include "screen.hpp"
-#include <corecrt_math_defines.h>
+#define _USE_MATH_DEFINES 
+#ifdef WIN32_PLATFORM_ENABLED
+	#include <corecrt_math_defines.h>
+#endif
 #include <math.h>
 
 
@@ -30,7 +33,7 @@
 
 
 
-#define UI_COLOR_BACKGROUND (Color){0.864, 0.953. 1.0, 1.0}
+#define UI_COLOR_BACKGROUND (Color){0.864, 0.953, 1.0, 1.0}
 #define UI_COLOR_PANEL UI_COLOR_WHITE
 #define UI_BORDER_COLOR_PANEL (Color){0.749, 0.878, 0.969, 1.0}
 #define	UI_COLOR_MAIN_TEXT (Color){0.071f, 0.196f, 0.290f, 1.0}

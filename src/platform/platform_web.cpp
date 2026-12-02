@@ -13,8 +13,9 @@
 
 struct Event_Glob
 {
-	bool is_mouse_down;
 	Event_State mouse_key_event;
+	s32 mouse_wheel_delta;
+	bool is_mouse_down;
 	
 };
 Event_Glob global_events;
@@ -44,11 +45,21 @@ EM_BOOL mouse_callback(int eventType, const EmscriptenMouseEvent *e, void *userD
 			global_events.is_mouse_down = false;
 			return EM_TRUE;
 		}
+	}else if(eventType == EMSCRIPTEN_EVENT_WHEEL)
+	{
+		return EM_TRUE;
 	}
 
 	
 
     return EM_FALSE; // Return true if event was handled
+}
+
+EM_BOOL mouse_wheel_callback(int eventType, const EmscriptenWheelEvent *e, void *userData) {
+
+	global_events.mouse_wheel_delta = e->deltaY;
+	return EM_TRUE;
+	
 }
 
 void window_initialize_web(Window_Web* window, const char* window_name, uint64_t window_flags, uint32_t x, uint32_t y, uint32_t w, uint32_t h, bool enable_vsync)
@@ -69,6 +80,7 @@ void window_initialize_web(Window_Web* window, const char* window_name, uint64_t
 	window->client_height = h;
 
 	window->enable_vsync = enable_vsync;
+	window->delta_time = 0.18f;
 
 
 	emscripten_set_keydown_callback(EMSCRIPTEN_EVENT_TARGET_DOCUMENT, nullptr, 1, nullptr);
@@ -77,6 +89,8 @@ void window_initialize_web(Window_Web* window, const char* window_name, uint64_t
 
 	emscripten_set_mousedown_callback("#canvas", NULL, EM_FALSE, mouse_callback);
 	emscripten_set_mouseup_callback("#canvas", NULL, EM_FALSE, mouse_callback);
+
+	emscripten_set_wheel_callback("#canvas", NULL, EM_FALSE, mouse_wheel_callback);
 
 
 	SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 3);
@@ -339,6 +353,14 @@ bool event_mouse_movement(Event_Web* event)
 	SDL_GetMouseState(&event->mouse_pos_x, &event->mouse_pos_y);	
 	printf("Mouse pos: %d, %d\n", event->mouse_pos_x, event->mouse_pos_y);
 	return true;
+}
+
+
+
+int event_get_mouse_wheel_delta(Event_Web* event)
+{
+	event->mouse_wheel_delta = global_events.mouse_wheel_delta;	
+	return event->mouse_wheel_delta;
 }
 void event_end(Event_Web* event)
 { return; }

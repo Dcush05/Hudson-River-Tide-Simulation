@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #000;
+    }
+
+    canvas.emscripten {
+      display: block;
+      width: 100vw;
+      height: 100vh;
+    }
+  </style>
+</head>
+<body>
+  <canvas class="emscripten" id="canvas" oncontextmenu="event.preventDefault()" tabindex="-1"></canvas>
+  <script>
+    var Module = {
+      canvas: (function() {
+        var canvas = document.getElementById('canvas');
+        function fitCanvas() {
+          var dpr = window.devicePixelRatio || 1;
+          canvas.width = Math.max(1, Math.round(window.innerWidth * dpr));
+          canvas.height = Math.max(1, Math.round(window.innerHeight * dpr));
+        }
+        fitCanvas();
+        window.addEventListener('resize', fitCanvas);
+        return canvas;
+      })()
+    };
+  </script>
+  {{{ SCRIPT }}}
+</body>
+</html>

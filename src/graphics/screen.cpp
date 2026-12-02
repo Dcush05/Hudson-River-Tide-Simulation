@@ -9,12 +9,20 @@
 
 
 #define UI_STARTER_WIDTH 100
-
+#define FT_TO_M 0.3048
 
 //TODO: Implement live vs static calculations at some point
 String16 test[MAX_TIMESTAMP_STR_COUNT] = {[0] = STR16_LIT("12am"),[1] = STR16_LIT("6am"),[2] = STR16_LIT("12pm"),[3] = STR16_LIT("6pm"), [4] = STR16_LIT("12am") };
 
-Screen screen_create(Arena* arena, Station_Tag tag, bool is_live)
+
+
+Internal void tidal_prediction_init(StationHarmonic* station, TidalConstituent* active, u64 count, double jd_epoch)
+{
+	AstroAngles ang = compute_astro_angles(jd_epoch);
+	build_constituents(station, count, &ang, active);
+}
+
+Screen screen_create(Arena* arena, Station_Tag tag, bool is_live, s32 type)
 {
 	Screen new_screen{};
 	
@@ -43,39 +51,80 @@ Screen screen_create(Arena* arena, Station_Tag tag, bool is_live)
 		}
 
 	}
+
+	if(!is_live || new_screen.station.type == STATION_NOT_INITIALIZED){
+		String16 time = platform_get_time(arena); //	String16 time = string16_lit_fmt(arena, "%d-%d-%d %d:%d", lt.wYear, lt.wMonth,lt.wDay, lt.wHour, lt.wMinute);
+		String8 time_str8 = STR8_LIT((const char*)time.string_data);
+		//
+		
+		String8* time_split = string8_split(arena, time_str8.string_data, ' ');
+		String8* year_month_day_split = string8_split(arena, time_split[0].string_data, '-');
+		String8* clock_split = string8_split(arena, time_split[1].string_data, ':');
+		
+
+		s32 year = atoi((const char*)year_month_day_split[0].string_data);
+		s32 month = atoi((const char*)year_month_day_split[1].string_data);
+		s32 day = atoi((const char*)year_month_day_split[2].string_data);
+
+
+		s32 hour = atoi((const char*)clock_split[0].string_data);
+		s32 minute = atoi((const char*)clock_split[1].string_data);
+
+
+		f64 time_hours = (f64)hour + ((f64)minute / 60.0);
+		double jd_epoch = julian_day_utc(year, month, day, time_hours);
+
+
+		TidalConstituent active[5];
+		tidal_prediction_init((StationHarmonic*)station_harmonics[type], active, CONST_COUNT, jd_epoch);
+		
+		double h0 = 2.47; 
+		s32 total_minutes_in_day = 60 * 24;
+		for (int minute = 0; minute <= total_minutes_in_day; minute += 6) 
+		{
+			s32 hour = minute / 60;
+			s32 min_of_hour = minute % 60;
+			f64 t = minute / 60.0;
+			u64* current_count = &new_screen.station.water_levels.count;
+			new_screen.station.water_levels.levels[(*current_count)].value = predict_tide(t, h0, active, CONST_COUNT, 1) * FT_TO_M;
+			new_screen.station.water_levels.levels[(*current_count)].time = string8_lit_fmt(arena,(char*) "%d-%d-%d %d:%d", year, month, day, hour, min_of_hour);
+			(*current_count)++;
+		}
+		
+		new_screen.station.water_levels.capacity = MAX_WATER_LEVEL_COUNT;
+		new_screen.station.water_levels.count = MAX_WATER_LEVEL_COUNT;
+		new_screen.limit_water_levels = new_screen.station.water_levels.count - 1;
+		new_screen.current_water_level_idx = new_screen.station.water_levels.count - 1;
+		new_screen.initial_height = new_screen.station.water_levels.levels[new_screen.current_water_level_idx].value;
+		new_screen.station.type = STATION_INITIALIZED_FROM_MANUAL_PREDICTION;
+
+
+
+	}
 	new_screen.current_height = new_screen.initial_height;
 
 
 
-	//NOTE: This is only for our demo, we should want a better implementation in future versions of this application
-	if(tag.is_live)
+	if(new_screen.station.water_levels.count >= 5)
 	{
-		if(new_screen.station.water_levels.count >= 5)
+		for(u64 idx = 0; idx < new_screen.station.water_levels.count; ++idx)
 		{
-			for(u64 idx = 0; idx < new_screen.station.water_levels.count; ++idx)
+			u32 val = idx;
+			if(val % 60 == 0)
 			{
-				u32 val = idx;
-				if(val % 60 == 0)
+				new_screen.timestamp_manager.timestamp_str[new_screen.timestamp_manager.count] = STR16_LIT((char*)test[new_screen.timestamp_manager.count].string_data);
+				new_screen.timestamp_manager.count++;
+			}else
+			{
+				if(new_screen.station.water_levels.count < MAX_TIMESTAMP_STR_COUNT)
 				{
-					new_screen.timestamp_manager.timestamp_str[new_screen.timestamp_manager.count] = STR16_LIT((char*)test[new_screen.timestamp_manager.count].string_data);
-					new_screen.timestamp_manager.count++;
-				}else
-				{
-					if(new_screen.station.water_levels.count < MAX_TIMESTAMP_STR_COUNT)
-					{
-							new_screen.timestamp_manager.timestamp_str[new_screen.timestamp_manager.count] = STR16_LIT("...");
-							new_screen.timestamp_manager.count++;
-					}
-					
+						new_screen.timestamp_manager.timestamp_str[new_screen.timestamp_manager.count] = STR16_LIT("...");
+						new_screen.timestamp_manager.count++;
 				}
+				
 			}
-		}else
-		{
-
-				//new_screen.timestamp_manager.timestamp_str[new_screen.timestamp_manager.count] = STR16_LIT("Midnight");
 		}
-	}
-	
+	}	
 	
 	//NOTE: Generate limits based on grass
 	object_generate_water_limits(&new_screen.object);
@@ -228,7 +277,14 @@ void screen_render(Screen* screen, Graphics* graphics)
 		ui_icon_end();
 
 	}
+	Temp_Arena scratch = temp_arena_scratch_get(NULL, 0, 128);
+	String16 height_str = string16_lit_fmt(scratch.arena, (char*)"Tidal Height: %.2f ft", screen->current_height / FT_TO_M);	
+	ui_push_text((const char*)height_str.string_data, (Vec2f){10.0f,screen->screen_dimensions.h + 450}, 2.0, UI_COLOR_MAIN_TEXT, UI_TEXT_RENDER_BOLD_FLAG | UI_TEXT_INCLUDE_RECT_FLAG, 400,64, (Vec2f){0},UI_COLOR_BACKGROUND);
+	ui_text_end();
+
+	temp_arena_scratch_end(scratch);
 	ui_render();
+
 
 	
 	
@@ -268,7 +324,7 @@ void screen_manager_init(Screen_Manager* manager, float window_width, float wind
 	Temp_Arena scratch = temp_arena_scratch_get(NULL, 0, MB(3000));
 	for(u64 idx = 0; idx < manager->initial_capacity; ++idx)
 	{
-		manager->left_screens[idx] = screen_create(scratch.arena, station_tag_map[idx], is_live);
+		manager->left_screens[idx] = screen_create(scratch.arena, station_tag_map[idx], station_tag_map[idx].is_live, (s32)idx);
 		u64 max_water_level_count = manager->left_screens[idx].limit_water_levels;
 		screen_obj_init(&manager->left_screens[idx]);
 		//printf("STATION name: %s\n,", manager->screens[idx].tag.name.c_str());
@@ -277,6 +333,7 @@ void screen_manager_init(Screen_Manager* manager, float window_width, float wind
 		manager->active_count++;
 		manager->window_size.x = window_width;
 		manager->window_size.y = window_height;
+
 
 		if(max_water_level_count > manager->max_water_level_count)
 			manager->max_water_level_count = max_water_level_count;
@@ -387,6 +444,8 @@ static void screen_render_panel(Screen* screen, Vec4f dims, Graphics* graphics,
 
 	graphics->projection = glm::perspective(glm::radians(45.0f),
 	                                        (float)vw / (float)vh, 0.1f, 1000.0f);
+
+	screen->screen_dimensions = dims;
 	screen_render(screen, graphics);
 
 	glDisable(GL_SCISSOR_TEST);
@@ -400,6 +459,7 @@ void screen_manager_render(Screen_Manager* manager, Graphics* graphics,
 	    current_height != manager->window_size.y)
 	{
 		screen_layout(manager, current_width, current_height);
+
 	}
 
 	glViewport(0, 0, (GLsizei)current_width, (GLsizei)current_height);

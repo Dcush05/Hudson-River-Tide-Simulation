@@ -23,8 +23,9 @@ struct Window_Web
 	std::string window_name;
 	Window_Handle window_handle;
 	GL_Context_Handle gl_context;
-	int x,y,width,height;
-	uint32_t client_width, client_height;
+	s32 x,y,width,height;
+	u32 client_width, client_height;
+	float delta_time;
 	bool is_window_open;
 	bool enable_vsync;
 };
@@ -43,8 +44,10 @@ struct Event_Web
 {
 	Event_Key keys[Event_Key_Type::KEY_AMOUNT];
 	Event_Handle event_handle;
-	int mouse_pos_x, mouse_pos_y; 
-	int mouse_delta_x, mouse_delta_y;
+	s32 mouse_pos_x, mouse_pos_y; 
+	s32 mouse_delta_x, mouse_delta_y;
+	s32 mouse_wheel_delta;
+	
 };
 
 void event_initialize(Event_Web* event);
@@ -54,6 +57,7 @@ bool event_key_handle(Event_Web* event, Event_Key_Type type, Event_State state);
 int event_state_translate(Event_State state);
 int event_key_translate(Event_Key_Type key);
 bool event_mouse_movement(Event_Web* event);
+int event_get_mouse_wheel_delta(Event_Web* event);
 void event_end(Event_Web* event);
 
 

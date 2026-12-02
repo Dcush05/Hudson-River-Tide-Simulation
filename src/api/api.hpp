@@ -6,6 +6,13 @@
 #include <memory>
 #include <stdexcept>
 
+
+struct Network_Packet
+{
+	String8 response;
+	Network_Request_Status status;
+};
+
 namespace noaa {
 inline size_t write_callback(char* ptr, size_t size, size_t count, void* userdata) noexcept {
   try {
@@ -17,13 +24,13 @@ inline size_t write_callback(char* ptr, size_t size, size_t count, void* userdat
   } catch (...) { return 0; }
 }
 
-[[nodiscard]] inline String8 get(Arena* arena, String8* url)
+[[nodiscard]] inline Network_Packet get(Arena* arena, String8* url)
 {
-	
+  Network_Packet packet;
   std::string response;
-  make_network_request(url, &response);	
-  String8 response_str8 = string8_lit_fmt(arena, (char*)"%s", response.c_str());
-  return response_str8;
+  packet.status = make_network_request(url, &response);	
+  packet.response = string8_lit_fmt(arena, (char*)"%s", response.c_str());
+  return packet;
 }
 
 // Observed heights in metres above MLLW; timestamps are UTC, not current velocities.
@@ -37,9 +44,13 @@ inline size_t write_callback(char* ptr, size_t size, size_t count, void* userdat
   String8 url = string8_lit_fmt(arena, (char*)"https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?date=%s&station=%s"
 										  "&product=water_level&datum=MLLW&time_zone=lst_ldt&units=metric"
 										  "&application=HudsonRiverTideSimulation&format=json", date.data(),  station_id.data());
-
-  
-  return parse_water_levels(arena, get(arena, &url));
+ Network_Packet packet = get(arena, &url);
+ Station station{};
+ if(packet.status == NETWORK_OK)
+ {
+	station = parse_water_levels(arena, packet.response);
+ }  
+  return station;
 }
 
 [[nodiscard]] inline Station get_tide_currents(Arena* arena) { return get_water_levels(arena); }
