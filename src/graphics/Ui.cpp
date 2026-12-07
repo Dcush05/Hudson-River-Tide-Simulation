@@ -498,6 +498,11 @@ bool ui_push_button(const char* tag, Vec2f position, Vec2f size, Color inner_col
 	{
 
 		ui.button.color[INNER_RECT] = (Color){inner_color.x * 1.5f, inner_color.y * 1.5f, inner_color.w * 1.5f, inner_color.h};
+		float press = border_thickness * 0.75f;   // 1.0f = fully flat, lower = thicker leftover edge
+		ui.button.rect[BORDER_RECT].y += press;
+		ui.button.rect[INNER_RECT].y  += press;
+		ui.button.rect[INNER_RECT].h  += press;
+		//ui.button.rect[INNER_RECT].y 
 	}else{
 
 		ui.button.color[INNER_RECT] = inner_color;
@@ -1450,6 +1455,8 @@ void ui_push_popup_container(const char* tag, Ui_List list, Vec2f position, Vec2
 			ui_container_init((char*)label.string_data, (Vec2f){container_pos.x, container_pos.y}, inner_container_size, inner_color, border_color, border_thickness * 0.85, UI_NIL_FLAG);	
 				label = string16_lit_fmt(scratch.arena, (char*)"button %ul", idx);
 				bool row_clicked = ui_push_button((char*)label.string_data,(Vec2f){(inner_container_size.x - button_size.x) - 15.0f, 1.0}, button_size,  button_color, UI_COLOR_WHITE, UI_NIL_FLAG, 0.0);
+					ui_push_text("Select", (Vec2f){8.5f,0}, scale, UI_COLOR_SUB_TEXT, UI_NIL_FLAG);
+					ui_text_end();
 				if(row_clicked && scroll->y == 0.0f)
 				{
 					(*is_active) = false;

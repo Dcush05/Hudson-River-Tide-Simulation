@@ -111,24 +111,23 @@ void window_initialize_win32(Window_Win32* window, const char* window_name, uint
 	window->height = h;
 	window->enable_vsync = enable_vsync;
 
-
-	if(AttachConsole(ATTACH_PARENT_PROCESS))
-	{
-		freopen("CONOUT$", "w", stdout);
-		freopen("CONOUT$", "w", stderr);
-        freopen("CONIN$", "r", stdin);
-		printf("Attached console\n");
-
-
-	}else if(AllocConsole()){
-		freopen("CONOUT$", "w", stdout);
-		freopen("CONOUT$", "w", stderr);
-        freopen("CONIN$", "r", stdin);
-		printf("Allocated new console\n");
+	#ifdef DEBUG
+		if(AttachConsole(ATTACH_PARENT_PROCESS))
+		{
+			freopen("CONOUT$", "w", stdout);
+			freopen("CONOUT$", "w", stderr);
+			freopen("CONIN$", "r", stdin);
+			printf("Attached console\n");
 
 
-		
-	}
+		}else if(AllocConsole()){
+			freopen("CONOUT$", "w", stdout);
+			freopen("CONOUT$", "w", stderr);
+			freopen("CONIN$", "r", stdin);
+			printf("Allocated new console\n");
+			
+		}
+	#endif
 
 
 	LPCTSTR CLASS_NAME = "Dyl Engine Window";

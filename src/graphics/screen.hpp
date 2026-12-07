@@ -41,12 +41,13 @@ const Station_Tag station_tag_map[STATION_AMOUNT]  =
 { 
 	[STATION_THE_BATTERY] = {STR8_LIT("8518750"), STR16_LIT("The Battery, NY"), STR8_LIT("assets/TheBattery.obj"), true},
 	[STATION_SPUYTEN_DUYVIL] = {STR8_LIT("8518903"), STR16_LIT("Spuyten Duyvil, NY"), STR8_LIT("assets/default.obj"), false},
-	[STATION_RIVERDALE_HR] = {STR8_LIT("8518905"), STR16_LIT("Riverdale Hudson River, NY"), STR8_LIT("assets/default.obj"), false},
-	[STATION_ALPINE_HR] = {STR8_LIT("8530095"), STR16_LIT("Alpine Hudson River, NY"), STR8_LIT("assets/default.obj"), false},
-	[STATION_BEACON_HR] = {STR8_LIT("8518934"), STR16_LIT("Beacon Hudson River, NY"), STR8_LIT("assets/default.obj"), false},
+	[STATION_RIVERDALE_HR] = {STR8_LIT("8518905"), STR16_LIT("Riverdale HR, NY"), STR8_LIT("assets/default.obj"), false},
+	
+	[STATION_ALPINE_HR] = {STR8_LIT("8530095"), STR16_LIT("Alpine HR, NY"), STR8_LIT("assets/default.obj"), false},
+	[STATION_BEACON_HR] = {STR8_LIT("8518934"), STR16_LIT("Beacon HR, NY"), STR8_LIT("assets/default.obj"), false},
 	[STATION_HYDE_PARK] = {STR8_LIT("8518951"), STR16_LIT("Hyde Park, NY"), STR8_LIT("assets/default.obj"), false},
 	[STATION_TURKEY_POINT_NEERS_HR] = {STR8_LIT("8518962"), STR16_LIT("Turkey Point NEERS, NY"), STR8_LIT("assets/tp.obj"), true},
-	[STATION_COXSACKIE_HR] = {STR8_LIT("8518979"), STR16_LIT("Coxsackie Hudson River, NY"), STR8_LIT("assets/default.obj"), false}, //NOTE: (Dylan) Can show data for data, but cant show recent??
+	[STATION_COXSACKIE_HR] = {STR8_LIT("8518979"), STR16_LIT("Coxsackie HR, NY"), STR8_LIT("assets/default.obj"), false}, //NOTE: (Dylan) Can show data for data, but cant show recent??
 	[STATION_UNION_CITY_HR] = {STR8_LIT("8530645"), STR16_LIT("Union city, NY"), STR8_LIT("assets/default.obj"), false},
 };
 
@@ -222,6 +223,7 @@ struct Screen_Manager
 	u32 active_count;
 	bool is_live;
 };
+
 
 
 void screen_manager_init(Screen_Manager* manager, float window_width, float window_height, mat4* projection, bool is_live);

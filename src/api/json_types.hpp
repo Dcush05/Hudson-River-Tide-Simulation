@@ -15,7 +15,7 @@ struct WaterLevel {
  // std::optional<double> value;
   String8 quality;
   String8 flags;
-  double value;
+  f64 value;
 };
 
 #define MAX_WATER_LEVEL_COUNT 240 //we get timestamps for 6 minute intervals over 3 days. 10 * 24hr
@@ -34,14 +34,27 @@ enum Station_Status
 	STATION_INITIALIZED_FROM_REQUEST,
 	STATION_INITIALIZED_FROM_MANUAL_PREDICTION
 };
+
+
+
+struct Station_Stats
+{
+	f32 current_high_tide;	
+	f32 current_low_tide;
+	f32 next_high_tide;
+	String16 high_tide_time;	
+	String16 low_tide_time;	
+};
+
 struct Station 
 {
   WaterLevel_Container water_levels;
+  Station_Stats stats;
   String8 id;
   String8 name;
   Station_Status type;
-  double latitude{};
-  double longitude{};
+  f64 latitude{};
+  f64 longitude{};
 };
 
 [[nodiscard]] inline Station parse_water_levels(Arena* arena, String8 json) {

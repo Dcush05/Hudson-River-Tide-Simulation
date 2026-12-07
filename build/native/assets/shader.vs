@@ -28,7 +28,7 @@ void main()
     {
         float effectiveTide = min(uCurrentTide, uMaxWaterY);
 
-		float tideRange = 0.20;
+        float tideRange = 0.20;
         float tideCycle = 0.5 * (1.0 - cos(uTime * 0.3));
         float wave1 = sin(uTime * 2.0 + aPos.x * 0.4 + aPos.z * 0.6);
         float wave2 = cos(uTime * 1.5 - aPos.x * 0.3 + aPos.z * 0.5);
@@ -48,8 +48,17 @@ void main()
         }
         else
         {
-            modifiedPos.y = min(aPos.y, topSurfaceY);
-        } 
+            // Keep side walls stitched to topSurfaceY near the top, and anchored below
+            float topEdgeThreshold = effectiveTide - tideRange - 0.01;
+            if (aPos.y >= topEdgeThreshold)
+            {
+                modifiedPos.y = topSurfaceY;
+            }
+            else
+            {
+                modifiedPos.y = min(aPos.y, topSurfaceY);
+            }
+        }
     }
 
     mat4 modelView = view * model;

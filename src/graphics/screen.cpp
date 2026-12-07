@@ -5,6 +5,7 @@
 #include "Ui.hpp"
 #include "glm/ext/vector_float3.hpp"
 #include "graphics.hpp"
+#include <cfloat>
 
 
 
@@ -48,6 +49,8 @@ Screen screen_create(Arena* arena, Station_Tag tag, bool is_live, s32 type)
 				//
 				new_screen.initial_height = new_screen.station.water_levels.levels[new_screen.current_water_level_idx].value;
 			}
+
+
 		}
 
 	}
@@ -125,6 +128,40 @@ Screen screen_create(Arena* arena, Station_Tag tag, bool is_live, s32 type)
 			}
 		}
 	}	
+
+	//NOTE: (Dylan) getting the current highest tide in the data set and the lowest tide
+	
+	
+
+
+	new_screen.station.stats.current_high_tide = -FLT_MAX;
+	new_screen.station.stats.current_low_tide = FLT_MAX;
+	
+	if(new_screen.station.water_levels.count > 0)
+	{
+		for(u64 idx = 0; idx < new_screen.station.water_levels.count; ++idx)
+		{
+
+			f32 water_level_in_ft = new_screen.station.water_levels.levels[idx].value / FT_TO_M;
+			if(new_screen.station.stats.current_high_tide < water_level_in_ft)
+			{
+				new_screen.station.stats.current_high_tide = water_level_in_ft;
+				new_screen.station.stats.high_tide_time = STR16_LIT((const char*)new_screen.station.water_levels.levels[idx].time.string_data);
+				
+			}
+
+			if(new_screen.station.stats.current_low_tide > water_level_in_ft)
+			{
+				new_screen.station.stats.current_low_tide = water_level_in_ft;
+				new_screen.station.stats.low_tide_time = STR16_LIT((const char*)new_screen.station.water_levels.levels[idx].time.string_data);
+				
+			}
+		}
+	}
+
+
+
+	printf("High tide: %f(%s), Low tide: %f(%s)\n", new_screen.station.stats.current_high_tide, (char*)new_screen.station.stats.high_tide_time.string_data, new_screen.station.stats.current_low_tide, (char*)new_screen.station.stats.low_tide_time.string_data);
 	
 	//NOTE: Generate limits based on grass
 	object_generate_water_limits(&new_screen.object);
@@ -279,7 +316,7 @@ void screen_render(Screen* screen, Graphics* graphics)
 	}
 	Temp_Arena scratch = temp_arena_scratch_get(NULL, 0, 128);
 	String16 height_str = string16_lit_fmt(scratch.arena, (char*)"Tidal Height: %.2f ft", screen->current_height / FT_TO_M);	
-	ui_push_text((const char*)height_str.string_data, (Vec2f){10.0f,screen->screen_dimensions.h + 450}, 2.0, UI_COLOR_MAIN_TEXT, UI_TEXT_RENDER_BOLD_FLAG | UI_TEXT_INCLUDE_RECT_FLAG, 400,64, (Vec2f){0},UI_COLOR_BACKGROUND);
+	ui_push_text((const char*)height_str.string_data, (Vec2f){10.0f,screen->screen_dimensions.h + 420}, 2.0, UI_COLOR_MAIN_TEXT, UI_TEXT_RENDER_BOLD_FLAG | UI_TEXT_INCLUDE_RECT_FLAG, 400,64, (Vec2f){0},UI_COLOR_BACKGROUND);
 	ui_text_end();
 
 	temp_arena_scratch_end(scratch);

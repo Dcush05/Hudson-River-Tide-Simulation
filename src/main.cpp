@@ -50,6 +50,7 @@ Application_Loop_Callback_Func_Handle application_loop()
 	value = 0;
 
 
+
 	if(toggle_state)
 	{
 		text_manager_change_language(&text_manager, LANGUAGE_TEXT_ENGLISH);	
@@ -299,6 +300,33 @@ Application_Loop_Callback_Func_Handle application_loop()
 
 			ui_row_end();
 
+			ui_row_set(UI_ALIGNMENT_LEFT, (Vec2f){5.0,215}, st * 1.8, 0.0);
+				ui_push_text("Controls: ", (Vec2f){0,0}, st * 2.1, UI_COLOR_MAIN_TEXT, UI_TEXT_RENDER_BOLD_FLAG);
+				ui_text_end();
+
+			ui_row_end();
+
+			ui_row_set(UI_ALIGNMENT_LEFT, (Vec2f){5.0,230}, st * 1.8, 0.0);
+				ui_push_text("W/S - Zoom in, Zoom out ", (Vec2f){0,0}, st * 1.8, UI_COLOR_MAIN_TEXT);
+				ui_text_end();
+
+			ui_row_end();
+			ui_row_set(UI_ALIGNMENT_LEFT, (Vec2f){5.0,245}, st * 1.8, 0.0);
+				ui_push_text("A/D - Rotate left, Rotate right ", (Vec2f){0,0}, st * 1.8, UI_COLOR_MAIN_TEXT);
+				ui_text_end();
+
+			ui_row_end();
+			ui_row_set(UI_ALIGNMENT_LEFT, (Vec2f){5.0,260}, st * 1.8, 0.0);
+				ui_push_text("Q/E - Tilt up, Tilt down ", (Vec2f){0,0}, st * 1.8, UI_COLOR_MAIN_TEXT);
+				ui_text_end();
+
+			ui_row_end();
+			
+			
+
+			
+			
+
 
 		
 			
@@ -408,23 +436,82 @@ Application_Loop_Callback_Func_Handle application_loop()
 		ui_row_end();
 
 
-		ui_container_init("Low stats", (Vec2f){15, 75}, (Vec2f){stats_panel_w * 0.45f, stats_panel_h * 0.45f}, UI_COLOR_HIGHEST_TIDE, UI_COLOR_PANEL, 0.0f, UI_NIL_FLAG);
+		ui_container_init("Lv stats", (Vec2f){15, 75}, (Vec2f){stats_panel_w * 0.45f, stats_panel_h * 0.50f}, UI_COLOR_HIGHEST_TIDE, UI_COLOR_PANEL, 0.0f, UI_NIL_FLAG);
+			ui_push_icon(&icons_texture, UI_ICON_DOT_RECT, (Vec2f){0,0}, 0.5, UI_NIL_FLAG, UI_COLOR_PLAY_BUTTON);
+			ui_icon_end();
+			ui_push_text((char*)screen_manager.left_screens[screen_manager.left_idx].tag.name.string_data, (Vec2f){30,2.5}, st * 2.0f, UI_COLOR_MAIN_TEXT, UI_TEXT_RENDER_BOLD_FLAG);
+
+			ui_text_end();
+			ui_push_text("High tide:", (Vec2f){20,35}, st * 2.0f, UI_COLOR_MAIN_TEXT, UI_TEXT_RENDER_BOLD_FLAG);
+			ui_text_end();
+			
+
+			String16 tide_with_time = string16_lit_fmt(&app->global_app_arena, "%.2f ft (%s)",screen_manager.left_screens[screen_manager.left_idx].station.stats.current_high_tide, (char*)text_format_clock(&text_manager, &app->global_app_arena, (char*)screen_manager.left_screens[screen_manager.left_idx].station.stats.high_tide_time.string_data).string_data);
+			ui_push_text((char*)tide_with_time.string_data, (Vec2f){100,37}, st * 1.75f, UI_COLOR_MAIN_TEXT, UI_NIL_FLAG);
+			ui_text_end();
+
+
+		
+			ui_push_text("Low tide:", (Vec2f){20,60}, st * 2.0f, UI_COLOR_MAIN_TEXT, UI_TEXT_RENDER_BOLD_FLAG);
+			ui_text_end();
+			
+
+			tide_with_time = string16_lit_fmt(&app->global_app_arena, "%.2f ft (%s)",screen_manager.left_screens[screen_manager.left_idx].station.stats.current_low_tide, (char*)text_format_clock(&text_manager, &app->global_app_arena, (char*)screen_manager.left_screens[screen_manager.left_idx].station.stats.low_tide_time.string_data).string_data);
+			ui_push_text((char*)tide_with_time.string_data, (Vec2f){100,62}, st * 1.75f, UI_COLOR_MAIN_TEXT, UI_NIL_FLAG);
+			ui_text_end();
+
+
+
+
+
+
+
+
+
+			
+		ui_container_end();
+
+		ui_container_init("Rv stats", (Vec2f){(stats_panel_w * 0.45f) + 25.0f, 75}, (Vec2f){stats_panel_w * 0.45f, stats_panel_h * 0.50f}, UI_COLOR_LOWEST_TIDE, UI_COLOR_PANEL, 0.0f, UI_NIL_FLAG);
+
+			ui_push_icon(&icons_texture, UI_ICON_DOT_RECT, (Vec2f){0,0}, 0.5, UI_NIL_FLAG, UI_COLOR_DIFFERENT_DAY_BUTTON);
+			ui_icon_end();
+			ui_push_text((char*)screen_manager.right_screens[screen_manager.right_idx].tag.name.string_data, (Vec2f){30,2.5}, st * 2.0f, UI_COLOR_MAIN_TEXT, UI_TEXT_RENDER_BOLD_FLAG);
+			ui_text_end();
+
+
+			ui_push_text("High tide:", (Vec2f){20,35}, st * 2.0f, UI_COLOR_MAIN_TEXT, UI_TEXT_RENDER_BOLD_FLAG);
+			ui_text_end();
+			
+
+			tide_with_time = string16_lit_fmt(&app->global_app_arena, "%.2f ft (%s)",screen_manager.right_screens[screen_manager.right_idx].station.stats.current_high_tide, (char*)text_format_clock(&text_manager, &app->global_app_arena, (char*)screen_manager.right_screens[screen_manager.right_idx].station.stats.high_tide_time.string_data).string_data);
+			ui_push_text((char*)tide_with_time.string_data, (Vec2f){100,37}, st * 1.75f, UI_COLOR_MAIN_TEXT, UI_NIL_FLAG);
+			ui_text_end();
+
+
+		
+			ui_push_text("Low tide:", (Vec2f){20,60}, st * 2.0f, UI_COLOR_MAIN_TEXT, UI_TEXT_RENDER_BOLD_FLAG);
+			ui_text_end();
+			
+
+			tide_with_time = string16_lit_fmt(&app->global_app_arena, "%.2f ft (%s)",screen_manager.right_screens[screen_manager.right_idx].station.stats.current_low_tide, (char*)text_format_clock(&text_manager, &app->global_app_arena, (char*)screen_manager.right_screens[screen_manager.right_idx].station.stats.low_tide_time.string_data).string_data);
+			ui_push_text((char*)tide_with_time.string_data, (Vec2f){100,62}, st * 1.75f, UI_COLOR_MAIN_TEXT, UI_NIL_FLAG);
+			ui_text_end();
+
+
+
+
 
 		ui_container_end();
 
-		ui_container_init("High stats", (Vec2f){(stats_panel_w * 0.45f) + 25.0f, 75}, (Vec2f){stats_panel_w * 0.45f, stats_panel_h * 0.45f}, UI_COLOR_LOWEST_TIDE, UI_COLOR_PANEL, 0.0f, UI_NIL_FLAG);
 
-		ui_container_end();
-
-
-		ui_push_button("Select day", (Vec2f){(stats_panel_w * 0.5f) - 118.0f, (stats_panel_h * 0.45f) + 100.0f}, (Vec2f){stats_panel_w * 0.5f, stats_panel_h * 0.25f}, UI_COLOR_DIFFERENT_DAY_BUTTON, 
+		/*ui_push_button("Select day", (Vec2f){(stats_panel_w * 0.5f) - 118.0f, (stats_panel_h * 0.45f) + 100.0f}, (Vec2f){stats_panel_w * 0.5f, stats_panel_h * 0.25f}, UI_COLOR_DIFFERENT_DAY_BUTTON, 
 				 UI_COLOR_DIFFERENT_DAY_BUTTON_SHADOW, UI_BUTTON_BORDER_SHADOWED_FLAG, 10.0f
 				 );
 
 			ui_push_icon(&icons_texture, UI_ICON_CALENDAR_RECT, (Vec2f){10,30}, 0.8, UI_NIL_FLAG);
 			ui_icon_end();
 
-		ui_button_end();
+		ui_button_end();*/
 
 	ui_panel_end();
 
@@ -441,19 +528,36 @@ Application_Loop_Callback_Func_Handle application_loop()
 		String16 labels[2] = {[0] = STR16_LIT("English"), [1] = STR16_LIT("Español")};
 		ui_push_toggle("Language", (Vec2f){10,10}, (Vec2f){128, 32}, UI_COLOR_PLAY_BUTTON, UI_COLOR_HIGHEST_TIDE, &toggle_state, UI_TOGGLE_LABLED_FLAG, 0.0f,labels, text_colors);
 		ui_toggle_end();
+		#ifdef DEBUG
 		ui_push_text((const char*)text_format_clock(&text_manager,&app->global_app_arena, (const char*)platform_get_time(&app->global_app_arena).string_data).string_data, (Vec2f){status_text_scalar_x - 275.0f, 10 }, 1.0, UI_COLOR_MAIN_TEXT, UI_TEXT_RENDER_BOLD_FLAG);
+		#else
+
+		ui_push_text((const char*)text_format_clock(&text_manager,&app->global_app_arena, (const char*)platform_get_time(&app->global_app_arena).string_data).string_data, (Vec2f){status_text_scalar_x - 225.0f, 10 }, 1.0, UI_COLOR_MAIN_TEXT, UI_TEXT_RENDER_BOLD_FLAG);
+		#endif
+
 		ui_text_end();
 
 
 
-		ui_push_text((const char*)text_manager_get_text(&text_manager, TEXT_CATEGORY_VERSION_NOTE).string_data, (Vec2f){status_text_scalar_x - 200.0f, 15}, 0.7, UI_COLOR_MAIN_TEXT, UI_NIL_FLAG);
+		#ifdef DEBUG
+			ui_push_text((const char*)text_manager_get_text(&text_manager, TEXT_CATEGORY_VERSION_NOTE).string_data, (Vec2f){status_text_scalar_x - 200.0f, 15}, 0.7, UI_COLOR_MAIN_TEXT, UI_NIL_FLAG);
+		#else
+
+			ui_push_text((const char*)text_manager_get_text(&text_manager, TEXT_CATEGORY_VERSION_NOTE).string_data, (Vec2f){status_text_scalar_x - 125.0f, 15}, 0.7, UI_COLOR_MAIN_TEXT, UI_NIL_FLAG);
+		#endif
+
 		ui_text_end();
+
+
+	
+
 	
 
 	ui_panel_end();
 
 	
 	ui_render();
+
 	screen_manager_update(&screen_manager, value,app->get_platform()->platform_handle.platform_window.delta_time);
     screen_manager_render(&screen_manager, &graphics, current_window_width, current_window_height);
 	ui_flush();
@@ -468,29 +572,14 @@ entry_point
 	app = new App(application_loop);
 	text_manager_initialize(&text_manager);	
 	
-
-
-
-
-
-
-	
-
-	/*if(!platform_win32_have_received_connection(&app->get_platform()->platform_handle))
-	{
-
-		fprintf(stderr, "Connection has failed\n");
-		exit(EXIT_FAILURE); 
-		//TODO: for now we just exit, but later
-		// we should plan on doing a loop that checks for an available connection every couple seconds 
-		
-	}*/
+	bool is_connected = platform_win32_have_received_connection(&app->get_platform()->platform_handle);
+	if(!is_connected){ fprintf(stderr, "Connection has failed\n"); }
 	graphics_init(&graphics, app->get_platform()->platform_handle.platform_window.width, app->get_platform()->platform_handle.platform_window.height);
 	current_window_width = app->get_platform()->platform_handle.platform_window.client_width;
     current_window_height = app->get_platform()->platform_handle.platform_window.client_height;
-
 	ui_manager_init(&app->get_platform()->platform_handle.platform_window.client_width, &app->get_platform()->platform_handle.platform_window.client_height, &app->get_platform()->platform_handle.platform_window.delta_time);
-	screen_manager_init(&screen_manager,app->get_platform()->platform_handle.platform_window.client_width, app->get_platform()->platform_handle.platform_window.client_height, &graphics.projection, false);
+	screen_manager_init(&screen_manager,app->get_platform()->platform_handle.platform_window.client_width, app->get_platform()->platform_handle.platform_window.client_height, &graphics.projection, is_connected);
+
 	
 
 	icons_texture = texture_init("assets/icons.png", TEXTURE_2D);

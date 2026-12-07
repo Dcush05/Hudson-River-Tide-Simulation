@@ -27,6 +27,7 @@ void text_manager_initialize(Language_Text_Manager* manager)
 	//Set the current language to the default language at first
 	
 	manager->current_language = manager->default_language;
+	#ifdef DEBUG
 
 	text_manager_push(manager, STR16_LIT("Work in progress"
 							" V"
@@ -34,6 +35,12 @@ void text_manager_initialize(Language_Text_Manager* manager)
 	text_manager_push(manager, STR16_LIT("¡En proceso!"
 		" V"
 		VERSION), LANGUAGE_TEXT_SPANISH, TEXT_CATEGORY_VERSION_NOTE);
+	#else
+	text_manager_push(manager, STR16_LIT("V"
+							VERSION), LANGUAGE_TEXT_ENGLISH, TEXT_CATEGORY_VERSION_NOTE);
+	text_manager_push(manager, STR16_LIT("V"
+		VERSION), LANGUAGE_TEXT_SPANISH, TEXT_CATEGORY_VERSION_NOTE);
+	#endif
 	text_manager_push(manager, STR16_LIT("Current timestamp"), LANGUAGE_TEXT_ENGLISH, TEXT_CATEGORY_TIMESTAMP_SLIDER);
 	text_manager_push(manager, STR16_LIT("Marca de tiempo actual"), LANGUAGE_TEXT_SPANISH, TEXT_CATEGORY_TIMESTAMP_SLIDER);
 	text_manager_push(manager, STR16_LIT("Location (Left)"), LANGUAGE_TEXT_ENGLISH, TEXT_CATEGORY_LOCATION_LEFT);
@@ -235,16 +242,17 @@ String16 text_format_clock(Language_Text_Manager* manager, Arena* arena, const c
 	s32 hour = 0;
 	s32 minute = 0;
 
+	String16 clock_str{};
+
 	if(!timestamp || sscanf(timestamp, "%d-%d-%d %d:%d", &year, &month, &day,
 						 &hour, &minute) != 5)
 	{
-		return (String16){0};
+		return clock_str;
 	}
 
 
 	int hour12 = hour % 12 == 0 ? 12 : hour % 12;
 	bool is_pm = hour >= 12;
-	String16 clock_str{};
 
 	if(manager->current_language == LANGUAGE_TEXT_SPANISH)
 	{

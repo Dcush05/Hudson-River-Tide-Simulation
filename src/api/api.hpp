@@ -44,12 +44,12 @@ inline size_t write_callback(char* ptr, size_t size, size_t count, void* userdat
   String8 url = string8_lit_fmt(arena, (char*)"https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?date=%s&station=%s"
 										  "&product=water_level&datum=MLLW&time_zone=lst_ldt&units=metric"
 										  "&application=HudsonRiverTideSimulation&format=json", date.data(),  station_id.data());
- Network_Packet packet = get(arena, &url);
- Station station{};
- if(packet.status == NETWORK_OK)
- {
-	station = parse_water_levels(arena, packet.response);
- }  
+  Network_Packet packet = get(arena, &url);
+  Station station{};
+  if(packet.status == NETWORK_OK)
+  {
+	 station = parse_water_levels(arena, packet.response);
+  }  
   return station;
 }
 

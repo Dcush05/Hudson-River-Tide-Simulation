@@ -1,4 +1,4 @@
-#define VERSION "[0.0.5]"
+#define VERSION "[0.0.51]"
 //	VERSION 0.0.2 NOTES:
 //		-Optimizations
 //		-Steps towards cross-platform compatibility
@@ -56,6 +56,11 @@
 //		-Adjusted the way we are handling timestamps when views arent sync or have the same amount
 //		-Fixed bugs regarding flickering with the slider button
 //		-more Bug fixes 
+//
+//	VERSION 0.0.51 NOTES:
+//		-Added labeled ui button for selecting area
+//		-Bug fixes
+//
 
 
 
