@@ -151,9 +151,7 @@ static void my_file_reader(
   //  printf("Successfully read %zu bytes from %s\n", (size_t)len, filename);
 
 }
-
-
-Object object_init()
+Object object_init(Object_Type type)
 {
 	Object obj = (Object){};
 	
@@ -165,170 +163,236 @@ Object object_init()
 	obj.mesh.min_position[0] = FLT_MAX;
 	obj.mesh.min_position[1] = FLT_MAX;
 	obj.mesh.min_position[2] = FLT_MAX;
+	obj.type = type;
 
 
 	return obj;
 }
-void object_generate_from_file(Arena* arena, Object* obj, const char* filepath)
+void object_generate_from_file(Arena* arena, Object* obj, const char* filepath, Vec2f pos, Vec4f texture_rect, Vec2f scale)
 {
-	tinyobj_attrib_t attrib{};
-	tinyobj_shape_t* shapes;
-	tinyobj_material_t* materials;
-	size_t shape_count = 0;
-	size_t material_count = 0;
-
-	s32 check = tinyobj_parse_obj(&attrib, &shapes, &shape_count, &materials, &material_count, filepath, my_file_reader, arena, TINYOBJ_FLAG_TRIANGULATE);
-	ASSERT(check == TINYOBJ_SUCCESS, "Unable to load model at path: %s", filepath)
-
-	obj->mesh.triangle_count = attrib.num_face_num_verts;	
-	vertex_container_init(arena, &obj->mesh.vertices, (obj->mesh.triangle_count * 3) * 50);
-
-	s64 face_offset = 0;
-	float bmin[3], bmax[3];
-
-	bmin[0] = FLT_MAX;
-	bmin[1] = FLT_MAX;
-	bmin[2] = FLT_MAX;
-	bmax[0] = -FLT_MAX;
-	bmax[1] = -FLT_MAX;
-	bmax[2] = -FLT_MAX;
-
-	
-//	fprintf(stderr, "Generating model vertices from %s...\n", filepath);
-	for(s64 idx = 0; idx < obj->mesh.triangle_count; ++idx)
+	if(obj->type == OBJECT_TERRAIN_MODEL_3D)
 	{
-		for(s64 j = 0; j < attrib.face_num_verts[idx] / 3; ++j)
+
+
+		tinyobj_attrib_t attrib{};
+		tinyobj_shape_t* shapes;
+		tinyobj_material_t* materials;
+		size_t shape_count = 0;
+		size_t material_count = 0;
+
+		s32 check = tinyobj_parse_obj(&attrib, &shapes, &shape_count, &materials, &material_count, filepath, my_file_reader, arena, TINYOBJ_FLAG_TRIANGULATE);
+		ASSERT(check == TINYOBJ_SUCCESS, "Unable to load model at path: %s", filepath)
+
+		obj->mesh.triangle_count = attrib.num_face_num_verts;	
+		vertex_container_init(arena, &obj->mesh.vertices, (obj->mesh.triangle_count * 3) * 50);
+
+		s64 face_offset = 0;
+		float bmin[3], bmax[3];
+
+		bmin[0] = FLT_MAX;
+		bmin[1] = FLT_MAX;
+		bmin[2] = FLT_MAX;
+		bmax[0] = -FLT_MAX;
+		bmax[1] = -FLT_MAX;
+		bmax[2] = -FLT_MAX;
+
+		
+	//	fprintf(stderr, "Generating model vertices from %s...\n", filepath);
+		for(s64 idx = 0; idx < obj->mesh.triangle_count; ++idx)
 		{
-			float v[3][3];
-			float n[3][3];
-			float c[3];
-
-			float len2 = 0;
-			tinyobj_vertex_index_t idx0 = attrib.faces[face_offset + 3 * j + 0];
-			tinyobj_vertex_index_t idx1 = attrib.faces[face_offset + 3 * j + 1];
-			tinyobj_vertex_index_t idx2 = attrib.faces[face_offset + 3 * j + 2];
-
-			for(s64 k = 0; k < 3; ++k)
+			for(s64 j = 0; j < attrib.face_num_verts[idx] / 3; ++j)
 			{
-				s32 f0 = idx0.v_idx;
-				s32 f1 = idx1.v_idx;
-				s32 f2 = idx2.v_idx;
-				
-				assert(f0 >= 0);
-				assert(f1 >= 0);
-				assert(f2 >= 0);
-				v[0][k] = attrib.vertices[3 * (size_t)f0 + k];
-				v[1][k] = attrib.vertices[3 * (size_t)f1 + k];
-				v[2][k] = attrib.vertices[3 * (size_t)f2 + k];
-				bmin[k] = (v[0][k] < bmin[k]) ? v[0][k] : bmin[k];
-				bmin[k] = (v[1][k] < bmin[k]) ? v[1][k] : bmin[k];
-				bmin[k] = (v[2][k] < bmin[k]) ? v[2][k] : bmin[k];
-				bmax[k] = (v[0][k] > bmax[k]) ? v[0][k] : bmax[k];
-				bmax[k] = (v[1][k] > bmax[k]) ? v[1][k] : bmax[k];
-				bmax[k] = (v[2][k] > bmax[k]) ? v[2][k] : bmax[k];
-			}
-			if(attrib.num_normals > 0)
-			{
-				s32 f0 = idx0.vn_idx;
-				s32 f1 = idx1.vn_idx;
-				s32 f2 = idx2.vn_idx;
-				if (f0 >= 0 && f1 >= 0 && f2 >= 0) {
-					assert(f0 < (s32)attrib.num_normals);
-					assert(f1 < (s32)attrib.num_normals);
-					assert(f2 < (s32)attrib.num_normals);
-				for (size_t k = 0; k < 3; k++) {
-				  n[0][k] = attrib.normals[3 * (size_t)f0 + k];
-				  n[1][k] = attrib.normals[3 * (size_t)f1 + k];
-				  n[2][k] = attrib.normals[3 * (size_t)f2 + k];
-				}
-			} else { 
-				calc_norms(n[0], v[0], v[1], v[2]);
-				n[1][0] = n[0][0];
-				n[1][1] = n[0][1];
-				n[1][2] = n[0][2];
-				n[2][0] = n[0][0];
-				n[2][1] = n[0][1];
-				n[2][2] = n[0][2];
-			}
-			} else {
-				  calc_norms(n[0], v[0], v[1], v[2]);
-				  n[1][0] = n[0][0];
-				  n[1][1] = n[0][1];
-				  n[1][2] = n[0][2];
-				  n[2][0] = n[0][0];
-				  n[2][1] = n[0][1];
-				  n[2][2] = n[0][2];
-			}
-			Vertex vert;
-			s64 vert_indices[3] = {idx0.vt_idx, idx1.vt_idx, idx2.vt_idx};
-			for (size_t k = 0; k < 3; k++) {
+				float v[3][3];
+				float n[3][3];
+				float c[3];
+
+				float len2 = 0;
+				tinyobj_vertex_index_t idx0 = attrib.faces[face_offset + 3 * j + 0];
+				tinyobj_vertex_index_t idx1 = attrib.faces[face_offset + 3 * j + 1];
+				tinyobj_vertex_index_t idx2 = attrib.faces[face_offset + 3 * j + 2];
+
+				for(s64 k = 0; k < 3; ++k)
+				{
+					s32 f0 = idx0.v_idx;
+					s32 f1 = idx1.v_idx;
+					s32 f2 = idx2.v_idx;
 					
-				vert.position[0] = v[k][0];
-				vert.position[1] = v[k][1];
-				vert.position[2] = v[k][2];
-
-				vert.normals[0] = n[k][0];
-				vert.normals[1] = n[k][1];
-				vert.normals[2] = n[k][2];
-
-				  int tex_idx = vert_indices[k];
-				  if(tex_idx >= 0)
-				  {
-					vert.tex_coords[0] = attrib.texcoords[2 * (size_t)tex_idx + 0];
-					vert.tex_coords[1] = 1.0 - attrib.texcoords[2 * (size_t)tex_idx + 1];
-					}else{
-
-						vert.tex_coords[0] = 0.0f;
-						vert.tex_coords[1] = 0.0f;
+					assert(f0 >= 0);
+					assert(f1 >= 0);
+					assert(f2 >= 0);
+					v[0][k] = attrib.vertices[3 * (size_t)f0 + k];
+					v[1][k] = attrib.vertices[3 * (size_t)f1 + k];
+					v[2][k] = attrib.vertices[3 * (size_t)f2 + k];
+					bmin[k] = (v[0][k] < bmin[k]) ? v[0][k] : bmin[k];
+					bmin[k] = (v[1][k] < bmin[k]) ? v[1][k] : bmin[k];
+					bmin[k] = (v[2][k] < bmin[k]) ? v[2][k] : bmin[k];
+					bmax[k] = (v[0][k] > bmax[k]) ? v[0][k] : bmax[k];
+					bmax[k] = (v[1][k] > bmax[k]) ? v[1][k] : bmax[k];
+					bmax[k] = (v[2][k] > bmax[k]) ? v[2][k] : bmax[k];
+				}
+				if(attrib.num_normals > 0)
+				{
+					s32 f0 = idx0.vn_idx;
+					s32 f1 = idx1.vn_idx;
+					s32 f2 = idx2.vn_idx;
+					if (f0 >= 0 && f1 >= 0 && f2 >= 0) {
+						assert(f0 < (s32)attrib.num_normals);
+						assert(f1 < (s32)attrib.num_normals);
+						assert(f2 < (s32)attrib.num_normals);
+					for (size_t k = 0; k < 3; k++) {
+					  n[0][k] = attrib.normals[3 * (size_t)f0 + k];
+					  n[1][k] = attrib.normals[3 * (size_t)f1 + k];
+					  n[2][k] = attrib.normals[3 * (size_t)f2 + k];
 					}
+				} else { 
+					calc_norms(n[0], v[0], v[1], v[2]);
+					n[1][0] = n[0][0];
+					n[1][1] = n[0][1];
+					n[1][2] = n[0][2];
+					n[2][0] = n[0][0];
+					n[2][1] = n[0][1];
+					n[2][2] = n[0][2];
+				}
+				} else {
+					  calc_norms(n[0], v[0], v[1], v[2]);
+					  n[1][0] = n[0][0];
+					  n[1][1] = n[0][1];
+					  n[1][2] = n[0][2];
+					  n[2][0] = n[0][0];
+					  n[2][1] = n[0][1];
+					  n[2][2] = n[0][2];
+				}
+				Vertex vert;
+				s64 vert_indices[3] = {idx0.vt_idx, idx1.vt_idx, idx2.vt_idx};
+				for (size_t k = 0; k < 3; k++) {
+						
+					vert.position[0] = v[k][0];
+					vert.position[1] = v[k][1];
+					vert.position[2] = v[k][2];
 
-				  c[0] = n[k][0];
-				  c[1] = n[k][1];
-				  c[2] = n[k][2];
-				  vert.color[0] = c[0];
-				  vert.color[1] = c[1];
-				  vert.color[2] = c[2];
-				  len2 = c[0] * c[0] + c[1] * c[1] + c[2] * c[2];
-				  if (len2 > 0.0f) {
-					float len = (float)sqrt((double)len2);
+					vert.normals[0] = n[k][0];
+					vert.normals[1] = n[k][1];
+					vert.normals[2] = n[k][2];
 
-					c[0] /= len;
-					c[1] /= len;
-					c[2] /= len;
-				  }
+					  int tex_idx = vert_indices[k];
+					  if(tex_idx >= 0)
+					  {
+						vert.tex_coords[0] = attrib.texcoords[2 * (size_t)tex_idx + 0];
+						vert.tex_coords[1] = 1.0 - attrib.texcoords[2 * (size_t)tex_idx + 1];
+						}else{
 
-				  vert.color[0] = c[0] * 0.5f + 0.5f;
-				  vert.color[1] = c[1] * 0.5f + 0.5f;
-				  vert.color[2] = c[2] * 0.5f + 0.5f;
+							vert.tex_coords[0] = 0.0f;
+							vert.tex_coords[1] = 0.0f;
+						}
 
-			  if (attrib.material_ids[idx] >= 0) {
-				s32 matidx = attrib.material_ids[idx];
-				vert.color[0]= materials[matidx].diffuse[0];
-				vert.color[1]= materials[matidx].diffuse[1];
-				vert.color[2]= materials[matidx].diffuse[2];
-				
-			  } 
-			  const float blue_margin = 0.15f;
-			  bool is_blue = (vert.color[2] > vert.color[0] + blue_margin) &&
-			                 (vert.color[2] > vert.color[1] + blue_margin);
+					  c[0] = n[k][0];
+					  c[1] = n[k][1];
+					  c[2] = n[k][2];
+					  vert.color[0] = c[0];
+					  vert.color[1] = c[1];
+					  vert.color[2] = c[2];
+					  len2 = c[0] * c[0] + c[1] * c[1] + c[2] * c[2];
+					  if (len2 > 0.0f) {
+						float len = (float)sqrt((double)len2);
 
-			  vert.flags = is_blue ? IS_WATER_FLAG : NOT_WATER_FLAG;
+						c[0] /= len;
+						c[1] /= len;
+						c[2] /= len;
+					  }
+
+					  vert.color[0] = c[0] * 0.5f + 0.5f;
+					  vert.color[1] = c[1] * 0.5f + 0.5f;
+					  vert.color[2] = c[2] * 0.5f + 0.5f;
+
+				  if (attrib.material_ids[idx] >= 0) {
+					s32 matidx = attrib.material_ids[idx];
+					vert.color[0]= materials[matidx].diffuse[0];
+					vert.color[1]= materials[matidx].diffuse[1];
+					vert.color[2]= materials[matidx].diffuse[2];
+					
+				  } 
+				  const float blue_margin = 0.15f;
+				  bool is_blue = (vert.color[2] > vert.color[0] + blue_margin) &&
+								 (vert.color[2] > vert.color[1] + blue_margin);
+
+				  vert.flags = is_blue ? IS_WATER_FLAG : NOT_WATER_FLAG;
 
 
-			  vertex_container_push(&obj->mesh.vertices, &vert);
+				  vertex_container_push(&obj->mesh.vertices, &vert);
+				}
+
 			}
-
+				face_offset += attrib.face_num_verts[idx];
 		}
-			face_offset += attrib.face_num_verts[idx];
+	//	printf("Vertex count: %llu\n", obj->mesh.vertex_count);
+	//	fprintf(stderr, "Completed vertice generation :)\n");	
+		tinyobj_attrib_free(&attrib);
+		tinyobj_materials_free(materials, material_count);
+		tinyobj_shapes_free(shapes, shape_count);
+
+	}else if(obj->type == OBJECT_TERRAIN_MODEL_2D)
+	{
+		obj->texture = texture_init(filepath, TEXTURE_2D);
+
+		float tex_w = (float)obj->texture.width;
+		float tex_h = (float)obj->texture.height;
+
+		// Interpret `rect` as {x, y, w, h} in texture pixel coordinates.
+		// If `rect.z` or `rect.w` is <= 0, fall back to the full texture.
+		float rx = texture_rect.x;
+		float ry = texture_rect.y;
+		float rw = texture_rect.w;
+		float rh = texture_rect.h;
+
+		float quad_w = rw * scale.x;
+		float quad_h = rh * scale.y;
+		float x0 = pos.x;
+		float y0 = pos.y;
+		float x1 = x0 + quad_w;
+		float y1 = y0 + quad_h;
+
+		// Direct top-down UVs (when texture_init already flips rows on load)
+		float u0 = rx / tex_w;
+		float u1 = (rx + rw) / tex_w;
+		float v0 = ry / tex_h;
+		float v1 = (ry + rh) / tex_h;
+
+		obj->mesh.triangle_count = 2;
+		vertex_container_init(arena, &obj->mesh.vertices, 6);
+
+		float quad_pos[6][2] = {
+			{x0, y0}, {x1, y0}, {x1, y1},
+			{x0, y0}, {x1, y1}, {x0, y1},
+		};
+		float quad_uv[6][2] = {
+			{u0, v0}, {u1, v0}, {u1, v1},
+			{u0, v0}, {u1, v1}, {u0, v1},
+		};
+	
+		for (int i = 0; i < 6; ++i)
+		{
+			Vertex vert{};
+			vert.position[0] = quad_pos[i][0];
+			vert.position[1] = quad_pos[i][1];
+			vert.position[2] = 0.0f;
+
+			vert.normals[0] = 0.0f;
+			vert.normals[1] = 0.0f;
+			vert.normals[2] = 1.0f;
+
+			vert.tex_coords[0] = quad_uv[i][0];
+			vert.tex_coords[1] = quad_uv[i][1];
+
+			vert.color[0] = 1.0f;
+			vert.color[1] = 1.0f;
+			vert.color[2] = 1.0f;
+
+			vert.flags = NOT_WATER_FLAG;
+			vertex_container_push(&obj->mesh.vertices, &vert);
+		}
 	}
-//	printf("Vertex count: %llu\n", obj->mesh.vertex_count);
-//	fprintf(stderr, "Completed vertice generation :)\n");	
-	tinyobj_attrib_free(&attrib);
-	tinyobj_materials_free(materials, material_count);
-	tinyobj_shapes_free(shapes, shape_count);
-
 }
-
+//TODO: Make thsi code compatible with 2d
 void object_generate_water_limits(Object* obj)
 {
     float mn[3] = { FLT_MAX,  FLT_MAX,  FLT_MAX };
@@ -384,6 +448,48 @@ void object_generate_water_limits(Object* obj)
     //const float max_water_y = found_grass ? grass_max_y : mx[1];
     //const float top_y = bottom_y + (max_water_y - bottom_y) * normalized_tide;
 
+}
+
+
+    
+#define WATER_SEGMENTS 128
+
+void quad2d_build_water(Arena* arena, Vertex_Container* out_verts,
+                        float x0, float x1, float y_floor, float y_ceiling)
+{
+    vertex_container_init(arena, out_verts, WATER_SEGMENTS * 6);
+
+    for (int s = 0; s < WATER_SEGMENTS; ++s)
+    {
+        float u0 = (float)s       / WATER_SEGMENTS;
+        float u1 = (float)(s + 1) / WATER_SEGMENTS;
+        float xa = x0 + (x1 - x0) * u0;
+        float xb = x0 + (x1 - x0) * u1;
+
+        float pos[6][2] = {
+            {xa, y_ceiling}, {xb, y_ceiling}, {xb, y_floor},
+            {xa, y_ceiling}, {xb, y_floor},   {xa, y_floor},
+        };
+        float uv[6][2] = {
+            {u0, 0}, {u1, 0}, {u1, 1},
+            {u0, 0}, {u1, 1}, {u0, 1},
+        };
+
+        for (int i = 0; i < 6; ++i)
+        {
+            Vertex vert{};
+            vert.position[0] = pos[i][0];
+            vert.position[1] = pos[i][1];
+            vert.position[2] = 0.01f;
+            vert.normals[2]  = 1.0f;
+            vert.tex_coords[0] = uv[i][0];
+            vert.tex_coords[1] = uv[i][1];   // y == 0 -> surface vertex
+            vert.color[0] = 0.12f; vert.color[1] = 0.48f;
+            vert.color[2] = 0.82f; vert.color[3] = 0.85f;
+            vert.flags = IS_WATER_FLAG;
+            vertex_container_push(out_verts, &vert);
+        }
+    }
 }
 /*void object_generate_water(Object* obj, float water_level_ratio, uint32_t grid_res_x, uint32_t grid_res_z)
 {

@@ -76,7 +76,7 @@ void text_manager_initialize(Language_Text_Manager* manager)
 
 
 	text_manager_push(manager, STR16_LIT("Right View"), LANGUAGE_TEXT_ENGLISH, TEXT_CATEGORY_RIGHT_VIEW_CONTAINER);
-	text_manager_push(manager, STR16_LIT("Visión correcta"), LANGUAGE_TEXT_SPANISH, TEXT_CATEGORY_RIGHT_VIEW_CONTAINER);
+	text_manager_push(manager, STR16_LIT("Vista derecha"), LANGUAGE_TEXT_SPANISH, TEXT_CATEGORY_RIGHT_VIEW_CONTAINER);
 
 
 	text_manager_push(manager, STR16_LIT("Play"), LANGUAGE_TEXT_ENGLISH, TEXT_CATEGORY_PLAY);
@@ -87,18 +87,44 @@ void text_manager_initialize(Language_Text_Manager* manager)
 	text_manager_push(manager, STR16_LIT("Detener"), LANGUAGE_TEXT_SPANISH, TEXT_CATEGORY_STOP);
 
 
+	text_manager_push(manager, STR16_LIT("Speed"), LANGUAGE_TEXT_ENGLISH, TEXT_CATEGORY_SPEED);
+	text_manager_push(manager, STR16_LIT("Acelerar"), LANGUAGE_TEXT_SPANISH, TEXT_CATEGORY_SPEED);
+
+
+	text_manager_push(manager, STR16_LIT("Fast"), LANGUAGE_TEXT_ENGLISH, TEXT_CATEGORY_FAST);
+	text_manager_push(manager, STR16_LIT("Rapido"), LANGUAGE_TEXT_SPANISH, TEXT_CATEGORY_FAST);
+
+	text_manager_push(manager, STR16_LIT("Slow"), LANGUAGE_TEXT_ENGLISH, TEXT_CATEGORY_SLOW);
+	text_manager_push(manager, STR16_LIT("lento"), LANGUAGE_TEXT_SPANISH, TEXT_CATEGORY_SLOW);
+
+
+	text_manager_push(manager, STR16_LIT("Controls:"), LANGUAGE_TEXT_ENGLISH, TEXT_CATEGORY_CONTROL);
+	text_manager_push(manager, STR16_LIT("Controls:"), LANGUAGE_TEXT_SPANISH, TEXT_CATEGORY_CONTROL);
+
+
+	text_manager_push(manager, STR16_LIT("W/S - Zoom in, Zoom out"), LANGUAGE_TEXT_ENGLISH, TEXT_CATEGORY_W_S);
+	text_manager_push(manager, STR16_LIT("W/S - Dar un golpe de zoom, Alejar"), LANGUAGE_TEXT_SPANISH, TEXT_CATEGORY_W_S);
+
+
+	text_manager_push(manager, STR16_LIT("A/D - Rotate left, Rotate right"), LANGUAGE_TEXT_ENGLISH, TEXT_CATEGORY_A_D);
+	text_manager_push(manager, STR16_LIT("A/D - Girar a la izquierda, Girar a la derecha"), LANGUAGE_TEXT_SPANISH, TEXT_CATEGORY_A_D);
+
+	text_manager_push(manager, STR16_LIT("Q/E - Tilt up, Tilt down"), LANGUAGE_TEXT_ENGLISH, TEXT_CATEGORY_Q_E);
+
+	text_manager_push(manager, STR16_LIT("Q/E - Movimiento de cámara hacia arriba, Inclinar hacia abajo"), LANGUAGE_TEXT_SPANISH, TEXT_CATEGORY_Q_E);
+	text_manager_push(manager, STR16_LIT("F/G - 3D Left, Right toggle"), LANGUAGE_TEXT_ENGLISH, TEXT_CATEGORY_F_G);
+	text_manager_push(manager, STR16_LIT("F/G - Conmutador 3D izquierda/derecha"), LANGUAGE_TEXT_SPANISH, TEXT_CATEGORY_F_G);
 
 
 
+	text_manager_push(manager, STR16_LIT("High Tide:"), LANGUAGE_TEXT_ENGLISH, TEXT_CATEGORY_HIGH_TIDE);
+	text_manager_push(manager, STR16_LIT("Marea Alta:"), LANGUAGE_TEXT_SPANISH, TEXT_CATEGORY_HIGH_TIDE);
 
+	text_manager_push(manager, STR16_LIT("Low tide:"), LANGUAGE_TEXT_ENGLISH, TEXT_CATEGORY_LOW_TIDE);
+	text_manager_push(manager, STR16_LIT("Marea baja:"), LANGUAGE_TEXT_SPANISH, TEXT_CATEGORY_LOW_TIDE);
 
-
-
-
-
-
-
-
+	text_manager_push(manager, STR16_LIT("Tidal Height:"), LANGUAGE_TEXT_ENGLISH, TEXT_CATEGORY_TIDAL_HEIGHT);
+	text_manager_push(manager, STR16_LIT("Altura de marea:"), LANGUAGE_TEXT_SPANISH, TEXT_CATEGORY_TIDAL_HEIGHT);
 
 
 
@@ -150,6 +176,7 @@ const char* text_format_timestamp(Language_Text_Manager* manager, const char* ti
 {
 	if(!out || out_size == 0)
 		return out;
+
 	out[0] = '\0';
 
 	int year = 0, month = 0, day = 0, hour = 0, minute = 0;
@@ -217,13 +244,13 @@ String16 text_format_timestamp(Language_Text_Manager* manager, Arena* arena, con
 		static const char* days[7]   = {"domingo", "lunes", "martes", "mi\xC3\xA9rcoles", "jueves", "viernes", "s\xC3\xA1 bado"};
 		static const char* months[12] = {"ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"};
 		
-		timestamp_format = string16_lit_fmt(arena, (char*)"%s, %d %s \xC2\xB7 %d:%02d %s", days[weekday], day, months[month - 1], hour12, minute, is_pm ? "p. m." : "a. m.");
+		timestamp_format = string16_lit_fmt(arena, (char*)"%s, %d %s \xC2\xB7 %d:%02d %s", days[weekday], day, months[month - 1], hour12, minute, is_pm ? "p.m." : "a.m.");
 	}else
 	{
 		static const char* days[7]   = {"Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"};
 		static const char* months[12] = {"Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"};
 
-		timestamp_format = string16_lit_fmt(arena, (char*)"%s, %s %d \xC2\xB7 %d:%02d %s", days[weekday], months[month - 1], day, hour12, minute, is_pm ? "PM" : "AM");
+		timestamp_format = string16_lit_fmt(arena, (char*)"%s, %s %d \xC2\xB7 %d:%02d%s", days[weekday], months[month - 1], day, hour12, minute, is_pm ? "PM" : "AM");
 
 		//timestamp_format = string16_lit_fmt(arena, (char*)"%s", days[weekday]);
 	}
@@ -246,9 +273,7 @@ String16 text_format_clock(Language_Text_Manager* manager, Arena* arena, const c
 
 	if(!timestamp || sscanf(timestamp, "%d-%d-%d %d:%d", &year, &month, &day,
 						 &hour, &minute) != 5)
-	{
 		return clock_str;
-	}
 
 
 	int hour12 = hour % 12 == 0 ? 12 : hour % 12;
@@ -256,10 +281,10 @@ String16 text_format_clock(Language_Text_Manager* manager, Arena* arena, const c
 
 	if(manager->current_language == LANGUAGE_TEXT_SPANISH)
 	{
-		clock_str = string16_lit_fmt(arena, (char*)"%d:%02d %s", hour12, minute, is_pm ? "p. m." : "a. m.");
+		clock_str = string16_lit_fmt(arena, (char*)"%d:%02d%s", hour12, minute, is_pm ? "p.m." : "a.m.");
 	}else{
 
-		clock_str = string16_lit_fmt(arena, (char*)"%d:%02d %s", hour12, minute, is_pm ? "PM" : "AM");
+		clock_str = string16_lit_fmt(arena, (char*)"%d:%02d%s", hour12, minute, is_pm ? "PM" : "AM");
 	}
 
 	return clock_str;

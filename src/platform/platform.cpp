@@ -98,8 +98,7 @@ String16 platform_get_time(Arena* arena)
 	#ifdef WIN32_PLATFORM_ENABLED
 		return platform_win32_get_time(arena);
 	#else
-		fprintf(stderr, "Function not implemented\n");
-		return STR16_LIT("Function not implemented for non win32 programs");
+		return platform_web_get_time(arena);
 	#endif
 
 

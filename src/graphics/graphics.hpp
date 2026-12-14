@@ -67,7 +67,8 @@ struct Graphics
 	Shader ui_shader;
 	Object object;
 	Orbit_Camera camera;
-	glm::mat4 projection;
+	glm::mat4 projection3d;
+	glm::mat4 projection2d;
 	GLuint quad_vao;
 	GLuint quad_vbo;
 	GLuint quad_ebo;
@@ -75,7 +76,7 @@ struct Graphics
 
 
 
-void graphics_init(Graphics* graphics,  u64 window_width, u64 window_height, bool is_3d = true);
+void graphics_init(Graphics* graphics,  u64 window_width, u64 window_height);
 void graphics_setup(Graphics* graphics);
 void graphics_update(Graphics* graphics);
 void graphics_render(Graphics* graphics);

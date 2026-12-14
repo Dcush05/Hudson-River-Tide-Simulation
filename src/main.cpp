@@ -1,5 +1,6 @@
 #include "app.h"
 #include "glm/ext/matrix_clip_space.hpp"
+#include "graphics/Camera.hpp"
 #include "graphics/Graphics.hpp"
 #include "graphics/Ui.hpp"
 #include "language_table.hpp"
@@ -25,8 +26,9 @@ uint32_t current_window_width = 0;
 s64 value = 0;
 s64 current_value = 0;
 s32 left_change_container_val = -1;
-
 s32 right_change_container_val = -1;
+s32 last_left_change_container_val = -1;
+s32 last_right_change_container_val = -1;
 uint32_t current_window_height = 0;
 
 bool left_popup = false;
@@ -114,24 +116,50 @@ Application_Loop_Callback_Func_Handle application_loop()
 	{
 		zoom_delta += zoom_speed;
 	}
+	if(platform_event_key_handle(app->get_platform(), KEY_F, KEY_PRESSED))
+	{
+		Screen* left_scr = &screen_manager.left_screens[screen_manager.left_idx];
+		left_scr->is_3d = !left_scr->is_3d;
+
+	}
+	if(platform_event_key_handle(app->get_platform(), KEY_G, KEY_PRESSED))
+	{
+		Screen* right_scr = &screen_manager.right_screens[screen_manager.right_idx];
+		right_scr->is_3d = !right_scr->is_3d;
+
+	}
+	
+	
+	
 	
 
 	if (delta_yaw != 0.0f || delta_pitch != 0.0f || zoom_delta != 0.0f)
 	{
 		//const int station_indices[] = { STATION_THE_BATTERY, STATION_TURKEY_POINT_NEERS_HR, STATIO };
+	
 		Screen* left_scr = &screen_manager.left_screens[screen_manager.left_idx];
 
 		Screen* right_scr = &screen_manager.right_screens[screen_manager.right_idx];
-		vec3 left_target(left_scr->object.middle_point.x,
-					left_scr->object.middle_point.y,
-					left_scr->object.middle_point.z);
-		vec3 right_target(right_scr->object.middle_point.x,
-					right_scr->object.middle_point.y,
-					right_scr->object.middle_point.z);
+		if(left_scr->is_3d)
+		{
+			vec3 left_target(left_scr->model_object.middle_point.x,
+					left_scr->model_object.middle_point.y,
+					left_scr->model_object.middle_point.z);
+			camera_orbit_delta(&left_scr->camera, left_target, delta_yaw, delta_pitch, zoom_delta);
+		
+		}
+		if(right_scr->is_3d)
+		{
+			vec3 right_target(right_scr->model_object.middle_point.x,
+					right_scr->model_object.middle_point.y,
+					right_scr->model_object.middle_point.z);
+			camera_orbit_delta(&right_scr->camera, right_target, delta_yaw, delta_pitch, zoom_delta);
+		
 
-		camera_orbit_delta(&left_scr->camera, left_target, delta_yaw, delta_pitch, zoom_delta);
-		camera_orbit_delta(&right_scr->camera, right_target, delta_yaw, delta_pitch, zoom_delta);
-	}
+		}
+
+		
+	 }
 
 		platform_event_end(app->get_platform());
 	}
@@ -147,8 +175,8 @@ Application_Loop_Callback_Func_Handle application_loop()
 	glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 	glViewport(0, 0, current_window_width, current_window_height);
 	//FIX: We dont need to do tis calc every frame - I think
-	ui_manager.graphics.projection = glm::ortho(0.0f, (float)current_window_width, (float)current_window_height, 0.0f, -1.0f, 1.0f);
-	ui_manager.text_renderer.projection = ui_manager.graphics.projection;
+	ui_manager.graphics.projection2d = glm::ortho(0.0f, (float)current_window_width, (float)current_window_height, 0.0f, -1.0f, 1.0f);
+	ui_manager.text_renderer.projection = ui_manager.graphics.projection2d;
 
 	float time_line_panel_w = ((float)current_window_width * 0.5f) - 5.0f;
 	float status_panel_h    = (float)current_window_height * 0.06f;
@@ -289,38 +317,81 @@ Application_Loop_Callback_Func_Handle application_loop()
 			ui_button_end();
 
 			ui_row_set_item_margin(135);
-			String16 speed_labels[2] = {STR16_LIT("Slow"), STR16_LIT("Fast")};
+			
+			String16 speed_labels[2];
+			speed_labels[0] = text_manager_get_text(&text_manager, TEXT_CATEGORY_SLOW);
+			speed_labels[1] = text_manager_get_text(&text_manager, TEXT_CATEGORY_FAST);
+
 			ui_push_toggle("speedtoggle", (Vec2f){0, 5}, (Vec2f){128, 32}, UI_COLOR_PLAY_BUTTON, UI_COLOR_HIGHEST_TIDE, &speed_toggle, UI_TOGGLE_LABLED_FLAG, 0.0f, speed_labels, text_colors);
 			ui_toggle_end();
 
-			ui_row_set_item_margin(180);
-			ui_push_text("Speed", (Vec2f){0,0.65}, st * 2.1, UI_COLOR_MAIN_TEXT, UI_TEXT_RENDER_BOLD_FLAG);
-			ui_text_end();
+			ui_row_set_item_margin(178.5f);
+			if(!is_popup_active())
+			{	
+
+				ui_push_text((const char*)text_manager_get_text(&text_manager, TEXT_CATEGORY_SPEED).string_data, (Vec2f){0,0.65}, st * 2.1, UI_COLOR_MAIN_TEXT, UI_TEXT_RENDER_BOLD_FLAG);
+				ui_text_end();
 
 
+			}
+		
 			ui_row_end();
+			
 
 			ui_row_set(UI_ALIGNMENT_LEFT, (Vec2f){5.0,215}, st * 1.8, 0.0);
-				ui_push_text("Controls: ", (Vec2f){0,0}, st * 2.1, UI_COLOR_MAIN_TEXT, UI_TEXT_RENDER_BOLD_FLAG);
+
+			if(!is_popup_active())
+			{
+
+				ui_push_text((const char*)text_manager_get_text(&text_manager, TEXT_CATEGORY_CONTROL).string_data, (Vec2f){0,0}, st * 2.1, UI_COLOR_MAIN_TEXT, UI_TEXT_RENDER_BOLD_FLAG);
+
 				ui_text_end();
+			}
+
 
 			ui_row_end();
 
 			ui_row_set(UI_ALIGNMENT_LEFT, (Vec2f){5.0,230}, st * 1.8, 0.0);
-				ui_push_text("W/S - Zoom in, Zoom out ", (Vec2f){0,0}, st * 1.8, UI_COLOR_MAIN_TEXT);
+
+			if(!is_popup_active())
+			{
+				ui_push_text((const char*)text_manager_get_text(&text_manager, TEXT_CATEGORY_W_S).string_data , (Vec2f){0,0}, st * 1.8, UI_COLOR_MAIN_TEXT);
 				ui_text_end();
+			}
 
 			ui_row_end();
 			ui_row_set(UI_ALIGNMENT_LEFT, (Vec2f){5.0,245}, st * 1.8, 0.0);
-				ui_push_text("A/D - Rotate left, Rotate right ", (Vec2f){0,0}, st * 1.8, UI_COLOR_MAIN_TEXT);
+
+			if(!is_popup_active())
+			{
+
+				ui_push_text((const char*)text_manager_get_text(&text_manager, TEXT_CATEGORY_A_D).string_data, (Vec2f){0,0}, st * 1.8, UI_COLOR_MAIN_TEXT);
 				ui_text_end();
+			}
 
 			ui_row_end();
 			ui_row_set(UI_ALIGNMENT_LEFT, (Vec2f){5.0,260}, st * 1.8, 0.0);
-				ui_push_text("Q/E - Tilt up, Tilt down ", (Vec2f){0,0}, st * 1.8, UI_COLOR_MAIN_TEXT);
+
+			if(!is_popup_active())
+			{
+
+				ui_push_text((const char*)text_manager_get_text(&text_manager, TEXT_CATEGORY_Q_E).string_data, (Vec2f){0,0}, st * 1.8, UI_COLOR_MAIN_TEXT);
 				ui_text_end();
+			}
 
 			ui_row_end();
+			ui_row_set(UI_ALIGNMENT_LEFT, (Vec2f){5.0,275}, st * 1.8, 0.0);
+
+			if(!is_popup_active())
+			{
+
+				ui_push_text((const char*)text_manager_get_text(&text_manager, TEXT_CATEGORY_F_G).string_data, (Vec2f){0,0}, st * 1.8, UI_COLOR_MAIN_TEXT);
+				ui_text_end();
+			}
+
+			ui_row_end();
+			
+
 			
 			
 
@@ -376,10 +447,22 @@ Application_Loop_Callback_Func_Handle application_loop()
 			change_was_down = change_is_pressed;
 		//	String16 popup_text[2] = {STR16_LIT("The Battery"), STR16_LIT("Turkey_Point")};
 			Ui_List list = create_list();
-			s32 last_val = left_change_container_val;
-			ui_push_popup_container("popup1", list, (Vec2f){300,time_line_panel_y + 50},(Vec2f){places_panel_w - 48,places_panel_h - 55}, 10, st * 1.8f, 7, &left_popup, &left_change_container_val, UI_COLOR_CHANGE_BUTTON);
+			last_left_change_container_val = left_change_container_val;
+			ui_push_popup_container("popup1", list, (Vec2f){310,time_line_panel_y + 50},(Vec2f){places_panel_w - 40,places_panel_h - 55}, 10, st * 1.8f, 7, &left_popup, &left_change_container_val, UI_COLOR_CHANGE_BUTTON);
 			printf("Item that got selected for the left view: %d\n", left_change_container_val);
 			screen_change_left_selected(&screen_manager, left_change_container_val);
+			if(last_left_change_container_val != left_change_container_val)
+			{
+				screen_manager.right_screens[screen_manager.right_idx].camera = camera_initialize(&graphics.projection3d,  vec3(-8.5f, 6.4f, 12.0f));
+				screen_manager.left_screens[screen_manager.left_idx].camera = camera_initialize(&graphics.projection3d,  vec3(-8.5f, 6.4f, 12.0f));
+				screen_manager.left_screens[screen_manager.left_idx].camera = camera_initialize(&graphics.projection3d,  vec3(-8.5f, 6.4f, 12.0f));
+				screen_manager.right_screens[screen_manager.right_idx].camera = camera_initialize(&graphics.projection3d,  vec3(-8.5f, 6.4f, 12.0f));
+				camera_look_at(&screen_manager.left_screens[screen_manager.left_idx].camera, vec3(screen_manager.left_screens[screen_manager.left_idx].model_center.x,screen_manager.left_screens[screen_manager.left_idx].model_center.z,screen_manager.left_screens[screen_manager.left_idx].model_center.y ));
+				camera_look_at(&screen_manager.right_screens[screen_manager.right_idx].camera, vec3(screen_manager.left_screens[screen_manager.left_idx].model_center.x,screen_manager.left_screens[screen_manager.left_idx].model_center.z,screen_manager.left_screens[screen_manager.left_idx].model_center.y ));
+
+
+
+			}
 
 
 				
@@ -409,9 +492,20 @@ Application_Loop_Callback_Func_Handle application_loop()
 					left_popup = false;
 				}
 				change_was_down2 = change_is_pressed2;
-				ui_push_popup_container("popup2", list, (Vec2f){300,time_line_panel_y + 50},(Vec2f){places_panel_w - 48,places_panel_h - 55}, 10, st * 1.8f, 7, &right_popup, &right_change_container_val, UI_COLOR_CHANGE_BUTTON);
+				last_right_change_container_val = right_change_container_val;
+				ui_push_popup_container("popup2", list, (Vec2f){310,time_line_panel_y + 50},(Vec2f){places_panel_w - 40,places_panel_h - 55}, 10, st * 1.8f, 7, &right_popup, &right_change_container_val, UI_COLOR_CHANGE_BUTTON);
 				printf("Item that got selected for the right view: %d\n", right_change_container_val);
 				screen_change_right_selected(&screen_manager, right_change_container_val);
+				if(last_right_change_container_val != right_change_container_val)
+				{
+					screen_manager.left_screens[screen_manager.left_idx].camera = camera_initialize(&graphics.projection3d,  vec3(-8.5f, 6.4f, 12.0f));
+					screen_manager.right_screens[screen_manager.right_idx].camera = camera_initialize(&graphics.projection3d,  vec3(-8.5f, 6.4f, 12.0f));
+					camera_look_at(&screen_manager.left_screens[screen_manager.left_idx].camera, vec3(screen_manager.left_screens[screen_manager.left_idx].model_center.x,screen_manager.left_screens[screen_manager.left_idx].model_center.z,screen_manager.left_screens[screen_manager.left_idx].model_center.y ));
+					camera_look_at(&screen_manager.right_screens[screen_manager.right_idx].camera, vec3(screen_manager.left_screens[screen_manager.left_idx].model_center.x,screen_manager.left_screens[screen_manager.left_idx].model_center.z,screen_manager.left_screens[screen_manager.left_idx].model_center.y ));
+
+
+				}
+
 
 			ui_button_end();
 
@@ -442,7 +536,7 @@ Application_Loop_Callback_Func_Handle application_loop()
 			ui_push_text((char*)screen_manager.left_screens[screen_manager.left_idx].tag.name.string_data, (Vec2f){30,2.5}, st * 2.0f, UI_COLOR_MAIN_TEXT, UI_TEXT_RENDER_BOLD_FLAG);
 
 			ui_text_end();
-			ui_push_text("High tide:", (Vec2f){20,35}, st * 2.0f, UI_COLOR_MAIN_TEXT, UI_TEXT_RENDER_BOLD_FLAG);
+			ui_push_text((const char*)text_manager_get_text(&text_manager, TEXT_CATEGORY_HIGH_TIDE).string_data, (Vec2f){10,35}, st * 2.0f, UI_COLOR_MAIN_TEXT, UI_TEXT_RENDER_BOLD_FLAG);
 			ui_text_end();
 			
 
@@ -452,21 +546,13 @@ Application_Loop_Callback_Func_Handle application_loop()
 
 
 		
-			ui_push_text("Low tide:", (Vec2f){20,60}, st * 2.0f, UI_COLOR_MAIN_TEXT, UI_TEXT_RENDER_BOLD_FLAG);
+			ui_push_text((const char*)text_manager_get_text(&text_manager, TEXT_CATEGORY_LOW_TIDE).string_data, (Vec2f){10,60}, st * 2.0f, UI_COLOR_MAIN_TEXT, UI_TEXT_RENDER_BOLD_FLAG);
 			ui_text_end();
 			
 
 			tide_with_time = string16_lit_fmt(&app->global_app_arena, "%.2f ft (%s)",screen_manager.left_screens[screen_manager.left_idx].station.stats.current_low_tide, (char*)text_format_clock(&text_manager, &app->global_app_arena, (char*)screen_manager.left_screens[screen_manager.left_idx].station.stats.low_tide_time.string_data).string_data);
 			ui_push_text((char*)tide_with_time.string_data, (Vec2f){100,62}, st * 1.75f, UI_COLOR_MAIN_TEXT, UI_NIL_FLAG);
 			ui_text_end();
-
-
-
-
-
-
-
-
 
 			
 		ui_container_end();
@@ -479,7 +565,7 @@ Application_Loop_Callback_Func_Handle application_loop()
 			ui_text_end();
 
 
-			ui_push_text("High tide:", (Vec2f){20,35}, st * 2.0f, UI_COLOR_MAIN_TEXT, UI_TEXT_RENDER_BOLD_FLAG);
+			ui_push_text((const char*)text_manager_get_text(&text_manager, TEXT_CATEGORY_HIGH_TIDE).string_data, (Vec2f){10,35}, st * 2.0f, UI_COLOR_MAIN_TEXT, UI_TEXT_RENDER_BOLD_FLAG);
 			ui_text_end();
 			
 
@@ -489,16 +575,13 @@ Application_Loop_Callback_Func_Handle application_loop()
 
 
 		
-			ui_push_text("Low tide:", (Vec2f){20,60}, st * 2.0f, UI_COLOR_MAIN_TEXT, UI_TEXT_RENDER_BOLD_FLAG);
+			ui_push_text((const char*)text_manager_get_text(&text_manager, TEXT_CATEGORY_LOW_TIDE).string_data, (Vec2f){10,60}, st * 2.0f, UI_COLOR_MAIN_TEXT, UI_TEXT_RENDER_BOLD_FLAG);
 			ui_text_end();
 			
 
 			tide_with_time = string16_lit_fmt(&app->global_app_arena, "%.2f ft (%s)",screen_manager.right_screens[screen_manager.right_idx].station.stats.current_low_tide, (char*)text_format_clock(&text_manager, &app->global_app_arena, (char*)screen_manager.right_screens[screen_manager.right_idx].station.stats.low_tide_time.string_data).string_data);
 			ui_push_text((char*)tide_with_time.string_data, (Vec2f){100,62}, st * 1.75f, UI_COLOR_MAIN_TEXT, UI_NIL_FLAG);
 			ui_text_end();
-
-
-
 
 
 		ui_container_end();
@@ -572,13 +655,18 @@ entry_point
 	app = new App(application_loop);
 	text_manager_initialize(&text_manager);	
 	
+
+	#ifdef WIN32_PLATFORM_ENABLED
 	bool is_connected = platform_win32_have_received_connection(&app->get_platform()->platform_handle);
 	if(!is_connected){ fprintf(stderr, "Connection has failed\n"); }
+	#else
+	bool is_connected = true;
+	#endif
 	graphics_init(&graphics, app->get_platform()->platform_handle.platform_window.width, app->get_platform()->platform_handle.platform_window.height);
 	current_window_width = app->get_platform()->platform_handle.platform_window.client_width;
     current_window_height = app->get_platform()->platform_handle.platform_window.client_height;
 	ui_manager_init(&app->get_platform()->platform_handle.platform_window.client_width, &app->get_platform()->platform_handle.platform_window.client_height, &app->get_platform()->platform_handle.platform_window.delta_time);
-	screen_manager_init(&screen_manager,app->get_platform()->platform_handle.platform_window.client_width, app->get_platform()->platform_handle.platform_window.client_height, &graphics.projection, is_connected);
+	screen_manager_init(&screen_manager,&text_manager,app->get_platform()->platform_handle.platform_window.client_width, app->get_platform()->platform_handle.platform_window.client_height, &graphics.projection3d, &graphics.projection2d, is_connected);
 
 	
 

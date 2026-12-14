@@ -203,8 +203,11 @@ void window_initialize_win32(Window_Win32* window, const char* window_name, uint
 	wglDeleteContext(fake_rc);
 	ReleaseDC(fake_wnd, fake_dc);
 	DestroyWindow(fake_wnd);
+	DWORD dwStyle = WS_OVERLAPPEDWINDOW & ~WS_THICKFRAME;
 
-	window->window_handle = CreateWindowEx(0, CLASS_NAME,(LPCSTR)window->window_name.c_str(), WS_OVERLAPPEDWINDOW | WS_CLIPCHILDREN | WS_CLIPSIBLINGS, 
+
+
+	window->window_handle = CreateWindowEx(0, CLASS_NAME,(LPCSTR)window->window_name.c_str(), dwStyle, 
 									 window->x, window->y, window->width, window->height, NULL, NULL, instance, NULL);
 
 	if(!window->window_handle)

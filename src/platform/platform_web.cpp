@@ -9,7 +9,7 @@
 #include <emscripten/html5.h>
 #include <emscripten/fetch.h>
 #include <cassert>
-
+#include <time.h>
 
 struct Event_Glob
 {
@@ -80,7 +80,7 @@ void window_initialize_web(Window_Web* window, const char* window_name, uint64_t
 	window->client_height = h;
 
 	window->enable_vsync = enable_vsync;
-	window->delta_time = 0.18f;
+	window->delta_time = 0.0333f;
 
 
 	emscripten_set_keydown_callback(EMSCRIPTEN_EVENT_TARGET_DOCUMENT, nullptr, 1, nullptr);
@@ -91,6 +91,8 @@ void window_initialize_web(Window_Web* window, const char* window_name, uint64_t
 	emscripten_set_mouseup_callback("#canvas", NULL, EM_FALSE, mouse_callback);
 
 	emscripten_set_wheel_callback("#canvas", NULL, EM_FALSE, mouse_wheel_callback);
+	emscripten_request_fullscreen("#canvas", EM_TRUE);
+
 
 
 	SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 3);
@@ -388,11 +390,13 @@ static void on_fetch_failure(emscripten_fetch_t* fetch)
     emscripten_fetch_close(fetch);
 }
 
-void make_network_request(String8* url, std::string* response)
+
+Network_Request_Status make_network_request(String8* url, std::string* response)
 {
     std::string u((const char*)url->string_data /*, url->size if not null-terminated */);
 
     FetchCtx ctx{ response };
+	Network_Request_Status status;
 
     emscripten_fetch_attr_t attr;
     emscripten_fetch_attr_init(&attr);
@@ -407,7 +411,15 @@ void make_network_request(String8* url, std::string* response)
     for (int i = 0; !ctx.done && i < 1000; i++)
         emscripten_sleep(10);
 
-    if (!ctx.done) fprintf(stderr, "Fetch timed out: %s\n", u.c_str());
+    if (!ctx.done) 
+	{
+		fprintf(stderr, "Fetch timed out: %s\n", u.c_str());
+		status = NETWORK_BAD;
+	}else{
+
+		status = NETWORK_OK;
+	}
+	return status;
 
 
 
@@ -448,4 +460,23 @@ Language_ID_Type platform_web_get_language()
 	language_local_code_cstr = NULL;
 	return language_id;
 
+}
+
+
+String16 platform_web_get_time(Arena* arena)
+{
+    time_t now = time(nullptr);
+    struct tm* lt = localtime(&now);
+    if (!lt)
+    {
+        return string16_lit_fmt(arena, "0000-00-00 00:00");
+    }
+
+    int year  = lt->tm_year + 1900;
+    int month = lt->tm_mon + 1;
+    int day   = lt->tm_mday;
+    int hour  = lt->tm_hour;
+    int min   = lt->tm_min;
+
+    return string16_lit_fmt(arena, "%d-%d-%d %d:%d", year, month, day, hour, min);
 }

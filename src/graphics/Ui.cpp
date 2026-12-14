@@ -37,10 +37,9 @@ void ui_manager_init(u32* window_width, u32* window_height, float* delta_time)
 	ui_manager.active_icon = texture_init("assets/icons.png", TEXTURE_2D);
 
 //	ui_manager.events.selected_ui_element = -1;
-	graphics_init(&ui_manager.graphics, *window_width, *window_height, false);
-	ui_manager.text_renderer = font_renderer_init((char*)"assets/baloo2.ttf", 20, &ui_manager.graphics.projection);
-
-	ui_manager.bold_text_renderer = font_renderer_init((char*)"assets/baloo2_bold.ttf", 20, &ui_manager.graphics.projection);
+	graphics_init(&ui_manager.graphics, *window_width, *window_height);
+	ui_manager.text_renderer = font_renderer_init((char*)"assets/baloo2.ttf", 20, &ui_manager.graphics.projection2d);
+	ui_manager.bold_text_renderer = font_renderer_init((char*)"assets/baloo2_bold.ttf", 20, &ui_manager.graphics.projection2d);
 	if(ui_manager.bold_text_renderer.character_count == 0)
 	{
 		ui_manager.bold_text_renderer = ui_manager.text_renderer;
@@ -128,6 +127,8 @@ Ui_State_View ui_get_or_set_state(const char* name)
 	//UNSAFE
 	//BUG:
 	strncpy(ui_manager.events.state.name[ui_manager.events.state.state_count], name, 64);
+	ui_manager.events.state.saved_rect[ui_manager.events.state.state_count]  = (Vec4f){0, 0, 0, 0};   // <-- clear stale data
+
 
 	ui_manager.events.state.state_flags[ui_manager.events.state.state_count] = UI_NIL_FLAG;
 	ui_manager.events.state.event_id[ui_manager.events.state.state_count] = get_hashed_val(ui_manager.events.state.name[ui_manager.events.state.state_count]);
@@ -1347,7 +1348,7 @@ static float ui_popup_get_wheel_delta()
 	return ui_manager.events.mouse_wheel_delta;
 }
 
-#define POPUP_SCROLLBAR_W    8.0f
+#define POPUP_SCROLLBAR_W    15.0f
 #define POPUP_WHEEL_STEP     20.0f
 
 
@@ -1361,7 +1362,7 @@ void ui_push_popup_container(const char* tag, Ui_List list, Vec2f position, Vec2
 	Temp_Arena scratch = temp_arena_scratch_get(NULL, 0, MB(3));
 
 	Vec2f inner_container_size;
-	inner_container_size.x = size.x - 25;
+	inner_container_size.x = size.x - 40;
 	// fixed row height (was size.y / item_count, which made every item always fit so nothing could scroll)
 	inner_container_size.y = (size.y / visible_rows) * 0.85;
 	Vec2f button_size;
@@ -1475,12 +1476,12 @@ void ui_push_popup_container(const char* tag, Ui_List list, Vec2f position, Vec2
 					ui_icon_end();
 				}else{
 
-					ui_push_icon(&ui_manager.active_icon, UI_ICON_DOT_RECT, (Vec2f){0,0}, 0.5, UI_NIL_FLAG, UI_COLOR_GRAY);
+					ui_push_icon(&ui_manager.active_icon, UI_ICON_DOT_RECT, (Vec2f){0.f,0.f}, 0.5f, UI_NIL_FLAG, UI_COLOR_GRAY);
 					ui_icon_end();
 
 				}
 				label = string16_lit_fmt(scratch.arena, (char*)"text %u", idx);
-				ui_push_text((char*)list.items[idx].string_data, (Vec2f){(inner_container_size.x * 0.25f), 1.0}, scale, UI_COLOR_MAIN_TEXT, UI_NIL_FLAG);
+				ui_push_text((char*)list.items[idx].string_data, (Vec2f){(inner_container_size.x * 0.25f), 1.0f}, scale, UI_COLOR_MAIN_TEXT, UI_NIL_FLAG);
 				ui_text_end();
 				
 			ui_container_end();
@@ -1493,8 +1494,9 @@ void ui_push_popup_container(const char* tag, Ui_List list, Vec2f position, Vec2
 			thumb_y = track_top + (scroll->x / max_scroll) * thumb_travel;
 			Color track_color = (Color){ border_color.x * 0.5f, border_color.y * 0.5f, border_color.w * 0.5f, border_color.h };
 
-			push_rect(track_x0, track_top, track_x1, track_top + track_h,
+			push_rect(track_x0 - 0.50f, track_top, track_x1 + 0.25f, track_top + track_h,
 					  track_color, glm::vec3(POPUP_SCROLLBAR_W, track_h, 0.0f), 0.0f, NOT_CIRCLE_FLAG);
+		
 			push_rect(track_x0, thumb_y, track_x1, thumb_y + thumb_h,
 					  button_color, glm::vec3(POPUP_SCROLLBAR_W, thumb_h, 0.0f), 0.0f, NOT_CIRCLE_FLAG);
 		}
@@ -1534,7 +1536,7 @@ void ui_render()
 
         use(&ui_manager.graphics.ui_shader);
         set_matrix4(&ui_manager.graphics.ui_shader, "projection",
-                    ui_manager.graphics.projection);
+                    ui_manager.graphics.projection2d);
 		set_int(&ui_manager.graphics.ui_shader, "is_texture",
                 0);
 
@@ -1557,7 +1559,7 @@ void ui_render()
 
         use(&ui_manager.graphics.ui_shader);
 		set_matrix4(&ui_manager.graphics.ui_shader, "projection",
-                    ui_manager.graphics.projection);
+                    ui_manager.graphics.projection2d);
 	/*	set_int(&ui_manager.graphics.ui_shader, "u_texture",
                 0);*/
 		set_int(&ui_manager.graphics.ui_shader, "is_texture",
@@ -1635,7 +1637,7 @@ void ui_flush()
 {
 //	ui_manager.vertex_count = 0;
 //	ui_manager.element_count = 0;
-	ui_manager.events.state.state_count = 0;
+//	ui_manager.events.state.state_count = 0;
 
 }
 

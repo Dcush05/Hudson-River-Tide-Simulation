@@ -1,4 +1,4 @@
-#define VERSION "[0.0.51]"
+#define VERSION "[0.0.8]"
 //	VERSION 0.0.2 NOTES:
 //		-Optimizations
 //		-Steps towards cross-platform compatibility
@@ -60,6 +60,14 @@
 //	VERSION 0.0.51 NOTES:
 //		-Added labeled ui button for selecting area
 //		-Bug fixes
+//	VERSION 0.0.8 NOTES:
+//		-Bug fixes:
+//			-Fixed popui element scroll wheel from going from one position to another
+//		-Fixed text translations
+//		-Added 2d view texture for select locations while also adding default textures for others that havent been fully implemented
+//		-Changed view panels border color corresponging to its view position color
+//		-New models
+//
 //
 
 

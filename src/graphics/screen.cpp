@@ -27,8 +27,12 @@ Screen screen_create(Arena* arena, Station_Tag tag, bool is_live, s32 type)
 {
 	Screen new_screen{};
 	
-	new_screen.object = object_init();
-	object_generate_from_file(arena,&new_screen.object, (char*)tag.model_path.string_data);
+	new_screen.model_object = object_init(OBJECT_TERRAIN_MODEL_3D);
+	object_generate_from_file(arena,&new_screen.model_object, (char*)tag.model_path.string_data, (Vec2f){0}, (Vec4f){0}, (Vec2f){0});
+	new_screen.text_object = object_init(OBJECT_TERRAIN_MODEL_2D);
+	object_generate_from_file(arena,&new_screen.text_object, (char*)tag.text_path.string_data, (Vec2f){-12.5,0}, (Vec4f){0,0,1344,756}, (Vec2f){0.75,0.6560847f});
+	
+
 	
 	new_screen.tag = tag;
 
@@ -164,24 +168,36 @@ Screen screen_create(Arena* arena, Station_Tag tag, bool is_live, s32 type)
 	printf("High tide: %f(%s), Low tide: %f(%s)\n", new_screen.station.stats.current_high_tide, (char*)new_screen.station.stats.high_tide_time.string_data, new_screen.station.stats.current_low_tide, (char*)new_screen.station.stats.low_tide_time.string_data);
 	
 	//NOTE: Generate limits based on grass
-	object_generate_water_limits(&new_screen.object);
+	object_generate_water_limits(&new_screen.model_object);
+	object_generate_water_limits(&new_screen.text_object);
+	new_screen.water_floor_y         = 450.0f;  // riverbed (quad bottom only)
+	new_screen.water_surface_high_y  = 124.0f;  // bank top
+	new_screen.water_surface_low_y   = 124.0f + 125.0f;  // ~70px of travel
+	new_screen.water_min_tide = 0.0f * FT_TO_M;
+	new_screen.water_max_tide = 6.0f * FT_TO_M;
+	new_screen.display_tide   = new_screen.current_height;
+
+	quad2d_build_water(arena, &new_screen.water_verts,
+					   -12.5f, -12.5f + 1344.0f * 0.75f,
+					   new_screen.water_floor_y, new_screen.water_surface_high_y);
 
 	
 	new_screen.screen_flag |= SCREEN_ACTIVE;
+	new_screen.is_3d = true;
 	return new_screen;
 }
 
 
 void screen_obj_init(Screen* screen)
 {
-	glGenVertexArrays(1, &screen->object.mesh.vao);
-	glBindVertexArray(screen->object.mesh.vao);
+	glGenVertexArrays(1, &screen->model_object.mesh.vao);
+	glBindVertexArray(screen->model_object.mesh.vao);
 
-	glGenBuffers(1, &screen->object.mesh.vbo);
-	glBindBuffer(GL_ARRAY_BUFFER, screen->object.mesh.vbo);
+	glGenBuffers(1, &screen->model_object.mesh.vbo);
+	glBindBuffer(GL_ARRAY_BUFFER, screen->model_object.mesh.vbo);
 	glBufferData(GL_ARRAY_BUFFER,
-			  screen->object.mesh.vertices.count * sizeof(Vertex),
-			  (void*)screen->object.mesh.vertices.data, GL_STATIC_DRAW);
+			  screen->model_object.mesh.vertices.count * sizeof(Vertex),
+			  (void*)screen->model_object.mesh.vertices.data, GL_STATIC_DRAW);
 
 	glEnableVertexAttribArray(0);
 	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)offsetof(Vertex, position));
@@ -206,6 +222,75 @@ void screen_obj_init(Screen* screen)
 
 	glBindBuffer(GL_ARRAY_BUFFER, 0);
 	glBindVertexArray(0);
+
+	glGenVertexArrays(1, &screen->text_object.mesh.vao);
+	glBindVertexArray(screen->text_object.mesh.vao);
+
+	glGenBuffers(1, &screen->text_object.mesh.vbo);
+	glBindBuffer(GL_ARRAY_BUFFER, screen->text_object.mesh.vbo);
+	glBufferData(GL_ARRAY_BUFFER,
+			  screen->text_object.mesh.vertices.count * sizeof(Vertex),
+			  (void*)screen->text_object.mesh.vertices.data, GL_STATIC_DRAW);
+
+	glEnableVertexAttribArray(0);
+	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)offsetof(Vertex, position));
+
+	glEnableVertexAttribArray(1);	
+	glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)offsetof(Vertex, normals));
+
+
+	glEnableVertexAttribArray(2);
+	glVertexAttribPointer(2, 4, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)offsetof(Vertex, color));
+
+	glEnableVertexAttribArray(3);
+	glVertexAttribPointer(3, 2, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)offsetof(Vertex, tex_coords));
+
+	glEnableVertexAttribArray(4);
+	glVertexAttribIPointer(4, 1, GL_UNSIGNED_INT, sizeof(Vertex), (void*)offsetof(Vertex, flags));
+
+
+	
+
+
+
+	glBindBuffer(GL_ARRAY_BUFFER, 0);
+	glBindVertexArray(0);
+
+	glGenVertexArrays(1, &screen->water_vao);
+	glBindVertexArray(screen->water_vao);
+
+	glGenBuffers(1, &screen->water_vbo);
+	glBindBuffer(GL_ARRAY_BUFFER, screen->water_vbo);
+	glBufferData(GL_ARRAY_BUFFER,
+			  screen->water_verts.count * sizeof(Vertex),
+			  (void*)screen->water_verts.data, GL_STATIC_DRAW);
+
+	glEnableVertexAttribArray(0);
+	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)offsetof(Vertex, position));
+
+	glEnableVertexAttribArray(1);	
+	glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)offsetof(Vertex, normals));
+
+
+	glEnableVertexAttribArray(2);
+	glVertexAttribPointer(2, 4, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)offsetof(Vertex, color));
+
+	glEnableVertexAttribArray(3);
+	glVertexAttribPointer(3, 2, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)offsetof(Vertex, tex_coords));
+
+	glEnableVertexAttribArray(4);
+	glVertexAttribIPointer(4, 1, GL_UNSIGNED_INT, sizeof(Vertex), (void*)offsetof(Vertex, flags));
+
+
+	
+
+
+
+	glBindBuffer(GL_ARRAY_BUFFER, 0);
+	glBindVertexArray(0);
+
+
+
 
 }
 
@@ -257,12 +342,20 @@ void screen_update(Screen* screen, u64 current_water_level_idx, float dt)
     model = glm::rotate(model, glm::radians(screen->object.rotation.y), glm::vec3(0.0f, 1.0f, 0.0f));*/
 	//printf("screen object rotation x: %f\n", screen->object.rotation.x);
    /* model = glm::rotate(model, glm::radians(screen->object.rotation.x), glm::vec3(1.0f, 0.0f, 0.0f));*/
-    screen->object.model = model;
+    screen->model_object.model = model;
 //	screen->last_height = screen->station.levels[screen->last_water_level_idx].value.value();
 //	screen->current_height = screen->station.levels[screen->current_water_level_idx].value.value();
    // screen->last_height = screen->station.levels[screen->last_water_level_idx].value;
+
 	screen->current_height = screen->station.water_levels.levels[current_water_level_idx].value;
 
+	if(!screen->is_3d)
+	{
+		float k = 1.0f - expf(-6.0f * dt);
+		screen->display_tide += (screen->current_height - screen->display_tide) * k;
+
+	}
+	
 
 
 
@@ -274,16 +367,24 @@ void screen_render(Screen* screen, Graphics* graphics)
 	static float time_elasped = 0.0f;
 	time_elasped += 0.1f;
     use(&graphics->shader);
-	glEnable(GL_DEPTH_TEST);
-	set_matrix4(&graphics->shader, "projection", graphics->projection);
 	
-	//TODO: No global camera you must have it local to the screen but adjust the values at the same time
-	//screen->camera.RotateVertical(time, 0.17);
-    //set_matrix4(&gr, "view", view);
-    set_matrix4(&graphics->shader, "model", screen->object.model);
-	set_matrix4(&graphics->shader, "view", GetViewMatrix(&screen->camera));
+	if(screen->is_3d)
+	{
+
+		glEnable(GL_DEPTH_TEST);
+		set_matrix4(&graphics->shader, "model", screen->model_object.model);
+		set_matrix4(&graphics->shader, "view", GetViewMatrix(&screen->camera));
+		set_matrix4(&graphics->shader, "projection", graphics->projection3d);
+		set_int(&graphics->shader, "is3D", 1);
+		set_float(&graphics->shader, "uMaxWaterY", screen->model_object.max_water_height);
+	}else{
+
+		set_matrix4(&graphics->shader, "projection", graphics->projection2d);
+		set_int(&graphics->shader, "is3D", 0);
+		set_int(&graphics->shader, "u_texture", 0);
+
+	}
     set_float(&graphics->shader, "uTime", time_elasped);
-	set_float(&graphics->shader, "uMaxWaterY", screen->object.max_water_height);
 		
 
 
@@ -299,11 +400,39 @@ void screen_render(Screen* screen, Graphics* graphics)
 	{
 		printf("GL error before draw: 0x%x\n", err);
 	}
-	glBindVertexArray(screen->object.mesh.vao);
+	if(screen->is_3d)
+	{
+		glBindVertexArray(screen->model_object.mesh.vao);
+		glDrawArrays(GL_TRIANGLES, 0, screen->model_object.mesh.vertices.count);
+	}else{
+		glDisable(GL_DEPTH_TEST);
 
-	glDrawArrays(GL_TRIANGLES, 0, screen->object.mesh.vertices.count);
+		set_float(&graphics->shader, "uSurfaceLowY",  screen->water_surface_low_y);
+		set_float(&graphics->shader, "uSurfaceHighY", screen->water_surface_high_y);
+		set_float(&graphics->shader, "uMinTide",      screen->water_min_tide);
+		set_float(&graphics->shader, "uMaxTide",      screen->water_max_tide);
+		set_float(&graphics->shader, "uDisplayTide",  screen->display_tide);
 
-	glBindVertexArray(0);
+		glBindVertexArray(screen->water_vao);
+		glDrawArrays(GL_TRIANGLES, 0, screen->water_verts.count);
+		glBindVertexArray(0);
+
+
+
+		glActiveTexture(GL_TEXTURE0);
+
+		glBindTexture(GL_TEXTURE_2D, screen->text_object.texture.texture_id);
+		glBindVertexArray(screen->text_object.mesh.vao);
+		glDrawArrays(GL_TRIANGLES, 0, screen->text_object.mesh.vertices.count);
+
+		
+
+
+	
+
+
+	}
+		glBindVertexArray(0);
 
 	if(screen->screen_pos == SCREEN_LEFT_POS)
 	{
@@ -314,10 +443,25 @@ void screen_render(Screen* screen, Graphics* graphics)
 		ui_icon_end();
 
 	}
+
+
+
 	Temp_Arena scratch = temp_arena_scratch_get(NULL, 0, 128);
-	String16 height_str = string16_lit_fmt(scratch.arena, (char*)"Tidal Height: %.2f ft", screen->current_height / FT_TO_M);	
-	ui_push_text((const char*)height_str.string_data, (Vec2f){10.0f,screen->screen_dimensions.h + 420}, 2.0, UI_COLOR_MAIN_TEXT, UI_TEXT_RENDER_BOLD_FLAG | UI_TEXT_INCLUDE_RECT_FLAG, 400,64, (Vec2f){0},UI_COLOR_BACKGROUND);
+
+	String16 height_str = string16_lit_fmt(scratch.arena, (char*)"%s %.2f ft", (char*)text_manager_get_text(screen->text_manager,TEXT_CATEGORY_TIDAL_HEIGHT ).string_data, screen->current_height / FT_TO_M);	
+	ui_push_text((const char*)height_str.string_data, (Vec2f){10.0f,screen->screen_dimensions.h + 420}, 2.0, UI_COLOR_MAIN_TEXT, UI_TEXT_RENDER_BOLD_FLAG | UI_TEXT_INCLUDE_RECT_FLAG, 425, 64, (Vec2f){0},UI_COLOR_BACKGROUND);
 	ui_text_end();
+
+	/*ui_push_text("3D", (Vec2f){10.0f,screen->screen_dimensions.h}, 2.0, UI_COLOR_MAIN_TEXT, UI_TEXT_RENDER_BOLD_FLAG | UI_TEXT_INCLUDE_RECT_FLAG, 100,64, (Vec2f){0},UI_COLOR_BACKGROUND);
+	ui_text_end();*/
+	/*String16 labels[2];
+	labels[0] = STR16_LIT("ON");
+	labels[1] = STR16_LIT("OFF");
+
+	Color text_colors[2] = {[0] = UI_COLOR_WHITE, [1] = UI_COLOR_MAIN_TEXT};*/
+/*	ui_push_toggle("3D Toggle",(Vec2f){30.0f,screen->screen_dimensions.h}, (Vec2f){128,64},UI_COLOR_PLAY_BUTTON, UI_COLOR_HIGHEST_TIDE, &screen->is_3d,UI_TOGGLE_LABLED_FLAG, 0.0f, labels, text_colors);    
+	ui_toggle_end();*/
+
 
 	temp_arena_scratch_end(scratch);
 	ui_render();
@@ -350,18 +494,24 @@ static void screen_layout(Screen_Manager* screen_manager, float window_w, float 
 
 
 //TODO: Multithread this code
-void screen_manager_init(Screen_Manager* manager, float window_width, float window_height, mat4* projection, bool is_live)
+void screen_manager_init(Screen_Manager* manager, Language_Text_Manager* text_manager, float window_width, float window_height, mat4* projection3d, mat4* projection2d, bool is_live)
 {
 	manager->initial_capacity = INITIAL_CAPACITY;
 	manager->max_water_level_count = 0;
+	
 	//manager->arena = arena_alloc(MB(100000));
 	vec3 from_center = normalize(vec3(-1.02776f, 1.23969f, 0.97337f));
 
-	Orbit_Camera camera = camera_initialize(projection, vec3(-8.5f, 6.4f, 12.0f));
-	Temp_Arena scratch = temp_arena_scratch_get(NULL, 0, MB(3000));
+	Orbit_Camera camera = camera_initialize(projection3d, vec3(-8.5f, 6.4f, 12.0f));
+	#ifdef WIN32_PLATFORM_ENABLED
+		Temp_Arena scratch = temp_arena_scratch_get(NULL, 0, MB(3000));
+	#else
+		Temp_Arena scratch = temp_arena_scratch_get(NULL, 0, MB(400));
+	#endif
 	for(u64 idx = 0; idx < manager->initial_capacity; ++idx)
 	{
 		manager->left_screens[idx] = screen_create(scratch.arena, station_tag_map[idx], station_tag_map[idx].is_live, (s32)idx);
+		//manager->left_screens[idx].screen_flag |= SCREEN_IS_3D;
 		u64 max_water_level_count = manager->left_screens[idx].limit_water_levels;
 		screen_obj_init(&manager->left_screens[idx]);
 		//printf("STATION name: %s\n,", manager->screens[idx].tag.name.c_str());
@@ -375,9 +525,11 @@ void screen_manager_init(Screen_Manager* manager, float window_width, float wind
 		if(max_water_level_count > manager->max_water_level_count)
 			manager->max_water_level_count = max_water_level_count;
 
-		const vec3 model_center(manager->left_screens[idx].object.middle_point.x,manager->left_screens[idx].object.middle_point.y, manager->left_screens[idx].object.middle_point.z); 
-		printf("Models middle_point: (%f, %f, %f)\n", model_center.x, model_center.y, model_center.z);
-		camera_look_at(&camera, model_center);
+	//	printf("Models middle_point: (%f, %f, %f)\n", model_center.x, model_center.y, model_center.z);
+		manager->left_screens[idx].model_center = manager->left_screens[idx].model_object.middle_point;
+		manager->left_screens[idx].text_manager = text_manager;
+	
+		camera_look_at(&camera, vec3(manager->left_screens[idx].model_center.x,manager->left_screens[idx].model_center.y, manager->left_screens[idx].model_center.z));
 		
 	//	camera_frame_sphere(&camera, model_center, 2.1864f, radians(45.0f),
 	
@@ -414,8 +566,7 @@ void screen_change_left_selected(Screen_Manager* manager, u32 idx)
 {
 	if(idx >= STATION_AMOUNT)
 		return;
-
-
+	manager->last_left_idx = manager->left_idx;
 	manager->left_idx = idx;
 	manager->left_screens[manager->left_idx].screen_pos = SCREEN_LEFT_POS;
 	manager->left_screens[manager->left_idx].pos = manager->left_panel_pos;
@@ -428,6 +579,7 @@ void screen_change_right_selected(Screen_Manager* manager, u32 idx)
 		return;
 
 
+	manager->last_right_idx = manager->right_idx;
 	manager->right_idx = idx;
 	manager->right_screens[manager->right_idx].screen_pos = SCREEN_RIGHT_POS;
 	manager->right_screens[manager->right_idx].pos = manager->right_panel_pos;
@@ -438,6 +590,13 @@ void screen_manager_update(Screen_Manager* manager, u64 current_water_level_idx,
 {
 	screen_update(&manager->left_screens[manager->left_idx],   current_water_level_idx, dt);
 	screen_update(&manager->right_screens[manager->right_idx], current_water_level_idx, dt);
+/*	if(manager->left_screens[manager->left_idx].camera.eyePosition != manager->right_screens[manager->right_idx].camera.eyePosition)
+	{
+		camera_look_at(&manager->left_screens[manager->left_idx].camera, vec3(manager->left_screens[manager->left_idx].model_center.x,manager->left_screens[manager->left_idx].model_center.y, manager->left_screens[manager->left_idx].model_center.z));
+
+		camera_look_at(&manager->right_screens[manager->right_idx].camera, vec3(manager->right_screens[manager->right_idx].model_center.x,manager->right_screens[manager->right_idx].model_center.y, manager->right_screens[manager->right_idx].model_center.z));
+		
+	}*/
 }
 
 static void screen_render_panel(Screen* screen, Vec4f dims, Graphics* graphics,
@@ -447,14 +606,25 @@ static void screen_render_panel(Screen* screen, Vec4f dims, Graphics* graphics,
 
 	screen->screen_dimensions = dims;
 	Vec4f* d = &screen->screen_dimensions;
-
-	ui_init_panel((const char*)screen->tag.name.string_data,
+	if(screen->screen_pos == SCREEN_LEFT_POS)
+	{
+		ui_init_panel((const char*)screen->tag.name.string_data,
 	              (Vec2f){d->x, d->y},
 	              (Vec2f){d->w, d->h},
 	              bt, UI_BORDER_COLOR_PANEL,
 	              UI_PANEL_OPENGL_SURFACE_FLAG | UI_PANEL_SET_BORDER_FLAG,
-	              UI_BORDER_COLOR_PANEL);
-	
+	              UI_COLOR_PLAY_BUTTON);
+	}else{
+		ui_init_panel((const char*)screen->tag.name.string_data,
+	              (Vec2f){d->x, d->y},
+	              (Vec2f){d->w, d->h},
+	              bt, UI_BORDER_COLOR_PANEL,
+	              UI_PANEL_OPENGL_SURFACE_FLAG | UI_PANEL_SET_BORDER_FLAG,
+	              UI_COLOR_DIFFERENT_DAY_BUTTON);
+
+
+	}
+
 	ui_panel_end();
 	ui_render();
 
@@ -473,14 +643,17 @@ static void screen_render_panel(Screen* screen, Vec4f dims, Graphics* graphics,
 	glScissor(vx, gl_y, vw, vh);
 	glViewport(vx, gl_y, vw, vh);
 	glClearColor(0.05f, 0.08f, 0.12f, 1.0f);
+
 	glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
 	glEnable(GL_DEPTH_TEST);
 	glDepthFunc(GL_LESS);
 	glDisable(GL_CULL_FACE);
 
-	graphics->projection = glm::perspective(glm::radians(45.0f),
+	graphics->projection3d = glm::perspective(glm::radians(45.0f),
 	                                        (float)vw / (float)vh, 0.1f, 1000.0f);
+
+	graphics->projection2d = glm::ortho(0.0f, (float)vw, (float)vh, 0.0f, -1.0f, 1.0f);
 
 	screen->screen_dimensions = dims;
 	screen_render(screen, graphics);

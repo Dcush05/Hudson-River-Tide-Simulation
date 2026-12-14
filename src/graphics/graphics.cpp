@@ -208,17 +208,12 @@ void set_matrix4(Shader* shader, const char* name, glm::mat4 value)
 	glUniformMatrix4fv(uniform, 1, GL_FALSE, glm::value_ptr(value));
 }
 
-void graphics_init(Graphics* graphics,  u64 window_width, u64 window_height, bool is_3d)
+void graphics_init(Graphics* graphics,  u64 window_width, u64 window_height)
 {
 	
-	if(is_3d)
-	{
 
-		graphics->projection = glm::perspective(glm::radians(45.0f), (float)window_width / (float)window_height, 0.1f, 1000.0f);
-	}else{
-		graphics->projection = glm::ortho(0.0f, (float)window_width, (float)window_height, 0.0f, -1.0f, 1.0f);
-
-	}
+	graphics->projection3d = glm::perspective(glm::radians(45.0f), (float)window_width / (float)window_height, 0.1f, 1000.0f);
+	graphics->projection2d = glm::ortho(0.0f, (float)window_width, (float)window_height, 0.0f, -1.0f, 1.0f);
 	graphics->shader = shader_init("assets/shader.vs", "assets/shader.fs");
 	ASSERT(graphics->shader.shader_program != 0, "Failed to initialize shader program");
 	graphics->ui_shader = shader_init("assets/ui_shader.vs", "assets/ui_shader.fs");

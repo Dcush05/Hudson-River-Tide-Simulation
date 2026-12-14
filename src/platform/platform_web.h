@@ -69,8 +69,8 @@ struct Platform_Web
 };
 
 
-void make_network_request(String8* url, std::string* response);
-
+Network_Request_Status make_network_request(String8* url, std::string* response);
+String16 platform_web_get_time(Arena* arena);
 Language_ID_Type platform_web_get_language();
 
 

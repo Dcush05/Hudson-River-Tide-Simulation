@@ -4,6 +4,7 @@
 #include "../api/api.hpp"
 #include "../utils.h"
 #include "graphics.hpp"
+#include "../language_table.hpp"
 #include "../api/tidal_predictions.hpp"
 
 
@@ -26,32 +27,151 @@ enum Station_Type
 
 //FIX: Refactor struct so its properly aligned which would mean fixing the way we are setting up the station_tag_map
 
+
 struct Station_Tag
 {
-	String8 id;
+	String8  id;
 	String16 name;
-	String8 model_path;
-	u8 is_live;
-
+	String8  model_path;
+	String8  text_path;
+	u8       is_live;
 };
 
-
-
-const Station_Tag station_tag_map[STATION_AMOUNT]  = 
-{ 
-	[STATION_THE_BATTERY] = {STR8_LIT("8518750"), STR16_LIT("The Battery, NY"), STR8_LIT("assets/TheBattery.obj"), true},
-	[STATION_SPUYTEN_DUYVIL] = {STR8_LIT("8518903"), STR16_LIT("Spuyten Duyvil, NY"), STR8_LIT("assets/default.obj"), false},
-	[STATION_RIVERDALE_HR] = {STR8_LIT("8518905"), STR16_LIT("Riverdale HR, NY"), STR8_LIT("assets/default.obj"), false},
-	
-	[STATION_ALPINE_HR] = {STR8_LIT("8530095"), STR16_LIT("Alpine HR, NY"), STR8_LIT("assets/default.obj"), false},
-	[STATION_BEACON_HR] = {STR8_LIT("8518934"), STR16_LIT("Beacon HR, NY"), STR8_LIT("assets/default.obj"), false},
-	[STATION_HYDE_PARK] = {STR8_LIT("8518951"), STR16_LIT("Hyde Park, NY"), STR8_LIT("assets/default.obj"), false},
-	[STATION_TURKEY_POINT_NEERS_HR] = {STR8_LIT("8518962"), STR16_LIT("Turkey Point NEERS, NY"), STR8_LIT("assets/tp.obj"), true},
-	[STATION_COXSACKIE_HR] = {STR8_LIT("8518979"), STR16_LIT("Coxsackie HR, NY"), STR8_LIT("assets/default.obj"), false}, //NOTE: (Dylan) Can show data for data, but cant show recent??
-	[STATION_UNION_CITY_HR] = {STR8_LIT("8530645"), STR16_LIT("Union city, NY"), STR8_LIT("assets/default.obj"), false},
-};
-
-
+#ifdef WIN32_PLATFORM_ENABLED
+	const Station_Tag station_tag_map[STATION_AMOUNT] =
+	{
+		[STATION_THE_BATTERY] = {
+			.id         = STR8_LIT("8518750"),
+			.name       = STR16_LIT("The Battery, NY"),
+			.model_path = STR8_LIT("assets/TheBattery.obj"),
+			.text_path  = STR8_LIT("assets/tbtext.png"),
+			.is_live    = true,
+		},
+		[STATION_SPUYTEN_DUYVIL] = {
+			.id         = STR8_LIT("8518903"),
+			.name       = STR16_LIT("Spuyten Duyvil, NY"),
+			.model_path = STR8_LIT("assets/default.obj"),
+			.text_path  = STR8_LIT("assets/defaulttext.png"),
+			.is_live    = false,
+		},
+		[STATION_RIVERDALE_HR] = {
+			.id         = STR8_LIT("8518905"),
+			.name       = STR16_LIT("Riverdale HR, NY"),
+			.model_path = STR8_LIT("assets/rvd.obj"),
+			.text_path  = STR8_LIT("assets/defaulttext.png"),
+			.is_live    = false,
+		},
+		[STATION_ALPINE_HR] = {
+			.id         = STR8_LIT("8530095"),
+			.name       = STR16_LIT("Alpine HR, NY"),
+			.model_path = STR8_LIT("assets/default.obj"),
+			.text_path  = STR8_LIT("assets/defaulttext.png"),
+			.is_live    = false,
+		},
+		[STATION_BEACON_HR] = {
+			.id         = STR8_LIT("8518934"),
+			.name       = STR16_LIT("Beacon HR, NY"),
+			.model_path = STR8_LIT("assets/beacon.obj"),
+			.text_path  = STR8_LIT("assets/defaulttext.png"),
+			.is_live    = false,
+		},
+		[STATION_HYDE_PARK] = {
+			.id         = STR8_LIT("8518951"),
+			.name       = STR16_LIT("Hyde Park, NY"),
+			.model_path = STR8_LIT("assets/default.obj"),
+			.text_path  = STR8_LIT("assets/defaulttext.png"),
+			.is_live    = false,
+		},
+		[STATION_TURKEY_POINT_NEERS_HR] = {
+			.id         = STR8_LIT("8518962"),
+			.name       = STR16_LIT("Turkey Point NEERS, NY"),
+			.model_path = STR8_LIT("assets/tp.obj"),
+			.text_path  = STR8_LIT("assets/tptext.png"),
+			.is_live    = true,
+		},
+		[STATION_COXSACKIE_HR] = {
+			.id         = STR8_LIT("8518979"),
+			.name       = STR16_LIT("Coxsackie HR, NY"),
+			.model_path = STR8_LIT("assets/default.obj"),
+			.text_path  = STR8_LIT("assets/defauttext.png"),
+			.is_live    = false,
+		}, //NOTE: (Dylan) Can show data for data, but cant show recent??
+		[STATION_UNION_CITY_HR] = {
+			.id         = STR8_LIT("8530645"),
+			.name       = STR16_LIT("Union city, NY"),
+			.model_path = STR8_LIT("assets/default.obj"),
+			.text_path  = STR8_LIT("assets/defaulttext.png"),
+			.is_live    = false,
+		},
+	};
+#else
+	const Station_Tag station_tag_map[STATION_AMOUNT] =
+	{
+		[STATION_THE_BATTERY] = {
+			.id         = STR8_LIT("8518750"),
+			.name       = STR16_LIT("The Battery, NY"),
+			.model_path = STR8_LIT("assets/default.obj"),
+			.text_path  = STR8_LIT("assets/tbtext.png"),
+			.is_live    = true,
+		},
+		[STATION_SPUYTEN_DUYVIL] = {
+			.id         = STR8_LIT("8518903"),
+			.name       = STR16_LIT("Spuyten Duyvil, NY"),
+			.model_path = STR8_LIT("assets/default.obj"),
+			.text_path  = STR8_LIT("assets/tbtext.png"),
+			.is_live    = false,
+		},
+		[STATION_RIVERDALE_HR] = {
+			.id         = STR8_LIT("8518905"),
+			.name       = STR16_LIT("Riverdale HR, NY"),
+			.model_path = STR8_LIT("assets/default.obj"),
+			.text_path  = STR8_LIT("assets/tbtext.png"),
+			.is_live    = false,
+		},
+		[STATION_ALPINE_HR] = {
+			.id         = STR8_LIT("8530095"),
+			.name       = STR16_LIT("Alpine HR, NY"),
+			.model_path = STR8_LIT("assets/default.obj"),
+			.text_path  = STR8_LIT("assets/tbtext.png"),
+			.is_live    = false,
+		},
+		[STATION_BEACON_HR] = {
+			.id         = STR8_LIT("8518934"),
+			.name       = STR16_LIT("Beacon HR, NY"),
+			.model_path = STR8_LIT("assets/default.obj"),
+			.text_path  = STR8_LIT("assets/tbtext.png"),
+			.is_live    = false,
+		},
+		[STATION_HYDE_PARK] = {
+			.id         = STR8_LIT("8518951"),
+			.name       = STR16_LIT("Hyde Park, NY"),
+			.model_path = STR8_LIT("assets/default.obj"),
+			.text_path  = STR8_LIT("assets/tbtext.png"),
+			.is_live    = false,
+		},
+		[STATION_TURKEY_POINT_NEERS_HR] = {
+			.id         = STR8_LIT("8518962"),
+			.name       = STR16_LIT("Turkey Point NEERS, NY"),
+			.model_path = STR8_LIT("assets/default.obj"),
+			.text_path  = STR8_LIT("assets/tptext.png"),
+			.is_live    = true,
+		},
+		[STATION_COXSACKIE_HR] = {
+			.id         = STR8_LIT("8518979"),
+			.name       = STR16_LIT("Coxsackie HR, NY"),
+			.model_path = STR8_LIT("assets/default.obj"),
+			.text_path  = STR8_LIT("assets/tbtext.png"),
+			.is_live    = false,
+		}, //NOTE: (Dylan) Can show data for data, but cant show recent??
+		[STATION_UNION_CITY_HR] = {
+			.id         = STR8_LIT("8530645"),
+			.name       = STR16_LIT("Union city, NY"),
+			.model_path = STR8_LIT("assets/default.obj"),
+			.text_path  = STR8_LIT("assets/tbtext.png"),
+			.is_live    = false,
+		},
+	};
+#endif
 
 
 enum { CONST_COUNT = 5 };
@@ -143,7 +263,7 @@ enum Screen_Status_Flags
 	SCREEN_ACTIVE			= 1 << 1,
 	SCREEN_RESIZED			= 1 << 2,
 	SCREEN_MOVED			= 1 << 3,
-	SCREEN_SELECTED			= 1 << 4
+	SCREEN_SELECTED			= 1 << 4,
 };
 
 
@@ -169,12 +289,15 @@ enum Screen_Pos
 
 struct Screen
 {
-	Object object;
+	Object model_object;
+	Object text_object;
+	Vertex_Container water_verts;
 	Station station;
 	Timestamp_Manager timestamp_manager;
 	Orbit_Camera camera;
 	Station_Tag tag;
 	Vec4f screen_dimensions;
+	Vec3f model_center;
 	Vec2f pos;
 	double initial_height;
 	double current_height;
@@ -185,6 +308,15 @@ struct Screen
 	Screen_Pos screen_pos;
 	u32 screen_id;
 	u32 screen_flag;
+	u32 water_vao;
+	u32 water_vbo;
+	f32 water_floor_y, water_ceil_y;   // pixel space, top-down
+	f32 water_min_tide, water_max_tide; // meters
+	f32 water_surface_low_y;   // surface y at min tide (px, top-down)
+	f32 water_surface_high_y;  // surface y at max tide
+	f32 display_tide;          // smoothed tide in meters
+	Language_Text_Manager* text_manager;
+	bool is_3d;
 
 	 
 };
@@ -218,6 +350,8 @@ struct Screen_Manager
 	u32 current_selected;
 	u32 left_idx;
 	u32 right_idx;
+	u32 last_left_idx;
+	u32 last_right_idx;
 	u32 capacity;
 	u32 initial_capacity;
 	u32 active_count;
@@ -226,7 +360,7 @@ struct Screen_Manager
 
 
 
-void screen_manager_init(Screen_Manager* manager, float window_width, float window_height, mat4* projection, bool is_live);
+void screen_manager_init(Screen_Manager* manager, Language_Text_Manager* text_manager, float window_width, float window_height, mat4* projection3d, mat4* projection2d, bool is_live);
 void screen_manager_set_live(Screen_Manager* manager, bool live);
 void screen_manager_update(Screen_Manager* manager, u64 current_water_level_idx, float dt);
 void screen_manager_render(Screen_Manager* manager, Graphics* graphics, float current_width, float current_height);
