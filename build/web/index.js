@@ -72,7 +72,7 @@ var ENVIRONMENT_IS_SHELL = !ENVIRONMENT_IS_WEB && !ENVIRONMENT_IS_NODE && !ENVIR
 
 // --pre-jses are emitted after the Module integration code, so that they can
 // refer to Module (if they choose; they can also define Module)
-// include: C:\Users\dcush\AppData\Local\Temp\tmpjvd4qf01.js
+// include: C:\Users\dcush\AppData\Local\Temp\tmpf7f1bh3i.js
 if (!Module["expectedDataFileDownloads"]) Module["expectedDataFileDownloads"] = 0;
 
 Module["expectedDataFileDownloads"]++;
@@ -154,6 +154,8 @@ Module["expectedDataFileDownloads"]++;
         if (!check) throw new Error(msg);
       }
       Module["FS_createPath"]("/", "assets", true, true);
+      Module["FS_createPath"]("/assets", "Baloo_2", true, true);
+      Module["FS_createPath"]("/assets/Baloo_2", "static", true, true);
       Module["FS_createPath"]("/assets", "arial", true, true);
       async function processPackageData(arrayBuffer) {
         assert(arrayBuffer, "Loading data file failed.");
@@ -189,163 +191,263 @@ Module["expectedDataFileDownloads"]++;
   }
   loadPackage({
     "files": [ {
-      "filename": "/assets/arial.ttf",
+      "filename": "/assets/Baloo_2.zip",
       "start": 0,
-      "end": 1036584
+      "end": 2792807
+    }, {
+      "filename": "/assets/Baloo_2/Baloo2-VariableFont_wght.ttf",
+      "start": 2792807,
+      "end": 3477779
+    }, {
+      "filename": "/assets/Baloo_2/OFL.txt",
+      "start": 3477779,
+      "end": 3482257
+    }, {
+      "filename": "/assets/Baloo_2/README.txt",
+      "start": 3482257,
+      "end": 3484410
+    }, {
+      "filename": "/assets/Baloo_2/static/Baloo2-Bold.ttf",
+      "start": 3484410,
+      "end": 3904502
+    }, {
+      "filename": "/assets/Baloo_2/static/Baloo2-ExtraBold.ttf",
+      "start": 3904502,
+      "end": 4324170
+    }, {
+      "filename": "/assets/Baloo_2/static/Baloo2-Medium.ttf",
+      "start": 4324170,
+      "end": 4744450
+    }, {
+      "filename": "/assets/Baloo_2/static/Baloo2-Regular.ttf",
+      "start": 4744450,
+      "end": 5164422
+    }, {
+      "filename": "/assets/Baloo_2/static/Baloo2-SemiBold.ttf",
+      "start": 5164422,
+      "end": 5584622
+    }, {
+      "filename": "/assets/TheBattery.mtl",
+      "start": 5584622,
+      "end": 5672400
+    }, {
+      "filename": "/assets/TheBattery.obj",
+      "start": 5672400,
+      "end": 8108075
+    }, {
+      "filename": "/assets/arial.ttf",
+      "start": 8108075,
+      "end": 9144659
     }, {
       "filename": "/assets/arial.zip",
-      "start": 1036584,
-      "end": 4870919
+      "start": 9144659,
+      "end": 12978994
     }, {
       "filename": "/assets/arial/ARIAL.TTF",
-      "start": 4870919,
-      "end": 5907503
+      "start": 12978994,
+      "end": 14015578
     }, {
       "filename": "/assets/arial/ARIALBD 1.TTF",
-      "start": 5907503,
-      "end": 6888259
+      "start": 14015578,
+      "end": 14996334
     }, {
       "filename": "/assets/arial/ARIALBD.TTF",
-      "start": 6888259,
-      "end": 7869015
+      "start": 14996334,
+      "end": 15977090
     }, {
       "filename": "/assets/arial/ARIALBI 1.TTF",
-      "start": 7869015,
-      "end": 8590159
+      "start": 15977090,
+      "end": 16698234
     }, {
       "filename": "/assets/arial/ARIALBI.TTF",
-      "start": 8590159,
-      "end": 9311303
+      "start": 16698234,
+      "end": 17419378
     }, {
       "filename": "/assets/arial/ARIALBLACKITALIC.TTF",
-      "start": 9311303,
-      "end": 9376847
+      "start": 17419378,
+      "end": 17484922
     }, {
       "filename": "/assets/arial/ARIALI 1.TTF",
-      "start": 9376847,
-      "end": 10094275
+      "start": 17484922,
+      "end": 18202350
     }, {
       "filename": "/assets/arial/ARIALI.TTF",
-      "start": 10094275,
-      "end": 10811703
+      "start": 18202350,
+      "end": 18919778
     }, {
       "filename": "/assets/arial/ARIALLGT.TTF",
-      "start": 10811703,
-      "end": 10833723
+      "start": 18919778,
+      "end": 18941798
     }, {
       "filename": "/assets/arial/ARIALLGTITL.TTF",
-      "start": 10833723,
-      "end": 10857515
+      "start": 18941798,
+      "end": 18965590
     }, {
       "filename": "/assets/arial/ARIALN.TTF",
-      "start": 10857515,
-      "end": 11033471
+      "start": 18965590,
+      "end": 19141546
     }, {
       "filename": "/assets/arial/ARIALNB.TTF",
-      "start": 11033471,
-      "end": 11214211
+      "start": 19141546,
+      "end": 19322286
     }, {
       "filename": "/assets/arial/ARIALNBI.TTF",
-      "start": 11214211,
-      "end": 11394295
+      "start": 19322286,
+      "end": 19502370
     }, {
       "filename": "/assets/arial/ARIALNI.TTF",
-      "start": 11394295,
-      "end": 11575419
+      "start": 19502370,
+      "end": 19683494
     }, {
       "filename": "/assets/arial/ARIBLK.TTF",
-      "start": 11575419,
-      "end": 11743011
+      "start": 19683494,
+      "end": 19851086
     }, {
       "filename": "/assets/arial/ArialCE.ttf",
-      "start": 11743011,
-      "end": 11766123
+      "start": 19851086,
+      "end": 19874198
     }, {
       "filename": "/assets/arial/ArialCEBoldItalic.ttf",
-      "start": 11766123,
-      "end": 11799899
+      "start": 19874198,
+      "end": 19907974
     }, {
       "filename": "/assets/arial/ArialCEItalic.ttf",
-      "start": 11799899,
-      "end": 11835147
+      "start": 19907974,
+      "end": 19943222
     }, {
       "filename": "/assets/arial/ArialCEMTBlack.ttf",
-      "start": 11835147,
-      "end": 11880019
+      "start": 19943222,
+      "end": 19988094
     }, {
       "filename": "/assets/arial/ArialMdm.ttf",
-      "start": 11880019,
-      "end": 11902227
+      "start": 19988094,
+      "end": 20010302
     }, {
       "filename": "/assets/arial/ArialMdmItl.ttf",
-      "start": 11902227,
-      "end": 11925383
+      "start": 20010302,
+      "end": 20033458
     }, {
       "filename": "/assets/arial/arialceb.ttf",
-      "start": 11925383,
-      "end": 11976067
+      "start": 20033458,
+      "end": 20084142
+    }, {
+      "filename": "/assets/baloo2.ttf",
+      "start": 20084142,
+      "end": 20769114
+    }, {
+      "filename": "/assets/baloo2_bold.ttf",
+      "start": 20769114,
+      "end": 21189206
+    }, {
+      "filename": "/assets/beacon.mtl",
+      "start": 21189206,
+      "end": 21190009
+    }, {
+      "filename": "/assets/beacon.obj",
+      "start": 21190009,
+      "end": 21954066
     }, {
       "filename": "/assets/canyon.obj",
-      "start": 11976067,
-      "end": 12475975
+      "start": 21954066,
+      "end": 22453974
+    }, {
+      "filename": "/assets/default.mtl",
+      "start": 22453974,
+      "end": 22454955
+    }, {
+      "filename": "/assets/default.obj",
+      "start": 22454955,
+      "end": 22459957
+    }, {
+      "filename": "/assets/defaulttext.png",
+      "start": 22459957,
+      "end": 24357268
     }, {
       "filename": "/assets/font_shader.fs",
-      "start": 12475975,
-      "end": 12476236
+      "start": 24357268,
+      "end": 24357529
     }, {
       "filename": "/assets/font_shader.vs",
-      "start": 12476236,
-      "end": 12476487
+      "start": 24357529,
+      "end": 24357780
+    }, {
+      "filename": "/assets/icons.png",
+      "start": 24357780,
+      "end": 24361887
     }, {
       "filename": "/assets/low-polytestterrain.mtl",
-      "start": 12476487,
-      "end": 12476927
+      "start": 24361887,
+      "end": 24362327
     }, {
       "filename": "/assets/low-polytestterrain.obj",
-      "start": 12476927,
-      "end": 13414208
+      "start": 24362327,
+      "end": 25299608
+    }, {
+      "filename": "/assets/rvd.mtl",
+      "start": 25299608,
+      "end": 25334031
+    }, {
+      "filename": "/assets/rvd.obj",
+      "start": 25334031,
+      "end": 27433308
     }, {
       "filename": "/assets/shader.fs",
-      "start": 13414208,
-      "end": 13414363
+      "start": 27433308,
+      "end": 27434428
     }, {
       "filename": "/assets/shader.vs",
-      "start": 13414363,
-      "end": 13416051
+      "start": 27434428,
+      "end": 27436942
+    }, {
+      "filename": "/assets/tbtext.png",
+      "start": 27436942,
+      "end": 28680170
     }, {
       "filename": "/assets/test.obj",
-      "start": 13416051,
-      "end": 13418379
+      "start": 28680170,
+      "end": 28682498
+    }, {
+      "filename": "/assets/tp.mtl",
+      "start": 28682498,
+      "end": 28723178
+    }, {
+      "filename": "/assets/tp.obj",
+      "start": 28723178,
+      "end": 29047293
+    }, {
+      "filename": "/assets/tptext.png",
+      "start": 29047293,
+      "end": 30971100
     }, {
       "filename": "/assets/ui_shader.fs",
-      "start": 13418379,
-      "end": 13418899
+      "start": 30971100,
+      "end": 30972398
     }, {
       "filename": "/assets/ui_shader.vs",
-      "start": 13418899,
-      "end": 13419297
+      "start": 30972398,
+      "end": 30972975
     } ],
-    "remote_package_size": 13419297
+    "remote_package_size": 30972975
   });
 })();
 
-// end include: C:\Users\dcush\AppData\Local\Temp\tmpjvd4qf01.js
-// include: C:\Users\dcush\AppData\Local\Temp\tmpilm24kzm.js
+// end include: C:\Users\dcush\AppData\Local\Temp\tmpf7f1bh3i.js
+// include: C:\Users\dcush\AppData\Local\Temp\tmpd07fnwuy.js
 // All the pre-js content up to here must remain later on, we need to run
 // it.
 if ((typeof ENVIRONMENT_IS_WASM_WORKER != "undefined" && ENVIRONMENT_IS_WASM_WORKER) || (typeof ENVIRONMENT_IS_PTHREAD != "undefined" && ENVIRONMENT_IS_PTHREAD) || (typeof ENVIRONMENT_IS_AUDIO_WORKLET != "undefined" && ENVIRONMENT_IS_AUDIO_WORKLET)) Module["preRun"] = [];
 
 var necessaryPreJSTasks = Module["preRun"].slice();
 
-// end include: C:\Users\dcush\AppData\Local\Temp\tmpilm24kzm.js
-// include: C:\Users\dcush\AppData\Local\Temp\tmpcaup0omv.js
+// end include: C:\Users\dcush\AppData\Local\Temp\tmpd07fnwuy.js
+// include: C:\Users\dcush\AppData\Local\Temp\tmp42mb9t8_.js
 if (!Module["preRun"]) throw "Module.preRun should exist because file support used it; did a pre-js delete it?";
 
 necessaryPreJSTasks.forEach(task => {
   if (Module["preRun"].indexOf(task) < 0) throw "All preRun tasks that exist before user pre-js code should remain after; did you replace Module or modify Module.preRun?";
 });
 
-// end include: C:\Users\dcush\AppData\Local\Temp\tmpcaup0omv.js
+// end include: C:\Users\dcush\AppData\Local\Temp\tmp42mb9t8_.js
 var programArgs = [];
 
 var thisProgram = "./this.program";
@@ -4534,11 +4636,60 @@ var __emscripten_throw_longjmp = () => {
   throw new EmscriptenSjLj;
 };
 
+var isLeapYear = year => year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
+
+var MONTH_DAYS_LEAP_CUMULATIVE = [ 0, 31, 60, 91, 121, 152, 182, 213, 244, 274, 305, 335 ];
+
+var MONTH_DAYS_REGULAR_CUMULATIVE = [ 0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334 ];
+
+var ydayFromDate = date => {
+  var leap = isLeapYear(date.getFullYear());
+  var monthDaysCumulative = (leap ? MONTH_DAYS_LEAP_CUMULATIVE : MONTH_DAYS_REGULAR_CUMULATIVE);
+  var yday = monthDaysCumulative[date.getMonth()] + date.getDate() - 1;
+  // -1 since it's days since Jan 1
+  return yday;
+};
+
 var INT53_MAX = 9007199254740992;
 
 var INT53_MIN = -9007199254740992;
 
 var bigintToI53Checked = num => (num < INT53_MIN || num > INT53_MAX) ? NaN : Number(num);
+
+function __localtime_js(time, tmPtr) {
+  time = bigintToI53Checked(time);
+  var date = new Date(time * 1e3);
+  if (isNaN(date.getTime())) {
+    return 1;
+  }
+  HEAP32[SAFE_HEAP_INDEX(HEAP32, ((tmPtr) >> 2), "storing")] = date.getSeconds();
+  checkInt32(date.getSeconds());
+  HEAP32[SAFE_HEAP_INDEX(HEAP32, (((tmPtr) + (4)) >> 2), "storing")] = date.getMinutes();
+  checkInt32(date.getMinutes());
+  HEAP32[SAFE_HEAP_INDEX(HEAP32, (((tmPtr) + (8)) >> 2), "storing")] = date.getHours();
+  checkInt32(date.getHours());
+  HEAP32[SAFE_HEAP_INDEX(HEAP32, (((tmPtr) + (12)) >> 2), "storing")] = date.getDate();
+  checkInt32(date.getDate());
+  HEAP32[SAFE_HEAP_INDEX(HEAP32, (((tmPtr) + (16)) >> 2), "storing")] = date.getMonth();
+  checkInt32(date.getMonth());
+  HEAP32[SAFE_HEAP_INDEX(HEAP32, (((tmPtr) + (20)) >> 2), "storing")] = date.getFullYear() - 1900;
+  checkInt32(date.getFullYear() - 1900);
+  HEAP32[SAFE_HEAP_INDEX(HEAP32, (((tmPtr) + (24)) >> 2), "storing")] = date.getDay();
+  checkInt32(date.getDay());
+  var yday = ydayFromDate(date) | 0;
+  HEAP32[SAFE_HEAP_INDEX(HEAP32, (((tmPtr) + (28)) >> 2), "storing")] = yday;
+  checkInt32(yday);
+  HEAP32[SAFE_HEAP_INDEX(HEAP32, (((tmPtr) + (36)) >> 2), "storing")] = -(date.getTimezoneOffset() * 60);
+  checkInt32(-(date.getTimezoneOffset() * 60));
+  // Attention: DST is in December in South, and some regions don't have DST at all.
+  var start = new Date(date.getFullYear(), 0, 1);
+  var summerOffset = new Date(date.getFullYear(), 6, 1).getTimezoneOffset();
+  var winterOffset = start.getTimezoneOffset();
+  var dst = (summerOffset != winterOffset && date.getTimezoneOffset() == Math.min(winterOffset, summerOffset)) | 0;
+  HEAP32[SAFE_HEAP_INDEX(HEAP32, (((tmPtr) + (32)) >> 2), "storing")] = dst;
+  checkInt32(dst);
+  return 0;
+}
 
 function __mmap_js(len, prot, flags, fd, offset, allocated, addr) {
   offset = bigintToI53Checked(offset);
@@ -9538,6 +9689,18 @@ var doRequestFullscreen = (target, strategy) => {
   return JSEvents_requestFullscreen(target, strategy);
 };
 
+var _emscripten_request_fullscreen = (target, deferUntilInEventHandler) => {
+  var strategy = {
+    // These options perform no added logic, but just bare request fullscreen.
+    scaleMode: 0,
+    canvasResolutionScaleMode: 0,
+    filteringMode: 0,
+    deferUntilInEventHandler,
+    canvasResizedCallbackTargetThread: 2
+  };
+  return doRequestFullscreen(target, strategy);
+};
+
 var _emscripten_request_fullscreen_strategy = (target, deferUntilInEventHandler, fullscreenStrategy) => {
   var strategy = {
     scaleMode: HEAP32[SAFE_HEAP_INDEX(HEAP32, ((fullscreenStrategy) >> 2), "loading")],
@@ -11083,8 +11246,6 @@ var Asyncify = {
   })
 };
 
-var requestFullscreen = Browser.requestFullscreen;
-
 var FS_createPath = (...args) => FS.createPath(...args);
 
 var FS_unlink = (...args) => FS.unlink(...args);
@@ -11162,8 +11323,6 @@ Module["addRunDependency"] = addRunDependency;
 
 Module["removeRunDependency"] = removeRunDependency;
 
-Module["requestFullscreen"] = requestFullscreen;
-
 Module["createContext"] = createContext;
 
 Module["FS_preloadFile"] = FS_preloadFile;
@@ -11178,11 +11337,11 @@ Module["FS_createDataFile"] = FS_createDataFile;
 
 Module["FS_createLazyFile"] = FS_createLazyFile;
 
-var missingLibrarySymbols = [ "writeI53ToI64Clamped", "writeI53ToI64Signaling", "writeI53ToU64Clamped", "writeI53ToU64Signaling", "convertI32PairToI53", "convertI32PairToI53Checked", "convertU32PairToI53", "getTempRet0", "withStackSave", "inetPton4", "inetNtop4", "inetPton6", "inetNtop6", "readSockaddr", "writeSockaddr", "getDynCaller", "asmjsMangle", "addOnInit", "addOnPostCtor", "addOnPreMain", "STACK_SIZE", "STACK_ALIGN", "POINTER_SIZE", "ASSERTIONS", "ccall", "cwrap", "convertJsFunctionToWasm", "getEmptyTableSlot", "updateTableMap", "getFunctionAddress", "addFunction", "removeFunction", "intArrayToString", "AsciiToString", "stringToAscii", "UTF16ToString", "stringToUTF16", "lengthBytesUTF16", "UTF32ToString", "stringToUTF32", "lengthBytesUTF32", "writeArrayToMemory", "fillDeviceOrientationEventData", "registerDeviceOrientationEventCallback", "fillDeviceMotionEventData", "registerDeviceMotionEventCallback", "screenOrientation", "fillOrientationChangeEventData", "registerOrientationChangeEventCallback", "hideEverythingExceptGivenElement", "restoreHiddenElements", "softFullscreenResizeWebGLRenderTarget", "registerPointerlockErrorEventCallback", "fillBatteryEventData", "registerBatteryEventCallback", "jsStackTrace", "getCallstack", "convertPCtoSourceLocation", "wasiRightsToMuslOFlags", "wasiOFlagsToMuslOFlags", "setImmediateWrapped", "safeRequestAnimationFrame", "clearImmediateWrapped", "registerPostMainLoop", "getPromise", "makePromise", "addPromise", "idsToPromises", "makePromiseCallback", "incrementUncaughtExceptionCount", "decrementUncaughtExceptionCount", "Browser_asyncPrepareDataCounter", "isLeapYear", "ydayFromDate", "arraySum", "addDays", "getSocketFromFD", "getSocketAddress", "FS_mkdirTree", "_setNetworkCallback", "writeGLArray", "registerWebGlEventCallback", "writeStringToMemory", "writeAsciiToMemory", "allocateUTF8", "allocateUTF8OnStack", "demangle", "stackTrace", "getNativeTypeSize" ];
+var missingLibrarySymbols = [ "writeI53ToI64Clamped", "writeI53ToI64Signaling", "writeI53ToU64Clamped", "writeI53ToU64Signaling", "convertI32PairToI53", "convertI32PairToI53Checked", "convertU32PairToI53", "getTempRet0", "withStackSave", "inetPton4", "inetNtop4", "inetPton6", "inetNtop6", "readSockaddr", "writeSockaddr", "getDynCaller", "asmjsMangle", "addOnInit", "addOnPostCtor", "addOnPreMain", "STACK_SIZE", "STACK_ALIGN", "POINTER_SIZE", "ASSERTIONS", "ccall", "cwrap", "convertJsFunctionToWasm", "getEmptyTableSlot", "updateTableMap", "getFunctionAddress", "addFunction", "removeFunction", "intArrayToString", "AsciiToString", "stringToAscii", "UTF16ToString", "stringToUTF16", "lengthBytesUTF16", "UTF32ToString", "stringToUTF32", "lengthBytesUTF32", "writeArrayToMemory", "fillDeviceOrientationEventData", "registerDeviceOrientationEventCallback", "fillDeviceMotionEventData", "registerDeviceMotionEventCallback", "screenOrientation", "fillOrientationChangeEventData", "registerOrientationChangeEventCallback", "hideEverythingExceptGivenElement", "restoreHiddenElements", "softFullscreenResizeWebGLRenderTarget", "registerPointerlockErrorEventCallback", "fillBatteryEventData", "registerBatteryEventCallback", "jsStackTrace", "getCallstack", "convertPCtoSourceLocation", "wasiRightsToMuslOFlags", "wasiOFlagsToMuslOFlags", "setImmediateWrapped", "safeRequestAnimationFrame", "clearImmediateWrapped", "registerPostMainLoop", "getPromise", "makePromise", "addPromise", "idsToPromises", "makePromiseCallback", "incrementUncaughtExceptionCount", "decrementUncaughtExceptionCount", "Browser_asyncPrepareDataCounter", "arraySum", "addDays", "getSocketFromFD", "getSocketAddress", "FS_mkdirTree", "_setNetworkCallback", "writeGLArray", "registerWebGlEventCallback", "writeStringToMemory", "writeAsciiToMemory", "allocateUTF8", "allocateUTF8OnStack", "demangle", "stackTrace", "getNativeTypeSize" ];
 
 missingLibrarySymbols.forEach(missingLibrarySymbol);
 
-var unexportedSymbols = [ "run", "out", "err", "callMain", "abort", "wasmExports", "writeStackCookie", "checkStackCookie", "writeI53ToI64", "readI53FromI64", "readI53FromU64", "INT53_MAX", "INT53_MIN", "bigintToI53Checked", "HEAP8", "HEAPU8", "HEAP16", "HEAPU16", "HEAP32", "HEAPU32", "HEAPF32", "HEAPF64", "HEAP64", "HEAPU64", "stackSave", "stackRestore", "stackAlloc", "setTempRet0", "createNamedFunction", "ptrToString", "zeroMemory", "exitJS", "getHeapMax", "growMemory", "ENV", "setStackLimits", "ERRNO_CODES", "strError", "DNS", "Protocols", "Sockets", "timers", "warnOnce", "readEmAsmArgsArray", "readEmAsmArgs", "runEmAsmFunction", "runMainThreadEmAsm", "jstoi_q", "getExecutableName", "autoResumeAudioContext", "dynCallLegacy", "dynCall", "handleException", "keepRuntimeAlive", "runtimeKeepalivePush", "runtimeKeepalivePop", "callUserCallback", "maybeExit", "asyncLoad", "alignMemory", "mmapAlloc", "HandleAllocator", "wasmTable", "wasmMemory", "getUniqueRunDependency", "noExitRuntime", "addOnPreRun", "addOnExit", "addOnPostRun", "freeTableIndexes", "functionsInTableMap", "setValue", "getValue", "PATH", "PATH_FS", "UTF8Decoder", "UTF8ArrayToString", "UTF8ToString", "stringToUTF8Array", "stringToUTF8", "lengthBytesUTF8", "intArrayFromString", "UTF16Decoder", "stringToNewUTF8", "stringToUTF8OnStack", "JSEvents", "registerKeyEventCallback", "specialHTMLTargets", "maybeCStringToJsString", "findEventTarget", "findCanvasEventTarget", "getBoundingClientRect", "fillMouseEventData", "registerMouseEventCallback", "registerWheelEventCallback", "registerUiEventCallback", "registerFocusEventCallback", "fillFullscreenChangeEventData", "registerFullscreenChangeEventCallback", "callCanvasResizedCallback", "JSEvents_requestFullscreen", "JSEvents_resizeCanvasForFullscreen", "registerRestoreOldStyle", "setLetterbox", "currentFullscreenStrategy", "restoreOldWindowedStyle", "doRequestFullscreen", "fillPointerlockChangeEventData", "registerPointerlockChangeEventCallback", "requestPointerLock", "fillVisibilityChangeEventData", "registerVisibilityChangeEventCallback", "registerTouchEventCallback", "fillGamepadEventData", "registerGamepadEventCallback", "registerBeforeUnloadEventCallback", "setCanvasElementSize", "getCanvasElementSize", "UNWIND_CACHE", "ExitStatus", "getEnvStrings", "checkWasiClock", "doReadv", "doWritev", "initRandomFill", "randomFill", "safeSetTimeout", "emSetImmediate", "emClearImmediate_deps", "emClearImmediate", "registerPreMainLoop", "promiseMap", "uncaughtExceptionCount", "exceptionLast", "exceptionCaught", "ExceptionInfo", "findMatchingCatch", "getExceptionMessageCommon", "incrementExceptionRefcount", "decrementExceptionRefcount", "getExceptionMessage", "Browser", "setCanvasSize", "getUserMedia", "getPreloadedImageData__data", "wget", "MONTH_DAYS_REGULAR", "MONTH_DAYS_LEAP", "MONTH_DAYS_REGULAR_CUMULATIVE", "MONTH_DAYS_LEAP_CUMULATIVE", "SYSCALLS", "preloadPlugins", "FS_createPreloadedFile", "FS_modeStringToFlags", "FS_getMode", "FS_fileDataToTypedArray", "FS_stdin_getChar_buffer", "FS_stdin_getChar", "FS_readFile", "FS", "FS_root", "FS_mounts", "FS_devices", "FS_streams", "FS_nextInode", "FS_nameTable", "FS_currentPath", "FS_initialized", "FS_ignorePermissions", "FS_filesystems", "FS_syncFSRequests", "FS_lookupPath", "FS_getPath", "FS_hashName", "FS_hashAddNode", "FS_hashRemoveNode", "FS_lookupNode", "FS_createNode", "FS_destroyNode", "FS_isRoot", "FS_isMountpoint", "FS_isFile", "FS_isDir", "FS_isLink", "FS_isChrdev", "FS_isBlkdev", "FS_isFIFO", "FS_isSocket", "FS_flagsToPermissionString", "FS_nodePermissions", "FS_mayLookup", "FS_mayCreate", "FS_mayDelete", "FS_mayOpen", "FS_checkOpExists", "FS_nextfd", "FS_getStreamChecked", "FS_getStream", "FS_createStream", "FS_closeStream", "FS_dupStream", "FS_doSetAttr", "FS_chrdev_stream_ops", "FS_major", "FS_minor", "FS_makedev", "FS_registerDevice", "FS_getDevice", "FS_getMounts", "FS_syncfs", "FS_mount", "FS_unmount", "FS_lookup", "FS_mknod", "FS_statfs", "FS_statfsStream", "FS_statfsNode", "FS_create", "FS_mkdir", "FS_mkdev", "FS_symlink", "FS_link", "FS_rename", "FS_rmdir", "FS_readdir", "FS_readlink", "FS_stat", "FS_fstat", "FS_lstat", "FS_doChmod", "FS_chmod", "FS_lchmod", "FS_fchmod", "FS_doChown", "FS_chown", "FS_lchown", "FS_fchown", "FS_doTruncate", "FS_truncate", "FS_ftruncate", "FS_utime", "FS_open", "FS_close", "FS_isClosed", "FS_llseek", "FS_read", "FS_write", "FS_mmap", "FS_msync", "FS_ioctl", "FS_writeFile", "FS_cwd", "FS_chdir", "FS_createDefaultDirectories", "FS_createDefaultDevices", "FS_createSpecialDirectories", "FS_createStandardStreams", "FS_staticInit", "FS_init", "FS_quit", "FS_findObject", "FS_analyzePath", "FS_createFile", "FS_forceLoadFile", "MEMFS", "TTY", "PIPEFS", "SOCKFS", "tempFixedLengthArray", "miniTempWebGLFloatBuffers", "miniTempWebGLIntBuffers", "heapObjectForWebGLType", "toTypedArrayIndex", "webgl_enable_WEBGL_multi_draw", "webgl_enable_EXT_polygon_offset_clamp", "webgl_enable_EXT_clip_control", "webgl_enable_WEBGL_polygon_mode", "GL", "emscriptenWebGLGet", "computeUnpackAlignedImageSize", "colorChannelsInGlTextureFormat", "emscriptenWebGLGetTexPixelData", "emscriptenWebGLGetUniform", "webglGetProgramUniformLocation", "webglGetUniformLocation", "webglPrepareUniformLocationsBeforeFirstUse", "webglGetLeftBracePos", "emscriptenWebGLGetVertexAttrib", "__glGetActiveAttribOrUniform", "emscriptenWebGLGetBufferBinding", "emscriptenWebGLValidateMapBufferTarget", "AL", "GLUT", "EGL", "GLEW", "IDBStore", "runAndAbortIfError", "Asyncify", "Fibers", "emscriptenWebGLGetIndexed", "webgl_enable_WEBGL_draw_instanced_base_vertex_base_instance", "webgl_enable_WEBGL_multi_draw_instanced_base_vertex_base_instance", "print", "printErr", "jstoi_s", "Fetch", "fetchDeleteCachedData", "fetchLoadCachedData", "fetchCacheData", "fetchXHR" ];
+var unexportedSymbols = [ "run", "out", "err", "callMain", "abort", "wasmExports", "writeStackCookie", "checkStackCookie", "writeI53ToI64", "readI53FromI64", "readI53FromU64", "INT53_MAX", "INT53_MIN", "bigintToI53Checked", "HEAP8", "HEAPU8", "HEAP16", "HEAPU16", "HEAP32", "HEAPU32", "HEAPF32", "HEAPF64", "HEAP64", "HEAPU64", "stackSave", "stackRestore", "stackAlloc", "setTempRet0", "createNamedFunction", "ptrToString", "zeroMemory", "exitJS", "getHeapMax", "growMemory", "ENV", "setStackLimits", "ERRNO_CODES", "strError", "DNS", "Protocols", "Sockets", "timers", "warnOnce", "readEmAsmArgsArray", "readEmAsmArgs", "runEmAsmFunction", "runMainThreadEmAsm", "jstoi_q", "getExecutableName", "autoResumeAudioContext", "dynCallLegacy", "dynCall", "handleException", "keepRuntimeAlive", "runtimeKeepalivePush", "runtimeKeepalivePop", "callUserCallback", "maybeExit", "asyncLoad", "alignMemory", "mmapAlloc", "HandleAllocator", "wasmTable", "wasmMemory", "getUniqueRunDependency", "noExitRuntime", "addOnPreRun", "addOnExit", "addOnPostRun", "freeTableIndexes", "functionsInTableMap", "setValue", "getValue", "PATH", "PATH_FS", "UTF8Decoder", "UTF8ArrayToString", "UTF8ToString", "stringToUTF8Array", "stringToUTF8", "lengthBytesUTF8", "intArrayFromString", "UTF16Decoder", "stringToNewUTF8", "stringToUTF8OnStack", "JSEvents", "registerKeyEventCallback", "specialHTMLTargets", "maybeCStringToJsString", "findEventTarget", "findCanvasEventTarget", "getBoundingClientRect", "fillMouseEventData", "registerMouseEventCallback", "registerWheelEventCallback", "registerUiEventCallback", "registerFocusEventCallback", "fillFullscreenChangeEventData", "registerFullscreenChangeEventCallback", "callCanvasResizedCallback", "JSEvents_requestFullscreen", "JSEvents_resizeCanvasForFullscreen", "registerRestoreOldStyle", "setLetterbox", "currentFullscreenStrategy", "restoreOldWindowedStyle", "doRequestFullscreen", "fillPointerlockChangeEventData", "registerPointerlockChangeEventCallback", "requestPointerLock", "fillVisibilityChangeEventData", "registerVisibilityChangeEventCallback", "registerTouchEventCallback", "fillGamepadEventData", "registerGamepadEventCallback", "registerBeforeUnloadEventCallback", "setCanvasElementSize", "getCanvasElementSize", "UNWIND_CACHE", "ExitStatus", "getEnvStrings", "checkWasiClock", "doReadv", "doWritev", "initRandomFill", "randomFill", "safeSetTimeout", "emSetImmediate", "emClearImmediate_deps", "emClearImmediate", "registerPreMainLoop", "promiseMap", "uncaughtExceptionCount", "exceptionLast", "exceptionCaught", "ExceptionInfo", "findMatchingCatch", "getExceptionMessageCommon", "incrementExceptionRefcount", "decrementExceptionRefcount", "getExceptionMessage", "Browser", "requestFullscreen", "setCanvasSize", "getUserMedia", "getPreloadedImageData__data", "wget", "MONTH_DAYS_REGULAR", "MONTH_DAYS_LEAP", "MONTH_DAYS_REGULAR_CUMULATIVE", "MONTH_DAYS_LEAP_CUMULATIVE", "isLeapYear", "ydayFromDate", "SYSCALLS", "preloadPlugins", "FS_createPreloadedFile", "FS_modeStringToFlags", "FS_getMode", "FS_fileDataToTypedArray", "FS_stdin_getChar_buffer", "FS_stdin_getChar", "FS_readFile", "FS", "FS_root", "FS_mounts", "FS_devices", "FS_streams", "FS_nextInode", "FS_nameTable", "FS_currentPath", "FS_initialized", "FS_ignorePermissions", "FS_filesystems", "FS_syncFSRequests", "FS_lookupPath", "FS_getPath", "FS_hashName", "FS_hashAddNode", "FS_hashRemoveNode", "FS_lookupNode", "FS_createNode", "FS_destroyNode", "FS_isRoot", "FS_isMountpoint", "FS_isFile", "FS_isDir", "FS_isLink", "FS_isChrdev", "FS_isBlkdev", "FS_isFIFO", "FS_isSocket", "FS_flagsToPermissionString", "FS_nodePermissions", "FS_mayLookup", "FS_mayCreate", "FS_mayDelete", "FS_mayOpen", "FS_checkOpExists", "FS_nextfd", "FS_getStreamChecked", "FS_getStream", "FS_createStream", "FS_closeStream", "FS_dupStream", "FS_doSetAttr", "FS_chrdev_stream_ops", "FS_major", "FS_minor", "FS_makedev", "FS_registerDevice", "FS_getDevice", "FS_getMounts", "FS_syncfs", "FS_mount", "FS_unmount", "FS_lookup", "FS_mknod", "FS_statfs", "FS_statfsStream", "FS_statfsNode", "FS_create", "FS_mkdir", "FS_mkdev", "FS_symlink", "FS_link", "FS_rename", "FS_rmdir", "FS_readdir", "FS_readlink", "FS_stat", "FS_fstat", "FS_lstat", "FS_doChmod", "FS_chmod", "FS_lchmod", "FS_fchmod", "FS_doChown", "FS_chown", "FS_lchown", "FS_fchown", "FS_doTruncate", "FS_truncate", "FS_ftruncate", "FS_utime", "FS_open", "FS_close", "FS_isClosed", "FS_llseek", "FS_read", "FS_write", "FS_mmap", "FS_msync", "FS_ioctl", "FS_writeFile", "FS_cwd", "FS_chdir", "FS_createDefaultDirectories", "FS_createDefaultDevices", "FS_createSpecialDirectories", "FS_createStandardStreams", "FS_staticInit", "FS_init", "FS_quit", "FS_findObject", "FS_analyzePath", "FS_createFile", "FS_forceLoadFile", "MEMFS", "TTY", "PIPEFS", "SOCKFS", "tempFixedLengthArray", "miniTempWebGLFloatBuffers", "miniTempWebGLIntBuffers", "heapObjectForWebGLType", "toTypedArrayIndex", "webgl_enable_WEBGL_multi_draw", "webgl_enable_EXT_polygon_offset_clamp", "webgl_enable_EXT_clip_control", "webgl_enable_WEBGL_polygon_mode", "GL", "emscriptenWebGLGet", "computeUnpackAlignedImageSize", "colorChannelsInGlTextureFormat", "emscriptenWebGLGetTexPixelData", "emscriptenWebGLGetUniform", "webglGetProgramUniformLocation", "webglGetUniformLocation", "webglPrepareUniformLocationsBeforeFirstUse", "webglGetLeftBracePos", "emscriptenWebGLGetVertexAttrib", "__glGetActiveAttribOrUniform", "emscriptenWebGLGetBufferBinding", "emscriptenWebGLValidateMapBufferTarget", "AL", "GLUT", "EGL", "GLEW", "IDBStore", "runAndAbortIfError", "Asyncify", "Fibers", "emscriptenWebGLGetIndexed", "webgl_enable_WEBGL_draw_instanced_base_vertex_base_instance", "webgl_enable_WEBGL_multi_draw_instanced_base_vertex_base_instance", "print", "printErr", "jstoi_s", "Fetch", "fetchDeleteCachedData", "fetchLoadCachedData", "fetchCacheData", "fetchXHR" ];
 
 unexportedSymbols.forEach(unexportedRuntimeSymbol);
 
@@ -11221,7 +11380,7 @@ function checkIncomingModuleAPI() {
 }
 
 var ASM_CONSTS = {
-  268689461: $0 => {
+  268703925: $0 => {
     var str = UTF8ToString($0) + "\n\n" + "Abort/Retry/Ignore/AlwaysIgnore? [ariA] :";
     var reply = window.prompt(str, "i");
     if (reply === null) {
@@ -11229,7 +11388,7 @@ var ASM_CONSTS = {
     }
     return reply.length === 1 ? reply.charCodeAt(0) : -1;
   },
-  268689676: () => {
+  268704140: () => {
     if (typeof (AudioContext) !== "undefined") {
       return true;
     } else if (typeof (webkitAudioContext) !== "undefined") {
@@ -11237,7 +11396,7 @@ var ASM_CONSTS = {
     }
     return false;
   },
-  268689823: () => {
+  268704287: () => {
     if ((typeof (navigator.mediaDevices) !== "undefined") && (typeof (navigator.mediaDevices.getUserMedia) !== "undefined")) {
       return true;
     } else if (typeof (navigator.webkitGetUserMedia) !== "undefined") {
@@ -11245,7 +11404,7 @@ var ASM_CONSTS = {
     }
     return false;
   },
-  268690057: $0 => {
+  268704521: $0 => {
     if (typeof (Module["SDL2"]) === "undefined") {
       Module["SDL2"] = {};
     }
@@ -11269,11 +11428,11 @@ var ASM_CONSTS = {
     }
     return SDL2.audioContext === undefined ? -1 : 0;
   },
-  268690609: () => {
+  268705073: () => {
     var SDL2 = Module["SDL2"];
     return SDL2.audioContext.sampleRate;
   },
-  268690677: ($0, $1, $2, $3) => {
+  268705141: ($0, $1, $2, $3) => {
     var SDL2 = Module["SDL2"];
     var have_microphone = function(stream) {
       if (SDL2.capture.silenceTimer !== undefined) {
@@ -11315,7 +11474,7 @@ var ASM_CONSTS = {
       }, have_microphone, no_microphone);
     }
   },
-  268692370: ($0, $1, $2, $3) => {
+  268706834: ($0, $1, $2, $3) => {
     var SDL2 = Module["SDL2"];
     SDL2.audio.scriptProcessorNode = SDL2.audioContext["createScriptProcessor"]($1, 0, $0);
     SDL2.audio.scriptProcessorNode["onaudioprocess"] = function(e) {
@@ -11347,7 +11506,7 @@ var ASM_CONSTS = {
       SDL2.audio.silenceTimer = setInterval(silence_callback, ($1 / SDL2.audioContext.sampleRate) * 1e3);
     }
   },
-  268693545: ($0, $1) => {
+  268708009: ($0, $1) => {
     var SDL2 = Module["SDL2"];
     var numChannels = SDL2.capture.currentCaptureBuffer.numberOfChannels;
     for (var c = 0; c < numChannels; ++c) {
@@ -11366,7 +11525,7 @@ var ASM_CONSTS = {
       }
     }
   },
-  268694150: ($0, $1) => {
+  268708614: ($0, $1) => {
     var SDL2 = Module["SDL2"];
     var buf = $0 >>> 2;
     var numChannels = SDL2.audio.currentOutputBuffer["numberOfChannels"];
@@ -11380,7 +11539,7 @@ var ASM_CONSTS = {
       }
     }
   },
-  268694639: $0 => {
+  268709103: $0 => {
     var SDL2 = Module["SDL2"];
     if ($0) {
       if (SDL2.capture.silenceTimer !== undefined) {
@@ -11414,7 +11573,7 @@ var ASM_CONSTS = {
       SDL2.audioContext = undefined;
     }
   },
-  268695645: ($0, $1, $2) => {
+  268710109: ($0, $1, $2) => {
     var w = $0;
     var h = $1;
     var pixels = $2;
@@ -11485,7 +11644,7 @@ var ASM_CONSTS = {
     }
     SDL2.ctx.putImageData(SDL2.image, 0, 0);
   },
-  268697111: ($0, $1, $2, $3, $4) => {
+  268711575: ($0, $1, $2, $3, $4) => {
     var w = $0;
     var h = $1;
     var hot_x = $2;
@@ -11522,18 +11681,18 @@ var ASM_CONSTS = {
     stringToUTF8(url, urlBuf, url.length + 1);
     return urlBuf;
   },
-  268698099: $0 => {
+  268712563: $0 => {
     if (Module["canvas"]) {
       Module["canvas"].style["cursor"] = UTF8ToString($0);
     }
   },
-  268698182: () => {
+  268712646: () => {
     if (Module["canvas"]) {
       Module["canvas"].style["cursor"] = "none";
     }
   },
-  268698251: () => window.innerWidth,
-  268698281: () => window.innerHeight
+  268712715: () => window.innerWidth,
+  268712745: () => window.innerHeight
 };
 
 function get_browser_language() {
@@ -11615,13 +11774,15 @@ var dynCall_v = makeInvalidEarlyAccess("dynCall_v");
 
 var dynCall_iiiiiii = makeInvalidEarlyAccess("dynCall_iiiiiii");
 
-var dynCall_vifii = makeInvalidEarlyAccess("dynCall_vifii");
+var dynCall_viiiiii = makeInvalidEarlyAccess("dynCall_viiiiii");
+
+var dynCall_viijd = makeInvalidEarlyAccess("dynCall_viijd");
+
+var dynCall_viiffff = makeInvalidEarlyAccess("dynCall_viiffff");
 
 var dynCall_dii = makeInvalidEarlyAccess("dynCall_dii");
 
 var dynCall_i = makeInvalidEarlyAccess("dynCall_i");
-
-var dynCall_viiiiii = makeInvalidEarlyAccess("dynCall_viiiiii");
 
 var dynCall_vij = makeInvalidEarlyAccess("dynCall_vij");
 
@@ -11747,10 +11908,11 @@ function assignWasmExports(wasmExports) {
   assert(typeof wasmExports["dynCall_vi"] != "undefined", "missing Wasm export: dynCall_vi");
   assert(typeof wasmExports["dynCall_v"] != "undefined", "missing Wasm export: dynCall_v");
   assert(typeof wasmExports["dynCall_iiiiiii"] != "undefined", "missing Wasm export: dynCall_iiiiiii");
-  assert(typeof wasmExports["dynCall_vifii"] != "undefined", "missing Wasm export: dynCall_vifii");
+  assert(typeof wasmExports["dynCall_viiiiii"] != "undefined", "missing Wasm export: dynCall_viiiiii");
+  assert(typeof wasmExports["dynCall_viijd"] != "undefined", "missing Wasm export: dynCall_viijd");
+  assert(typeof wasmExports["dynCall_viiffff"] != "undefined", "missing Wasm export: dynCall_viiffff");
   assert(typeof wasmExports["dynCall_dii"] != "undefined", "missing Wasm export: dynCall_dii");
   assert(typeof wasmExports["dynCall_i"] != "undefined", "missing Wasm export: dynCall_i");
-  assert(typeof wasmExports["dynCall_viiiiii"] != "undefined", "missing Wasm export: dynCall_viiiiii");
   assert(typeof wasmExports["dynCall_vij"] != "undefined", "missing Wasm export: dynCall_vij");
   assert(typeof wasmExports["dynCall_viiiii"] != "undefined", "missing Wasm export: dynCall_viiiii");
   assert(typeof wasmExports["dynCall_iiiiiiiiii"] != "undefined", "missing Wasm export: dynCall_iiiiiiiiii");
@@ -11828,10 +11990,11 @@ function assignWasmExports(wasmExports) {
   dynCall_vi = dynCalls["vi"] = createExportWrapper("dynCall_vi", wasmExports["dynCall_vi"], 2);
   dynCall_v = dynCalls["v"] = createExportWrapper("dynCall_v", wasmExports["dynCall_v"], 1);
   dynCall_iiiiiii = dynCalls["iiiiiii"] = createExportWrapper("dynCall_iiiiiii", wasmExports["dynCall_iiiiiii"], 7);
-  dynCall_vifii = dynCalls["vifii"] = createExportWrapper("dynCall_vifii", wasmExports["dynCall_vifii"], 5);
+  dynCall_viiiiii = dynCalls["viiiiii"] = createExportWrapper("dynCall_viiiiii", wasmExports["dynCall_viiiiii"], 7);
+  dynCall_viijd = dynCalls["viijd"] = createExportWrapper("dynCall_viijd", wasmExports["dynCall_viijd"], 5);
+  dynCall_viiffff = dynCalls["viiffff"] = createExportWrapper("dynCall_viiffff", wasmExports["dynCall_viiffff"], 7);
   dynCall_dii = dynCalls["dii"] = createExportWrapper("dynCall_dii", wasmExports["dynCall_dii"], 3);
   dynCall_i = dynCalls["i"] = createExportWrapper("dynCall_i", wasmExports["dynCall_i"], 1);
-  dynCall_viiiiii = dynCalls["viiiiii"] = createExportWrapper("dynCall_viiiiii", wasmExports["dynCall_viiiiii"], 7);
   dynCall_vij = dynCalls["vij"] = createExportWrapper("dynCall_vij", wasmExports["dynCall_vij"], 3);
   dynCall_viiiii = dynCalls["viiiii"] = createExportWrapper("dynCall_viiiii", wasmExports["dynCall_viiiii"], 6);
   dynCall_iiiiiiiiii = dynCalls["iiiiiiiiii"] = createExportWrapper("dynCall_iiiiiiiiii", wasmExports["dynCall_iiiiiiiiii"], 10);
@@ -11896,6 +12059,7 @@ var wasmImports = {
   /** @export */ __syscall_stat64: ___syscall_stat64,
   /** @export */ _abort_js: __abort_js,
   /** @export */ _emscripten_throw_longjmp: __emscripten_throw_longjmp,
+  /** @export */ _localtime_js: __localtime_js,
   /** @export */ _mmap_js: __mmap_js,
   /** @export */ _munmap_js: __munmap_js,
   /** @export */ _tzset_js: __tzset_js,
@@ -12213,6 +12377,7 @@ var wasmImports = {
   /** @export */ emscripten_glWaitSync: _emscripten_glWaitSync,
   /** @export */ emscripten_has_asyncify: _emscripten_has_asyncify,
   /** @export */ emscripten_is_main_browser_thread: _emscripten_is_main_browser_thread,
+  /** @export */ emscripten_request_fullscreen: _emscripten_request_fullscreen,
   /** @export */ emscripten_request_fullscreen_strategy: _emscripten_request_fullscreen_strategy,
   /** @export */ emscripten_request_pointerlock: _emscripten_request_pointerlock,
   /** @export */ emscripten_resize_heap: _emscripten_resize_heap,
@@ -12268,8 +12433,8 @@ var wasmImports = {
   /** @export */ invoke_iiiiiiiiiiiii,
   /** @export */ invoke_v,
   /** @export */ invoke_vi,
-  /** @export */ invoke_vifii,
   /** @export */ invoke_vii,
+  /** @export */ invoke_viiffff,
   /** @export */ invoke_viii,
   /** @export */ invoke_viiii,
   /** @export */ invoke_viiiiii,
@@ -12277,6 +12442,7 @@ var wasmImports = {
   /** @export */ invoke_viiiiiiiii,
   /** @export */ invoke_viiiiiiiiii,
   /** @export */ invoke_viiiiiiiiiiiiiii,
+  /** @export */ invoke_viijd,
   /** @export */ invoke_vij,
   /** @export */ llvm_eh_typeid_for: _llvm_eh_typeid_for,
   /** @export */ segfault
@@ -12425,10 +12591,21 @@ function invoke_v(index) {
   }
 }
 
-function invoke_vifii(index, a1, a2, a3, a4) {
+function invoke_viijd(index, a1, a2, a3, a4) {
   var sp = stackSave();
   try {
-    dynCall_vifii(index, a1, a2, a3, a4);
+    dynCall_viijd(index, a1, a2, a3, a4);
+  } catch (e) {
+    stackRestore(sp);
+    if (!(e instanceof EmscriptenEH)) throw e;
+    _setThrew(1, 0);
+  }
+}
+
+function invoke_viiffff(index, a1, a2, a3, a4, a5, a6) {
+  var sp = stackSave();
+  try {
+    dynCall_viiffff(index, a1, a2, a3, a4, a5, a6);
   } catch (e) {
     stackRestore(sp);
     if (!(e instanceof EmscriptenEH)) throw e;

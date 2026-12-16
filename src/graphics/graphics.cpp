@@ -208,17 +208,12 @@ void set_matrix4(Shader* shader, const char* name, glm::mat4 value)
 	glUniformMatrix4fv(uniform, 1, GL_FALSE, glm::value_ptr(value));
 }
 
-void graphics_init(Graphics* graphics,  u64 window_width, u64 window_height, bool is_3d)
+void graphics_init(Graphics* graphics,  u64 window_width, u64 window_height)
 {
 	
-	if(is_3d)
-	{
 
-		graphics->projection = glm::perspective(glm::radians(45.0f), (float)window_width / (float)window_height, 0.1f, 300.0f);
-	}else{
-		graphics->projection = glm::ortho(0.0f, (float)window_width, (float)window_height, 0.0f, -1.0f, 1.0f);
-
-	}
+	graphics->projection3d = glm::perspective(glm::radians(45.0f), (float)window_width / (float)window_height, 0.1f, 1000.0f);
+	graphics->projection2d = glm::ortho(0.0f, (float)window_width, (float)window_height, 0.0f, -1.0f, 1.0f);
 	graphics->shader = shader_init("assets/shader.vs", "assets/shader.fs");
 	ASSERT(graphics->shader.shader_program != 0, "Failed to initialize shader program");
 	graphics->ui_shader = shader_init("assets/ui_shader.vs", "assets/ui_shader.fs");
@@ -504,6 +499,50 @@ void render_text(Font_Renderer* renderer, const u8* text, float x, float y, floa
 
 	
 }
+
+
+float measure_text_width(Font_Renderer* renderer, const u8* text, float scale)
+{
+	if(!text)
+		return 0.0f;
+
+	float line_width = 0.0f;
+	float max_width = 0.0f;
+	for(const u8* p = text; *p; )
+	{
+		u32 codepoint = 0;
+		int bytes_to_advance = 1;
+		// Same UTF-8 decoding as render_text
+		if((*p & 0x80) == 0)
+		{
+			codepoint = *p;
+		}else if((*p & 0xE0) == 0xC0)
+		{
+			codepoint = ((*p & 0x1F) << 6) | (*(p + 1) & 0x3F);
+			bytes_to_advance = 2;
+		}else if((*p & 0xF0) == 0xE0)
+		{
+			codepoint = ((*p & 0x0F) << 12) | ((*(p + 1) & 0x3F) << 6) | (*(p + 2) & 0x3F);
+			bytes_to_advance = 3;
+		}else
+		{
+			p++;
+			continue;
+		}
+
+		if(codepoint == '\n')
+		{
+			if(line_width > max_width) max_width = line_width;
+			line_width = 0.0f;
+		}else if(codepoint < MAX_CHARACTERS)
+		{
+			line_width += (renderer->characters[codepoint].advance >> 6) * scale;
+		}
+		p += bytes_to_advance;
+	}
+	return line_width > max_width ? line_width : max_width;
+}
+
 
 void destroy_font_renderer(Font_Renderer* renderer)
 {

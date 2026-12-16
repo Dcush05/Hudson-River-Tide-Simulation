@@ -29,7 +29,18 @@ enum Text_Category
 	TEXT_CATEGORY_VERSION_NOTE,
 	TEXT_CATEGORY_SELECTED_LANGUAGE_LEFT,
 	TEXT_CATEGORY_SELECTED_LANGUAGE_RIGHT,
-	TEXT_CATEGORY_AMOUNT = TEXT_CATEGORY_SELECTED_LANGUAGE_RIGHT,
+	TEXT_CATEGORY_SPEED,
+	TEXT_CATEGORY_FAST,
+	TEXT_CATEGORY_SLOW,
+	TEXT_CATEGORY_CONTROL,
+	TEXT_CATEGORY_W_S,
+	TEXT_CATEGORY_A_D,
+	TEXT_CATEGORY_Q_E,
+	TEXT_CATEGORY_F_G,
+	TEXT_CATEGORY_HIGH_TIDE,
+	TEXT_CATEGORY_LOW_TIDE,
+	TEXT_CATEGORY_TIDAL_HEIGHT,
+	TEXT_CATEGORY_AMOUNT = TEXT_CATEGORY_TIDAL_HEIGHT,
 };
 
 
@@ -58,3 +69,5 @@ void text_manager_change_language(Language_Text_Manager* manager, Language_Text_
 void text_manager_push(Language_Text_Manager* manager, String16 text, Language_Text_Types language, Text_Category category);
 String16 text_manager_get_text(Language_Text_Manager* manager, Text_Category category);
 void text_manager_clear(Language_Text_Manager* manager);
+String16 text_format_timestamp(Language_Text_Manager* manager, Arena* arena, const char* timestamp);
+String16 text_format_clock(Language_Text_Manager* manager, Arena* arena, const char* timestamp);

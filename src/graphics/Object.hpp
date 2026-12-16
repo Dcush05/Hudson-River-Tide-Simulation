@@ -97,30 +97,31 @@ struct Mesh
 enum Object_Type
 {
 	OBJECT_NIL,
-	OBJECT_QUAD,
-	OBJECT_TERRAIN_MODEL,
-	OBJECT_WATER
+	OBJECT_TERRAIN_MODEL_3D,
+	OBJECT_TERRAIN_MODEL_2D
 };
 
 
 struct Object
 {
 	Mesh mesh;
+	Texture texture;
 	glm::mat4 model;
 	glm::vec3 position;
 	glm::vec3 size;
 	glm::vec3 rotation;
+	Vec3f middle_point;
+	float max_water_height;
 	Object_Type type;
 };
 
 
 
-Object object_init();
-void object_generate_from_file(Arena* arena, Object* obj, const char* filepath);
-void object_generate_water(Object* obj,
-                           float water_level_ratio = 0.25f,
-                           uint32_t grid_res_x = 128,
-                           uint32_t grid_res_z = 128);
+Object object_init(Object_Type type);
+
+void object_generate_from_file(Arena* arena, Object* obj, const char* filepath, Vec2f pos, Vec4f texture_rect, Vec2f scale);
+void object_generate_water_limits(Object* obj);
+void quad2d_build_water(Arena* arena, Vertex_Container* out_verts, float x0, float x1, float y_floor, float y_ceiling);
 void object_set_position(Object* obj, glm::vec3 position);
 void object_set_rotation_x(Object* obj, f32 x);
 void object_set_rotation_y(Object* obj, f32 x);

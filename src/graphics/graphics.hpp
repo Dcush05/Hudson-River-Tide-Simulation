@@ -66,8 +66,9 @@ struct Graphics
 	Shader shader;
 	Shader ui_shader;
 	Object object;
-	glm::mat4 projection;
-	glm::mat4 view;
+	Orbit_Camera camera;
+	glm::mat4 projection3d;
+	glm::mat4 projection2d;
 	GLuint quad_vao;
 	GLuint quad_vbo;
 	GLuint quad_ebo;
@@ -75,7 +76,7 @@ struct Graphics
 
 
 
-void graphics_init(Graphics* graphics,  u64 window_width, u64 window_height, bool is_3d = true);
+void graphics_init(Graphics* graphics,  u64 window_width, u64 window_height);
 void graphics_setup(Graphics* graphics);
 void graphics_update(Graphics* graphics);
 void graphics_render(Graphics* graphics);
@@ -112,6 +113,7 @@ typedef struct
 
 Font_Renderer font_renderer_init(char* path, unsigned int size, mat4* projection);
 void render_text(Font_Renderer* renderer, const u8* text, float x, float y, float scale, Color color);
+float measure_text_width(Font_Renderer* renderer, const u8* text, float scale);
 void destroy_font_renderer(Font_Renderer* renderer);
 
 

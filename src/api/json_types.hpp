@@ -15,7 +15,7 @@ struct WaterLevel {
  // std::optional<double> value;
   String8 quality;
   String8 flags;
-  double value;
+  f64 value;
 };
 
 #define MAX_WATER_LEVEL_COUNT 240 //we get timestamps for 6 minute intervals over 3 days. 10 * 24hr
@@ -27,13 +27,34 @@ struct WaterLevel_Container
 
 };
 
+
+enum Station_Status
+{
+	STATION_NOT_INITIALIZED = 0,
+	STATION_INITIALIZED_FROM_REQUEST,
+	STATION_INITIALIZED_FROM_MANUAL_PREDICTION
+};
+
+
+
+struct Station_Stats
+{
+	f32 current_high_tide;	
+	f32 current_low_tide;
+	f32 next_high_tide;
+	String16 high_tide_time;	
+	String16 low_tide_time;	
+};
+
 struct Station 
 {
   WaterLevel_Container water_levels;
+  Station_Stats stats;
   String8 id;
   String8 name;
-  double latitude{};
-  double longitude{};
+  Station_Status type;
+  f64 latitude{};
+  f64 longitude{};
 };
 
 [[nodiscard]] inline Station parse_water_levels(Arena* arena, String8 json) {
@@ -51,9 +72,9 @@ struct Station
     if (document["error"].get(error) == simdjson::SUCCESS)
       throw std::runtime_error("NOAA API error: " + std::string(error["message"].get_string().value()));
     const auto metadata = document["metadata"];
-    Station station;
-    station.id = STR8_LIT((char*)metadata["id"].get_string().value().data());
-    station.name = STR8_LIT((char*)metadata["name"].get_string().value().data());
+    Station station{};
+    station.id = string8_lit_fmt(arena, (char*)"%s", metadata["id"].get_string().value().data());
+    station.name = string8_lit_fmt(arena, (char*)"%s", metadata["name"].get_string().value().data());
     station.latitude = number(metadata["lat"].get_string().value());
     station.longitude = number(metadata["lon"].get_string().value());
 	station.water_levels.count = 0;
@@ -65,18 +86,19 @@ struct Station
 			fprintf(stderr, "Reached max of array, cant push levels to array\n");
 			break;
 		}
-      WaterLevel level;
+      WaterLevel level{};
 	  u64* count = &station.water_levels.count;
 	  level.time = string8_lit_fmt(arena, (char*)"%s", entry["t"].get_string().value().data());
 
       auto value = entry["v"].get_string().value();
-      if (!value.empty()) level.value = number(value);
-      level.quality = STR8_LIT((char*)entry["q"].get_string().value().data());
-      level.flags = STR8_LIT((char*)entry["f"].get_string().value().data());
+      if (value.empty()) continue;
+      level.value = number(value);
+      level.quality = string8_lit_fmt(arena, (char*)"%s", entry["q"].get_string().value().data());
+      level.flags = string8_lit_fmt(arena, (char*)"%s", entry["f"].get_string().value().data());
 	  station.water_levels.levels[(*count)] = level;
 	  (*count)++;
     }
-
+	if (station.water_levels.count) station.type = STATION_INITIALIZED_FROM_REQUEST;
     return station;
   } catch (const simdjson::simdjson_error& error) {
     throw std::runtime_error("Invalid NOAA response: " + std::string(error.what()));

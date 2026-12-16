@@ -1,3 +1,4 @@
+#include "noaa_win32.hpp"
 #include "platform_win32.h"
 #include "platform_events.h"
 #include "platform_language.h"
@@ -11,8 +12,6 @@
 #include <windows.h>
 #include <windowsx.h> 
 #include <cassert>
-#include <curl/curl.h>
-#include <stdexcept>
 #include "platform_language.h"
 extern global_win32_event_state global_events;
 LRESULT CALLBACK WindowProc(HWND hwnd, UINT u_msg, WPARAM w_param, LPARAM l_param)
@@ -33,23 +32,28 @@ LRESULT CALLBACK WindowProc(HWND hwnd, UINT u_msg, WPARAM w_param, LPARAM l_para
 		case WM_SIZE:
 			global_events.window_resize = true;
 		break;
-        case WM_LBUTTONDOWN:
-            global_events.lmouse_pressed = true;
-            global_events.lmouse_released = false;
-            global_events.mouse_pos = {GET_X_LPARAM(l_param), GET_Y_LPARAM(l_param)};
-            SetCapture(hwnd);
-            break;
-        case WM_LBUTTONUP:
-            global_events.lmouse_pressed = false;
-            global_events.lmouse_released = true;
-            global_events.mouse_pos = {GET_X_LPARAM(l_param), GET_Y_LPARAM(l_param)};
-            if (GetCapture() == hwnd)
-                ReleaseCapture();
-            break;
-        case WM_CAPTURECHANGED:
-            global_events.lmouse_pressed = false;
-            global_events.lmouse_released = true;
-            break;
+		case WM_LBUTTONDOWN:
+	//		SetCapture(hwnd);
+			global_events.lmouse_pressed = true;
+			global_events.lmouse_released = false;
+			GetCursorPos(&p);
+			ScreenToClient(hwnd, &p);
+			global_events.mouse_pos.x = p.x;
+			global_events.mouse_pos.y = p.y;
+
+		break;
+		case WM_LBUTTONUP:
+	//		ReleaseCapture();
+			
+			global_events.lmouse_pressed = false;
+			global_events.lmouse_released = true;
+			GetCursorPos(&p);
+			ScreenToClient(hwnd, &p);
+			global_events.mouse_pos.x = p.x;
+			global_events.mouse_pos.y = p.y;
+
+
+		break;
 		case WM_RBUTTONDOWN:
 	//		SetCapture(hwnd);
 			global_events.rmouse_pressed = true;
@@ -73,9 +77,16 @@ LRESULT CALLBACK WindowProc(HWND hwnd, UINT u_msg, WPARAM w_param, LPARAM l_para
 
 		break;
 		
-        case WM_MOUSEMOVE:
-            global_events.mouse_pos = {GET_X_LPARAM(l_param), GET_Y_LPARAM(l_param)};
-            break;
+		case WM_MOUSEMOVE:
+		//	x_pos = GET_X_LPARAM(l_param); 
+		//	y_pos = GET_Y_LPARAM(l_param);
+			GetCursorPos(&p);
+			ScreenToClient(hwnd, &p);
+			global_events.mouse_pos.x = p.x;
+			global_events.mouse_pos.y = p.y;
+		break;
+		case WM_MOUSEWHEEL:
+			global_events.mouse_wheel_delta = GET_WHEEL_DELTA_WPARAM(w_param);
 
 		default:
 			return DefWindowProc(hwnd, u_msg, w_param, l_param);
@@ -100,24 +111,23 @@ void window_initialize_win32(Window_Win32* window, const char* window_name, uint
 	window->height = h;
 	window->enable_vsync = enable_vsync;
 
-
-	if(AttachConsole(ATTACH_PARENT_PROCESS))
-	{
-		freopen("CONOUT$", "w", stdout);
-		freopen("CONOUT$", "w", stderr);
-        freopen("CONIN$", "r", stdin);
-		printf("Attached console\n");
-
-
-	}else if(AllocConsole()){
-		freopen("CONOUT$", "w", stdout);
-		freopen("CONOUT$", "w", stderr);
-        freopen("CONIN$", "r", stdin);
-		printf("Allocated new console\n");
+	#ifdef DEBUG
+		if(AttachConsole(ATTACH_PARENT_PROCESS))
+		{
+			freopen("CONOUT$", "w", stdout);
+			freopen("CONOUT$", "w", stderr);
+			freopen("CONIN$", "r", stdin);
+			printf("Attached console\n");
 
 
-		
-	}
+		}else if(AllocConsole()){
+			freopen("CONOUT$", "w", stdout);
+			freopen("CONOUT$", "w", stderr);
+			freopen("CONIN$", "r", stdin);
+			printf("Allocated new console\n");
+			
+		}
+	#endif
 
 
 	LPCTSTR CLASS_NAME = "Dyl Engine Window";
@@ -193,8 +203,11 @@ void window_initialize_win32(Window_Win32* window, const char* window_name, uint
 	wglDeleteContext(fake_rc);
 	ReleaseDC(fake_wnd, fake_dc);
 	DestroyWindow(fake_wnd);
+	DWORD dwStyle = WS_OVERLAPPEDWINDOW & ~WS_THICKFRAME;
 
-	window->window_handle = CreateWindowEx(0, CLASS_NAME,(LPCSTR)window->window_name.c_str(), WS_OVERLAPPEDWINDOW | WS_CLIPCHILDREN | WS_CLIPSIBLINGS, 
+
+
+	window->window_handle = CreateWindowEx(0, CLASS_NAME,(LPCSTR)window->window_name.c_str(), dwStyle, 
 									 window->x, window->y, window->width, window->height, NULL, NULL, instance, NULL);
 
 	if(!window->window_handle)
@@ -574,6 +587,13 @@ void event_mouse_movement(Event_Win32* event)
 //ui_manager.events.mouse_pos.x = (float)p.x;
 //ui_manager.events.mouse_pos.y = (float)p.y;
 }
+
+
+int event_get_mouse_wheel_delta(Event_Win32* event)
+{
+	event->mouse_wheel_delta = global_events.mouse_wheel_delta;
+	return event->mouse_wheel_delta;
+}
 void event_end(Event_Win32* event)
 {
 	TranslateMessage(&event->event_handle);
@@ -608,50 +628,7 @@ bool platform_win32_have_received_connection(Platform_Win32* platform)
 	return platform->is_connected;
 }
 
-inline size_t write_callback(char* ptr, size_t size, size_t count, void* userdata) noexcept {
-  try {
-    auto& output = *static_cast<std::string*>(userdata);
-    const auto bytes = size * count;
-    if (bytes > 16 * 1024 * 1024 - output.size()) return 0;
-    output.append(ptr, bytes);
-    return bytes;
-  } catch (...) { return 0; }
-}
 
-
-
-/*static size_t write_callback(void *contents, size_t size, size_t nmemb, void *userp) 
-{
-    size_t total_size = size * nmemb;
-    strncat((char *)userp, (char *)contents, total_size);
-    return total_size;
-}*/
-
-
-
-
-void make_network_request(String8* url, std::string* response)
-{
-	CURL* curl = curl_easy_init();
-	if (!curl) throw std::runtime_error("Could not initialize NOAA request");
-	curl_easy_setopt(curl, CURLOPT_URL, url->string_data);
-	curl_easy_setopt(curl, CURLOPT_WRITEFUNCTION, write_callback);
-	curl_easy_setopt(curl, CURLOPT_WRITEDATA, response);
-	curl_easy_setopt(curl, CURLOPT_PROTOCOLS_STR, "https");
-	curl_easy_setopt(curl, CURLOPT_CONNECTTIMEOUT, 10L);
-	curl_easy_setopt(curl, CURLOPT_TIMEOUT, 30L);
-	curl_easy_setopt(curl, CURLOPT_USERAGENT, "HudsonRiverTideSimulation/1.0");
-	CURLcode result = curl_easy_perform(curl);
-
-    long status = 0;
-    const CURLcode status_result = curl_easy_getinfo(curl, CURLINFO_RESPONSE_CODE, &status);
-    curl_easy_cleanup(curl);
-    if (result != CURLE_OK)
-        throw std::runtime_error(std::string("NOAA request failed: ") + curl_easy_strerror(result));
-    if (status_result != CURLE_OK || status != 200)
-        throw std::runtime_error("NOAA returned HTTP " + std::to_string(status));
-
-}
 
 
 
@@ -691,7 +668,7 @@ String16 platform_win32_get_time(Arena* arena)
 	SYSTEMTIME lt;
     GetLocalTime(&lt);
 	
-	String16 time = string16_lit_fmt(arena, "[%d:%d]", lt.wHour, lt.wMinute);
+	String16 time = string16_lit_fmt(arena, "%d-%d-%d %d:%d", lt.wYear, lt.wMonth,lt.wDay, lt.wHour, lt.wMinute);
 	return time;
 }
 

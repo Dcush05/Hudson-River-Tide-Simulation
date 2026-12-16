@@ -3,7 +3,7 @@
 #include "platform/platform.h"
 #include "platform/platform_events.h"
 #include "utils.h"
-
+#include "graphics/screen.hpp"
 
 
 class App

@@ -19,8 +19,8 @@
 #endif
 
 
-constexpr int WINDOW_WIDTH = 800;
-constexpr int WINDOW_HEIGHT = 600;
+constexpr int WINDOW_WIDTH = 1920;
+constexpr int WINDOW_HEIGHT = 1080;
 
 typedef Application_Loop_Callback_Func_Handle (*Application_Loop_Callback)();
 
